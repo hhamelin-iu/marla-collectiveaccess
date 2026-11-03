@@ -1,0 +1,12 @@
+location_idno,parent_idno,name,location_type,description
+MRL,,MARLA (IT 420),facility_room,"Main playable arcade, library shelves, and display stations in IT 420."
+BKR,,Backrooms (IT 420L),facility_room,Archival storage and intake staging in the Backrooms (IT 420L).
+ETL,,Emerging Tech Lab,facility_room,Partner lab storage in Emerging Tech Lab.
+BOX,BKR,Movable Storage Totes (BOX),facility_room,Numbered movable storage totes tracked via BoxLocations.
+BOX-1,BKR,Movable Storage Tote BOX-1,archival_box,Movable storage tote BOX-1 currently located in BKR.
+BOX-2,BKR,Movable Storage Tote BOX-2,archival_box,Movable storage tote BOX-2 currently located in BKR.
+BOX-3,BKR,Movable Storage Tote BOX-3,archival_box,Movable storage tote BOX-3 currently located in BKR.
+BOX-4,BKR-4B,Movable Storage Tote BOX-4,archival_box,Movable storage tote BOX-4 currently located in BKR-4B.
+BOX-5,BKR-1E,Movable Storage Tote BOX-5,archival_box,Movable storage tote BOX-5 currently located in BKR-1E.
+BOX-6,BKR-1E,Movable Storage Tote BOX-6,archival_box,Movable storage tote BOX-6 currently located in BKR-1E.
+BOX-7,ETL,Movable Storage Tote BOX-7,archival_box,Movable storage tote BOX-7 currently located in ETL.

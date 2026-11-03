@@ -1,0 +1,157 @@
+# MARLA CollectiveAccess Archival Engine & Catalog
+
+This repository houses the core digital archive, metadata enrichment pipelines, staff cataloging configurations, and custom Pawtucket public interface for the **Media Arts Research and Learning Arcade (MARLA)** at Indiana University Indianapolis (Luddy School of Informatics, Computing, and Engineering).
+
+---
+
+## 1. Archival Architecture & Data Philosophy
+
+MARLA adheres to the **FRBR (Functional Requirements for Bibliographic Records)** and museum archival standards by enforcing a clean, dual-entity hierarchy:
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                        PLAYABLE WORK (ca_occurrences)                  │
+│                                                                        │
+│ • Abstract Intellectual Property / Game title (e.g. Final Fantasy VII) │
+│ • Canonical English / Latin alphabet title                             │
+│ • All historical released platforms (IGDB full cross-platform list)    │
+│ • Vertical poster / box cover art (SteamGridDB / IGDB)                 │
+│ • Canonical release year, developers, publishers, storyline            │
+│ • External authority identifiers (IGDB, MobyGames, Wikidata, Steam)    │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │ 1-to-Many
+                                    │ (ca_objects_x_occurrences)
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│                      PHYSICAL ARTIFACT (ca_objects)                    │
+│                                                                        │
+│ • Concrete accessioned holding in the arcade lab (e.g. #2024.1.1)      │
+│ • Authentic regional title (e.g. 学ばう！囲碁小次郎, Super Donkey Kong)│
+│ • Single authentic hardware platform (e.g. Nintendo Switch cartridge)  │
+│ • Physical storage location (e.g. MARLA Unit 4, Shelf B)               │
+│ • Physical condition grade (Mint, Fine, Good, Fair, Poor)              │
+│ • Physical tag status and accession barcode                            │
+│ • Component parts hierarchy (box, manual, disc 1, map insert)          │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### Why this separation matters:
+1. **Curatorial Integrity:** Physical copies (`ca_objects`) retain their authentic Japanese, European, or North American packaging titles, Sears tele-games branding, and exact condition grades.
+2. **Searchability & Discovery:** Playable Works (`ca_occurrences`) provide standardized canonical Latin/English titles so students and researchers can reliably find games.
+3. **Hardware vs Platform Accuracy:** The Work reflects every system the game was ever released on historically (e.g. PC, Switch, PS4, Xbox), while the Artifact reflects only the concrete medium owned by MARLA.
+
+---
+
+## 2. Directory Structure
+
+```
+collectiveaccess/
+├── data/                              # Legacy and raw input spreadsheets
+├── import_ready/                      # Normalized CSV imports (Works, Objects, Parts)
+├── mappings/                          # CollectiveAccess data importer mappings (XLSX)
+├── profile/                           # Core XML installation profiles (marla_profile.xml)
+├── tools/                             # Automation, enrichment, and administration scripts
+│   ├── theme_patch/                   # Live Pawtucket theme customizations (Rivet 3)
+│   │   ├── browse.conf                # Facet configurations for Works and Objects
+│   │   ├── search.conf                # Search criteria and weight definitions
+│   │   ├── main.css                   # IU Rivet 3 styling, badges, and responsive overrides
+│   │   ├── pageHeader.php             # Responsive header with mobile hamburger menu
+│   │   ├── pageFooter.php             # University footer and legal notices
+│   │   ├── themeHelpers.php           # Helper functions (platform icons, badges, metadata)
+│   │   ├── ca_occurrences_default_html.php # Work detail view with owned holdings breakdown
+│   │   ├── ca_objects_default_html.php     # Artifact detail view with components & tags
+│   │   ├── browse_results_images_html.php  # Grid card view for Browse Works & Artifacts
+│   │   └── browse_results_html.php         # List view for search and browse
+│   ├── platform-icons/                # Curated SVG icons for gaming consoles & platforms
+│   ├── enrich_catalog.py              # Multi-source metadata and artwork enrichment engine
+│   ├── ingest_igdb_platforms.py       # Ingests all historical release platforms from IGDB
+│   ├── align_work_english_titles.php  # Promotes English/Latin canonical titles on Works
+│   ├── update_classification_names.php# Updates list 48 classifications to human-readable names
+│   ├── clean_multi_platform.php       # Purges placeholder Multi-Platform attributes
+│   ├── setup_marla_editor_uis.php     # Configures Providence CMS editorial screens
+│   ├── upgrade_marla_schema_and_data.php # Schema definitions, custom elements, lists
+│   ├── manage_provenance.py           # Audit logging and rollback tool for metadata
+│   ├── authority_crosswalk.py         # Crosswalk generator linking MobyGames to Wikidata/IGDB
+│   ├── authority_crosswalk.json       # Generated crosswalk dictionary (700+ game mappings)
+│   ├── enrichment_config.json         # API keys and threshold settings (private)
+│   ├── enrichment_config.example.json # Template for enrichment API keys
+│   └── deploy_pawtucket_theme.sh      # Hot-deployment script to container with cache flush
+└── volumes/                           # Persistent container volumes (MariaDB & media; gitignored)
+```
+
+---
+
+## 3. Automation & Tooling Breakdown
+
+### `enrich_catalog.py`
+The primary metadata enrichment engine. Connects to the MariaDB database and reconciles catalog records against four external authorities:
+1. **Wikidata:** Authority reconciliation via MobyGames/Wikidata entity mappings.
+2. **IGDB (Twitch Interactive API):** Rich metadata (developers, publishers, exact release dates, storylines, and vertical box art).
+3. **SteamGridDB v2:** 600x900 vertical poster artwork optimized for modern grid browsing.
+4. **MobyGames API:** Historical catalog provenance and crosswalk validation.
+
+**Key Features:**
+- Non-destructive execution: Preserves all curatorial values authored by lab staff (`value_source = 'internal'`).
+- Strict confidence threshold (default 0.85) to prevent false-positive title matches.
+- Bootleg and unlisted demo protection: Filters multicarts and unlicensed games to preserve internal cataloging.
+
+### `ingest_igdb_platforms.py`
+Queries IGDB for all matched games to retrieve their complete historical platform releases (e.g., *Civilization VI* on Switch, PC, PS4, Xbox One, iOS, Android). Maps external platform names to MARLA list 52 (`marla_platforms`) and inserts attributes without duplicating owned platforms.
+
+### `align_work_english_titles.php`
+Ensures all playable Works present canonical English titles in the Latin alphabet (`is_preferred = 1`) while archiving original Japanese/CJK titles as alternative labels (`is_preferred = 0`) to maintain full searchability.
+
+### `update_classification_names.php`
+Converts MARLA's internal cataloging shorthand (e.g., `VG`, `BG`, `TTRPG`, `Release`, `Platform`, `Supplemental`) into clear, human-readable labels:
+- `VG` -> **Video Game**
+- `BG` -> **Board Game**
+- `TTRPG` -> **Tabletop RPG**
+- `Release` -> **Published Release**
+- `Platform` -> **System**
+- `Accessory` -> **Accessory**
+- `Supplemental` -> **Supplemental Material**
+- `Bootleg` -> **Unofficial**
+- `Music` -> **Audio**
+- `Parts` -> **Replacement Parts**
+
+### `deploy_pawtucket_theme.sh`
+Synchronizes the local `tools/theme_patch/` directory into the active `marla-ca-pawtucket` container and purges both template caches and `CompositeCache`.
+
+---
+
+## 4. UI/UX Design System (Indiana University Rivet 3)
+
+The public catalog interface is styled using Indiana University's **Rivet 3** design system:
+- **Color Palette:** IU Crimson (`#990000`), Midnight (`#006298`), Slate (`#1e293b`), and Light Neutral (`#f7f9fa`).
+- **Responsive Layout:** Mobile-friendly header with collapsed drawer navigation on screens narrower than `46.25rem` (740px).
+- **Inline Badges Component (`.marla-badge`):** Single-element inline-flex pills ensuring platform SVG icons and labels stay vertically centered on a single row without line wraps or block-level div conflicts.
+- **Browse Cards:** Clean 3-4 column grid layout with cover thumbnails, provider provenance badges (IGDB / SteamGridDB / Lab), release metadata, and platform icon rows.
+
+---
+
+## 5. Operations & Container Environment
+
+MARLA runs via Podman containers:
+- **`marla-ca-pawtucket`:** Public catalog interface (port 8081).
+- **`marla-ca-web`:** Providence staff CMS interface (port 8080).
+- **`marla-ca-db`:** MariaDB 10.11 database (port 3306).
+- **`marla-ca-tunnel`:** Cloudflare tunnel publishing endpoints to `https://marla.lore-club.org/` and `https://marla-cms.lore-club.org/`.
+
+### Common Maintenance Commands
+
+```bash
+# Deploy theme updates and clear cache
+bash tools/deploy_pawtucket_theme.sh
+
+# Rebuild search index for Works (occurrences)
+podman exec marla-ca-web /var/www/html/support/bin/caUtils rebuild-search-index --tables=ca_occurrences
+
+# Rebuild search index for Artifacts (objects)
+podman exec marla-ca-web /var/www/html/support/bin/caUtils rebuild-search-index --tables=ca_objects
+
+# Run enrichment in dry-run mode
+python3 tools/enrich_catalog.py --limit 10
+
+# Ingest all release platforms from IGDB
+python3 tools/ingest_igdb_platforms.py --apply
+```

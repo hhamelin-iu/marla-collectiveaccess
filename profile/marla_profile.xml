@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="utf-8"?>
+<profile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="profile.xsd"
+         useForConfiguration="1"
+         base="base"
+         infoUrl="https://collectiveaccess.org">
+  <profileName>MARLA - The ROM Collection (Replayable Object Menagerie)</profileName>
+  <profileDescription>
+    Custom CollectiveAccess installation profile for the Media Arts Research and Learning Arcade (MARLA)
+    at Indiana University Indianapolis. Separates Physical Artifacts and Component Parts (ca_objects: A-F)
+    from Playable Works / Intellectual Properties (ca_occurrences: software_ip / ROMIndex), models
+    Donation Lots (ca_object_lots), Storage Locations (ca_storage_locations: Loc MRL, BKR, ETL and SpecLoc shelves/BOX),
+    and enforces Role-Based Access Control (RBAC) to protect Donor PII from general student/volunteer accounts.
+  </profileDescription>
+
+  <locales>
+    <locale lang="en" country="US">English (US)</locale>
+  </locales>
+
+  <!-- ========================================================================= -->
+  <!-- 1. CONTROLLED VOCABULARY LISTS                                            -->
+  <!-- ========================================================================= -->
+  <lists>
+    <!-- Object Types (Parent Artifacts & Child Component Parts A-F) -->
+    <list code="object_types" hierarchical="1" system="1" vocabulary="0">
+      <labels>
+        <label locale="en_US"><name>Object Types</name></label>
+      </labels>
+      <items>
+        <item idno="physical_artifact" enabled="1" default="1">
+          <labels>
+            <label locale="en_US" preferred="1">
+              <name_singular>Physical Artifact (Item)</name_singular>
+              <name_plural>Physical Artifacts (Items)</name_plural>
+            </label>
+          </labels>
+          <items>
+            <item idno="game_release" enabled="1" default="1">
+              <labels><label locale="en_US" preferred="1"><name_singular>Video Game Release</name_singular><name_plural>Video Game Releases</name_plural></label></labels>
+            </item>
+            <item idno="hardware_console" enabled="1" default="0">
+              <labels><label locale="en_US" preferred="1"><name_singular>Hardware Console / System</name_singular><name_plural>Hardware Consoles / Systems</name_plural></label></labels>
+            </item>
+            <item idno="hardware_peripheral" enabled="1" default="0">
+              <labels><label locale="en_US" preferred="1"><name_singular>Hardware Peripheral / Accessory</name_singular><name_plural>Hardware Peripherals / Accessories</name_plural></label></labels>
+            </item>
+            <item idno="tabletop_game" enabled="1" default="0">
+              <labels><label locale="en_US" preferred="1"><name_singular>Tabletop / Board Game</name_singular><name_plural>Tabletop / Board Games</name_plural></label></labels>
+            </item>
+            <item idno="publication_text" enabled="1" default="0">
+              <labels><label locale="en_US" preferred="1"><name_singular>Text / Book / Strategy Guide / Magazine</name_singular><name_plural>Texts / Books / Strategy Guides / Magazines</name_plural></label></labels>
+            </item>
+            <item idno="promotional_merch" enabled="1" default="0">
+              <labels><label locale="en_US" preferred="1"><name_singular>Promotional / Ephemera / Merch</name_singular><name_plural>Promotional / Ephemera / Merch</name_plural></label></labels>
+            </item>
+            <item idno="lab_equipment" enabled="1" default="0">
+              <labels><label locale="en_US" preferred="1"><name_singular>Lab Equipment (Non-Collection)</name_singular><name_plural>Lab Equipment (Non-Collection)</name_plural></label></labels>
+            </item>
+          </items>
+        </item>
+        <item idno="artifact_component" enabled="1" default="0">
+          <labels>
+            <label locale="en_US" preferred="1">
+              <name_singular>Artifact Component Part (A-F)</name_singular>
+              <name_plural>Artifact Component Parts (A-F)</name_plural>
+            </label>
+          </labels>
+          <items>
+            <item idno="part_a_content" enabled="1" default="1">
+              <labels><label locale="en_US" preferred="1"><name_singular>Part A - Primary Parts (Advertised Product)</name_singular><name_plural>Part A - Primary Parts</name_plural></label></labels>
+            </item>
+            <item idno="part_b_box" enabled="1" default="0">
+              <labels><label locale="en_US" preferred="1"><name_singular>Part B - Containers (Boxes / Cases / Sleeves)</name_singular><name_plural>Part B - Containers</name_plural></label></labels>
+            </item>
+            <item idno="part_c_manual" enabled="1" default="0">
+              <labels><label locale="en_US" preferred="1"><name_singular>Part C - Manuals, Warranties, Ephemera (Printed)</name_singular><name_plural>Part C - Manuals &amp; Printed Ephemera</name_plural></label></labels>
+            </item>
+            <item idno="part_d_ephemera" enabled="1" default="0">
+              <labels><label locale="en_US" preferred="1"><name_singular>Part D - Peripherals (Controllers / Docks / Accessories)</name_singular><name_plural>Part D - Peripherals</name_plural></label></labels>
+            </item>
+            <item idno="part_e_peripheral" enabled="1" default="0">
+              <labels><label locale="en_US" preferred="1"><name_singular>Part E - Cables &amp; Adapters / Supplementaries</name_singular><name_plural>Part E - Cables &amp; Adapters</name_plural></label></labels>
+            </item>
+            <item idno="part_f_bonus" enabled="1" default="0">
+              <labels><label locale="en_US" preferred="1"><name_singular>Part F - Non-Printed Ephemera (Maps / Figurines / Feelies)</name_singular><name_plural>Part F - Non-Printed Ephemera</name_plural></label></labels>
+            </item>
+          </items>
+        </item>
+      </items>
+    </list>
+
+    <!-- Occurrence Types (ROMIndex / Intellectual Properties + Exhibitions) -->
+    <list code="occurrence_types" hierarchical="0" system="1" vocabulary="0">
+      <labels>
+        <label locale="en_US"><name>Occurrence Types</name></label>
+      </labels>
+      <items>
+        <item idno="software_ip" enabled="1" default="1">
+          <labels>
+            <label locale="en_US" preferred="1">
+              <name_singular>Software / Game Intellectual Property (ROMIndex)</name_singular>
+              <name_plural>Software / Game Intellectual Properties (ROMIndex)</name_plural>
+            </label>
+          </labels>
+        </item>
+        <item idno="exhibition" enabled="1" default="0">
+          <labels>
+            <label locale="en_US" preferred="1">
+              <name_singular>MARLA Exhibition / Showcase</name_singular>
+              <name_plural>MARLA Exhibitions / Showcases</name_plural>
+            </label>
+          </labels>
+        </item>
+      </items>
+    </list>
+
+    <!-- Object Lot Types (Accessions.xlsx) -->
+    <list code="object_lot_types" hierarchical="0" system="1" vocabulary="0">
+      <labels>
+        <label locale="en_US"><name>Accession Batch / Lot Types</name></label>
+      </labels>
+      <items>
+        <item idno="gift" enabled="1" default="1">
+          <labels><label locale="en_US" preferred="1"><name_singular>Gift / Donation</name_singular><name_plural>Gifts / Donations</name_plural></label></labels>
+        </item>
+        <item idno="purchase" enabled="1" default="0">
+          <labels><label locale="en_US" preferred="1"><name_singular>Purchase / Lab Acquisition</name_singular><name_plural>Purchases / Lab Acquisitions</name_plural></label></labels>
+        </item>
+        <item idno="temporary_deposit" enabled="1" default="0">
+          <labels><label locale="en_US" preferred="1"><name_singular>Temporary Deposit</name_singular><name_plural>Temporary Deposits</name_plural></label></labels>
+        </item>
+        <item idno="found_in_collection" enabled="1" default="0">
+          <labels><label locale="en_US" preferred="1"><name_singular>Found in Collection (Legacy / Batch 0)</name_singular><name_plural>Found in Collection</name_plural></label></labels>
+        </item>
+      </items>
+    </list>
+
+    <!-- Object Lot Status -->
+    <list code="object_lot_statuses" hierarchical="0" system="1" vocabulary="0">
+      <labels>
+        <label locale="en_US"><name>Accession Lot Statuses</name></label>
+      </labels>
+      <items>
+        <item idno="accessioned" enabled="1" default="1">
+          <labels><label locale="en_US" preferred="1"><name_singular>Accessioned</name_singular><name_plural>Accessioned</name_plural></label></labels>
+        </item>
+        <item idno="pending_intake" enabled="1" default="0">
+          <labels><label locale="en_US" preferred="1"><name_singular>Pending Intake / Inspection</name_singular><name_plural>Pending Intake / Inspection</name_plural></label></labels>
+        </item>
+        <item idno="cataloged" enabled="1" default="0">
+          <labels><label locale="en_US" preferred="1"><name_singular>Fully Cataloged &amp; Tagged</name_singular><name_plural>Fully Cataloged &amp; Tagged</name_plural></label></labels>
+        </item>
+      </items>
+    </list>
+
+    <!-- Entity Types (Donors vs. Creators/Publishers) -->
+    <list code="entity_types" hierarchical="0" system="1" vocabulary="0">
+      <labels>
+        <label locale="en_US"><name>Entity Types</name></label>
+      </labels>
+      <items>
+        <item idno="donor_individual" enabled="1" default="1">
+          <labels><label locale="en_US" preferred="1"><name_singular>Donor (Individual)</name_singular><name_plural>Donors (Individuals)</name_plural></label></labels>
+        </item>
+        <item idno="donor_organization" enabled="1" default="0">
+          <labels><label locale="en_US" preferred="1"><name_singular>Donor (Organization / Lab / Studio)</name_singular><name_plural>Donors (Organizations)</name_plural></label></labels>
+        </item>
+        <item idno="company_studio" enabled="1" default="0">
+          <labels><label locale="en_US" preferred="1"><name_singular>Game Developer / Publisher / Hardware Manufacturer</name_singular><name_plural>Developers / Publishers / Manufacturers</name_plural></label></labels>
+        </item>
+        <item idno="person_creator" enabled="1" default="0">
+          <labels><label locale="en_US" preferred="1"><name_singular>Author / Creator / Illustrator</name_singular><name_plural>Authors / Creators / Illustrators</name_plural></label></labels>
+        </item>
+      </items>
+    </list>
+
+    <!-- Storage Location Types (MRL, BKR, ETL, BOX) -->
+    <list code="storage_location_types" hierarchical="1" system="1" vocabulary="0">
+      <labels>
+        <label locale="en_US"><name>Storage Location Types</name></label>
+      </labels>
+      <items>
+        <item idno="facility_room" enabled="1" default="1">
+          <labels><label locale="en_US" preferred="1"><name_singular>Lab Room / Facility (MRL, BKR, ETL)</name_singular><name_plural>Lab Rooms / Facilities</name_plural></label></labels>
+        </item>
+        <item idno="archival_box" enabled="1" default="0">
+          <labels><label locale="en_US" preferred="1"><name_singular>Archival Storage Box (BOX-1..N)</name_singular><name_plural>Archival Storage Boxes</name_plural></label></labels>
+        </item>
+        <item idno="shelf_cabinet" enabled="1" default="0">
+          <labels><label locale="en_US" preferred="1"><name_singular>Shelf / Display Case / Station</name_singular><name_plural>Shelves / Display Cases / Stations</name_plural></label></labels>
+        </item>
+      </items>
+    </list>
+
+    <!-- Condition Grades -->
+    <list code="marla_condition_grades" hierarchical="0" system="0" vocabulary="1">
+      <labels>
+        <label locale="en_US"><name>MARLA Condition Grades</name></label>
+      </labels>
+      <items>
+        <item idno="mint" enabled="1" default="0"><labels><label locale="en_US" preferred="1"><name_singular>Mint</name_singular><name_plural>Mint</name_plural></label></labels></item>
+        <item idno="near_mint" enabled="1" default="0"><labels><label locale="en_US" preferred="1"><name_singular>Near Mint</name_singular><name_plural>Near Mint</name_plural></label></labels></item>
+        <item idno="good" enabled="1" default="1"><labels><label locale="en_US" preferred="1"><name_singular>Good</name_singular><name_plural>Good</name_plural></label></labels></item>
+        <item idno="fair" enabled="1" default="0"><labels><label locale="en_US" preferred="1"><name_singular>Fair</name_singular><name_plural>Fair</name_plural></label></labels></item>
+        <item idno="poor" enabled="1" default="0"><labels><label locale="en_US" preferred="1"><name_singular>Poor</name_singular><name_plural>Poor</name_plural></label></labels></item>
+        <item idno="untested" enabled="1" default="0"><labels><label locale="en_US" preferred="1"><name_singular>Untested / Needs Inspection</name_singular><name_plural>Untested</name_plural></label></labels></item>
+      </items>
+    </list>
+  </lists>
+
+  <!-- ========================================================================= -->
+  <!-- 2. METADATA ELEMENTS                                                      -->
+  <!-- ========================================================================= -->
+  <elementSets>
+    <!-- Restricted Donor PII Elements (Hidden from Volunteer Role) -->
+    <metadataElement code="donor_email" datatype="Text">
+      <labels><label locale="en_US"><name>Donor Email (Restricted PII)</name></label></labels>
+      <settings><setting name="fieldWidth">60</setting><setting name="fieldHeight">1</setting></settings>
+      <typeRestrictions>
+        <restriction code="r_ent_donor">
+          <table>ca_entities</table>
+          <settings><setting name="minAttributesPerRow">0</setting><setting name="maxAttributesPerRow">3</setting></settings>
+        </restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="donor_phone_primary" datatype="Text">
+      <labels><label locale="en_US"><name>Donor Phone 1 (Restricted PII)</name></label></labels>
+      <settings><setting name="fieldWidth">40</setting><setting name="fieldHeight">1</setting></settings>
+      <typeRestrictions>
+        <restriction code="r_ent_phone1">
+          <table>ca_entities</table>
+          <settings><setting name="minAttributesPerRow">0</setting><setting name="maxAttributesPerRow">2</setting></settings>
+        </restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="donor_phone_secondary" datatype="Text">
+      <labels><label locale="en_US"><name>Donor Phone 2 (Restricted PII)</name></label></labels>
+      <settings><setting name="fieldWidth">40</setting><setting name="fieldHeight">1</setting></settings>
+      <typeRestrictions>
+        <restriction code="r_ent_phone2">
+          <table>ca_entities</table>
+          <settings><setting name="minAttributesPerRow">0</setting><setting name="maxAttributesPerRow">2</setting></settings>
+        </restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <!-- Accession Lot Elements -->
+    <metadataElement code="deed_signed_date" datatype="DateRange">
+      <labels><label locale="en_US"><name>Deed of Gift Signed Date</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_lot_deed_date"><table>ca_object_lots</table></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="iu_foundation_sent" datatype="Text">
+      <labels><label locale="en_US"><name>Sent to IU Foundation? (Y/N)</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_lot_iuf"><table>ca_object_lots</table></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <!-- Physical Object & IP Metadata Elements -->
+    <metadataElement code="platform" datatype="Text">
+      <labels><label locale="en_US"><name>Platform / System</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_platform"><table>ca_objects</table></restriction>
+        <restriction code="r_occ_platform"><table>ca_occurrences</table><type>software_ip</type></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="marla_classification" datatype="Text">
+      <labels><label locale="en_US"><name>MARLA Classification</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_class"><table>ca_objects</table></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="part_code" datatype="Text">
+      <labels><label locale="en_US"><name>Component Part Code (A-F)</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_part_code"><table>ca_objects</table></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="part_sequence" datatype="Text">
+      <labels><label locale="en_US"><name>Component Part Copy # (Prt #)</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_part_seq"><table>ca_objects</table></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="tagged_flag" datatype="Text">
+      <labels><label locale="en_US"><name>Physically Tagged? (Y/N)</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_tagged"><table>ca_objects</table></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="condition_grade" datatype="List" list="marla_condition_grades">
+      <labels><label locale="en_US"><name>Condition Grade</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_cond_grade"><table>ca_objects</table></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="condition_notes" datatype="Text">
+      <labels><label locale="en_US"><name>Condition / Physical Notes</name></label></labels>
+      <settings><setting name="fieldWidth">70</setting><setting name="fieldHeight">3</setting></settings>
+      <typeRestrictions>
+        <restriction code="r_obj_cond_notes"><table>ca_objects</table></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="provenance_notes" datatype="Text">
+      <labels><label locale="en_US"><name>Provenance</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_prov"><table>ca_objects</table></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="dimensions_cm" datatype="Text">
+      <labels><label locale="en_US"><name>Dimensions (cm)</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_dim"><table>ca_objects</table></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="release_date" datatype="DateRange">
+      <labels><label locale="en_US"><name>Release / Publication Date</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_date"><table>ca_objects</table></restriction>
+        <restriction code="r_occ_date"><table>ca_occurrences</table><type>software_ip</type></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="language" datatype="Text">
+      <labels><label locale="en_US"><name>Language</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_lang"><table>ca_objects</table></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="edition_variant" datatype="Text">
+      <labels><label locale="en_US"><name>Edition / Release Variant</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_edition"><table>ca_objects</table></restriction>
+        <restriction code="r_occ_version"><table>ca_occurrences</table><type>software_ip</type></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="region_code" datatype="Text">
+      <labels><label locale="en_US"><name>Region (NTSC-U, NTSC-J, PAL, Region-Free)</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_region"><table>ca_objects</table></restriction>
+        <restriction code="r_occ_region"><table>ca_occurrences</table><type>software_ip</type></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <!-- Product & Commercial Identifiers -->
+    <metadataElement code="upc_barcode" datatype="Text">
+      <labels><label locale="en_US"><name>UPC / EAN Barcode</name></label></labels>
+      <typeRestrictions><restriction code="r_obj_upc"><table>ca_objects</table></restriction></typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="mpn_code" datatype="Text">
+      <labels><label locale="en_US"><name>Model / Manufacturer Part # (MPN)</name></label></labels>
+      <typeRestrictions><restriction code="r_obj_mpn"><table>ca_objects</table></restriction></typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="sku_code" datatype="Text">
+      <labels><label locale="en_US"><name>SKU</name></label></labels>
+      <typeRestrictions><restriction code="r_obj_sku"><table>ca_objects</table></restriction></typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="serial_number" datatype="Text">
+      <labels><label locale="en_US"><name>Hardware Serial #</name></label></labels>
+      <typeRestrictions><restriction code="r_obj_serial"><table>ca_objects</table></restriction></typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="asin_code" datatype="Text">
+      <labels><label locale="en_US"><name>Amazon ASIN</name></label></labels>
+      <typeRestrictions><restriction code="r_obj_asin"><table>ca_objects</table></restriction></typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="isbn_code" datatype="Text">
+      <labels><label locale="en_US"><name>ISBN</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_isbn"><table>ca_objects</table></restriction>
+        <restriction code="r_occ_isbn"><table>ca_occurrences</table></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="loc_number" datatype="Text">
+      <labels><label locale="en_US"><name>Library of Congress Control # (LoC)</name></label></labels>
+      <typeRestrictions><restriction code="r_obj_loc"><table>ca_objects</table></restriction></typeRestrictions>
+    </metadataElement>
+
+    <!-- External Authority Database IDs -->
+    <metadataElement code="mobygames_id" datatype="Text">
+      <labels><label locale="en_US"><name>MobyGames ID</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_moby"><table>ca_objects</table></restriction>
+        <restriction code="r_occ_moby"><table>ca_occurrences</table><type>software_ip</type></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="bgg_id" datatype="Text">
+      <labels><label locale="en_US"><name>BoardGameGeek (BGG) ID</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_bgg"><table>ca_objects</table></restriction>
+        <restriction code="r_occ_bgg"><table>ca_occurrences</table><type>software_ip</type></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="tmdb_id" datatype="Text">
+      <labels><label locale="en_US"><name>TheMovieDB (TMDB) ID</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_tmdb"><table>ca_objects</table></restriction>
+        <restriction code="r_occ_tmdb"><table>ca_occurrences</table><type>software_ip</type></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="musicbrainz_id" datatype="Text">
+      <labels><label locale="en_US"><name>MusicBrainz ID</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_mb"><table>ca_objects</table></restriction>
+        <restriction code="r_occ_mb"><table>ca_occurrences</table><type>software_ip</type></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="consolevariations_id" datatype="Text">
+      <labels><label locale="en_US"><name>ConsoleVariations ID</name></label></labels>
+      <typeRestrictions><restriction code="r_obj_cv"><table>ca_objects</table></restriction></typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="vrcompare_id" datatype="Text">
+      <labels><label locale="en_US"><name>VRCompare ID</name></label></labels>
+      <typeRestrictions><restriction code="r_obj_vrc"><table>ca_objects</table></restriction></typeRestrictions>
+    </metadataElement>
+
+    <!-- ROMIndex / Sanni OSCR V5 Checksum & Preservation Elements -->
+    <metadataElement code="ip_full_descriptor" datatype="Text">
+      <labels><label locale="en_US"><name>ROMIndex Full Descriptor</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_occ_desc"><table>ca_occurrences</table><type>software_ip</type></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="rom_md5" datatype="Text">
+      <labels><label locale="en_US"><name>ROM MD5 Checksum (Sanni OSCR V5 / No-Intro)</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_md5"><table>ca_objects</table></restriction>
+        <restriction code="r_occ_md5"><table>ca_occurrences</table><type>software_ip</type></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="rom_sha1" datatype="Text">
+      <labels><label locale="en_US"><name>ROM SHA-1 Checksum</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_obj_sha1"><table>ca_objects</table></restriction>
+        <restriction code="r_occ_sha1"><table>ca_occurrences</table><type>software_ip</type></restriction>
+      </typeRestrictions>
+    </metadataElement>
+
+    <metadataElement code="rom_installed_flag" datatype="Text">
+      <labels><label locale="en_US"><name>Installed on Lab Flashcart / Kiosk? (Inst.)</name></label></labels>
+      <typeRestrictions>
+        <restriction code="r_occ_inst"><table>ca_occurrences</table><type>software_ip</type></restriction>
+      </typeRestrictions>
+    </metadataElement>
+  </elementSets>
+
+  <!-- ========================================================================= -->
+  <!-- 3. RELATIONSHIP TYPES                                                     -->
+  <!-- ========================================================================= -->
+  <relationshipTypes>
+    <!-- Physical Artifact <-> Intellectual Property (ROMIndex) -->
+    <relationshipTable name="ca_objects_x_occurrences">
+      <types>
+        <type code="contains_ip" default="1">
+          <labels>
+            <label locale="en_US">
+              <typename>contains intellectual property</typename>
+              <typename_reverse>is contained on physical artifact</typename_reverse>
+            </label>
+          </labels>
+          <subTypeLeft></subTypeLeft>
+          <subTypeRight>software_ip</subTypeRight>
+        </type>
+        <type code="exhibited_in" default="0">
+          <labels>
+            <label locale="en_US">
+              <typename>exhibited in</typename>
+              <typename_reverse>features artifact</typename_reverse>
+            </label>
+          </labels>
+          <subTypeLeft></subTypeLeft>
+          <subTypeRight>exhibition</subTypeRight>
+        </type>
+      </types>
+    </relationshipTable>
+
+    <!-- Accession Lot <-> Donor Entities -->
+    <relationshipTable name="ca_object_lots_x_entities">
+      <types>
+        <type code="donor" default="1">
+          <labels>
+            <label locale="en_US">
+              <typename>donated by</typename>
+              <typename_reverse>donated lot</typename_reverse>
+            </label>
+          </labels>
+          <subTypeLeft></subTypeLeft>
+          <subTypeRight></subTypeRight>
+        </type>
+        <type code="on_behalf_of" default="0">
+          <labels>
+            <label locale="en_US">
+              <typename>on behalf of</typename>
+              <typename_reverse>represented in donation lot</typename_reverse>
+            </label>
+          </labels>
+          <subTypeLeft></subTypeLeft>
+          <subTypeRight></subTypeRight>
+        </type>
+      </types>
+    </relationshipTable>
+
+    <!-- Object <-> Entities (Creator, Publisher, Manufacturer) -->
+    <relationshipTable name="ca_objects_x_entities">
+      <types>
+        <type code="creator" default="1">
+          <labels>
+            <label locale="en_US">
+              <typename>created / developed by</typename>
+              <typename_reverse>created / developed</typename_reverse>
+            </label>
+          </labels>
+          <subTypeLeft></subTypeLeft>
+          <subTypeRight></subTypeRight>
+        </type>
+        <type code="publisher" default="0">
+          <labels>
+            <label locale="en_US">
+              <typename>published / manufactured by</typename>
+              <typename_reverse>published / manufactured</typename_reverse>
+            </label>
+          </labels>
+          <subTypeLeft></subTypeLeft>
+          <subTypeRight></subTypeRight>
+        </type>
+      </types>
+    </relationshipTable>
+
+    <!-- Object <-> Storage Location (MRL, BKR, ETL, BOX) -->
+    <relationshipTable name="ca_objects_x_storage_locations">
+      <types>
+        <type code="stored_at" default="1">
+          <labels>
+            <label locale="en_US">
+              <typename>currently stored at</typename>
+              <typename_reverse>stores artifact</typename_reverse>
+            </label>
+          </labels>
+          <subTypeLeft></subTypeLeft>
+          <subTypeRight></subTypeRight>
+        </type>
+      </types>
+    </relationshipTable>
+  </relationshipTypes>
+
+  <!-- ========================================================================= -->
+  <!-- 4. ACCESS ROLES (RBAC: PROTECTING DONOR PII FROM VOLUNTEERS)              -->
+  <!-- ========================================================================= -->
+  <roles>
+    <role code="marla_admin">
+      <name>MARLA Director / Archivist Admin</name>
+      <description>Full access to all catalog records, accession lots, Deed of Gift scans, and Donor PII.</description>
+      <actions>
+        <action>can_edit_ca_objects</action>
+        <action>can_edit_ca_object_lots</action>
+        <action>can_edit_ca_entities</action>
+        <action>can_edit_ca_occurrences</action>
+        <action>can_edit_ca_storage_locations</action>
+      </actions>
+    </role>
+
+    <role code="marla_volunteer">
+      <name>MARLA Student Worker / Volunteer Cataloger (No Donor PII)</name>
+      <description>
+        Can create and edit Physical Artifacts (ca_objects), Component Parts (A-F), Software IPs (ROMIndex),
+        and Storage Locations (MRL/BKR/ETL/BOX), but has NO access to Donor PII fields (donor_email,
+        donor_phone_primary, donor_phone_secondary) or Deed of Gift scans on Accession Lots.
+      </description>
+      <actions>
+        <action>can_edit_ca_objects</action>
+        <action>can_edit_ca_occurrences</action>
+        <action>can_edit_ca_storage_locations</action>
+      </actions>
+    </role>
+  </roles>
+</profile>

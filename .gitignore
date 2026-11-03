@@ -1,0 +1,19 @@
+# Volumes and persistent container data
+volumes/
+
+# Database dumps and large backup archives
+*.sql
+*.sql.gz
+*.tar.gz
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# System and editor files
+.DS_Store
+*.swp
+*.swo
+*~
+*.log

@@ -1,0 +1,36 @@
+{
+  "preferred_image_source": "igdb",
+  "twitch_client_id": "YOUR_TWITCH_CLIENT_ID",
+  "twitch_client_secret": "YOUR_TWITCH_CLIENT_SECRET",
+  "steamgriddb_api_key": "YOUR_STEAMGRIDDB_API_KEY",
+  "mobygames_api_key": "YOUR_MOBYGAMES_API_KEY",
+  "rate_limit_delay_seconds": 0.5,
+  "confidence_threshold": 0.85,
+  "sources": {
+    "internal": {
+      "priority": 100,
+      "allow_overwrite": false,
+      "label": "MARLA Internal / Lab Staff"
+    },
+    "steamgriddb": {
+      "priority": 60,
+      "allow_overwrite": false,
+      "label": "SteamGridDB"
+    },
+    "igdb": {
+      "priority": 50,
+      "allow_overwrite": false,
+      "label": "IGDB (Twitch Interactive)"
+    },
+    "mobygames": {
+      "priority": 40,
+      "allow_overwrite": false,
+      "label": "MobyGames"
+    },
+    "wikidata": {
+      "priority": 30,
+      "allow_overwrite": false,
+      "label": "Wikidata"
+    }
+  }
+}
