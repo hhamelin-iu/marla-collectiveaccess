@@ -4,7 +4,27 @@ This file serves as the definitive reference guide and operating manual for Clau
 
 ---
 
-## 1. Project Mission & Identity
+## 1. The Core Benchmark: Replacing the Inefficient Excel Spreadsheet
+
+### Historical Context & The Spreadsheet Problem
+MARLA previously maintained its collection in a set of flat, sprawling spreadsheets (`Catalog.xlsx`, `Accessions.xlsx`, `Equipment.xlsx`, `3_software_ips_romindex.csv`).
+While spreadsheets allow quick text entry, they failed completely for:
+- Tracking multiple physical copies of the same game across different regions and condition grades.
+- Representing hierarchical component parts (loose cart vs original box vs manual vs poster insert).
+- Tracking physical shelf locations (`MARLA Unit 4, Shelf B`) and hardware consoles without data desynchronization.
+- Distinguishing what games the arcade holds physically versus what games are emulated ROMs or cross-platform titles.
+- Providing any form of public, searchable discovery for students, faculty, and visiting arcade players.
+
+### What Claude Code Must Assess
+**Is this CollectiveAccess deployment truly achieving the operational goals of replacing that spreadsheet efficiently?**
+1. **Intake Velocity:** Can a student worker or lab assistant accession a newly donated batch of items quickly in Providence, or is the editorial UI too clunky and click-heavy?
+2. **Inventory Management:** Can staff quickly verify and audit physical holdings by shelf location?
+3. **Data Integrity:** Is the catalog clean, relational, and free of orphaned records or broken enrichment data?
+4. **Public Utility:** Does the public Pawtucket interface solve the needs of an arcade visitor standing in the lab with a phone in hand?
+
+---
+
+## 2. Project Mission & Identity
 - **Organization:** Media Arts Research and Learning Arcade (MARLA)
 - **Institution:** Indiana University Indianapolis (Luddy School of Informatics, Computing, and Engineering)
 - **Lead / Owner:** Haven Hamelin (`hhamelin@iu.edu`)
@@ -14,7 +34,7 @@ This file serves as the definitive reference guide and operating manual for Clau
 
 ---
 
-## 2. Architectural Invariants (Do Not Break)
+## 3. Architectural Invariants (Do Not Break)
 
 1. **FRBR Separation (Playable Work vs Physical Artifact):**
    - `ca_occurrences` (Table 67) represents the abstract **Work** (the intellectual game IP).
@@ -35,7 +55,7 @@ This file serves as the definitive reference guide and operating manual for Clau
 
 ---
 
-## 3. Database Schema & Elements Quick Reference
+## 4. Database Schema & Elements Quick Reference
 
 | Element Code | Element ID | Type | Associated List | Notes |
 | :--- | :---: | :---: | :---: | :--- |
@@ -50,7 +70,7 @@ This file serves as the definitive reference guide and operating manual for Clau
 
 ---
 
-## 4. Key Automation Scripts (`tools/`)
+## 5. Key Automation Scripts (`tools/`)
 
 - `enrich_catalog.py`: Multi-source metadata and vertical cover art enrichment engine (IGDB, SteamGridDB, MobyGames, Wikidata) with authority crosswalk, strict title matching, and source tracking.
 - `ingest_igdb_platforms.py`: Ingests all historical release platforms from IGDB for matched works.
@@ -62,59 +82,30 @@ This file serves as the definitive reference guide and operating manual for Clau
 
 ---
 
-## 5. Development & Operations Commands
+## 6. Strategic Review Priorities for Claude Code
 
-```bash
-# Deploy theme updates to container and clear cache
-bash tools/deploy_pawtucket_theme.sh
+### A. Cataloging Workflow & Intake Usability (Top Priority)
+1. **Intake Speed & Friction:** Evaluate the staff cataloging screens (`setup_marla_editor_uis.php`). How many steps does it take a student worker to accession a game, assign it a location, grade condition, and create component parts?
+2. **Bulk Inventory Management:** How can staff conduct quick shelf audits (e.g. checking all items in `Unit 4, Shelf A`) compared to filtering in Excel?
+3. **Repeatable Intake Pipeline:** Propose a standardized batch import/update workflow for new acquisitions without requiring ad-hoc scripts.
 
-# Rebuild search index for Works (ca_occurrences)
-podman exec marla-ca-web /var/www/html/support/bin/caUtils rebuild-search-index --tables=ca_occurrences
+### B. Data Integrity & Curatorial Hygiene (Top Priority)
+1. **Relational Consistency:**
+   - Audit for orphaned `ca_objects` (physical items with no parent Work).
+   - Audit for ghost `ca_occurrences` (Works with no physical copies and no media).
+   - Verify component part hierarchy integrity (`ca_objects.parent_id`).
+2. **Metadata & Enrichment Accuracy:**
+   - Audit match fidelity in `enrich_catalog.py`: ensure no false-positive remakes or sequels were erroneously matched.
+   - Verify that all legacy abbreviations (`VG`, `BG`, `Multi-Platform`) have been purged from live attributes.
+3. **Physical Tag Tracking:**
+   - Evaluate the physical tagging workflow (`tagged_flag`, `tag_status`) to ensure the lab has clear accounting of which physical items have stickers/barcodes affixed.
 
-# Rebuild search index for Artifacts (ca_objects)
-podman exec marla-ca-web /var/www/html/support/bin/caUtils rebuild-search-index --tables=ca_objects
-
-# Clear CollectiveAccess caches manually
-podman exec marla-ca-pawtucket rm -rf /var/www/html/app/tmp/collectiveaccessCache/*
-podman exec marla-ca-web rm -rf /var/www/html/app/tmp/collectiveaccessCache/*
-
-# Dry run enrichment check
-python3 tools/enrich_catalog.py --limit 10
-
-# Test database query
-podman exec marla-ca-db mysql -u ca_user -p<DB_PASSWORD> collectiveaccess -e "SELECT count(*) FROM ca_occurrences;"
-```
-
----
-
-## 6. Large-Scale Sweep: Review Priorities for Claude Code
-
-When conducting the project-wide methodology and UX review, focus on these critical opportunities:
-
-### Methodology & Data Integrity
-1. **Container Orchestration (Podman / Docker Compose):**
-   - The containers (`marla-ca-web`, `marla-ca-pawtucket`, `marla-ca-db`, `marla-ca-tunnel`, `marla-mirror-web`) are currently managed via direct CLI commands.
-   - Design a declarative `docker-compose.yml` or `podman-compose.yml` with health checks, named volumes, environment variable isolation, and automated restarts.
-2. **Authority Reconciliation Engine:**
-   - Evaluate expanding `enrich_catalog.py` to support Library of Congress Name Authority Files (LCNAF) and Wikidata SPARQL queries for video game publishers and hardware manufacturers.
-3. **Automated Continuous Integration & Data Validation:**
-   - Create a test suite (`pytest` / PHPUnit) verifying:
-     - No orphan attributes exist in `ca_attributes`.
-     - All Works have valid preferred labels in the Latin alphabet.
-     - All physical Artifacts have valid accession numbers matching the format `YYYY.X.Z`.
-     - Platform SVGs exist for every item in list 52.
-4. **Automated Backup & Disaster Recovery:**
-   - Propose an automated script for hourly/daily MariaDB dumps with retention policies and checksum verification.
-
-### User Experience (UX) & Frontend
-1. **Interactive Faceted Filtering & Search:**
-   - In `browse.conf`, evaluate making the Classification and Platform facets multi-selectable (checkbox filtering) rather than single-drilldown links.
-   - Review mobile responsiveness of the facet sidebar: convert the desktop side column into an off-canvas drawer on mobile viewports.
-2. **Media Representation & High-Res Viewers:**
-   - Add Mirador or OpenSeadragon deep-zoom viewers for high-resolution box scans and historical document inserts.
-   - For physical boxes with multiple sides (front, back, spine, cartridge), introduce a 3D box carousel or multi-angle viewer on `ca_objects_default_html.php`.
-3. **Physical Accession & Kiosk UX:**
-   - Design a printable barcode / QR code label generation tool from Providence that lab assistants can affix directly to physical game cases, linking to `https://marla.lore-club.org/index.php/Detail/objects/{id}`.
-4. **Accessibility (WCAG 2.1 AA):**
-   - Audit keyboard navigation across browse grid cards and tooltips (`.platform-icon-wrapper`).
-   - Ensure color contrast across crimson tags and badges meets 4.5:1 ratio against light backgrounds.
+### C. Frontend Usability & The Arcade Floor (High Priority)
+1. **The Visitor on the Arcade Floor:**
+   - When a student browses `marla.lore-club.org` on a phone, can they immediately distinguish between what MARLA physically owns in the room vs. what platforms the game historically existed on?
+   - Is storage location information clear enough to guide a player directly to the shelf?
+2. **Faceted Filtering & Search UX:**
+   - In `browse.conf`, evaluate multi-select filtering vs single-drilldown links.
+   - On mobile viewports, evaluate moving the facet sidebar into an off-canvas drawer to prevent pushing results below the fold.
+3. **Card Grid Alignment & Density:**
+   - Review card layouts in `browse_results_images_html.php` to ensure platform icon rows and badges never create uneven card heights or empty visual gaps.
