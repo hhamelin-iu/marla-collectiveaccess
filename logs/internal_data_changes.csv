@@ -1,0 +1,163 @@
+timestamp,change_id,table,row_id,field,value_source,before,after,reason
+2026-11-03T12:50:46,FIX-01,ca_occurrence_labels,676,preferred_label,internal (import),Black & White 2] Game Disc 1,Black & White 2,Title-parsing bug in ROMIndex import merged part suffix into Work title; consolidated to one Work
+2026-11-03T12:50:46,FIX-01,ca_attribute_values,676,ip_full_descriptor,internal,Black & White 2] Game Disc 1 (Windows),Black & White 2 (Windows),Title-parsing bug in ROMIndex import merged part suffix into Work title; consolidated to one Work
+2026-11-03T12:50:46,FIX-01,ca_objects_x_occurrences,723,link,internal (import),object 788 -> work 677,removed,Title-parsing bug in ROMIndex import merged part suffix into Work title; consolidated to one Work
+2026-11-03T12:50:46,FIX-01,ca_occurrences,677,deleted,internal (import),0 ('Black & White 2] Game Disc 2'),1 (soft delete),Title-parsing bug in ROMIndex import merged part suffix into Work title; consolidated to one Work
+2026-11-03T12:50:46,FIX-01,ca_objects_x_occurrences,724,link,internal (import),object 788 -> work 678,removed,Title-parsing bug in ROMIndex import merged part suffix into Work title; consolidated to one Work
+2026-11-03T12:50:46,FIX-01,ca_occurrences,678,deleted,internal (import),0 ('Black & White 2] Game Disc 3'),1 (soft delete),Title-parsing bug in ROMIndex import merged part suffix into Work title; consolidated to one Work
+2026-11-03T12:50:46,FIX-01,ca_objects_x_occurrences,725,link,internal (import),object 788 -> work 679,removed,Title-parsing bug in ROMIndex import merged part suffix into Work title; consolidated to one Work
+2026-11-03T12:50:46,FIX-01,ca_occurrences,679,deleted,internal (import),0 ('Black & White 2] Game Disc 4'),1 (soft delete),Title-parsing bug in ROMIndex import merged part suffix into Work title; consolidated to one Work
+2026-11-03T12:50:46,FIX-03,ca_list_items,277,is_enabled,internal (taxonomy),1,0,Legacy placeholder term with zero uses; hidden from editor dropdowns
+2026-11-03T12:51:22,FIX-04,ca_occurrence_labels,618,nonpreferred_label,automation (crosswalk),The Legend of Zelda,removed,Crosswalk for MobyGames 25103 resolves to Twilight Princess HD (Wikidata Q23008476) whose label is the franchise name
+2026-11-03T12:51:22,FIX-04,ca_occurrence_labels,166,nonpreferred_label,automation (crosswalk),忍者龍剣伝,removed,Crosswalk for MobyGames 7356 resolves to the 1988 NES Ninja Gaiden; Work is the 2004 Xbox game
+2026-11-03T12:51:22,FIX-05,ca_occurrence_labels,466,preferred_label,internal (restored),Banshee's Last Cry,Kamaitachi no Yoru,Automation promoted a 2014 remake localization title; restored original lab title (crosswalk rejected)
+2026-11-03T13:03:05,FIX-06,ca_occurrences,1054,created,internal (relink),,new Work 'NBA Jam' (q5bafcv6),"Genesis copy (1993 game) shared a Work with the PS2 copy (2003 NBA Jam, a different game)"
+2026-11-03T13:03:05,FIX-06,ca_objects_x_occurrences,602,link,internal (import),object 602 -> work 154,object 602 -> work 1054,"Genesis copy (1993 game) shared a Work with the PS2 copy (2003 NBA Jam, a different game)"
+2026-11-03T13:03:05,FIX-06,ca_occurrences,1055,created,internal (relink),,new Work 'Jeopardy!' (9xm4fha8),"PS1 copy (1998 game) shared a Work with the PS3 copy (2012 Jeopardy!, a different game)"
+2026-11-03T13:03:05,FIX-06,ca_objects_x_occurrences,617,link,internal (import),object 617 -> work 543,object 617 -> work 1055,"PS1 copy (1998 game) shared a Work with the PS3 copy (2012 Jeopardy!, a different game)"
+2026-11-03T13:03:43,FIX-06,ca_attributes,154,platform,internal,Genesis,removed,Platform belonged to the copy moved to new Work 1054; now recorded there
+2026-11-03T13:03:43,FIX-06,ca_attributes,543,platform,internal,PlayStation,removed,Platform belonged to the copy moved to new Work 1055; now recorded there
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,34,link,internal (import),object 34 -> work 398,object 34 -> work 20,Duplicate Work for 'BioShock' (imported twice); merged into Work 20
+2026-11-03T17:18:51,FIX-07,ca_occurrences,398,deleted,internal (import),0 ('BioShock'),"1 (soft delete, merged)",Duplicate Work for 'BioShock' (imported twice); merged into Work 20
+2026-11-03T17:18:51,FIX-07,ca_occurrences,41,deleted,internal (import),0 ('Conflict: Desert Storm'),"1 (soft delete, merged)",Duplicate Work for 'Conflict: Desert Storm' (imported twice); merged into Work 399
+2026-11-03T17:18:51,FIX-07,ca_occurrences,44,deleted,internal (import),0 ('Crash Bandicoot: The Wrath of Cortex'),"1 (soft delete, merged)",Duplicate Work for 'Crash Bandicoot: The Wrath of Cortex' (imported twice); merged into Work 400
+2026-11-03T17:18:51,FIX-07,ca_occurrences,50,deleted,internal (import),0 ('Dead Space'),"1 (soft delete, merged)",Duplicate Work for 'Dead Space' (imported twice); merged into Work 401
+2026-11-03T17:18:51,FIX-07,ca_occurrences,67,deleted,internal (import),0 ('Duke Nukem: Time to Kill'),"1 (soft delete, merged)",Duplicate Work for 'Duke Nukem: Time to Kill' (imported twice); merged into Work 402
+2026-11-03T17:18:51,FIX-07,ca_occurrences,74,deleted,internal (import),0 ('Fallout 3'),"1 (soft delete, merged)",Duplicate Work for 'Fallout 3' (imported twice); merged into Work 403
+2026-11-03T17:18:51,FIX-07,ca_occurrences,79,deleted,internal (import),0 ('God of War'),"1 (soft delete, merged)",Duplicate Work for 'God of War' (imported twice); merged into Work 404
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,107,link,internal (import),object 107 -> work 405,object 107 -> work 86,Duplicate Work for 'Grand Theft Auto III' (imported twice); merged into Work 86
+2026-11-03T17:18:51,FIX-07,ca_occurrences,405,deleted,internal (import),0 ('Grand Theft Auto III'),"1 (soft delete, merged)",Duplicate Work for 'Grand Theft Auto III' (imported twice); merged into Work 86
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,111,link,internal (import),object 111 -> work 407,object 111 -> work 88,Duplicate Work for 'Grand Theft Auto: Vice City' (imported twice); merged into Work 88
+2026-11-03T17:18:51,FIX-07,ca_occurrences,407,deleted,internal (import),0 ('Grand Theft Auto: Vice City'),"1 (soft delete, merged)",Duplicate Work for 'Grand Theft Auto: Vice City' (imported twice); merged into Work 88
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,119,link,internal (import),object 119 -> work 408,object 119 -> work 93,Duplicate Work for 'Halo 2' (imported twice); merged into Work 93
+2026-11-03T17:18:51,FIX-07,ca_occurrences,408,deleted,internal (import),0 ('Halo 2'),"1 (soft delete, merged)",Duplicate Work for 'Halo 2' (imported twice); merged into Work 93
+2026-11-03T17:18:51,FIX-07,ca_occurrences,95,deleted,internal (import),0 ('Halo 4'),"1 (soft delete, merged)",Duplicate Work for 'Halo 4' (imported twice); merged into Work 409
+2026-11-03T17:18:51,FIX-07,ca_occurrences,109,deleted,internal (import),0 ('Jet Moto 2'),"1 (soft delete, merged)",Duplicate Work for 'Jet Moto 2' (imported twice); merged into Work 412
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,156,link,internal (import),object 156 -> work 413,object 156 -> work 123,Duplicate Work for 'LittleBigPlanet: Game of the Year Edition' (imported twice); merged into Work 123
+2026-11-03T17:18:51,FIX-07,ca_occurrences,413,deleted,internal (import),0 ('LittleBigPlanet: Game of the Year Edition'),"1 (soft delete, merged)",Duplicate Work for 'LittleBigPlanet: Game of the Year Edition' (imported twice); merged into Work 123
+2026-11-03T17:18:51,FIX-07,ca_occurrences,133,deleted,internal (import),0 ('Mass Effect'),"1 (soft delete, merged)",Duplicate Work for 'Mass Effect' (imported twice); merged into Work 414
+2026-11-03T17:18:51,FIX-07,ca_occurrences,246,deleted,internal (import),0 ('Resident Evil Zero'),"1 (soft delete, merged)",Duplicate Work for 'Resident Evil Zero' (imported twice); merged into Work 415
+2026-11-03T17:18:51,FIX-07,ca_occurrences,250,deleted,internal (import),0 ('Robotech: Battlecry'),"1 (soft delete, merged)",Duplicate Work for 'Robotech: Battlecry' (imported twice); merged into Work 416
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,951,link,internal (import),object 1007 -> work 375,object 1007 -> work 256,Duplicate Work for 'Secret of Mana' (imported twice); merged into Work 256
+2026-11-03T17:18:51,FIX-07,ca_occurrences,375,deleted,internal (import),0 ('Secret of Mana'),"1 (soft delete, merged)",Duplicate Work for 'Secret of Mana' (imported twice); merged into Work 256
+2026-11-03T17:18:51,FIX-07,ca_occurrences,257,deleted,internal (import),0 ('Shadow of the Colossus'),"1 (soft delete, merged)",Duplicate Work for 'Shadow of the Colossus' (imported twice); merged into Work 417
+2026-11-03T17:18:51,FIX-07,ca_occurrences,269,deleted,internal (import),0 ('Sonic Mega Collection Plus'),"1 (soft delete, merged)",Duplicate Work for 'Sonic Mega Collection Plus' (imported twice); merged into Work 418
+2026-11-03T17:18:51,FIX-07,ca_occurrences,279,deleted,internal (import),0 ('SpongeBob SquarePants: Battle for Bikini Bottom'),"1 (soft delete, merged)",Duplicate Work for 'SpongeBob SquarePants: Battle for Bikini Bottom' (imported twice); merged into Work 420
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,959,link,internal (import),object 1007 -> work 383,object 1007 -> work 292,Duplicate Work for 'Super Mario World' (imported twice); merged into Work 292
+2026-11-03T17:18:51,FIX-07,ca_occurrences,383,deleted,internal (import),0 ('Super Mario World'),"1 (soft delete, merged)",Duplicate Work for 'Super Mario World' (imported twice); merged into Work 292
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,961,link,internal (import),object 1007 -> work 385,object 1007 -> work 293,Duplicate Work for 'Super Metroid' (imported twice); merged into Work 293
+2026-11-03T17:18:51,FIX-07,ca_occurrences,385,deleted,internal (import),0 ('Super Metroid'),"1 (soft delete, merged)",Duplicate Work for 'Super Metroid' (imported twice); merged into Work 293
+2026-11-03T17:18:51,FIX-07,ca_occurrences,313,deleted,internal (import),0 ('The Legend of Zelda: A Link to the Past'),"1 (soft delete, merged)",Duplicate Work for 'The Legend of Zelda: A Link to the Past' (imported twice); merged into Work 421
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,942,link,internal (import),object 1007 -> work 366,object 1007 -> work 421,Duplicate Work for 'The Legend of Zelda: A Link to the Past' (imported twice); merged into Work 421
+2026-11-03T17:18:51,FIX-07,ca_occurrences,366,deleted,internal (import),0 ('The Legend of Zelda: A Link to the Past'),"1 (soft delete, merged)",Duplicate Work for 'The Legend of Zelda: A Link to the Past' (imported twice); merged into Work 421
+2026-11-03T17:18:51,FIX-07,ca_occurrences,315,deleted,internal (import),0 ('The Lord of the Rings: The Two Towers'),"1 (soft delete, merged)",Duplicate Work for 'The Lord of the Rings: The Two Towers' (imported twice); merged into Work 422
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,403,link,internal (import),object 403 -> work 423,object 403 -> work 336,Duplicate Work for 'Tom Clancy's Splinter Cell' (imported twice); merged into Work 336
+2026-11-03T17:18:51,FIX-07,ca_occurrences,423,deleted,internal (import),0 ('Tom Clancy's Splinter Cell'),"1 (soft delete, merged)",Duplicate Work for 'Tom Clancy's Splinter Cell' (imported twice); merged into Work 336
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,405,link,internal (import),object 405 -> work 424,object 405 -> work 337,Duplicate Work for 'Tom Clancy's Splinter Cell: Pandora Tomorrow' (imported twice); merged into Work 337
+2026-11-03T17:18:51,FIX-07,ca_occurrences,424,deleted,internal (import),0 ('Tom Clancy's Splinter Cell: Pandora Tomorrow'),"1 (soft delete, merged)",Duplicate Work for 'Tom Clancy's Splinter Cell: Pandora Tomorrow' (imported twice); merged into Work 337
+2026-11-03T17:18:51,FIX-07,ca_occurrences,340,deleted,internal (import),0 ('Turok'),"1 (soft delete, merged)",Duplicate Work for 'Turok' (imported twice); merged into Work 425
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,944,link,internal (import),object 1007 -> work 368,object 1007 -> work 509,Duplicate Work for 'Donkey Kong Country' (imported twice); merged into Work 509
+2026-11-03T17:18:51,FIX-07,ca_occurrences,368,deleted,internal (import),0 ('Donkey Kong Country'),"1 (soft delete, merged)",Duplicate Work for 'Donkey Kong Country' (imported twice); merged into Work 509
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,947,link,internal (import),object 1007 -> work 371,object 1007 -> work 439,Duplicate Work for 'F-Zero' (imported twice); merged into Work 439
+2026-11-03T17:18:51,FIX-07,ca_occurrences,371,deleted,internal (import),0 ('F-Zero'),"1 (soft delete, merged)",Duplicate Work for 'F-Zero' (imported twice); merged into Work 439
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,125,link,internal (import),object 125 -> work 411,object 125 -> work 410,Duplicate Work for 'Halo: Combat Evolved' (imported twice); merged into Work 410
+2026-11-03T17:18:51,FIX-07,ca_occurrences,411,deleted,internal (import),0 ('Halo: Combat Evolved'),"1 (soft delete, merged)",Duplicate Work for 'Halo: Combat Evolved' (imported twice); merged into Work 410
+2026-11-03T17:18:51,FIX-07,ca_objects_x_occurrences,861,link,internal (import),object 925 -> work 792,object 925 -> work 510,Duplicate Work for 'Donkey Kong Country 2: Diddy's Kong Quest' (imported twice); merged into Work 510
+2026-11-03T17:18:51,FIX-07,ca_occurrence_labels,510,nonpreferred_label,moved,on work 792,Super Donkey Kong 2: Dixie & Diddy,Duplicate Work for 'Donkey Kong Country 2: Diddy's Kong Quest' (imported twice); merged into Work 510
+2026-11-03T17:18:51,FIX-07,ca_occurrences,792,deleted,internal (import),0 ('Donkey Kong Country 2: Diddy's Kong Quest'),"1 (soft delete, merged)",Duplicate Work for 'Donkey Kong Country 2: Diddy's Kong Quest' (imported twice); merged into Work 510
+2026-11-03T17:19:04,FIX-07,ca_occurrences,276,deleted,internal (import),0 ('Spider-Man'),"1 (soft delete, merged)",Duplicate Work for 'Spider-Man' with no artifacts and a mismatched IGDB record (375632); Xbox copy is on Work 419
+2026-11-04T07:58:47,REV-01,ca_attributes,323,platform (0.1.323),internal,SNES,Wii,Sonic and the Secret Rings is a Wii game; SNES was a data-entry error
+2026-11-04T07:58:47,REV-01,ca_attributes,266,platform (Work),internal,SNES,removed,Sonic and the Secret Rings is a Wii game; SNES was a data-entry error; Work already lists Wii
+2026-11-04T07:58:47,REV-01,ca_attributes,637,platform (2024.8.103),internal,Xbox 360,PlayStation 3,The 2012 Twisted Metal is PlayStation 3 only
+2026-11-04T07:58:47,REV-01,ca_attributes,559,platform (Work),internal,Xbox 360,removed,The 2012 Twisted Metal is PlayStation 3 only; Work already lists PlayStation 3
+2026-11-04T07:58:47,REV-02,ca_attributes,1052,release_date (Work),internal,2025-09-20,2005-09-20,IGDB gives 2005-09-20 for Ninja Gaiden Black; the lab's 2025-09-20 is a one-digit typo
+2026-11-04T07:58:47,REV-02,ca_attributes,1322,release_date (artifact 2026.1.1),internal,2025-09-20,2005-09-20,IGDB gives 2005-09-20 for Ninja Gaiden Black; the lab's 2025-09-20 is a one-digit typo
+2026-11-04T07:58:47,REV-03,ca_objects,539,type,internal,Promotional / Ephemera / Merch (29),Video Game Release (24),"A PlayStation 3 game edition, not promotional merchandise"
+2026-11-04T07:58:47,REV-04,ca_attributes,61,mobygames_id,internal,1839,247270,"1839 is Double Dragon Advance (GBA); the lab owns the NES game, MobyGames 247270"
+2026-11-04T07:58:47,REV-04,ca_attributes,78,mobygames_id (artifact),internal,1839,247270,"1839 is Double Dragon Advance (GBA); the lab owns the NES game, MobyGames 247270"
+2026-11-04T07:58:47,REV-04,ca_attributes,166,mobygames_id,internal,7356,16619,"7356 is the 1988 NES Ninja Gaiden; the lab owns the 2004 Xbox game, MobyGames 16619"
+2026-11-04T07:58:47,REV-04,ca_attributes,207,mobygames_id (artifact),internal,7356,16619,"7356 is the 1988 NES Ninja Gaiden; the lab owns the 2004 Xbox game, MobyGames 16619"
+2026-11-04T07:58:47,REV-05,ca_occurrence_labels,154,preferred_label,internal,NBA Jam,NBA Jam (2003),Distinguish from the 1993 NBA Jam (Work 1054)
+2026-11-04T07:58:47,REV-05,ca_occurrence_labels,1054,preferred_label,internal,NBA Jam,NBA Jam (1993),Distinguish from the 2003 NBA Jam (Work 154)
+2026-11-04T07:58:47,REV-05,ca_occurrence_labels,543,preferred_label,internal,Jeopardy!,Jeopardy! (2012),Distinguish from the 1998 Jeopardy! (Work 1055)
+2026-11-04T07:58:47,REV-05,ca_occurrence_labels,1055,preferred_label,internal,Jeopardy!,Jeopardy! (1998),Distinguish from the 2012 Jeopardy! (Work 543)
+2026-11-04T07:58:47,REV-05,ca_occurrence_labels,507,preferred_label,internal,Mario Power Tennis,Mario Power Tennis (2004),Distinguish GameCube original from the 2009 Wii release (Work 991)
+2026-11-04T07:58:47,REV-05,ca_occurrence_labels,991,preferred_label,internal,Mario Power Tennis,Mario Power Tennis (2009),Distinguish Wii release from the 2004 GameCube original (Work 507)
+2026-11-04T07:58:47,REV-05,ca_occurrence_labels,470,preferred_label,internal,The Elder Scrolls IV: Oblivion,The Elder Scrolls IV: Oblivion (5th Anniversary Edition),Edition named on the lab's PS3 copy; distinguishes it from Work 307
+2026-11-04T07:58:47,REV-05,ca_occurrence_labels,92,preferred_label,internal,Half-Life 2,Half-Life 2: Episode One,Work 92 holds artifact 0.1.115 'Half-Life 2: Episode One' (IGDB 338); its title duplicated Work 91 in error
+2026-11-04T07:58:47,REV-06,ca_objects,1,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,2,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,3,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,4,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,5,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,6,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,7,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,8,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,9,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,10,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,11,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,12,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,13,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,14,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,15,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,78,workflow status,internal,0,5 (Needs Reviewed),"1839 is Double Dragon Advance (GBA); the lab owns the NES game, MobyGames 247270"
+2026-11-04T07:58:47,REV-06,ca_objects,207,workflow status,internal,0,5 (Needs Reviewed),"7356 is the 1988 NES Ninja Gaiden; the lab owns the 2004 Xbox game, MobyGames 16619"
+2026-11-04T07:58:47,REV-06,ca_objects,323,workflow status,internal,0,5 (Needs Reviewed),Sonic and the Secret Rings is a Wii game; SNES was a data-entry error
+2026-11-04T07:58:47,REV-06,ca_objects,448,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,449,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,450,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,451,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,531,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,539,workflow status,internal,0,5 (Needs Reviewed),"A PlayStation 3 game edition, not promotional merchandise"
+2026-11-04T07:58:47,REV-06,ca_objects,555,workflow status,internal,0,5 (Needs Reviewed),Lab records PlayStation; MobyGames lists Xbox 360 and Wii U only. Check the copy
+2026-11-04T07:58:47,REV-06,ca_objects,637,workflow status,internal,0,5 (Needs Reviewed),The 2012 Twisted Metal is PlayStation 3 only
+2026-11-04T07:58:47,REV-06,ca_objects,719,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,811,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,812,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,998,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1004,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1005,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1006,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1008,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1011,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1012,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1013,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1014,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1015,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1016,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1130,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1131,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1132,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1133,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1134,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1135,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1136,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1137,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1138,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1139,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1140,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1141,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1142,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1143,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1306,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1307,workflow status,internal,0,5 (Needs Reviewed),Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_objects,1322,workflow status,internal,0,5 (Needs Reviewed),IGDB gives 2005-09-20 for Ninja Gaiden Black; the lab's 2025-09-20 is a one-digit typo; Titled as a part; decide whether it is a standalone holding or a component of another artifact
+2026-11-04T07:58:47,REV-06,ca_occurrences,61,workflow status,internal,0,5 (Needs Reviewed),"1839 is Double Dragon Advance (GBA); the lab owns the NES game, MobyGames 247270"
+2026-11-04T07:58:47,REV-06,ca_occurrences,92,workflow status,internal,0,5 (Needs Reviewed),Work 92 holds artifact 0.1.115 'Half-Life 2: Episode One' (IGDB 338); its title duplicated Work 91 in error
+2026-11-04T07:58:47,REV-06,ca_occurrences,154,workflow status,internal,0,5 (Needs Reviewed),Distinguish from the 1993 NBA Jam (Work 1054)
+2026-11-04T07:58:47,REV-06,ca_occurrences,166,workflow status,internal,0,5 (Needs Reviewed),"7356 is the 1988 NES Ninja Gaiden; the lab owns the 2004 Xbox game, MobyGames 16619"
+2026-11-04T07:58:47,REV-06,ca_occurrences,253,workflow status,internal,0,5 (Needs Reviewed),IGDB metadata and art newly added by enrichment; confirm the match
+2026-11-04T07:58:47,REV-06,ca_occurrences,266,workflow status,internal,0,5 (Needs Reviewed),Sonic and the Secret Rings is a Wii game; SNES was a data-entry error
+2026-11-04T07:58:47,REV-06,ca_occurrences,391,workflow status,internal,0,5 (Needs Reviewed),IGDB metadata and art newly added by enrichment; confirm the match
+2026-11-04T07:58:47,REV-06,ca_occurrences,470,workflow status,internal,0,5 (Needs Reviewed),Edition named on the lab's PS3 copy; distinguishes it from Work 307
+2026-11-04T07:58:47,REV-06,ca_occurrences,484,workflow status,internal,0,5 (Needs Reviewed),Lab records PlayStation; MobyGames lists Xbox 360 and Wii U only. Check the copy
+2026-11-04T07:58:47,REV-06,ca_occurrences,507,workflow status,internal,0,5 (Needs Reviewed),Distinguish GameCube original from the 2009 Wii release (Work 991)
+2026-11-04T07:58:47,REV-06,ca_occurrences,543,workflow status,internal,0,5 (Needs Reviewed),Distinguish from the 1998 Jeopardy! (Work 1055)
+2026-11-04T07:58:47,REV-06,ca_occurrences,559,workflow status,internal,0,5 (Needs Reviewed),The 2012 Twisted Metal is PlayStation 3 only
+2026-11-04T07:58:47,REV-06,ca_occurrences,860,workflow status,internal,0,5 (Needs Reviewed),IGDB metadata and art newly added by enrichment; confirm the match
+2026-11-04T07:58:47,REV-06,ca_occurrences,931,workflow status,internal,0,5 (Needs Reviewed),Candidate IGDB 125317 'Super Smash' has no platform or date; not applied
+2026-11-04T07:58:47,REV-06,ca_occurrences,940,workflow status,internal,0,5 (Needs Reviewed),IGDB metadata and art newly added by enrichment; confirm the match
+2026-11-04T07:58:47,REV-06,ca_occurrences,991,workflow status,internal,0,5 (Needs Reviewed),Distinguish Wii release from the 2004 GameCube original (Work 507)
+2026-11-04T07:58:47,REV-06,ca_occurrences,1052,workflow status,internal,0,5 (Needs Reviewed),IGDB gives 2005-09-20 for Ninja Gaiden Black; the lab's 2025-09-20 is a one-digit typo
+2026-11-04T07:58:47,REV-06,ca_occurrences,1054,workflow status,internal,0,5 (Needs Reviewed),Distinguish from the 2003 NBA Jam (Work 154)
+2026-11-04T07:58:47,REV-06,ca_occurrences,1055,workflow status,internal,0,5 (Needs Reviewed),Distinguish from the 2012 Jeopardy! (Work 543)

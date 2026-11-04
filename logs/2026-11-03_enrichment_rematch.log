@@ -1,0 +1,731 @@
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [166] 'Ninja Gaiden' (IGDB: 210484, SGDB: 21138):
+  [Authority Crosswalk] Moby ID 7356 resolved via wikidata: QID 'Q2658381', Canonical '忍者龍剣伝', IGDB Slug 'ninja-gaiden--5'
+  [IGDB Fallback] Existing match 'Ninja Gaiden' (ID 210484, 1988): release year 1988 predates owned platform era [(2001, 2008)]; possible port of an earlier work
+  [IGDB Fallback] Slug candidate 'Ninja Gaiden' (ID 210484, 1988): release year 1988 predates owned platform era [(2001, 2008)]; possible port of an earlier work
+  [Purge igdb] 12 attributes, 1 representations
+  [Title Preserved] Preserving curatorial title 'Ninja Gaiden' as primary (adding canonical '忍者龍剣伝' as alternative title)
+  [IGDB Matched] 'Ninja Gaiden' (ID: 5972, Match: 1.00)
+  [igdb_id] SET (igdb): '5972'
+  [description] SET (igdb): 'Ninja Gaiden is an action-adventure hack and slash video game developed by Team ...'
+  [release_date] SET (igdb): '2004-03-02'
+  [developer] SET (igdb): 'Team NINJA'
+  [publisher] SET (igdb): 'Tecmo'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/5972'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/0c914362569f7e30c819eff2d8582004.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co7nmv.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co7nmv.jpg
+  [Artwork Attached] Successfully attached representation ID 1644 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [266] 'Sonic and the Secret Rings' (IGDB: 5167, SGDB: 38588):
+  [Authority Crosswalk] Moby ID 26692 resolved via wikidata: QID 'Q1633714', Canonical 'Sonic and the Secret Rings', IGDB Slug 'sonic-and-the-secret-rings'
+  [IGDB Slug Match] Resolved slug 'sonic-and-the-secret-rings' -> ID 5167 ('Sonic and the Secret Rings')
+  [IGDB Matched] 'Sonic and the Secret Rings' (ID: 5167, Match: 0.00)
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/66137f04c1b19dceccb8aa0ddaca1bef.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co3rl4.jpg
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [302] 'Tetris' (IGDB: 221969, SGDB: 5214):
+  [Authority Conflict] MARLA title 'Tetris' contradicts authority title 'Tetorisu'. Bypassing crosswalk.
+  [IGDB Reject] Existing match 'Tetris' (ID 221969, 2004): release year 2004 after owned platform era [(1985, 1995)] and platform not listed
+  [IGDB] Existing match failed validation; searching for a replacement.
+  [IGDB Reject] Search candidate 'Tetris' (ID 8197, 1989): derivative IGDB game_type 8 (remake/remaster/DLC) but MARLA title has no such marker
+  [Purge igdb] 5 attributes, 1 representations
+  [IGDB Matched] 'Tetris' (ID: 203104, Match: 1.00)
+  [igdb_id] SET (igdb): '203104'
+  [description] SET (igdb): 'Tetris for Famicom is a port of the Japanese home computer version. Originally p...'
+  [release_date] SET (igdb): '1988-12-22'
+  [developer] SET (igdb): 'Bullet-Proof Software'
+  [publisher] SET (igdb): 'Bullet-Proof Software, ELORG'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/203104'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/4ea8982596915ae3bf5e9dc46e17222c.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co4yvo.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co4yvo.jpg
+  [Artwork Attached] Successfully attached representation ID 1645 (Linked to 2 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [365] 'Zelda II: The Adventure of Link' (IGDB: 1025, SGDB: 25608):
+  [Authority Crosswalk] Moby ID 7296 resolved via wikidata: QID 'Q187339', Canonical 'リンクの冒険', IGDB Slug 'zelda-ii-the-adventure-of-link'
+  [IGDB Fallback] Existing match 'Zelda II: The Adventure of Link' (ID 1025, 1987): release year 1987 predates owned platform era [(2001, 2008)]; possible port of an earlier work
+  [IGDB Fallback] Slug candidate 'Zelda II: The Adventure of Link' (ID 1025, 1987): release year 1987 predates owned platform era [(2001, 2008)]; possible port of an earlier work
+  [IGDB Original] Preferring original 'Zelda II: The Adventure of Link' (1987) over port record 'Classic NES Series: Zelda II - The Adventure of Link' (2004).
+  [IGDB Fallback] No better candidate; keeping earlier original 'Zelda II: The Adventure of Link' (ID 1025) as the Work.
+  [Title Preserved] Preserving curatorial title 'Zelda II: The Adventure of Link' as primary (adding canonical 'リンクの冒険' as alternative title)
+  [IGDB Matched] 'Zelda II: The Adventure of Link' (ID: 1025, Match: 0.00)
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/657b0ad0569f3ceae3427be2623753cc.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co1uje.jpg
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [61] 'Double Dragon' (IGDB: 6384, SGDB: 5434682):
+  [Authority Crosswalk] Moby ID 1839 resolved via wikidata: QID 'Q3714563', Canonical 'Double Dragon', IGDB Slug 'double-dragon-advance'
+  [IGDB Reject] Existing match 'Double Dragon Advance' (ID 6384, 2003): derivative IGDB game_type 8 (remake/remaster/DLC) but MARLA title has no such marker
+  [IGDB] Existing match failed validation; searching for a replacement.
+  [IGDB Reject] Slug candidate 'Double Dragon Advance' (ID 6384, 2003): derivative IGDB game_type 8 (remake/remaster/DLC) but MARLA title has no such marker
+  [Purge igdb] 12 attributes, 1 representations
+  [Authority Crosswalk] Rejected: MobyGames ID 1839 resolves to a different edition. Flag for curator review; not stamping QID or crosswalk art.
+  [Purge wikidata/steamgriddb] 2 attributes, 1 representations
+  [IGDB Matched] 'Double Dragon' (ID: 201319, Match: 1.00)
+  [igdb_id] SET (igdb): '201319'
+  [description] SET (igdb): 'The NES version of Double Dragon takes a wide range of liberties with the interp...'
+  [release_date] SET (igdb): '1988-04-08'
+  [developer] SET (igdb): 'Technos Japan, Arc System Works'
+  [publisher] SET (igdb): 'Technos Japan, Arc System Works'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/201319'
+  [steamgriddb_id] SET (steamgriddb): '37839'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/c6b5359f37fa977e7f9e4d1c533bc1c0.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co4wxt.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co4wxt.jpg
+  [Artwork Attached] Successfully attached representation ID 1646 (Linked to 1 physical objects).
+  [Artwork Ingestion] Attaching steamgriddb image (Primary=False, Rank=2): https://cdn2.steamgriddb.com/grid/c6b5359f37fa977e7f9e4d1c533bc1c0.png
+  [Artwork Attached] Successfully attached representation ID 1647 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [662] 'Punch-Out!!' (IGDB: 191439, SGDB: 34873):
+  [Authority Crosswalk] Moby ID 41524 resolved via wikidata: QID 'Q3180421', Canonical 'Punch-Out!!', IGDB Slug 'punch-out--2'
+  [IGDB Reject] Existing match 'Punch-Out!!' (ID 191439, 2017): release year 2017 after owned platform era [(2006, 2013)] and platform not listed
+  [IGDB] Existing match failed validation; searching for a replacement.
+  [IGDB Reject] Slug candidate 'Punch-Out!!' (ID 191439, 2017): release year 2017 after owned platform era [(2006, 2013)] and platform not listed
+  [Purge igdb] 8 attributes, 1 representations
+  [Authority Crosswalk] Rejected: MobyGames ID 41524 resolves to a different edition. Flag for curator review; not stamping QID or crosswalk art.
+  [Purge wikidata/steamgriddb] 2 attributes, 1 representations
+  [IGDB Matched] 'Punch-Out!!' (ID: 2194, Match: 1.00)
+  [igdb_id] SET (igdb): '2194'
+  [description] SET (igdb): 'Get ready for some head-to-head punching action!
+
+Little Mac is back and ready t...'
+  [release_date] SET (igdb): '2009-05-18'
+  [developer] SET (igdb): 'Next Level Games'
+  [publisher] SET (igdb): 'Nintendo'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/2194'
+  [steamgriddb_id] SET (steamgriddb): '34873'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/9c79896ee530e4273234e5a5bd9b99c0.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co2f72.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co2f72.jpg
+  [Artwork Attached] Successfully attached representation ID 1648 (Linked to 1 physical objects).
+  [Artwork Ingestion] Attaching steamgriddb image (Primary=False, Rank=2): https://cdn2.steamgriddb.com/grid/9c79896ee530e4273234e5a5bd9b99c0.png
+  [Artwork Attached] Successfully attached representation ID 1649 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [802] 'Ms. Pac-Man' (IGDB: 7452, SGDB: 9157):
+  [Authority Crosswalk] Moby ID 576 resolved via wikidata: QID 'Q2141683', Canonical 'Ms. Pac-Man', IGDB Slug 'ms-pac-man'
+  [IGDB Fallback] Existing match 'Ms. Pac-Man' (ID 7452, 1982): release year 1982 predates owned platform era [(1988, 1998)]; possible port of an earlier work
+  [IGDB Fallback] Slug candidate 'Ms. Pac-Man' (ID 7452, 1982): release year 1982 predates owned platform era [(1988, 1998)]; possible port of an earlier work
+  [IGDB Reject] Search candidate 'Ms. Pac-Man' (ID 131815, 1991): derivative IGDB game_type 9 (remake/remaster/DLC) but MARLA title has no such marker
+  [IGDB Fallback] Search candidate 'Ms. Pac-Man' (ID 7452, 1982): release year 1982 predates owned platform era [(1988, 1998)]; possible port of an earlier work
+  [IGDB Fallback] Search candidate 'Ms. Pac-Man' (ID 277559, 1986): release year 1986 predates owned platform era [(1988, 1998)]; possible port of an earlier work
+  [IGDB Fallback] Search candidate 'Ms. Pac-Man' (ID 277557, 1983): release year 1983 predates owned platform era [(1988, 1998)]; possible port of an earlier work
+  [IGDB Fallback] Search candidate 'Ms. Pac-Man' (ID 277558, 1983): release year 1983 predates owned platform era [(1988, 1998)]; possible port of an earlier work
+  [IGDB Fallback] No better candidate; keeping earlier original 'Ms. Pac-Man' (ID 7452) as the Work.
+  [IGDB Matched] 'Ms. Pac-Man' (ID: 7452, Match: 0.00)
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/e2f964e176efb40969652e3249023645.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co53rj.jpg
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [803] 'Namco Museum Vol. 1' (IGDB: 20611, SGDB: 5264396):
+  [Authority Crosswalk] Moby ID 3613 resolved via wikidata: QID 'Q2195838', Canonical 'Namco Museum Vol. 1', IGDB Slug 'namco-museum-vol-1'
+  [IGDB Fallback] Existing match 'Namco Museum Vol. 1' (ID 20611, 1995): release year 1995 predates owned platform era [(2000, 2013)]; possible port of an earlier work
+  [IGDB Fallback] Slug candidate 'Namco Museum Vol. 1' (ID 20611, 1995): release year 1995 predates owned platform era [(2000, 2013)]; possible port of an earlier work
+  [IGDB Fallback] Search candidate 'Namco Museum Vol. 1' (ID 20611, 1995): release year 1995 predates owned platform era [(2000, 2013)]; possible port of an earlier work
+  [Purge igdb] 10 attributes, 1 representations
+  [IGDB Matched] 'Namco Museum Vol. 1' (ID: 229451, Match: 1.00)
+  [igdb_id] SET (igdb): '229451'
+  [description] SET (igdb): 'The original Japanese versions of Namco Museum Battle Collection were released i...'
+  [release_date] SET (igdb): '2005-12-31'
+  [developer] SET (igdb): 'Tose'
+  [publisher] SET (igdb): 'Namco'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/229451'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/922bef8cb435badb8dbc882b084ac5bc.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co726t.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co726t.jpg
+  [Artwork Attached] Successfully attached representation ID 1650 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [449] 'Shin Megami Tensei' (IGDB: 57019, SGDB: 35894):
+  [Authority Crosswalk] Moby ID 49947 resolved via mobygames: QID 'none', Canonical 'Shin Megami Tensei', IGDB Slug 'none'
+  [IGDB Reject] Existing match 'Shin Megami Tensei: Liberation Dx2' (ID 57019, 2018): release year 2018 after owned platform era [(1994, 2005)] and platform not listed
+  [IGDB] Existing match failed validation; searching for a replacement.
+  [IGDB Reject] Search candidate 'Shin Megami Tensei' (ID 248790, 2001): derivative IGDB game_type 9 (remake/remaster/DLC) but MARLA title has no such marker
+  [IGDB Reject] Search candidate 'Shin Megami Tensei if...' (ID 270672, 2002): derivative IGDB game_type 8 (remake/remaster/DLC) but MARLA title has no such marker
+  [Purge igdb] 9 attributes, 1 representations
+  [IGDB] No validated match. Work keeps internal cataloging only.
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/f6ea82acaa78fa2d65096bb2c51c8080.png (Score: 0)
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [929] 'Sea Wolf' (IGDB: 17241, SGDB: 5282160):
+  [Authority Crosswalk] Moby ID 31303 resolved via wikidata: QID 'Q7440048', Canonical 'Sea Wolf', IGDB Slug 'sea-wolf'
+  [IGDB Slug Match] Resolved slug 'sea-wolf' -> ID 17241 ('Sea Wolf')
+  [IGDB Matched] 'Sea Wolf' (ID: 17241, Match: 0.00)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/xo3hk9shfyrugjelnayk.jpg
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [84] 'Golf' (IGDB: 3399, SGDB: 33931):
+  [Authority Crosswalk] Moby ID 7316 resolved via wikidata: QID 'Q2731595', Canonical 'Golf', IGDB Slug 'golf'
+  [IGDB Slug Match] Resolved slug 'golf' -> ID 3399 ('Golf')
+  [IGDB Matched] 'Golf' (ID: 3399, Match: 0.00)
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/89ecdd5f83712effa50eb28c52df1327.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co21ir.jpg
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [463] 'Metroid Prime' (IGDB: 1105, SGDB: 37640):
+  [Authority Crosswalk] Moby ID 7783 resolved via wikidata: QID 'Q1765733', Canonical 'Metroid Prime', IGDB Slug 'metroid-prime'
+  [IGDB Slug Match] Resolved slug 'metroid-prime' -> ID 1105 ('Metroid Prime')
+  [IGDB Matched] 'Metroid Prime' (ID: 1105, Match: 0.00)
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/0327d825efc9703e56afaa2e9e1cef9e.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co3w4w.jpg
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [308] 'The Elder Scrolls V: Skyrim' (IGDB: 472, SGDB: 22493):
+  [Authority Crosswalk] Moby ID 53545 resolved via wikidata: QID 'Q323862', Canonical 'The Elder Scrolls V: Skyrim', IGDB Slug 'the-elder-scrolls-v-skyrim'
+  [IGDB Slug Match] Resolved slug 'the-elder-scrolls-v-skyrim' -> ID 472 ('The Elder Scrolls V: Skyrim')
+  [IGDB Matched] 'The Elder Scrolls V: Skyrim' (ID: 472, Match: 0.00)
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/d17f1582a4c9ae2078ae91ca7b5645ea.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/cocs1l.jpg
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [466] 'Banshee's Last Cry' (IGDB: 38244, SGDB: 5256425):
+  [Authority Crosswalk] Moby ID 65563 resolved via wikidata: QID 'Q5236894', Canonical 'Banshee's Last Cry', IGDB Slug 'banshees-last-cry'
+  [IGDB Reject] Existing match 'Banshee's Last Cry' (ID 38244, 2014): release year 2014 after owned platform era [(1990, 1999)] and platform not listed
+  [IGDB] Existing match failed validation; searching for a replacement.
+  [IGDB Reject] Slug candidate 'Banshee's Last Cry' (ID 38244, 2014): release year 2014 after owned platform era [(1990, 1999)] and platform not listed
+  [IGDB Reject] Search candidate 'Banshee's Last Cry' (ID 38244, 2014): release year 2014 after owned platform era [(1990, 1999)] and platform not listed
+  [Purge igdb] 8 attributes, 1 representations
+  [IGDB] No validated match. Work keeps internal cataloging only.
+  [Authority Crosswalk] Rejected: MobyGames ID 65563 resolves to a different edition. Flag for curator review; not stamping QID or crosswalk art.
+  [Purge wikidata/steamgriddb] 2 attributes, 1 representations
+  [steamgriddb_id] SET (steamgriddb): '5496568'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/a3811b2050b853258bac9af942b1c1a6.png (Score: 0)
+  [Artwork Ingestion] Attaching steamgriddb image (Primary=True, Rank=1): https://cdn2.steamgriddb.com/grid/a3811b2050b853258bac9af942b1c1a6.png
+  [Artwork Attached] Successfully attached representation ID 1651 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [559] 'Twisted Metal' (IGDB: 4695, SGDB: 37393):
+  [Authority Crosswalk] Moby ID 4857 resolved via wikidata: QID 'Q1967293', Canonical 'Twisted Metal', IGDB Slug 'twisted-metal'
+  [IGDB Fallback] Existing match 'Twisted Metal' (ID 4695, 1995): release year 1995 predates owned platform era [(2005, 2016)]; possible port of an earlier work
+  [IGDB Fallback] Slug candidate 'Twisted Metal' (ID 4695, 1995): release year 1995 predates owned platform era [(2005, 2016)]; possible port of an earlier work
+  [IGDB Fallback] Search candidate 'Twisted Metal' (ID 4695, 1995): release year 1995 predates owned platform era [(2005, 2016)]; possible port of an earlier work
+  [Purge igdb] 11 attributes, 1 representations
+  [IGDB Matched] 'Twisted Metal' (ID: 5416, Match: 1.00)
+  [igdb_id] SET (igdb): '5416'
+  [description] SET (igdb): 'Twisted Metal is a vehicle combat video game developed by Eat Sleep Play and pub...'
+  [release_date] SET (igdb): '2012-02-14'
+  [developer] SET (igdb): 'Eat Sleep Play Inc.'
+  [publisher] SET (igdb): 'Sony Computer Entertainment'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/5416'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/deacb252e8bae7dd25f71fc5da182493.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co2sjc.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co2sjc.jpg
+  [Artwork Attached] Successfully attached representation ID 1652 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [575] 'Hot Shots Golf' (IGDB: 206487, SGDB: 5436066):
+  [Authority Crosswalk] Moby ID 4841 resolved via wikidata: QID 'Q3735497', Canonical 'Hot Shots Golf', IGDB Slug 'hot-shots-golf'
+  [IGDB Reject] Existing match 'Hot Shots Golf' (ID 206487, 2022): release year 2022 after owned platform era [(1994, 2005)] and platform not listed
+  [IGDB] Existing match failed validation; searching for a replacement.
+  [IGDB Reject] Slug candidate 'Hot Shots Golf' (ID 206487, 2022): release year 2022 after owned platform era [(1994, 2005)] and platform not listed
+  [Purge igdb] 8 attributes, 1 representations
+  [Authority Crosswalk] Rejected: MobyGames ID 4841 resolves to a different edition. Flag for curator review; not stamping QID or crosswalk art.
+  [Purge wikidata/steamgriddb] 2 attributes, 1 representations
+  [IGDB Matched] 'Hot Shots Golf' (ID: 36665, Match: 1.00)
+  [igdb_id] SET (igdb): '36665'
+  [description] SET (igdb): 'Everybody's Golf, known in Japan as Minna no Golf, is the first game in the Ever...'
+  [release_date] SET (igdb): '1997-07-17'
+  [developer] SET (igdb): 'Camelot Software Planning'
+  [publisher] SET (igdb): 'Sony Computer Entertainment of America, Sony Computer Entertainment Europe, Sony...'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/36665'
+  [steamgriddb_id] SET (steamgriddb): '5436066'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/63efec76cf3d091fca324ecf69451f87.jpg (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co5p17.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co5p17.jpg
+  [Artwork Attached] Successfully attached representation ID 1653 (Linked to 1 physical objects).
+  [Artwork Ingestion] Attaching steamgriddb image (Primary=False, Rank=2): https://cdn2.steamgriddb.com/grid/63efec76cf3d091fca324ecf69451f87.jpg
+  [Artwork Attached] Successfully attached representation ID 1654 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [484] 'The Avengers: Battle for Earth' (IGDB: 5315, SGDB: 5256024):
+  [Authority Crosswalk] Moby ID 77407 resolved via wikidata: QID 'Q622081', Canonical 'The Avengers: Battle for Earth', IGDB Slug 'marvel-avengers-battle-for-earth'
+  [IGDB Reject] Existing match 'Marvel Avengers: Battle for Earth' (ID 5315, 2012): release year 2012 after owned platform era [(1994, 2005)] and platform not listed
+  [IGDB] Existing match failed validation; searching for a replacement.
+  [IGDB Reject] Slug candidate 'Marvel Avengers: Battle for Earth' (ID 5315, 2012): release year 2012 after owned platform era [(1994, 2005)] and platform not listed
+  [IGDB Reject] Search candidate 'Marvel Avengers: Battle for Earth' (ID 5315, 2012): release year 2012 after owned platform era [(1994, 2005)] and platform not listed
+  [Purge igdb] 9 attributes, 1 representations
+  [IGDB] No validated match. Work keeps internal cataloging only.
+  [Authority Crosswalk] Rejected: MobyGames ID 77407 resolves to a different edition. Flag for curator review; not stamping QID or crosswalk art.
+  [Purge wikidata/steamgriddb] 2 attributes, 1 representations
+  [steamgriddb_id] SET (steamgriddb): '33560'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/b6c29b32ba3e1f2aaa20084072c81347.png (Score: 0)
+  [Artwork Ingestion] Attaching steamgriddb image (Primary=True, Rank=1): https://cdn2.steamgriddb.com/grid/b6c29b32ba3e1f2aaa20084072c81347.png
+  [Artwork Attached] Successfully attached representation ID 1655 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [154] 'NBA Jam' (IGDB: 8997, SGDB: 38915):
+  [Authority Crosswalk] Moby ID 14560 resolved via wikidata: QID 'Q6952676', Canonical 'NBA Jam', IGDB Slug 'nba-jam--2'
+  [IGDB Slug Match] Resolved slug 'nba-jam--2' -> ID 8997 ('NBA Jam')
+  [IGDB Matched] 'NBA Jam' (ID: 8997, Match: 0.00)
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/36e5cac18a08285cf39432aaed2724ac.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co7l5i.jpg
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [543] 'Jeopardy!' (IGDB: 146802, SGDB: 34354):
+  [Authority Crosswalk] Moby ID 49711 resolved via mobygames: QID 'none', Canonical 'Jeopardy!', IGDB Slug 'none'
+  [Purge igdb] 8 attributes, 1 representations
+  [IGDB Matched] 'Jeopardy!' (ID: 28472, Match: 1.00)
+  [igdb_id] SET (igdb): '28472'
+  [description] SET (igdb): 'This 2012 update of the classic Jeopardy! quiz game includes 3,000 clues in the ...'
+  [release_date] SET (igdb): '2012-10-16'
+  [developer] SET (igdb): 'Pipeworks Software'
+  [publisher] SET (igdb): 'THQ'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/28472'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/6912630e18b8ecd6b9ac1206aeb5949f.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co4snf.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co4snf.jpg
+  [Artwork Attached] Successfully attached representation ID 1656 (Linked to 2 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [603] 'Tanglewood' (IGDB: 104602, SGDB: 27131):
+  [Authority Crosswalk] Moby ID 112365 resolved via wikidata: QID 'Q56277138', Canonical 'Tanglewood', IGDB Slug 'tanglewood--1'
+  [IGDB Slug Match] Resolved slug 'tanglewood--1' -> ID 104602 ('Tanglewood')
+  [IGDB Matched] 'Tanglewood' (ID: 104602, Match: 0.00)
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/cbfb1ba0abb2c4fc16896795b218bf80.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co227k.jpg
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [592] 'Chrono Trigger' (IGDB: 1802, SGDB: 17593):
+  [Authority Crosswalk] Moby ID 4501 resolved via wikidata: QID 'Q761815', Canonical 'Chrono Trigger', IGDB Slug 'chrono-trigger'
+  [IGDB Fallback] Existing match 'Chrono Trigger' (ID 1802, 1995): release year 1995 predates owned platform era [(2004, 2014)]; possible port of an earlier work
+  [IGDB Fallback] Slug candidate 'Chrono Trigger' (ID 1802, 1995): release year 1995 predates owned platform era [(2004, 2014)]; possible port of an earlier work
+  [Purge igdb] 9 attributes, 1 representations
+  [IGDB Matched] 'Chrono Trigger' (ID: 20398, Match: 1.00)
+  [igdb_id] SET (igdb): '20398'
+  [description] SET (igdb): 'When a newly developed teleportation device malfunctions at the Millennial Fair,...'
+  [release_date] SET (igdb): '2008-11-20'
+  [developer] SET (igdb): 'Square Enix Product Development Division 5, Tose'
+  [publisher] SET (igdb): 'Square Enix'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/20398'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/abc617f05e41620356626cf7761d5143.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/cobzr6.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/cobzr6.jpg
+  [Artwork Attached] Successfully attached representation ID 1657 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [612] 'Pikmin' (IGDB: 2239, SGDB: 21114):
+  [Authority Crosswalk] Moby ID 5674 resolved via wikidata: QID 'Q1198484', Canonical 'ピクミン', IGDB Slug 'pikmin'
+  [IGDB Fallback] Existing match 'Pikmin' (ID 2239, 2001): release year 2001 predates owned platform era [(2006, 2013)]; possible port of an earlier work
+  [IGDB Fallback] Slug candidate 'Pikmin' (ID 2239, 2001): release year 2001 predates owned platform era [(2006, 2013)]; possible port of an earlier work
+  [IGDB Original] Preferring original 'Pikmin' (2001) over port record 'Pikmin' (2008).
+  [IGDB Fallback] No better candidate; keeping earlier original 'Pikmin' (ID 2239) as the Work.
+  [Title Preserved] Preserving curatorial title 'Pikmin' as primary (adding canonical 'ピクミン' as alternative title)
+  [IGDB Matched] 'Pikmin' (ID: 2239, Match: 0.00)
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/fbb12b97a88a081cf8528b62df955103.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co6nqg.jpg
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [614] 'SEGA Bass Fishing' (IGDB: 5147, SGDB: 21782):
+  [Authority Crosswalk] Moby ID 11518 resolved via wikidata: QID 'Q2388752', Canonical 'Sega Bass Fishing', IGDB Slug 'sega-bass-fishing'
+  [IGDB Slug Match] Resolved slug 'sega-bass-fishing' -> ID 5147 ('Sega Bass Fishing')
+  [IGDB Matched] 'Sega Bass Fishing' (ID: 5147, Match: 0.00)
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/103c6a34db860fcd0fb4da3b8c808f91.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co40xx.jpg
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [618] 'The Legend of Zelda: Twilight Princess' (IGDB: 18017, SGDB: 36804):
+  [Authority Crosswalk] Moby ID 25103 resolved via wikidata: QID 'Q23008476', Canonical 'The Legend of Zelda', IGDB Slug 'the-legend-of-zelda-twilight-princess-hd'
+  [IGDB Reject] Existing match 'The Legend of Zelda: Twilight Princess HD' (ID 18017, 2016): derivative IGDB game_type 9 (remake/remaster/DLC) but MARLA title has no such marker
+  [IGDB] Existing match failed validation; searching for a replacement.
+  [IGDB Reject] Slug candidate 'The Legend of Zelda: Twilight Princess HD' (ID 18017, 2016): derivative IGDB game_type 9 (remake/remaster/DLC) but MARLA title has no such marker
+  [Purge igdb] 8 attributes, 1 representations
+  [Authority Crosswalk] Rejected: MobyGames ID 25103 resolves to a different edition. Flag for curator review; not stamping QID or crosswalk art.
+  [Purge wikidata/steamgriddb] 2 attributes, 1 representations
+  [IGDB Matched] 'The Legend of Zelda: Twilight Princess' (ID: 134014, Match: 1.00)
+  [igdb_id] SET (igdb): '134014'
+  [description] SET (igdb): 'The Legend of Zelda: Twilight Princess was initially developed with the Nintendo...'
+  [release_date] SET (igdb): '2006-11-19'
+  [developer] SET (igdb): 'Nintendo EAD Software Development Group No.3'
+  [publisher] SET (igdb): 'Nintendo'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/134014'
+  [steamgriddb_id] SET (steamgriddb): '34645'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/36d6a670240681fbbf69cbba0c9065ce.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co3w1h.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co3w1h.jpg
+  [Artwork Attached] Successfully attached representation ID 1658 (Linked to 1 physical objects).
+  [Artwork Ingestion] Attaching steamgriddb image (Primary=False, Rank=2): https://cdn2.steamgriddb.com/grid/36d6a670240681fbbf69cbba0c9065ce.png
+  [Artwork Attached] Successfully attached representation ID 1659 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [1052] 'Ninja Gaiden Black' (IGDB: 18735, SGDB: 5340725):
+  [Authority Crosswalk] Moby ID 22361 resolved via wikidata: QID 'Q6043187', Canonical 'Ninja Gaiden Black', IGDB Slug 'ninja-gaiden-black'
+  [IGDB Slug Match] Resolved slug 'ninja-gaiden-black' -> ID 18735 ('Ninja Gaiden Black')
+  [IGDB Matched] 'Ninja Gaiden Black' (ID: 18735, Match: 0.00)
+  [release_date] PRESERVED internal curatorial date: '2025-09-20'. Skipping igdb.
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/dbbb8884f3d67a074c2c0ed5c0fec7e3.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co41ls.jpg
+
+Live enrichment commit finished.
+
+Summary:
+Games enriched with additional release platforms: 6
+Total platform records to add: 9
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [166] 'Ninja Gaiden' (IGDB: 5972, SGDB: 21138):
+  [Authority Crosswalk] Moby ID 7356 resolved via wikidata: QID 'Q2658381', Canonical '忍者龍剣伝', IGDB Slug 'ninja-gaiden--5'
+  [IGDB Fallback] Slug candidate 'Ninja Gaiden' (ID 210484, 1988): release year 1988 predates owned platform era [(2001, 2008)]; possible port of an earlier work
+  [Authority Crosswalk] Rejected: MobyGames ID 7356 resolves to a different edition. Flag for curator review; not stamping QID or crosswalk art.
+  [Purge wikidata/steamgriddb] 2 attributes, 1 representations
+  [IGDB Matched] 'Ninja Gaiden' (ID: 5972, Match: 1.00)
+  [steamgriddb_id] SET (steamgriddb): '21138'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/0c914362569f7e30c819eff2d8582004.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co7nmv.jpg
+  [Artwork Ingestion] Attaching steamgriddb image (Primary=False, Rank=2): https://cdn2.steamgriddb.com/grid/0c914362569f7e30c819eff2d8582004.png
+  [Artwork Attached] Successfully attached representation ID 1660 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [1054] 'NBA Jam' (IGDB: none, SGDB: none):
+  [IGDB Matched] 'NBA Jam' (ID: 8995, Match: 1.00)
+  [igdb_id] SET (igdb): '8995'
+  [description] SET (igdb): 'NBA Jam is a basketball arcade game published and developed by Midway in 1993. I...'
+  [release_date] SET (igdb): '1993-04-01'
+  [developer] SET (igdb): 'Midway'
+  [publisher] SET (igdb): 'Midway, Playtronic, Tec Toy'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/8995'
+  [steamgriddb_id] SET (steamgriddb): '38915'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/36e5cac18a08285cf39432aaed2724ac.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co6ze0.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co6ze0.jpg
+  [Artwork Attached] Successfully attached representation ID 1661 (Linked to 1 physical objects).
+  [Artwork Ingestion] Attaching steamgriddb image (Primary=False, Rank=2): https://cdn2.steamgriddb.com/grid/36e5cac18a08285cf39432aaed2724ac.png
+  [Artwork Attached] Successfully attached representation ID 1662 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [1055] 'Jeopardy!' (IGDB: none, SGDB: none):
+  [IGDB Matched] 'Jeopardy!' (ID: 146802, Match: 1.00)
+  [igdb_id] SET (igdb): '146802'
+  [description] SET (igdb): 'Based on the well known game show of the same name. The basic idea behind the ga...'
+  [release_date] SET (igdb): '1998-10-28'
+  [developer] SET (igdb): 'Artech Digital Entertainments, Inc.'
+  [publisher] SET (igdb): 'Hasbro Interactive, MacSoft Games'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/146802'
+  [steamgriddb_id] SET (steamgriddb): '34354'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/6912630e18b8ecd6b9ac1206aeb5949f.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/coa12d.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/coa12d.jpg
+  [Artwork Attached] Successfully attached representation ID 1663 (Linked to 1 physical objects).
+  [Artwork Ingestion] Attaching steamgriddb image (Primary=False, Rank=2): https://cdn2.steamgriddb.com/grid/6912630e18b8ecd6b9ac1206aeb5949f.png
+  [Artwork Attached] Successfully attached representation ID 1664 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [228] 'Ōkami' (IGDB: 20744, SGDB: 16575):
+  [Authority Crosswalk] Moby ID 24246 resolved via wikidata: QID 'Q92203821', Canonical '大神', IGDB Slug 'okami-hd'
+  [IGDB Reject] Existing match 'Ōkami HD' (ID 20744, 2012): remake/remaster record (IGDB game_type 9) whose title differs from MARLA title
+  [IGDB] Existing match failed validation; searching for a replacement.
+  [IGDB Reject] Slug candidate 'Ōkami HD' (ID 20744, 2012): remake/remaster record (IGDB game_type 9) whose title differs from MARLA title
+  [Purge igdb] 12 attributes, 1 representations
+  [Authority Crosswalk] Rejected: MobyGames ID 24246 resolves to a different edition. Flag for curator review; not stamping QID or crosswalk art.
+  [Purge wikidata/steamgriddb] 2 attributes, 1 representations
+  [IGDB Matched] 'Ōkami' (ID: 1271, Match: 1.00)
+  [igdb_id] SET (igdb): '1271'
+  [description] SET (igdb): 'Set sometime in classical Japanese history, Ōkami combines several Japanese myth...'
+  [release_date] SET (igdb): '2006-04-20'
+  [developer] SET (igdb): 'Clover Studio, HexaDrive'
+  [publisher] SET (igdb): 'Capcom'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/1271'
+  [steamgriddb_id] SET (steamgriddb): '38266'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/d36ac395fa31afe3c1cc571c09a9644d.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co3mpk.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co3mpk.jpg
+  [Artwork Attached] Successfully attached representation ID 1665 (Linked to 3 physical objects).
+  [Artwork Ingestion] Attaching steamgriddb image (Primary=False, Rank=2): https://cdn2.steamgriddb.com/grid/d36ac395fa31afe3c1cc571c09a9644d.png
+  [Artwork Attached] Successfully attached representation ID 1666 (Linked to 3 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [597] 'Evoland: Legendary Edition' (IGDB: 2029, SGDB: 2569):
+  [Authority Crosswalk] Moby ID 121018 resolved via wikidata: QID 'Q13474470', Canonical 'Evoland', IGDB Slug 'evoland'
+  [IGDB Reject] Existing match 'Evoland' (ID 2029, 2013): remake/remaster record (IGDB game_type 8) whose title differs from MARLA title
+  [IGDB] Existing match failed validation; searching for a replacement.
+  [IGDB Reject] Slug candidate 'Evoland' (ID 2029, 2013): remake/remaster record (IGDB game_type 8) whose title differs from MARLA title
+  [Purge igdb] 11 attributes, 1 representations
+  [Authority Crosswalk] Rejected: MobyGames ID 121018 resolves to a different edition. Flag for curator review; not stamping QID or crosswalk art.
+  [Purge wikidata/steamgriddb] 2 attributes, 1 representations
+  [IGDB Matched] 'Evoland Legendary Edition' (ID: 114910, Match: 0.98)
+  [igdb_id] SET (igdb): '114910'
+  [description] SET (igdb): 'Evoland Legendary Edition is a compilation of:
+
+- Evoland.
+- Evoland II.
+
+Evolan...'
+  [release_date] SET (igdb): '2019-02-07'
+  [developer] SET (igdb): 'Shiro Games'
+  [publisher] SET (igdb): 'Shiro Games'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/114910'
+  [steamgriddb_id] SET (steamgriddb): '771'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/3f65a4b0ace1976a34bc32d76eb92e8f.jpg (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co6gvi.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co6gvi.jpg
+  [Artwork Attached] Successfully attached representation ID 1667 (Linked to 1 physical objects).
+  [Artwork Ingestion] Attaching steamgriddb image (Primary=False, Rank=2): https://cdn2.steamgriddb.com/grid/3f65a4b0ace1976a34bc32d76eb92e8f.jpg
+  [Artwork Attached] Successfully attached representation ID 1668 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [802] 'Ms. Pac-Man' (IGDB: 7452, SGDB: 9157):
+  [Authority Crosswalk] Moby ID 576 resolved via wikidata: QID 'Q2141683', Canonical 'Ms. Pac-Man', IGDB Slug 'ms-pac-man'
+  [IGDB Fallback] Existing match 'Ms. Pac-Man' (ID 7452, 1982): release year 1982 predates owned platform era [(1988, 1998)]; possible port of an earlier work
+  [IGDB Fallback] Slug candidate 'Ms. Pac-Man' (ID 7452, 1982): release year 1982 predates owned platform era [(1988, 1998)]; possible port of an earlier work
+  [IGDB Original] Preferring original 'Ms. Pac-Man' (1982) over port record 'Ms. Pac-Man' (1991).
+  [IGDB Fallback] No better candidate; keeping earlier original 'Ms. Pac-Man' (ID 7452) as the Work.
+  [IGDB Matched] 'Ms. Pac-Man' (ID: 7452, Match: 0.00)
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/e2f964e176efb40969652e3249023645.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co53rj.jpg
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [449] 'Shin Megami Tensei' (IGDB: none, SGDB: 35894):
+  [Authority Crosswalk] Moby ID 49947 resolved via mobygames: QID 'none', Canonical 'Shin Megami Tensei', IGDB Slug 'none'
+  [IGDB Matched] 'Shin Megami Tensei' (ID: 248790, Match: 1.00)
+  [igdb_id] SET (igdb): '248790'
+  [description] SET (igdb): 'Shin Megami Tensei is a remaster of the original Super Famicom game with improve...'
+  [release_date] SET (igdb): '2001-05-31'
+  [developer] SET (igdb): 'Atlus'
+  [publisher] SET (igdb): 'Atlus, Index Corporation'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/248790'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/f6ea82acaa78fa2d65096bb2c51c8080.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co72cl.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co72cl.jpg
+  [Artwork Attached] Successfully attached representation ID 1669 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [466] 'Kamaitachi no Yoru' (IGDB: none, SGDB: 5496568):
+  [Authority Crosswalk] Moby ID 65563 resolved via wikidata: QID 'Q5236894', Canonical 'Kamaitachi no Yoru', IGDB Slug 'banshees-last-cry'
+  [IGDB Reject] Slug candidate 'Banshee's Last Cry' (ID 38244, 2014): release year 2014 after owned platform era [(1990, 1999)] and platform not listed
+  [Authority Crosswalk] Rejected: MobyGames ID 65563 resolves to a different edition. Flag for curator review; not stamping QID or crosswalk art.
+  [Purge wikidata/steamgriddb] 1 attributes, 1 representations
+  [IGDB Matched] 'Kamaitachi no Yoru' (ID: 42321, Match: 1.00)
+  [igdb_id] SET (igdb): '42321'
+  [description] SET (igdb): 'Kamaitachi no Yoru is a classic Japanese horror-mystery adventure game. The game...'
+  [release_date] SET (igdb): '1994-12-25'
+  [developer] SET (igdb): 'Chunsoft'
+  [publisher] SET (igdb): 'Chunsoft'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/42321'
+  [steamgriddb_id] SET (steamgriddb): '5256425'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/897ff5aa6db759e9ba754525c3513d50.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co7euq.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co7euq.jpg
+  [Artwork Attached] Successfully attached representation ID 1670 (Linked to 1 physical objects).
+  [Artwork Ingestion] Attaching steamgriddb image (Primary=False, Rank=2): https://cdn2.steamgriddb.com/grid/897ff5aa6db759e9ba754525c3513d50.png
+  [Artwork Attached] Successfully attached representation ID 1671 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+Summary:
+Games enriched with additional release platforms: 6
+Total platform records to add: 9
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [253] 'RollerCoaster Tycoon' (IGDB: none, SGDB: 4614):
+  [Authority Crosswalk] Moby ID 6260 resolved via mobygames: QID 'none', Canonical 'RollerCoaster Tycoon: Gold Edition', IGDB Slug 'none'
+  [Title Preserved] Preserving curatorial title 'RollerCoaster Tycoon' as primary (adding canonical 'RollerCoaster Tycoon: Gold Edition' as alternative title)
+  [IGDB Matched] 'RollerCoaster Tycoon' (ID: 254, Match: 1.00)
+  [igdb_id] SET (igdb): '254'
+  [description] SET (igdb): 'The premise of the game is to complete a series of preset scenarios by successfu...'
+  [release_date] SET (igdb): '1999-03-31'
+  [developer] SET (igdb): 'Frontier Developments, Chris Sawyer Productions'
+  [publisher] SET (igdb): 'Hasbro Interactive, MicroProse Software, Inc., Atari, Inc.'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/254'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/76f3dab609e5632f344b1eb7f5861f3f.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co2r6q.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co2r6q.jpg
+  [Artwork Attached] Successfully attached representation ID 1672 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [391] 'Namco Museum' (IGDB: none, SGDB: 34348):
+  [Authority Crosswalk] Moby ID 4306 resolved via wikidata: QID 'Q20240936', Canonical 'Namco Museum', IGDB Slug 'none'
+  [IGDB Matched] 'Namco Museum' (ID: 131507, Match: 1.00)
+  [igdb_id] SET (igdb): '131507'
+  [description] SET (igdb): 'The sixth-generation console iteration of Namco Museum, featuring Pac-Man, Pac-M...'
+  [release_date] SET (igdb): '2001-12-04'
+  [developer] SET (igdb): 'Mass Media Inc'
+  [publisher] SET (igdb): 'Namco'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/131507'
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/5b8f05cb1b4754de1cccda1b60866e79.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co9ecj.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co9ecj.jpg
+  [Artwork Attached] Successfully attached representation ID 1673 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [860] 'Super Smash Bros. for Nintendo 3DS' (IGDB: none, SGDB: 5442765):
+  [Authority Crosswalk] Moby ID 68425 resolved via wikidata: QID 'Q67980165', Canonical '大乱闘スマッシュブラザーズ for Nintendo 3DS', IGDB Slug 'none'
+  [Title Preserved] Preserving curatorial title 'Super Smash Bros. for Nintendo 3DS' as primary (adding canonical '大乱闘スマッシュブラザーズ for Nintendo 3DS' as alternative title)
+  [IGDB Matched] 'Super Smash Bros. for Nintendo 3DS' (ID: 9621, Match: 1.00)
+  [igdb_id] SET (igdb): '9621'
+  [description] SET (igdb): 'Super Smash Bros. for Nintendo 3DS is the first portable entry in the renowned s...'
+  [release_date] SET (igdb): '2014-09-13'
+  [developer] SET (igdb): 'Bandai Namco Games, Sora'
+  [publisher] SET (igdb): 'Nintendo'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/9621'
+  [steamgriddb_id] UPDATE (steamgriddb): '5245292' (replaces steamgriddb)
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/f7324f15de6309bcb1aa4500044a6ba5.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/co1wvk.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/co1wvk.jpg
+  [Artwork Attached] Successfully attached representation ID 1674 (Linked to 1 physical objects).
+  [Artwork Ingestion] Attaching steamgriddb image (Primary=False, Rank=2): https://cdn2.steamgriddb.com/grid/f7324f15de6309bcb1aa4500044a6ba5.png
+  [Artwork Attached] Successfully attached representation ID 1675 (Linked to 1 physical objects).
+
+Live enrichment commit finished.
+ MARLA Catalog Multi-Source Enrichment Engine
+ Mode: LIVE COMMIT
+
+
+Work [940] 'Culdcept Expansion' (IGDB: none, SGDB: 5266912):
+  [Authority Crosswalk] Moby ID 223711 resolved via mobygames: QID 'none', Canonical 'Culdcept', IGDB Slug 'none'
+  [Title Preserved] Preserving curatorial title 'Culdcept Expansion' as primary (adding canonical 'Culdcept' as alternative title)
+  [IGDB Matched] 'Culdcept Expansion' (ID: 361753, Match: 1.00)
+  [igdb_id] SET (igdb): '361753'
+  [description] SET (igdb): 'The initial 1999 PlayStation release, Culdcept Expansion, has an additional four...'
+  [release_date] SET (igdb): '1999-05-01'
+  [developer] SET (igdb): 'Omiya Soft'
+  [publisher] SET (igdb): 'Media Factory'
+  [source_url] SET (igdb): 'https://www.igdb.com/games/361753'
+  [steamgriddb_id] UPDATE (steamgriddb): '5436958' (replaces steamgriddb)
+  [SteamGridDB Poster] Found 600x900 poster: https://cdn2.steamgriddb.com/grid/089665882b36de42e42dbb52b23a7e34.png (Score: 0)
+  [IGDB Cover] Found high-res box art: https://images.igdb.com/igdb/image/upload/t_1080p/coaape.jpg
+  [Artwork Ingestion] Attaching igdb image (Primary=True, Rank=1): https://images.igdb.com/igdb/image/upload/t_1080p/coaape.jpg
+  [Artwork Attached] Successfully attached representation ID 1676 (Linked to 1 physical objects).
+
+Live enrichment commit finished.

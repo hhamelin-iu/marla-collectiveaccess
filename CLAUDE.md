@@ -30,7 +30,7 @@ While spreadsheets allow quick text entry, they failed completely for:
 - **Lead / Owner:** Haven Hamelin (`hhamelin@iu.edu`)
 - **Public Catalog:** `https://marla.lore-club.org/` (port 8081 locally)
 - **Staff Providence CMS:** `https://marla-cms.lore-club.org/` (port 8080 locally)
-- **Database:** MariaDB 10.11 on port 3306 (`marla-ca-db`, database `collectiveaccess`, user `ca_user`, password `<DB_PASSWORD>`)
+- **Database:** MariaDB 10.11 on port 3306 (`marla-ca-db`, database `collectiveaccess`, user `ca_user`). The password is in the gitignored `.env` file as `CA_DB_PASSWORD` (copy `.env.example`); never write it in a committed file.
 
 ---
 
@@ -79,6 +79,12 @@ While spreadsheets allow quick text entry, they failed completely for:
 - `clean_multi_platform.php`: Purges legacy `Multi-Platform` placeholder attributes from `ca_occurrences`.
 - `manage_provenance.py`: Audit logging and rollback tool for catalog metadata and media attachments.
 - `deploy_pawtucket_theme.sh`: Hot-deploys theme files to `marla-ca-pawtucket` and flushes cache.
+- `deploy_providence_config.sh`: Deploys `providence_patch/` (accession numbering, unique IDs) and the editor screens to `marla-ca-web`.
+- `intake_batch.py` / `intake_apply.php`: Validated batch accessioning from `intake/*.csv`; never overwrites existing records.
+- `lint_catalog.py`: Read-only integrity linter; run it after any data change. Reviewed exceptions live in `lint_allowlist.json`.
+- `backup_marla.sh`: DB dump + media mirror with retention; `--verify-restore` for a restore test.
+- Records a script changed, or that need a curator decision, are set to workflow status 5 "Needs Reviewed" (`add_review_status.php`, `apply_review_items_2026_11.py`); `lint_catalog.py` INV-08 counts them.
+- Any script change to internal data must append before/after rows to `logs/internal_data_changes.csv` (see `sweep_fixes_2026_11.py` `Changer`).
 
 ---
 

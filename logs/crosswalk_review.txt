@@ -1,0 +1,14 @@
+# MobyGames / crosswalk review, checked against the MobyGames API on 2026-11-04.
+# The enricher's authority_crosswalk.json maps these MobyGames IDs to a different edition (remaster, remake or other platform).
+# For the first seven the lab's staff-entered MobyGames ID is CORRECT; the crosswalk entry is wrong and is ignored by the matcher.
+# For the last two the lab's ID was wrong and was corrected (change ID REV-04 in logs/internal_data_changes.csv).
+# occurrence_id	title	lab_moby_id	moby_title_and_platforms	crosswalk_maps_to	status
+228	Ōkami	24246	Ōkami (PS2, Wii, others)	okami-hd (2012)	lab ID correct; crosswalk wrong
+466	Kamaitachi no Yoru	65563	Kamaitachi no Yoru (SNES, GBA, Wii, Wii U)	banshees-last-cry (2014)	lab ID correct; crosswalk wrong
+484	The Avengers: Battle for Earth	77407	The Avengers: Battle for Earth (Xbox 360, Wii U)	marvel-avengers-battle-for-earth	ID matches title; lab platform (PlayStation) does not, see Needs Reviewed
+575	Hot Shots Golf	4841	Hot Shots Golf (PlayStation, PS4, PS5)	hot-shots-golf (2022 re-release)	lab ID correct; crosswalk wrong
+597	Evoland: Legendary Edition	121018	Evoland: Legendary Edition (PS4 and others)	evoland (2013)	lab ID correct; crosswalk wrong
+618	The Legend of Zelda: Twilight Princess	25103	Twilight Princess (GameCube, Wii, Android)	twilight-princess-hd (2016)	lab ID correct; crosswalk wrong
+662	Punch-Out!!	41524	Punch-Out!! (Wii, Android, Wii U)	punch-out--2 (2017 Wii U)	lab ID correct; crosswalk wrong
+61	Double Dragon	1839 -> 247270	1839 was Double Dragon Advance (Windows, GBA); 247270 includes NES	double-dragon-advance	lab ID wrong; corrected
+166	Ninja Gaiden	7356 -> 16619	7356 was the 1988 NES game; 16619 is the Xbox game	ninja-gaiden--5 (1988)	lab ID wrong; corrected

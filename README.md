@@ -75,7 +75,19 @@ collectiveaccess/
 │   ├── authority_crosswalk.json       # Generated crosswalk dictionary (700+ game mappings)
 │   ├── enrichment_config.json         # API keys and threshold settings (private)
 │   ├── enrichment_config.example.json # Template for enrichment API keys
-│   └── deploy_pawtucket_theme.sh      # Hot-deployment script to container with cache flush
+│   ├── deploy_pawtucket_theme.sh      # Hot-deployment script to container with cache flush
+│   ├── deploy_providence_config.sh    # Providence overrides: numbering, unique IDs, editor screens
+│   ├── providence_patch/              # Providence config overrides (local app.conf, ID numbering)
+│   ├── intake_batch.py                # Batch accessioning from intake/*.csv (validate, then --apply)
+│   ├── lint_catalog.py                # Read-only data integrity linter (lint_allowlist.json for exceptions)
+│   ├── backup_marla.sh                # Nightly DB dump + media mirror, retention, --verify-restore
+│   ├── systemd/                       # User timers for nightly backup and monthly restore test
+│   ├── merge_duplicate_works.py       # Conservative merge of duplicate Works (logged)
+│   └── split_work.php                 # Move an artifact off a Work that groups two different games
+├── intake/                            # intake_template.csv (blank) and intake_example.csv
+├── logs/                              # internal_data_changes.csv audit trail, enrichment run logs
+├── docs/                              # Sweep records (SWEEP_2026-11-03.md)
+├── compose.yaml                       # Declarative container stack (see header for cutover)
 └── volumes/                           # Persistent container volumes (MariaDB & media; gitignored)
 ```
 
@@ -119,7 +131,20 @@ Synchronizes the local `tools/theme_patch/` directory into the active `marla-ca-
 
 ---
 
-## 4. UI/UX Design System (Indiana University Rivet 3)
+## 4. Local Setup and Secrets
+
+Secrets are never committed. Copy `.env.example` to `.env` (gitignored) and fill in `CA_DB_PASSWORD`; the Python tools and `backup_marla.sh` read it from there. API keys (IGDB, SteamGridDB, MobyGames) go in `tools/enrichment_config.json` (gitignored; template in `tools/enrichment_config.example.json`).
+
+## 5. Staff Workflows
+
+- **Accession a batch:** fill `intake/intake_template.csv` (see `intake/intake_example.csv`), run `python3 tools/intake_batch.py batch.csv` until it reports no errors, then `--apply`. The batch appears in Providence as a set.
+- **Shelf audit:** Providence or the public catalog, browse by *Shelf / Location*; or filter Works by *Shelf / Location in Lab*.
+- **Check data health:** `python3 tools/lint_catalog.py --details /tmp/lint`.
+- **Backups:** `bash tools/backup_marla.sh` (nightly via `tools/systemd/`), `--verify-restore` monthly.
+
+Every change to internal data made by a script is logged in `logs/internal_data_changes.csv`. See `docs/SWEEP_2026-11-03.md` for the 2026-11-03 sweep.
+
+## 6. UI/UX Design System (Indiana University Rivet 3)
 
 The public catalog interface is styled using Indiana University's **Rivet 3** design system:
 - **Color Palette:** IU Crimson (`#990000`), Midnight (`#006298`), Slate (`#1e293b`), and Light Neutral (`#f7f9fa`).
@@ -129,7 +154,7 @@ The public catalog interface is styled using Indiana University's **Rivet 3** de
 
 ---
 
-## 5. Operations & Container Environment
+## 7. Operations & Container Environment
 
 MARLA runs via Podman containers:
 - **`marla-ca-pawtucket`:** Public catalog interface (port 8081).
