@@ -32,6 +32,8 @@ import re
 import requests
 import pymysql
 
+from marla_env import db_password
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(SCRIPT_DIR, "enrichment_config.json")
 CROSSWALK_PATH = os.path.join(SCRIPT_DIR, "authority_crosswalk.json")
@@ -101,6 +103,122 @@ def get_target_platform_ids(platform_str):
                 if k in p:
                     pids.update(v)
     return list(pids)
+
+# Market years (first, last) for MARLA list 52 platforms. Used to reject IGDB
+# matches whose release year is implausible for the copy the lab owns, e.g. a
+# Wii disc matched to a 2016 Wii U remaster.
+PLATFORM_ERAS = {
+    "atari 2600": (1977, 1992), "intellivision": (1979, 1991), "vic-20": (1980, 1986),
+    "commodore 64": (1982, 1994), "commodore 128": (1985, 1989), "famicom": (1983, 1995),
+    "nes": (1985, 1995), "snes": (1990, 1999), "genesis": (1988, 1998), "game gear": (1990, 1997),
+    "game boy": (1989, 2001), "game boy color": (1998, 2003), "game boy advance": (2001, 2008),
+    "3do": (1993, 1997), "playstation": (1994, 2005), "sega saturn": (1994, 2000),
+    "virtual boy": (1995, 1996), "nintendo 64": (1996, 2002), "dreamcast": (1998, 2003),
+    "playstation 2": (2000, 2013), "gamecube": (2001, 2007), "xbox": (2001, 2008),
+    "nintendo ds": (2004, 2014), "psp": (2004, 2014), "xbox 360": (2005, 2016),
+    "playstation 3": (2006, 2017), "wii": (2006, 2013), "nintendo 3ds": (2011, 2020),
+    "new nintendo 3ds": (2014, 2020), "ps vita": (2011, 2019), "wii u": (2012, 2017),
+    "playstation 4": (2013, 2026), "xbox one": (2013, 2026), "nintendo switch": (2017, 2030),
+}
+
+# IGDB game_type values that re-make an earlier work: mod, remake, remaster, fork.
+# Expansions / DLC / packs are NOT here: a boxed expansion is its own physical work.
+DERIVATIVE_GAME_TYPES = {5, 8, 9, 12}
+DERIVATIVE_TITLE_MARKERS = re.compile(r'\b(hd|remaster(ed)?|remake|reloaded|definitive|anniversary|3d|deluxe|returns|reborn|dlc|expansion)\b', re.IGNORECASE)
+
+def _title_similarity(a, b):
+    norm = lambda t: re.sub(r'[^a-z0-9 ]', '', (t or "").lower()).strip()
+    return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio()
+
+def validate_igdb_candidate(cand, marla_title, owned_platforms, target_pids, check_title=False):
+    """Classify a candidate against the copies MARLA owns.
+
+    Returns (verdict, reason) where verdict is:
+      "accept"   - listed on an owned platform, or released during its market years
+      "fallback" - earlier original not listed on the owned platform (likely a port of
+                   an older work); used only when no candidate is accepted
+      "reject"   - remake/remaster/DLC, or released after the owned platform's era
+    """
+    gtype = cand.get("game_type") or 0
+    # A remake is fine when it is literally what the lab owns (same title, e.g.
+    # Kirby Super Star Ultra); reject it when it only resembles the lab's title
+    # (Twilight Princess HD for a Twilight Princess disc).
+    if gtype in DERIVATIVE_GAME_TYPES and not DERIVATIVE_TITLE_MARKERS.search(marla_title or "") \
+            and _title_similarity(marla_title, cand.get("title")) < 0.95:
+        return "reject", f"remake/remaster record (IGDB game_type {gtype}) whose title differs from MARLA title"
+
+    if check_title:
+        best = max([_title_similarity(marla_title, cand.get("title"))] +
+                   [_title_similarity(marla_title, n) for n in cand.get("alternative_names", [])])
+        if best < 0.75:
+            return "reject", f"title similarity to MARLA title '{marla_title}' only {best:.2f}"
+
+    year = cand.get("release_year")
+    year = int(year) if year and str(year).isdigit() else None
+    eras = [PLATFORM_ERAS[p.lower()] for p in owned_platforms if p.lower() in PLATFORM_ERAS]
+
+    if cand.get("platform_match"):
+        # Only reject a non-original record released well after the platform's
+        # market life (re-release compilations).
+        if year and eras and gtype != 0 and all(year > e[1] + 2 for e in eras):
+            return "reject", f"non-original record ({year}) released after owned platform era"
+        return "accept", "platform match"
+
+    if not (target_pids and cand.get("platform_ids")):
+        return "accept", "no owned platform to verify against"
+    if not year or not eras:
+        return "fallback", "owned platform not listed and no era to verify"
+    if all(year > e[1] + 2 for e in eras):
+        return "reject", f"release year {year} after owned platform era {eras} and platform not listed"
+    if any(e[0] - 1 <= year <= e[1] + 2 for e in eras):
+        return "accept", "released during owned platform era"
+    return "fallback", f"release year {year} predates owned platform era {eras}; possible port of an earlier work"
+
+def get_owned_platforms(conn, occurrence_id):
+    """Platform names on the physical artifacts linked to this Work (what MARLA owns)."""
+    with conn.cursor() as cur:
+        cur.execute("""
+            SELECT DISTINCT li.idno
+            FROM ca_objects_x_occurrences x
+            JOIN ca_objects o ON o.object_id = x.object_id AND o.deleted = 0
+            JOIN ca_attributes a ON a.table_num = 57 AND a.row_id = o.object_id
+            JOIN ca_metadata_elements me ON me.element_id = a.element_id AND me.element_code = 'platform'
+            JOIN ca_attribute_values v ON v.attribute_id = a.attribute_id
+            JOIN ca_list_items li ON li.item_id = v.item_id
+            WHERE x.occurrence_id = %s;
+        """, (occurrence_id,))
+        return [r["idno"] for r in cur.fetchall() if r["idno"] and r["idno"].lower() not in ("multi-platform", "print")]
+
+def purge_work_source_data(conn, occurrence_id, sources, dry_run=True):
+    """Remove attributes and media from the given external sources on one Work.
+    Never touches value_source = 'internal'."""
+    sources = [s for s in sources if s != "internal"]
+    if not sources:
+        return
+    ph = ",".join(["%s"] * len(sources))
+    with conn.cursor() as cur:
+        cur.execute(f"SELECT count(*) AS n FROM ca_attributes WHERE table_num = 67 AND row_id = %s AND value_source IN ({ph});", (occurrence_id, *sources))
+        n_attr = cur.fetchone()["n"]
+        cur.execute(f"""
+            SELECT r.representation_id FROM ca_object_representations_x_occurrences rx
+            JOIN ca_object_representations r ON r.representation_id = rx.representation_id
+            JOIN ca_list_items li ON li.item_id = r.source_id
+            WHERE rx.occurrence_id = %s AND r.deleted = 0 AND li.idno IN ({ph});
+        """, (occurrence_id, *sources))
+        rep_ids = [r["representation_id"] for r in cur.fetchall()]
+        print(f"  [Purge {'/'.join(sources)}] {n_attr} attributes, {len(rep_ids)} representations" + (" (dry run)" if dry_run else ""))
+        if dry_run:
+            return
+        cur.execute(f"""
+            DELETE v FROM ca_attribute_values v JOIN ca_attributes a ON a.attribute_id = v.attribute_id
+            WHERE a.table_num = 67 AND a.row_id = %s AND a.value_source IN ({ph});
+        """, (occurrence_id, *sources))
+        cur.execute(f"DELETE FROM ca_attributes WHERE table_num = 67 AND row_id = %s AND value_source IN ({ph});", (occurrence_id, *sources))
+        for rid in rep_ids:
+            cur.execute("DELETE FROM ca_object_representations_x_occurrences WHERE representation_id = %s;", (rid,))
+            cur.execute("DELETE FROM ca_objects_x_object_representations WHERE representation_id = %s;", (rid,))
+            cur.execute("UPDATE ca_object_representations SET deleted = 1 WHERE representation_id = %s;", (rid,))
+    conn.commit()
 
 def normalize_title_for_search(title):
     t = title.replace("³", " 3").replace("²", " 2").replace("•", " ")
@@ -188,7 +306,7 @@ def get_connection():
         host=os.environ.get("CA_DB_HOST", "127.0.0.1"),
         port=int(os.environ.get("CA_DB_PORT", "3306")),
         user=os.environ.get("CA_DB_USER", "ca_user"),
-        password=os.environ.get("CA_DB_PASSWORD", "<DB_PASSWORD>"),
+        password=db_password(),
         database=os.environ.get("CA_DB_NAME", "collectiveaccess"),
         charset="utf8mb4",
         cursorclass=pymysql.cursors.DictCursor
@@ -263,7 +381,7 @@ class IGDBClient:
 
     def get_game_by_id(self, igdb_id):
         query = f'''where id = {int(igdb_id)};
-fields id, name, slug, summary, storyline, first_release_date, total_rating_count, hypes,
+fields id, name, slug, summary, storyline, first_release_date, total_rating_count, hypes, game_type,
        cover.image_id, cover.url,
        involved_companies.developer, involved_companies.publisher, involved_companies.company.name,
        platforms.id, platforms.name,
@@ -280,7 +398,7 @@ fields id, name, slug, summary, storyline, first_release_date, total_rating_coun
         # Query primary slug and common hyphen variations
         slug_var = slug_clean.replace("-s-", "s-") if "-s-" in slug_clean else slug_clean.replace("s-", "-s-")
         query = f'''where slug = ("{slug_clean}", "{slug_var}");
-fields id, name, slug, summary, storyline, first_release_date, total_rating_count, hypes,
+fields id, name, slug, summary, storyline, first_release_date, total_rating_count, hypes, game_type,
        cover.image_id, cover.url,
        involved_companies.developer, involved_companies.publisher, involved_companies.company.name,
        platforms.id, platforms.name,
@@ -299,6 +417,8 @@ fields id, name, slug, summary, storyline, first_release_date, total_rating_coun
             if any(pid in target_platform_ids for pid in c_pids):
                 return c
 
+        # No slug candidate lists the owned platform: return the first one and let
+        # validate_igdb_candidate() decide (release-year window, remake gate).
         return candidates[0]
 
     def search_game(self, title, limit=50, target_platform_ids=None, allow_bootleg=False):
@@ -954,41 +1074,124 @@ def enrich_single_work(conn, work, config, igdb_client, sgdb_client, moby_client
             cw_qid = cw_entry.get("wikidata_qid")
             print(f"  [Authority Crosswalk] Moby ID {moby_id} resolved via {cw_entry.get('source', 'crosswalk')}: QID '{cw_qid or 'none'}', Canonical '{canonical_title or marla_title}', IGDB Slug '{cw_slug or 'none'}'")
 
-    # 3. Title Alignment (Sears & Regional Variants Preserved as Primary)
-    handle_title_alignment(conn, occ_id, marla_title, canonical_title, dry_run=dry_run)
-    lookup_title = canonical_title or marla_title
+    # 3. Title Alignment runs after the IGDB step so a crosswalk entry that points
+    # at a different edition never adds its title as an alternate label.
+    # SteamGridDB search uses the MARLA title: crosswalk canonical titles can be
+    # Japanese or point at the wrong edition (e.g. a remaster).
+    lookup_title = marla_title
 
-    # 4. Stamp Wikidata ID if resolved
-    if cw_qid:
-        set_text_attribute(conn, occ_id, "wikidata_id", cw_qid, "wikidata", elem_map, existing_attrs, dry_run=dry_run)
+    # 4. Wikidata ID is stamped after the IGDB step, once the crosswalk entry has
+    # been checked against the owned platform (see cw_rejected below).
+    cw_rejected = False
 
     # 5. Fetch IGDB Metadata
-    target_pids = get_target_platform_ids(platform_str)
+    # Gate on the platforms MARLA physically owns. The Work's own platform list
+    # includes every historical release ingested from IGDB, so it cannot be used
+    # to verify a match.
+    owned_platforms = get_owned_platforms(conn, occ_id)
+    target_pids = get_target_platform_ids(";".join(owned_platforms)) if owned_platforms else get_target_platform_ids(platform_str)
     is_bootleg = is_bootleg_object(conn, occ_id)
     igdb_data = None
 
+    def _with_platform_match(c):
+        if c and target_pids:
+            c["platform_match"] = any(pid in target_pids for pid in c.get("platform_ids", []))
+        return c
+
+    def _judge(c, label, check_title=False):
+        verdict, reason = validate_igdb_candidate(c, marla_title, owned_platforms, target_pids, check_title=check_title)
+        if verdict != "accept":
+            print(f"  [IGDB {verdict.title()}] {label} '{c['title']}' (ID {c['igdb_id']}, {c.get('release_year')}): {reason}")
+        return verdict
+
+    fallback = None
+    slug_cand = None
     if igdb_client and igdb_client.client_id:
-        if existing_igdb_id and not force_recheck:
-            igdb_data = igdb_client.get_game_by_id(existing_igdb_id)
-        elif cw_slug:
+        if existing_igdb_id:
+            existing = _with_platform_match(igdb_client.get_game_by_id(existing_igdb_id))
+            verdict = _judge(existing, "Existing match") if existing else "reject"
+            if verdict == "accept":
+                # A stored match that passes validation is kept even on
+                # --recheck-enriched; rechecks only replace failing matches.
+                igdb_data = existing
+            elif verdict == "fallback":
+                fallback = existing
+            elif verdict == "reject" and existing:
+                force_recheck = True
+                print(f"  [IGDB] Existing match failed validation; searching for a replacement.")
+
+        if not igdb_data and cw_slug:
             # Deterministic lookup by IGDB slug + platform
-            igdb_data = igdb_client.get_game_by_slug(cw_slug, target_platform_ids=target_pids)
-            if igdb_data:
+            cand = _with_platform_match(igdb_client.get_game_by_slug(cw_slug, target_platform_ids=target_pids))
+            slug_cand = cand
+            verdict = _judge(cand, "Slug candidate") if cand else "reject"
+            if verdict == "reject" and cand:
+                # The crosswalk resolved this Work's MobyGames ID to a different
+                # edition. Its QID and SteamGridDB art follow the same wrong chain.
+                cw_rejected = True
+            if verdict == "accept":
+                igdb_data = cand
                 print(f"  [IGDB Slug Match] Resolved slug '{cw_slug}' -> ID {igdb_data['igdb_id']} ('{igdb_data['title']}')")
+            elif verdict == "fallback" and not fallback:
+                fallback = cand
 
         if not igdb_data:
-            # Normalized search with platform gate and bootleg filter
-            search_title = normalize_title_for_search(lookup_title)
-            candidates = igdb_client.search_game(search_title, limit=50, target_platform_ids=target_pids, allow_bootleg=is_bootleg)
-            if candidates:
-                best = candidates[0]
-                conf = best.get("similarity_score", 0.0)
-                plat_match = best.get("platform_match", False)
-                thresh = config.get("confidence_threshold", 0.85)
-                if conf >= thresh or (plat_match and conf >= 0.70):
-                    igdb_data = best
-                else:
-                    print(f"  [IGDB Match] Top candidate '{best['title']}' confidence {conf:.2f} below threshold {thresh}.")
+            # Normalized search with platform gate and bootleg filter. Search the
+            # MARLA title first: crosswalk canonical titles can be Japanese or wrong.
+            thresh = config.get("confidence_threshold", 0.85)
+            search_titles = [marla_title] + ([canonical_title] if canonical_title and canonical_title != marla_title else [])
+            for st in search_titles:
+                candidates = igdb_client.search_game(normalize_title_for_search(st), limit=50, target_platform_ids=target_pids, allow_bootleg=is_bootleg)
+                for cand in candidates[:5]:
+                    conf = cand.get("similarity_score", 0.0)
+                    if not (conf >= thresh or (cand.get("platform_match") and conf >= 0.70)):
+                        continue
+                    verdict = _judge(cand, "Search candidate", check_title=True)
+                    if verdict == "accept":
+                        igdb_data = cand
+                        break
+                    if verdict == "fallback" and not fallback:
+                        fallback = cand
+                if igdb_data:
+                    break
+
+        # FRBR: the Work is the original IP. If the accepted record is only a port,
+        # remake or remaster (IGDB game_type 11, 8, 9) of an earlier original we also found, keep the
+        # original. A same-titled main game on the owned platform (Ninja Gaiden
+        # 2004 vs 1988) is a different work and wins.
+        if igdb_data and fallback and str(igdb_data["igdb_id"]) != str(fallback["igdb_id"]):
+            fy, ay = fallback.get("release_year"), igdb_data.get("release_year")
+            if igdb_data.get("game_type") in (8, 9, 11):
+                print(f"  [IGDB Original] Preferring original '{fallback['title']}' ({fy}) over port record '{igdb_data['title']}' ({ay}).")
+                igdb_data = None
+
+        if not igdb_data and fallback:
+            igdb_data = fallback
+            print(f"  [IGDB Fallback] No better candidate; keeping earlier original '{fallback['title']}' (ID {fallback['igdb_id']}) as the Work.")
+
+        # A previous IGDB match that is being replaced or was rejected leaves its
+        # description, dates, companies, platforms and cover behind; clear them.
+        if existing_igdb_id and force_recheck and (not igdb_data or str(igdb_data["igdb_id"]) != str(existing_igdb_id)):
+            purge_work_source_data(conn, occ_id, ["igdb"], dry_run=dry_run)
+            existing_attrs = get_work_attributes(conn, occ_id) if not dry_run else {k: v for k, v in existing_attrs.items() if v["value_source"] != "igdb"}
+            if not igdb_data:
+                print(f"  [IGDB] No validated match. Work keeps internal cataloging only.")
+
+    if slug_cand and igdb_data and str(igdb_data["igdb_id"]) != str(slug_cand["igdb_id"]):
+        # A different record won over the crosswalk's slug: the crosswalk entry
+        # describes another edition or game.
+        cw_rejected = True
+
+    if cw_rejected:
+        print(f"  [Authority Crosswalk] Rejected: MobyGames ID {moby_id} resolves to a different edition. Flag for curator review; not stamping QID or crosswalk art.")
+        purge_work_source_data(conn, occ_id, ["wikidata", "steamgriddb"], dry_run=dry_run)
+        existing_attrs = get_work_attributes(conn, occ_id) if not dry_run else {k: v for k, v in existing_attrs.items() if v["value_source"] not in ("wikidata", "steamgriddb")}
+        cw_sgdb_id = None
+        cw_steam_app = None
+    else:
+        handle_title_alignment(conn, occ_id, marla_title, canonical_title, dry_run=dry_run)
+    if cw_qid and not cw_rejected:
+        set_text_attribute(conn, occ_id, "wikidata_id", cw_qid, "wikidata", elem_map, existing_attrs, dry_run=dry_run)
 
     # 6. Stamp IGDB Metadata Attributes
     if igdb_data:
