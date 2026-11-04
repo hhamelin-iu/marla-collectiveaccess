@@ -1,0 +1,186 @@
+{
+ "4": {
+  "igdb_name": "Nintendo 64",
+  "marla_item_id": 245
+ },
+ "5": {
+  "igdb_name": "Wii",
+  "marla_item_id": 248
+ },
+ "6": {
+  "igdb_name": "PC (Microsoft Windows)",
+  "marla_item_id": 229
+ },
+ "7": {
+  "igdb_name": "PlayStation",
+  "marla_item_id": 233
+ },
+ "8": {
+  "igdb_name": "PlayStation 2",
+  "marla_item_id": 234
+ },
+ "9": {
+  "igdb_name": "PlayStation 3",
+  "marla_item_id": 235
+ },
+ "11": {
+  "igdb_name": "Xbox",
+  "marla_item_id": 239
+ },
+ "12": {
+  "igdb_name": "Xbox 360",
+  "marla_item_id": 240
+ },
+ "13": {
+  "igdb_name": "DOS",
+  "marla_item_id": 231
+ },
+ "15": {
+  "igdb_name": "Commodore C64/128/MAX",
+  "marla_item_id": 266
+ },
+ "18": {
+  "igdb_name": "Nintendo Entertainment System",
+  "marla_item_id": 242
+ },
+ "19": {
+  "igdb_name": "Super Nintendo Entertainment System",
+  "marla_item_id": 244
+ },
+ "20": {
+  "igdb_name": "Nintendo DS",
+  "marla_item_id": 254
+ },
+ "21": {
+  "igdb_name": "Nintendo GameCube",
+  "marla_item_id": 247
+ },
+ "22": {
+  "igdb_name": "Game Boy Color",
+  "marla_item_id": 252
+ },
+ "23": {
+  "igdb_name": "Dreamcast",
+  "marla_item_id": 260
+ },
+ "24": {
+  "igdb_name": "Game Boy Advance",
+  "marla_item_id": 253
+ },
+ "29": {
+  "igdb_name": "Sega Mega Drive/Genesis",
+  "marla_item_id": 257
+ },
+ "32": {
+  "igdb_name": "Sega Saturn",
+  "marla_item_id": 259
+ },
+ "33": {
+  "igdb_name": "Game Boy",
+  "marla_item_id": 251
+ },
+ "34": {
+  "igdb_name": "Android",
+  "marla_item_id": 272
+ },
+ "35": {
+  "igdb_name": "Sega Game Gear",
+  "marla_item_id": 258
+ },
+ "37": {
+  "igdb_name": "Nintendo 3DS",
+  "marla_item_id": 255
+ },
+ "38": {
+  "igdb_name": "PlayStation Portable",
+  "marla_item_id": 237
+ },
+ "39": {
+  "igdb_name": "iOS",
+  "marla_item_id": 273
+ },
+ "41": {
+  "igdb_name": "Wii U",
+  "marla_item_id": 249
+ },
+ "46": {
+  "igdb_name": "PlayStation Vita",
+  "marla_item_id": 238
+ },
+ "48": {
+  "igdb_name": "PlayStation 4",
+  "marla_item_id": 236
+ },
+ "49": {
+  "igdb_name": "Xbox One",
+  "marla_item_id": 241
+ },
+ "50": {
+  "igdb_name": "3DO Interactive Multiplayer",
+  "marla_item_id": 268
+ },
+ "51": {
+  "igdb_name": "Family Computer Disk System",
+  "marla_item_id": 243
+ },
+ "58": {
+  "igdb_name": "Super Famicom",
+  "marla_item_id": 244
+ },
+ "59": {
+  "igdb_name": "Atari 2600",
+  "marla_item_id": 261
+ },
+ "67": {
+  "igdb_name": "Intellivision",
+  "marla_item_id": 262
+ },
+ "71": {
+  "igdb_name": "Commodore VIC-20",
+  "marla_item_id": 265
+ },
+ "87": {
+  "igdb_name": "Virtual Boy",
+  "marla_item_id": 246
+ },
+ "99": {
+  "igdb_name": "Family Computer",
+  "marla_item_id": 243
+ },
+ "130": {
+  "igdb_name": "Nintendo Switch",
+  "marla_item_id": 250
+ },
+ "137": {
+  "igdb_name": "New Nintendo 3DS",
+  "marla_item_id": 256
+ },
+ "159": {
+  "igdb_name": "Nintendo DSi",
+  "marla_item_id": 254
+ },
+ "161": {
+  "igdb_name": "Windows Mixed Reality",
+  "marla_item_id": 232
+ },
+ "163": {
+  "igdb_name": "SteamVR",
+  "marla_item_id": 232
+ },
+ "384": {
+  "igdb_name": "Oculus Quest",
+  "marla_item_id": 270
+ },
+ "385": {
+  "igdb_name": "Oculus Rift",
+  "marla_item_id": 232
+ },
+ "386": {
+  "igdb_name": "Meta Quest 2",
+  "marla_item_id": 271
+ },
+ "439": {
+  "igdb_name": "V.Smile",
+  "marla_item_id": 269
+ }
+}

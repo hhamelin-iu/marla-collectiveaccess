@@ -216,7 +216,16 @@ $ser_single_opt = caSerializeForDatabase([
     'maxAttributesPerRow' => 1,
     'minimumAttributeBundlesToDisplay' => 1
 ]);
-$db->query("UPDATE ca_metadata_type_restrictions SET settings = ? WHERE element_id IN (65, 29, 27, 39, 37)", [$ser_single_opt]);
+$db->query("UPDATE ca_metadata_type_restrictions SET settings = ? WHERE element_id IN (65, 29, 39, 37) OR (element_id = 27 AND table_num = 57)", [$ser_single_opt]);
+
+// Platform on Works (table 67): every platform the game was released on, so no limit (0).
+// An artifact (table 57) stays at one platform: the copy the lab owns.
+$ser_unlimited = caSerializeForDatabase([
+    'minAttributesPerRow' => 0,
+    'maxAttributesPerRow' => 0,
+    'minimumAttributeBundlesToDisplay' => 1
+]);
+$db->query("UPDATE ca_metadata_type_restrictions SET settings = ? WHERE element_id = 27 AND table_num = 67", [$ser_unlimited]);
 
 echo "Type restrictions updated successfully.\n";
 

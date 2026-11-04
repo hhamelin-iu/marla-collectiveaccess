@@ -293,8 +293,8 @@ def main():
     print(f"\nCreated {len(result['objects'])} artifacts and {len(result['works'])} Works.")
     print(f"Providence set: '{plan['set_name']}' (Find > Sets) to review or batch edit the new records.")
     if result["works"]:
-        print("New Works will get artwork and metadata on the next enrichment run:")
-        print("  python3 tools/enrich_catalog.py --commit --unenriched-only --all")
+        print("New Works from a CSV have only a title. For games, MARLA Intake (New > MARLA Intake)")
+        print("creates the Work from IGDB at entry time instead.")
 
 
 if __name__ == "__main__":

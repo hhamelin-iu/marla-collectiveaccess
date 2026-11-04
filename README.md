@@ -63,7 +63,8 @@ collectiveaccess/
 │   │   ├── browse_results_images_html.php  # Grid card view for Browse Works & Artifacts
 │   │   └── browse_results_html.php         # List view for search and browse
 │   ├── platform-icons/                # Curated SVG icons for gaming consoles & platforms
-│   ├── enrich_catalog.py              # Multi-source metadata and artwork enrichment engine
+│   ├── providence_plugin/marlaIntake/ # MARLA Intake screen (catalog + IGDB search) and provenance save hooks
+│   ├── enrich_catalog.py              # Legacy: post-hoc enrichment of the imported catalog
 │   ├── ingest_igdb_platforms.py       # Ingests all historical release platforms from IGDB
 │   ├── align_work_english_titles.php  # Promotes English/Latin canonical titles on Works
 │   ├── update_classification_names.php# Updates list 48 classifications to human-readable names
@@ -95,7 +96,9 @@ collectiveaccess/
 
 ## 3. Automation & Tooling Breakdown
 
-### `enrich_catalog.py`
+### `enrich_catalog.py` (legacy)
+Used to enrich the imported spreadsheet data after the fact. New items get their IGDB data at entry time through MARLA Intake instead.
+
 The primary metadata enrichment engine. Connects to the MariaDB database and reconciles catalog records against four external authorities:
 1. **Wikidata:** Authority reconciliation via MobyGames/Wikidata entity mappings.
 2. **IGDB (Twitch Interactive API):** Rich metadata (developers, publishers, exact release dates, storylines, and vertical box art).
@@ -107,7 +110,9 @@ The primary metadata enrichment engine. Connects to the MariaDB database and rec
 - Strict confidence threshold (default 0.85) to prevent false-positive title matches.
 - Bootleg and unlisted demo protection: Filters multicarts and unlicensed games to preserve internal cataloging.
 
-### `ingest_igdb_platforms.py`
+### `ingest_igdb_platforms.py` (legacy, do not rerun)
+Its name-based platform mapping folds newer consoles into older ones (PlayStation 5 into PlayStation). MARLA Intake maps by IGDB platform ID.
+
 Queries IGDB for all matched games to retrieve their complete historical platform releases (e.g., *Civilization VI* on Switch, PC, PS4, Xbox One, iOS, Android). Maps external platform names to MARLA list 52 (`marla_platforms`) and inserts attributes without duplicating owned platforms.
 
 ### `align_work_english_titles.php`
@@ -137,7 +142,8 @@ Secrets are never committed. Copy `.env.example` to `.env` (gitignored) and fill
 
 ## 5. Staff Workflows
 
-- **Accession a batch:** fill `intake/intake_template.csv` (see `intake/intake_example.csv`), run `python3 tools/intake_batch.py batch.csv` until it reports no errors, then `--apply`. The batch appears in Providence as a set.
+- **Accession an item:** Providence, *New > MARLA Intake*. Type the title; pick the catalog Work or the IGDB game (a new Work is created from IGDB on the spot), choose the copy's platform, lot, shelf and condition, save. Lot, shelf, type and condition carry over to the next item. Add photos and component parts from the editor link shown after saving.
+- **Accession a batch from a spreadsheet:** fill `intake/intake_template.csv` (see `intake/intake_example.csv`), run `python3 tools/intake_batch.py batch.csv` until it reports no errors, then `--apply`. The batch appears in Providence as a set.
 - **Shelf audit:** Providence or the public catalog, browse by *Shelf / Location*; or filter Works by *Shelf / Location in Lab*.
 - **Check data health:** `python3 tools/lint_catalog.py --details /tmp/lint`.
 - **Backups:** `bash tools/backup_marla.sh` (nightly via `tools/systemd/`), `--verify-restore` monthly.

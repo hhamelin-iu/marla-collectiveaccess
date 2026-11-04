@@ -72,8 +72,8 @@ While spreadsheets allow quick text entry, they failed completely for:
 
 ## 5. Key Automation Scripts (`tools/`)
 
-- `enrich_catalog.py`: Multi-source metadata and vertical cover art enrichment engine (IGDB, SteamGridDB, MobyGames, Wikidata) with authority crosswalk, strict title matching, and source tracking.
-- `ingest_igdb_platforms.py`: Ingests all historical release platforms from IGDB for matched works.
+- `providence_plugin/marlaIntake/`: **the intake path for new items** (Providence: New > MARLA Intake). The Work field searches catalog Works and IGDB at once; picking an IGDB result creates the Work at entry time (title, alternate titles, date, companies, description, release platforms, cover; tagged `igdb`), with a SteamGridDB poster as an optional cover choice. Records are created through the CA API in one transaction. Its save hooks run in every Providence editor: values a person adds or changes are stamped `value_source = 'internal'`, and a Work saved without an identifier gets one. API keys are copied by `deploy_providence_config.sh` to `/var/www/marla_secrets.json` in the container (outside the web root). IGDB platforms map to list 52 by IGDB platform ID in `conf/igdb_platform_map.json`; platforms MARLA's list lacks stay unmapped.
+- `enrich_catalog.py`, `ingest_igdb_platforms.py`: **legacy** post-hoc enrichment used for the spreadsheet import. Not part of the routine workflow. `ingest_igdb_platforms.py` maps by platform name with a keyword fallback that folds PlayStation 5 into PlayStation and Xbox Series into Xbox; do not rerun it.
 - `align_work_english_titles.php`: Promotes English canonical titles on Works while preserving regional titles on physical Artifacts.
 - `update_classification_names.php`: Migrates list 48 classifications to human-readable names.
 - `clean_multi_platform.php`: Purges legacy `Multi-Platform` placeholder attributes from `ca_occurrences`.
