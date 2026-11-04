@@ -17,3 +17,21 @@ __pycache__/
 *.swo
 *~
 *.log
+
+# Local API credentials (copy enrichment_config.example.json)
+tools/enrichment_config.json
+
+# Container secrets for compose.yaml
+.env
+
+# Local run logs
+logs/intake_history.jsonl
+
+# Donor and staff contact details (emails, phone numbers). Keep local; never commit.
+data/Accessions.xlsx
+data/Equipment.xlsx
+import_ready/2_accession_lots_and_donors.csv
+import_ready/2_accession_lots_and_donors.xlsx
+
+# Run logs are ignored, except the committed audit trail
+!logs/*.log

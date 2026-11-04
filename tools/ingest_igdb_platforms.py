@@ -12,6 +12,8 @@ import time
 import requests
 import pymysql
 
+from marla_env import db_password
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(SCRIPT_DIR, "enrichment_config.json")
 
@@ -194,7 +196,7 @@ def main():
 
     # 1. Connect to Database
     conn = pymysql.connect(
-        host='127.0.0.1', port=3306, user='ca_user', password='<DB_PASSWORD>', database='collectiveaccess',
+        host='127.0.0.1', port=3306, user='ca_user', password=db_password(), database='collectiveaccess',
         cursorclass=pymysql.cursors.DictCursor
     )
 

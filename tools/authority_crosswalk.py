@@ -15,6 +15,8 @@ import json
 import requests
 import pymysql
 
+from marla_env import db_password
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(SCRIPT_DIR, "enrichment_config.json")
 CACHE_PATH = os.path.join(SCRIPT_DIR, "authority_crosswalk.json")
@@ -28,7 +30,7 @@ def get_connection():
         host="127.0.0.1",
         port=3306,
         user="ca_user",
-        password="<DB_PASSWORD>",
+        password=db_password(),
         database="collectiveaccess",
         cursorclass=pymysql.cursors.DictCursor
     )

@@ -16,12 +16,14 @@ import json
 import argparse
 import pymysql
 
+from marla_env import db_password
+
 # Database defaults matching MARLA container network
 DB_CONFIG = {
     "host": os.environ.get("CA_DB_HOST", "127.0.0.1"),
     "port": int(os.environ.get("CA_DB_PORT", "3306")),
     "user": os.environ.get("CA_DB_USER", "ca_user"),
-    "password": os.environ.get("CA_DB_PASSWORD", "<DB_PASSWORD>"),
+    "password": db_password(),
     "database": os.environ.get("CA_DB_NAME", "collectiveaccess"),
     "charset": "utf8mb4",
     "cursorclass": pymysql.cursors.DictCursor
