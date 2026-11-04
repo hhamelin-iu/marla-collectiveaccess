@@ -19,7 +19,19 @@ require_once(__CA_APP_DIR__ . '/plugins/marlaIntake/marlaIntakePlugin.php');
 class IntakeController extends ActionController {
 	const WORK_TYPE = 'software_ip';
 	const GAME_TYPES = ['game_release', 'tabletop_game'];	// must link a Work
-	const OBJECT_TYPES = ['game_release', 'tabletop_game', 'hardware_console', 'hardware_peripheral', 'publication_text', 'promotional_merch'];
+
+	/**
+	 * Record type from the ticked classifications (the student is never asked for it).
+	 * First rule that matches wins; this reproduces how the existing catalog pairs the two.
+	 */
+	const TYPE_RULES = [
+		'publication_text' => ['Literature'],
+		'hardware_console' => ['Platform'],
+		'hardware_peripheral' => ['Accessory', 'Parts', 'Hardware'],
+		'tabletop_game' => ['BG', 'TTRPG'],
+		'promotional_merch' => ['Supplemental', 'Ephemera', 'Merchandise', 'Toy', 'Film', 'Music'],
+		'game_release' => ['VG', 'Release', 'Game'],
+	];
 	const ACCESSION_RE = '/^[12][0-9]{3}\.[0-9]+\.[0-9]+$/';
 	const IGDB_ATTRIBUTION = 'Metadata and box art provided by IGDB (Twitch Interactive)';
 	const SGDB_ATTRIBUTION = 'Metadata provided by IGDB (Twitch Interactive); poster art from SteamGridDB';
@@ -62,30 +74,24 @@ class IntakeController extends ActionController {
 			ORDER BY li.`rank`, ll.name_singular", [$list_code]);
 	}
 
+	private function typeIdnoFor(array $class_item_ids) : ?string {
+		$have = [];
+		foreach ($this->terms('marla_classifications') as $t) {
+			if (in_array((int)$t['item_id'], $class_item_ids, true)) { $have[$t['idno']] = true; }
+		}
+		foreach (self::TYPE_RULES as $type => $idnos) {
+			foreach ($idnos as $i) { if (isset($have[$i])) { return $type; } }
+		}
+		return null;
+	}
+
 	private function itemIds(string $list_code) : array {
 		return array_map('intval', array_column($this->terms($list_code), 'item_id'));
 	}
 
 	# -------------------------------------------------------
 	public function Index() {
-		$types = array_values(array_filter($this->terms('object_types'), function ($t) { return in_array($t['idno'], self::OBJECT_TYPES); }));
-		usort($types, function ($a, $b) { return array_search($a['idno'], self::OBJECT_TYPES) <=> array_search($b['idno'], self::OBJECT_TYPES); });
-
-		// Default classifications per type: whatever most artifacts of that type already carry.
-		$class_defaults = [];
-		foreach ($this->rows("
-				SELECT o.type_id, v.item_id, COUNT(*) n, t.total FROM ca_objects o
-				JOIN (SELECT type_id, COUNT(*) total FROM ca_objects WHERE deleted = 0 AND parent_id IS NULL GROUP BY type_id) t ON t.type_id = o.type_id
-				JOIN ca_attributes a ON a.table_num = 57 AND a.row_id = o.object_id
-				JOIN ca_metadata_elements e ON e.element_id = a.element_id AND e.element_code = 'marla_classification'
-				JOIN ca_attribute_values v ON v.attribute_id = a.attribute_id
-				WHERE o.deleted = 0 AND o.parent_id IS NULL GROUP BY o.type_id, v.item_id") as $r) {
-			if ($r['n'] >= 0.5 * $r['total']) { $class_defaults[(int)$r['type_id']][] = (int)$r['item_id']; }
-		}
-
 		$this->view->setVar('data', [
-			'types' => $types,
-			'class_defaults' => $class_defaults,
 			'lots' => $this->rows("
 				SELECT l.lot_id, l.idno_stub, ll.name FROM ca_object_lots l
 				LEFT JOIN ca_object_lot_labels ll ON ll.lot_id = l.lot_id AND ll.is_preferred = 1
@@ -243,9 +249,6 @@ class IntakeController extends ActionController {
 		$errors = [];
 
 		$title = trim($p('title'));
-		$type_idno = null;
-		foreach ($this->terms('object_types') as $t) { if ((int)$t['item_id'] === (int)$p('type_id', pInteger)) { $type_idno = $t['idno']; } }
-		$type_id = in_array($type_idno, self::OBJECT_TYPES) ? (int)$p('type_id', pInteger) : null;
 		$lot_id = (int)$p('lot_id', pInteger);
 		$stub = $this->lotStub($lot_id);
 		$platform_id = (int)$p('platform_id', pInteger) ?: null;
@@ -258,13 +261,15 @@ class IntakeController extends ActionController {
 		$edition = trim($p('edition'));
 
 		if ($title === '') { $errors[] = _t('Enter the title as printed on the item.'); }
-		if (!$type_id) { $errors[] = _t('Choose what kind of item this is.'); }
 		if (!$stub) { $errors[] = _t('Choose the accession lot (donation batch).'); }
 		foreach ([[$platform_id, 'marla_platforms', 'platform'], [$condition_id, 'marla_condition_grades', 'condition'],
 		          [$tag_status_id, 'marla_tag_status', 'label status'], [$tagged_id, 'marla_yes_no', 'label affixed']] as [$v, $list, $what]) {
 			if ($v && !in_array($v, $this->itemIds($list))) { $errors[] = _t('Unknown %1.', $what); }
 		}
 		$class_ids = array_values(array_intersect($class_ids, $this->itemIds('marla_classifications')));
+		$type_idno = $this->typeIdnoFor($class_ids);
+		$type_id = $type_idno ? (int)caGetListItemID('object_types', $type_idno) : null;
+		if (!$type_id) { $errors[] = _t('Tick at least one classification (for a game: Game, Video Game, Published Release).'); }
 		if ($location_id && !$this->rows("SELECT 1 FROM ca_storage_locations WHERE location_id = ? AND deleted = 0", [$location_id])) {
 			$errors[] = _t('Unknown shelf / location.');
 		}

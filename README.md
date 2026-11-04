@@ -142,7 +142,7 @@ Secrets are never committed. Copy `.env.example` to `.env` (gitignored) and fill
 
 ## 5. Staff Workflows
 
-- **Accession an item:** Providence, *New > MARLA Intake*. Type the title; pick the catalog Work or the IGDB game (a new Work is created from IGDB on the spot), choose the copy's platform, lot, shelf and condition, save. Lot, shelf, type and condition carry over to the next item. Add photos and component parts from the editor link shown after saving.
+- **Accession an item:** Providence, *New > MARLA Intake*. Type the title; pick the catalog Work or the IGDB game (a new Work is created from IGDB on the spot), choose the copy's platform, classification, lot, shelf and condition, save. Picking an IGDB game ticks Game / Video Game / Published Release; the record type is derived from the classifications. Lot, shelf and condition carry over to the next item. Add photos and component parts from the editor link shown after saving.
 - **Accession a batch from a spreadsheet:** fill `intake/intake_template.csv` (see `intake/intake_example.csv`), run `python3 tools/intake_batch.py batch.csv` until it reports no errors, then `--apply`. The batch appears in Providence as a set.
 - **Shelf audit:** Providence or the public catalog, browse by *Shelf / Location*; or filter Works by *Shelf / Location in Lab*.
 - **Check data health:** `python3 tools/lint_catalog.py --details /tmp/lint`.

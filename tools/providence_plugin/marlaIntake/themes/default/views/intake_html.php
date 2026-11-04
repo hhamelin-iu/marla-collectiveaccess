@@ -46,7 +46,7 @@ $data = $this->getVar('data');
 
 <div class="mi">
 	<h1>MARLA Intake</h1>
-	<div class="mi-sub">Search for the game, check the details of this copy, and save. Lot, shelf, type and condition stay filled in for the next item.</div>
+	<div class="mi-sub">Search for the game, check the details of this copy, and save. Lot, shelf and condition stay filled in for the next item.</div>
 	<div id="mi-msg"></div>
 
 	<section>
@@ -74,10 +74,6 @@ $data = $this->getVar('data');
 				<input type="text" id="mi-title">
 			</div>
 			<div>
-				<label for="mi-type">Kind of item</label>
-				<select id="mi-type"></select>
-			</div>
-			<div>
 				<label for="mi-platform">Platform of this copy</label>
 				<select id="mi-platform"></select>
 			</div>
@@ -86,6 +82,8 @@ $data = $this->getVar('data');
 				<input type="text" id="mi-edition" placeholder="e.g. Greatest Hits, Black Label">
 			</div>
 		</div>
+		<label>Classification <span class="mi-hint">(picking a game from IGDB ticks Game, Video Game and Published Release; tick whatever else applies)</span></label>
+		<div id="mi-classes" class="mi-checks"></div>
 	</section>
 
 	<section>
@@ -116,8 +114,6 @@ $data = $this->getVar('data');
 				<select id="mi-tagged"></select>
 			</div>
 		</div>
-		<label>Classification</label>
-		<div id="mi-classes" class="mi-checks"></div>
 		<label for="mi-cnotes">Condition notes <span class="mi-hint">(optional)</span></label>
 		<textarea id="mi-cnotes" rows="2"></textarea>
 	</section>
@@ -135,7 +131,7 @@ $data = $this->getVar('data');
 (function ($) {
 	var D = <?= json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP); ?>;
 	var csrf = D.csrf;
-	var STICKY = ['mi-type', 'mi-lot', 'mi-location', 'mi-condition', 'mi-tag-status', 'mi-tagged'];
+	var STICKY = ['mi-lot', 'mi-location', 'mi-condition', 'mi-tag-status', 'mi-tagged'];
 	var work = null;	// {mode: existing|igdb|manual, ...}
 	var cover = {source: 'igdb', url: '', sgdb_game_id: null};
 	var platformsById = {};
@@ -150,7 +146,6 @@ $data = $this->getVar('data');
 		if (blank) { $s.append($('<option value="">').text(blank)); }
 		items.forEach(function (i) { $s.append($('<option>').val(i[value]).text(label(i))); });
 	}
-	fill('mi-type', D.types, 'item_id', function (t) { return t.label; });
 	fill('mi-lot', D.lots, 'lot_id', function (l) { return l.idno_stub + (l.name ? ' - ' + l.name.replace(/^Accession Lot [0-9.]+ ?/, '') : ''); }, 'Choose a lot...');
 	fill('mi-location', D.locations, 'location_id', function (l) { return l.idno + (l.name && l.name !== l.idno ? ' - ' + l.name : ''); }, 'Not shelved yet');
 	fill('mi-condition', D.conditions, 'item_id', function (c) { return c.label; });
@@ -163,11 +158,17 @@ $data = $this->getVar('data');
 	$('#mi-tagged').val((D.yes_no.filter(function (c) { return c.idno === '2_no'; })[0] || {}).item_id);
 	STICKY.forEach(function (id) { var v = load(id); if (v !== null && $('#' + id + ' option[value="' + v + '"]').length) { $('#' + id).val(v); } });
 
-	function applyClassDefaults() {
-		var defs = D.class_defaults[$('#mi-type').val()] || [];
-		$('#mi-classes input').each(function () { this.checked = defs.indexOf(parseInt(this.value, 10)) >= 0; });
+	// Classification is what the student fills in; the item's record type follows from it
+	// on the server. Picking an IGDB game ticks the usual three, unless the student has
+	// already changed the boxes themselves.
+	var AUTO_CLASSES = ['Game', 'VG', 'Release'];
+	var autoIds = D.classifications.filter(function (c) { return AUTO_CLASSES.indexOf(c.idno) >= 0; }).map(function (c) { return parseInt(c.item_id, 10); });
+	var classesTouched = false;
+	function setAutoClasses(on) {
+		if (classesTouched) { return; }
+		$('#mi-classes input').each(function () { this.checked = on && autoIds.indexOf(parseInt(this.value, 10)) >= 0; });
 	}
-	applyClassDefaults();
+	$('#mi-classes').on('change', 'input', function () { classesTouched = true; });	// only people fire change events
 
 	// Platform of this copy: the Work's release platforms first, then everything else.
 	function fillPlatforms(releasedIds, unmapped) {
@@ -197,7 +198,6 @@ $data = $this->getVar('data');
 	}
 	nextIdno();
 	$('#mi-lot').on('change', nextIdno);
-	$('#mi-type').on('change', applyClassDefaults);
 	STICKY.forEach(function (id) { $('#' + id).on('change', function () { store(id, $(this).val()); }); });
 
 	// ---- Search: catalog Works and IGDB together -------------------------------------
@@ -277,6 +277,7 @@ $data = $this->getVar('data');
 
 	function chooseExisting(w) {
 		work = {mode: 'existing', work_id: w.occurrence_id};
+		setAutoClasses(!!w.igdb_id);	// a Work with an IGDB ID is a video game
 		$('#mi-cover-box').hide();
 		fillPlatforms(w.platform_ids);
 		showChosen(w.cover, w.title, '<div class="mi-meta">Existing Work' + (w.copies ? ', ' + w.copies + ' in lab: ' : '') + '</div>' + chips(w.owned_platforms, 'mi-lab'));
@@ -288,6 +289,7 @@ $data = $this->getVar('data');
 				'Choose OK only if this copy is a different game that shares the title (e.g. a 2003 game vs the 1993 one). ' +
 				'Otherwise press Cancel and pick the catalog Work.')) { return; }
 		work = {mode: 'igdb', igdb_id: g.igdb_id, title: g.title};
+		setAutoClasses(true);
 		cover = {source: g.cover_full ? 'igdb' : 'none', url: '', sgdb_game_id: null};
 		fillPlatforms(g.platforms.map(function (p) { return p.marla_item_id; }).filter(Boolean),
 			g.platforms.filter(function (p) { return !p.marla_item_id; }).map(function (p) { return p.name; }));
@@ -300,6 +302,7 @@ $data = $this->getVar('data');
 
 	function chooseManual(q) {
 		work = {mode: 'manual', title: q};
+		setAutoClasses(false);
 		$('#mi-cover-box').hide();
 		fillPlatforms([]);
 		showChosen(null, q, '<div class="mi-meta">New Work entered by hand. Edit the title here if needed:</div><input type="text" id="mi-work-title" style="max-width:420px">');
@@ -357,7 +360,7 @@ $data = $this->getVar('data');
 			igdb_id: work && work.igdb_id || '',
 			work_title: work && work.mode === 'manual' ? work.title : '',
 			cover_source: cover.source, cover_url: cover.url, sgdb_game_id: cover.sgdb_game_id || '',
-			title: $('#mi-title').val(), type_id: $('#mi-type').val(), platform_id: $('#mi-platform').val(), edition: $('#mi-edition').val(),
+			title: $('#mi-title').val(), platform_id: $('#mi-platform').val(), edition: $('#mi-edition').val(),
 			lot_id: $('#mi-lot').val(), idno: $('#mi-idno').val(), location_id: $('#mi-location').val(),
 			condition_id: $('#mi-condition').val(), tag_status_id: $('#mi-tag-status').val(), tagged_id: $('#mi-tagged').val(),
 			condition_notes: $('#mi-cnotes').val(),
@@ -379,7 +382,7 @@ $data = $this->getVar('data');
 			$('#mi-title').removeData('autofilled');
 			$('#mi-results, #mi-chosen, #mi-cover-box').hide();
 			fillPlatforms([]);
-			applyClassDefaults();
+			classesTouched = false; setAutoClasses(false);
 			$('#mi-idno').val(r.next_idno || '');
 			$('#mi-q').focus();
 		}).fail(function () {
