@@ -9,6 +9,7 @@ echo "=== Deploying Pawtucket Theme Updates ==="
 # 1. Configs
 podman cp "$PATCH_DIR/browse.conf" marla-ca-pawtucket:/var/www/html/themes/default/conf/browse.conf
 podman cp "$PATCH_DIR/search.conf" marla-ca-pawtucket:/var/www/html/themes/default/conf/search.conf
+podman cp "$PATCH_DIR/app.conf" marla-ca-pawtucket:/var/www/html/themes/default/conf/app.conf
 
 # 2. Detail views
 podman cp "$PATCH_DIR/ca_objects_default_html.php" marla-ca-pawtucket:/var/www/html/themes/default/views/Details/ca_objects_default_html.php
@@ -48,7 +49,13 @@ if (strpos($code, "function Index()") === false) {
 }
 '
 
-# 8. Clear cache & fix permissions in marla-ca-pawtucket
+# 8. Bump the asset cache-busting suffix so browsers (and visitors' phones) fetch
+#    the new CSS/JS instead of a cached copy.
+SUFFIX="$(date +%Y%m%d%H%M)"
+podman exec marla-ca-pawtucket sed -i "s/^asset_suffix = .*/asset_suffix = $SUFFIX/" /var/www/html/app/conf/assets.conf /var/www/html/themes/default/conf/assets.conf
+echo "Asset suffix: $SUFFIX"
+
+# 9. Clear cache & fix permissions in marla-ca-pawtucket
 podman exec marla-ca-pawtucket bash -c '
 rm -rf /var/www/html/app/tmp/collectiveaccessCache/*
 chown -R www-data:www-data /var/www/html/app/tmp
@@ -56,7 +63,7 @@ chmod -R 777 /var/www/html/app/tmp
 chown -R www-data:www-data /var/www/html/themes/default
 '
 
-# 9. Also clear cache in marla-ca-web
+# 10. Also clear cache in marla-ca-web
 podman exec marla-ca-web bash -c '
 rm -rf /var/www/html/app/tmp/collectiveaccessCache/*
 chown -R www-data:www-data /var/www/html/app/tmp

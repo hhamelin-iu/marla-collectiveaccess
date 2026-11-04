@@ -72,6 +72,8 @@ if (is_array($va_object_ids) && count($va_object_ids) > 0) {
 			'type' => $t_obj->get('ca_objects.type_id', ['convertCodesToDisplayText' => true]),
 			'platform' => $t_obj->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ', ']),
 			'storage_location' => $t_obj->get('ca_storage_locations.preferred_labels', ['delimiter' => ' ➔ ']),
+			'location_idno' => $t_obj->get('ca_storage_locations.idno', ['delimiter' => ', ']),
+			'type_code' => $t_obj->getTypeCode(),
 			'condition_grade' => $t_obj->get('ca_objects.condition_grade', ['convertCodesToDisplayText' => true]),
 			'tagged_flag' => $t_obj->get('ca_objects.tagged_flag', ['convertCodesToDisplayText' => true]),
 			'tag_status' => $t_obj->get('ca_objects.tag_status', ['convertCodesToDisplayText' => true]),
@@ -96,6 +98,13 @@ if (is_array($va_physical_artifacts)) {
 		}
 	}
 }
+
+// Printed guides and merch get a plain "Work" badge, not "Playable Work".
+$vb_all_publications = count($va_physical_artifacts) > 0;
+foreach ($va_physical_artifacts as $art) {
+	if (!in_array($art['type_code'], ['publication_text', 'promotional_merch'])) { $vb_all_publications = false; }
+}
+$vs_work_badge = $vb_all_publications ? 'Work' : 'Playable Work';
 ?>
 
 <div class="marla-work-detail-container" style="max-width: 1240px; margin: 0 auto; padding: 0 15px;">
@@ -105,7 +114,7 @@ if (is_array($va_physical_artifacts)) {
 			<div style="flex-grow: 1;">
 				<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
 					<span class="rvt-badge rvt-badge--info" style="background-color: #2b547e; color: #fff; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700;">
-						Playable Work
+						<?= $vs_work_badge; ?>
 					</span>
 					<?php if ($vs_idno) { ?>
 						<span style="font-family: monospace; font-size: 0.85rem; font-weight: 700; color: #555; background: #eef2f5; padding: 2px 8px; border-radius: 3px;">
@@ -116,12 +125,27 @@ if (is_array($va_physical_artifacts)) {
 				<h1 style="font-size: 2rem; font-weight: 800; color: #111; margin: 0 0 0.25rem 0; line-height: 1.2;">
 					<?= htmlspecialchars($vs_title); ?>
 				</h1>
-				<div style="font-size: 1rem; color: #555; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px;">
-					<?php if ($vs_platform) { ?>
-						<span><i class="fa fa-gamepad" style="color: #990000;"></i> <strong>Released On:</strong> <?= htmlspecialchars($vs_platform); ?></span>
+				<!-- In the Lab: what MARLA holds and where it is, before anything else -->
+				<div class="marla-inlab" role="region" aria-label="Copies in the MARLA lab">
+					<div class="marla-inlab__title"><i class="fa fa-map-marker" aria-hidden="true"></i> In the MARLA Lab</div>
+					<?php if (count($va_physical_artifacts) === 0) { ?>
+						<div class="marla-inlab__row marla-inlab__row--none">No physical copy in the lab collection yet.</div>
 					<?php } ?>
+					<?php foreach ($va_physical_artifacts as $art) {
+						list($vs_floor_status, $vs_floor_text) = marlaFloorStatus($art['location_idno']);
+					?>
+						<a class="marla-inlab__row marla-inlab__row--<?= $vs_floor_status; ?>" href="<?= $art['url']; ?>">
+							<span class="marla-inlab__platform"><?= htmlspecialchars($art['platform'] ?: $art['type']); ?></span>
+							<span class="marla-inlab__where">
+								<?php if ($art['storage_location']) { ?><strong><?= htmlspecialchars($art['storage_location']); ?></strong><br><?php } ?>
+								<?= $vs_floor_text; ?>
+							</span>
+							<span class="marla-inlab__id"><?= htmlspecialchars($art['idno']); ?></span>
+						</a>
+					<?php } ?>
+				</div>
+				<div style="font-size: 1rem; color: #555; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px;">
 					<?php if ($vs_year) { ?>
-						<span>&bull;</span>
 						<span><i class="fa fa-calendar" style="color: #666;"></i> <strong>Year:</strong> <?= htmlspecialchars($vs_year); ?></span>
 					<?php } ?>
 					<?php if ($vs_developer) { ?>
@@ -389,6 +413,21 @@ if (is_array($va_physical_artifacts)) {
 </script>
 
 <style>
+/* In the MARLA Lab strip (Work header) */
+.marla-inlab { margin: 0.75rem 0 0.5rem 0; border: 1px solid #d8dee4; border-left: 4px solid #990000; border-radius: 6px; background: #fff; overflow: hidden; }
+.marla-inlab__title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #990000; padding: 8px 12px 4px; }
+.marla-inlab__row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 48px; border-top: 1px solid #eef1f4; color: #1e293b !important; text-decoration: none !important; }
+.marla-inlab__row:hover, .marla-inlab__row:focus-visible { background: #f7f9fa; }
+.marla-inlab__row:focus-visible { outline: 3px solid #006298; outline-offset: -3px; }
+.marla-inlab__platform { flex: 0 0 auto; font-weight: 800; font-size: 0.95rem; background: #1e293b; color: #fff; padding: 3px 10px; border-radius: 12px; }
+.marla-inlab__where { flex: 1 1 auto; font-size: 0.9rem; line-height: 1.35; }
+.marla-inlab__where::before { font-family: FontAwesome; margin-right: 6px; }
+.marla-inlab__row--floor .marla-inlab__where::before { content: "\f00c"; color: #1e7e34; }
+.marla-inlab__row--storage .marla-inlab__where::before { content: "\f187"; color: #8a5a00; }
+.marla-inlab__row--unknown .marla-inlab__where::before { content: "\f128"; color: #666; }
+.marla-inlab__row--none { color: #555; font-size: 0.9rem; }
+.marla-inlab__id { flex: 0 0 auto; font-family: monospace; font-size: 0.8rem; color: #555; }
+@media (max-width: 480px) { .marla-inlab__id { display: none; } }
 /* MARLA Badge Component */
 .marla-badge {
 	display: inline-flex !important;

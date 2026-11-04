@@ -1919,6 +1919,40 @@ function marlaGetPlatformIconsHtml($ps_platform_string, $ps_theme_url = "") {
 }
 # ---------------------------------------
 /**
+ * Floor guidance for a storage location code. MRL-* is the playable arcade room
+ * (IT 420); BKR / BOX / ETL are storage that needs staff retrieval.
+ *
+ * @param string $vs_loc_idno Storage location idno(s), comma-delimited
+ * @return array [status code, visitor-facing text]
+ */
+function marlaFloorStatus($vs_loc_idno) {
+	$vs_code = strtoupper(trim(explode(',', (string)$vs_loc_idno)[0]));
+	if ($vs_code === '') { return ['unknown', 'Location not yet recorded: ask lab staff']; }
+	if (strpos($vs_code, 'MRL') === 0) { return ['floor', 'In the arcade room (IT 420)']; }
+	return ['storage', 'In archive storage: ask staff to retrieve'];
+}
+# ---------------------------------------
+/**
+ * One-line "In lab" summary for a Work browse card: the platforms of the physical
+ * copies MARLA holds, kept visually separate from the historical release icons.
+ *
+ * @param SearchResult $qr_res Current result row (ca_occurrences)
+ * @return string
+ */
+function marlaGetOwnedLineHtml($qr_res) {
+	$vs_raw = $qr_res->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';']);
+	$va_owned = [];
+	foreach (preg_split('/\s*;\s*/', (string)$vs_raw) as $vs_p) {
+		if ($vs_p && !in_array(strtolower($vs_p), ['print', 'multi-platform'])) { $va_owned[$vs_p] = true; }
+	}
+	if (!sizeof($va_owned)) {
+		return "<div class='bResultItemOwned bResultItemOwned--none'>Not in lab collection</div>";
+	}
+	$vs_list = htmlspecialchars(join(', ', array_keys($va_owned)), ENT_QUOTES, 'UTF-8');
+	return "<div class='bResultItemOwned'><span class='bResultItemOwned__label'>In lab:</span> {$vs_list}</div>";
+}
+# ---------------------------------------
+/**
  * Render platform badge HTML with inline icon and label on a single line
  *
  * @param string $ps_platform_string

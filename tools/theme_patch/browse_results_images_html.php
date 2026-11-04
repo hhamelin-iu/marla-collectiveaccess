@@ -156,6 +156,11 @@
 						$vs_plat_raw = $qr_res->get('ca_occurrences.platform');
 					}
 					$vs_platforms_html = marlaGetPlatformIconsHtml($vs_plat_raw, $this->request->getThemeUrlPath());
+					// Works: show what the lab owns first; the icon row is the historical release list.
+					$vs_owned_html = ($vs_table === 'ca_occurrences') ? marlaGetOwnedLineHtml($qr_res) : '';
+					if ($vs_owned_html && $vs_platforms_html) {
+						$vs_platforms_html = str_replace("<div class='bResultItemPlatforms'>", "<div class='bResultItemPlatforms' aria-label='Released on' title='Released on (all platforms)'>", $vs_platforms_html);
+					}
 					$vs_source_badge_html = marlaGetThumbnailSourceBadgeHtml($qr_res, $vs_table, $vs_thumbnail, $this->request, $vn_id);
 
 					$vs_result_output = "
@@ -166,6 +171,7 @@
 					<div class='bResultItemText'>
 						<div class='bResultItemTitle'>{$vs_label_detail_link}</div>
 						{$vs_meta_html}
+						{$vs_owned_html}
 						{$vs_platforms_html}
 					</div><!-- end bResultItemText -->
 				</div><!-- end bResultItemContent -->

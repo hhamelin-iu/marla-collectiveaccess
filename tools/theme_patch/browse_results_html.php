@@ -217,7 +217,13 @@ if (!$vb_ajax) {	// !ajax
 <?php
 			if(is_array($va_facets) && sizeof($va_facets)){
 ?>
-			<a href='#' id='bRefineButton' onclick='jQuery("#bRefine").toggle(); return false;'><i class="fa fa-table"></i></a>
+			<button type='button' id='bRefineButton' aria-controls='bRefine' aria-expanded='false'
+				onclick='var o = jQuery("#bRefine").toggle().is(":visible"); this.setAttribute("aria-expanded", o ? "true" : "false"); return false;'>
+				<i class="fa fa-filter" aria-hidden="true"></i> <?= _t('Filter'); ?><?php
+					$vn_active_filters = sizeof($va_criteria) - ($vb_is_search ? 1 : 0);
+					if ($vn_active_filters > 0) { print " <span class='bRefineCount'>({$vn_active_filters})</span>"; }
+				?>
+			</button>
 <?php
 			}
 			if(is_array($va_add_to_set_link_info) && sizeof($va_add_to_set_link_info)){

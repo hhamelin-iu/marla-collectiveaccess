@@ -866,11 +866,17 @@ body {
 }
 
 /* Page Horizontal Overflow Guard */
-html,
+html {
+	max-width: 100vw !important;
+	overflow-x: hidden !important;
+	box-sizing: border-box !important;
+}
+/* body must use clip, not hidden: hidden turns body into its own scroll container
+   (Firefox), so window never scrolls and jscroll infinite scroll never fires. */
 body,
 .rvt-page {
 	max-width: 100vw !important;
-	overflow-x: hidden !important;
+	overflow-x: clip !important;
 	box-sizing: border-box !important;
 }
 
@@ -1393,7 +1399,19 @@ footer .rvt-sr-only {
 		$vs_controller = $this->request->getController();
 		$vs_action = $this->request->getAction();
 		$vs_action_extra = urldecode($this->request->getActionExtra());
-		$vn_item_id = (int)$vs_action_extra;
+		// Detail URLs carry the accession number / identifier (use_identifiers_in_urls = 1),
+		// or "id:123" for internal IDs. Resolve to the primary key for the breadcrumb.
+		$vn_item_id = 0;
+		if (preg_match('/^id:(\d+)$/', $vs_action_extra, $va_id_m)) {
+			$vn_item_id = (int)$va_id_m[1];
+		} elseif (in_array($vs_action, ['occurrences', 'objects']) && strlen($vs_action_extra)) {
+			$t_lookup = Datamodel::getInstance(($vs_action === 'objects') ? 'ca_objects' : 'ca_occurrences', true);
+			if ($t_lookup && $t_lookup->load(['idno' => $vs_action_extra, 'deleted' => 0])) {
+				$vn_item_id = (int)$t_lookup->getPrimaryKey();
+			} elseif (ctype_digit($vs_action_extra)) {
+				$vn_item_id = (int)$vs_action_extra;
+			}
+		}
 
 		$va_crumbs = [
 			['label' => 'Home', 'url' => 'https://marla-test.lore-club.org/'],
