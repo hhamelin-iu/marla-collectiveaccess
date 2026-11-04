@@ -1,7 +1,8 @@
 <?php
 /**
  * Setup script for MARLA Editor User Interfaces in CollectiveAccess Providence
- * Streamlined 3-Tab Workflow for Student Workers.
+ * Streamlined 3-Tab Workflow for Student Workers. Tab 1 covers a complete
+ * single-item accession (including the Work link); tabs 2-3 are optional detail.
  */
 define('__CA_APP_MODE__', 'CLI');
 require_once(file_exists(__DIR__ . '/setup.php') ? __DIR__ . '/setup.php' : '/var/www/html/setup.php');
@@ -16,72 +17,69 @@ $uis_config = [
         'replace_screens' => true,
         'screens' => [
             [
+                // Everything a student worker needs to accession one item, in the
+                // order they handle it: identify, link to the Work, shelve, grade, tag.
                 'idno' => 'intake',
-                'name' => 'Quick Cataloging & Physical Intake',
+                'name' => 'Quick Intake',
                 'is_default' => 1,
                 'placements' => [
-                    'preferred_labels' => ['label' => 'Title / Item Name'],
-                    'idno' => ['label' => 'Accession Identifier (e.g. 2024.1.1)'],
-                    'hierarchy_location' => ['label' => 'Parent Item & Component Parts Hierarchy', 'open_hierarchy' => 1],
+                    'preferred_labels' => ['label' => 'Title as printed on the item (keep regional title)'],
+                    'idno' => ['label' => 'Accession Number (YYYY.LOT.ITEM, e.g. 2024.12.3)'],
                     'ca_object_lots' => ['label' => 'Accession Lot / Donation Batch'],
-                    'ca_objects.part_code' => ['label' => 'Part Type (Prt X)'],
-                    'ca_objects.part_sequence' => ['label' => 'Part Copy # (Prt #)'],
-                    'ca_objects.marla_classification' => ['label' => 'Classification'],
-                    'ca_objects.platform' => ['label' => 'Platform / System'],
-                    'ca_objects.tagged_flag' => ['label' => 'Physically Tagged'],
-                    'ca_objects.tag_status' => ['label' => 'Tag Status / Note'],
+                    'ca_occurrences' => ['label' => 'Playable Work (type a title to link or create)'],
+                    'ca_objects.platform' => ['label' => 'Platform of THIS copy'],
+                    'ca_storage_locations' => ['label' => 'Shelf / Storage Location'],
                     'ca_objects.condition_grade' => ['label' => 'Condition Grade'],
-                    'ca_objects.condition_notes' => ['label' => 'Condition / Physical Notes'],
-                    'ca_storage_locations' => ['label' => 'Current Storage Location'],
-                    'ca_object_representations' => ['label' => 'Box Art / Photos / Scans'],
+                    'ca_objects.condition_notes' => ['label' => 'Condition Notes'],
+                    'ca_objects.tag_status' => ['label' => 'Physical Label Status'],
+                    'ca_objects.tagged_flag' => ['label' => 'Current Label Affixed'],
+                    'ca_object_representations' => ['label' => 'Photos / Scans of this Copy'],
+                    'ca_objects_components_list' => ['label' => 'Component Parts (box, manual, disc...)'],
+                    'ca_objects.part_code' => ['label' => 'Part Type (components only)'],
+                    'ca_objects.part_sequence' => ['label' => 'Part Copy # (components only)'],
+                    'ca_objects.marla_classification' => ['label' => 'Classification'],
                     'status' => null,
                     'access' => null,
                 ]
             ],
             [
+                // Copy-level identifiers only. Work-level metadata (developer,
+                // publisher, IGDB / SteamGridDB / Wikidata IDs) lives on the Playable
+                // Work and is not duplicated here.
                 'idno' => 'publication',
-                'name' => 'Publication Details & Authority IDs',
+                'name' => 'Edition & Identifiers',
                 'is_default' => 0,
                 'placements' => [
-                    'ca_objects.release_date' => ['label' => 'Release Date'],
-                    'ca_objects.developer' => ['label' => 'Developer / Creator'],
-                    'ca_objects.publisher' => ['label' => 'Publisher / Manufacturer'],
-                    'ca_objects.edition_variant' => ['label' => 'Edition / Variant'],
+                    'ca_objects.edition_variant' => ['label' => 'Edition / Variant (e.g. Greatest Hits)'],
                     'ca_objects.region_code' => ['label' => 'Region'],
                     'ca_objects.language' => ['label' => 'Language'],
-                    'ca_objects.description' => ['label' => 'Description / Overview'],
-                    'ca_objects.dimensions_cm' => ['label' => 'Dimensions (cm)'],
+                    'ca_objects.release_date' => ['label' => 'Release Date of this Edition'],
+                    'nonpreferred_labels' => ['label' => 'Alternate Titles'],
                     'ca_objects.upc_barcode' => ['label' => 'UPC / Barcode'],
+                    'ca_objects.isbn_code' => ['label' => 'ISBN Code'],
+                    'ca_objects.serial_number' => ['label' => 'Hardware Serial Number'],
                     'ca_objects.mpn_code' => ['label' => 'Model / MPN Code'],
                     'ca_objects.sku_code' => ['label' => 'SKU Code'],
-                    'ca_objects.serial_number' => ['label' => 'Hardware Serial Number'],
                     'ca_objects.asin_code' => ['label' => 'ASIN Code'],
-                    'ca_objects.isbn_code' => ['label' => 'ISBN Code'],
                     'ca_objects.loc_number' => ['label' => 'Library of Congress Number'],
+                    'ca_objects.dimensions_cm' => ['label' => 'Dimensions (cm)'],
+                    'ca_objects.description' => ['label' => 'Copy Description'],
                     'ca_objects.mobygames_id' => ['label' => 'MobyGames Game ID'],
                     'ca_objects.consolevariations_id' => ['label' => 'ConsoleVariations ID'],
                     'ca_objects.bgg_id' => ['label' => 'BoardGameGeek ID'],
-                    'ca_objects.igdb_id' => ['label' => 'IGDB ID'],
-                    'ca_objects.steamgriddb_id' => ['label' => 'SteamGridDB ID'],
-                    'ca_objects.wikidata_id' => ['label' => 'Wikidata ID'],
                     'ca_objects.tmdb_id' => ['label' => 'TMDb ID'],
                     'ca_objects.musicbrainz_id' => ['label' => 'MusicBrainz ID'],
                     'ca_objects.vrcompare_id' => ['label' => 'VRCompare ID'],
-                    'ca_objects.source_url' => ['label' => 'Source / External URL'],
-                    'ca_objects.attribution_note' => ['label' => 'Attribution Note'],
-                    'nonpreferred_labels' => ['label' => 'Alternate Titles'],
                 ]
             ],
             [
                 'idno' => 'parts_works',
-                'name' => 'Component Parts, Playable Works & Provenance',
+                'name' => 'Hierarchy, Relations & Provenance',
                 'is_default' => 0,
                 'placements' => [
                     'hierarchy_location' => ['label' => 'Parent Item & Component Parts Hierarchy', 'open_hierarchy' => 1],
-                    'ca_objects_components_list' => ['label' => 'Included Component Parts List (A-F)'],
                     'ca_objects' => ['label' => 'Cross-Referenced Related Objects'],
-                    'ca_occurrences' => ['label' => 'Related Playable Works / IP (ROMIndex)'],
-                    'ca_entities' => ['label' => 'Related Entities (Creators, Publishers, Donors)'],
+                    'ca_entities' => ['label' => 'Related Entities (Donors, Creators)'],
                     'ca_objects.provenance_notes' => ['label' => 'Provenance Notes'],
                     'ca_objects.rom_md5' => ['label' => 'ROM MD5 Hash'],
                     'ca_objects.rom_sha1' => ['label' => 'ROM SHA-1 Hash'],
