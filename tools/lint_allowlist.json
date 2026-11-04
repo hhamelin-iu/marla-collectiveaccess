@@ -1,0 +1,7 @@
+{
+  "_comment": "Reviewed exceptions for lint_catalog.py. Key: check code -> {column: [values]}. Add an entry only after a curator has confirmed the row is correct.",
+  "ENR-02": {
+    "occurrence_id": [603],
+    "_why_603": "Tanglewood (2018) is a genuine new Sega Genesis homebrew release"
+  }
+}

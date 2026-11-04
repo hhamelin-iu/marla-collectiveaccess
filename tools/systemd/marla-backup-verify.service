@@ -1,0 +1,6 @@
+[Unit]
+Description=MARLA backup with restore verification
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash %h/Documents/antigravity/noble-bell/collectiveaccess/tools/backup_marla.sh --verify-restore
