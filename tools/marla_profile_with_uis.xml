@@ -869,38 +869,20 @@
         </label>
       </labels>
       <items>
-        <item idno="donor_individual" enabled="1" default="1" access="0" value="donor_individual" rank="90">
+        <item idno="individual" enabled="1" default="1" access="0" value="individual" rank="90">
           <labels>
             <label locale="en_US" preferred="1">
-              <name_singular>Donor (Individual)</name_singular>
-              <name_plural>Donors (Individuals)</name_plural>
+              <name_singular>Individual</name_singular>
+              <name_plural>Individuals</name_plural>
               <description/>
             </label>
           </labels>
         </item>
-        <item idno="donor_organization" enabled="1" default="0" access="0" value="donor_organization" rank="91">
+        <item idno="organization" enabled="1" default="0" access="0" value="organization" rank="91">
           <labels>
             <label locale="en_US" preferred="1">
-              <name_singular>Donor (Organization / Lab / Studio)</name_singular>
-              <name_plural>Donors (Organizations)</name_plural>
-              <description/>
-            </label>
-          </labels>
-        </item>
-        <item idno="company_studio" enabled="1" default="0" access="0" value="company_studio" rank="92">
-          <labels>
-            <label locale="en_US" preferred="1">
-              <name_singular>Game Developer / Publisher / Hardware Manufacturer</name_singular>
-              <name_plural>Developers / Publishers / Manufacturers</name_plural>
-              <description/>
-            </label>
-          </labels>
-        </item>
-        <item idno="person_creator" enabled="1" default="0" access="0" value="person_creator" rank="93">
-          <labels>
-            <label locale="en_US" preferred="1">
-              <name_singular>Author / Creator / Illustrator</name_singular>
-              <name_plural>Authors / Creators / Illustrators</name_plural>
+              <name_singular>Organization</name_singular>
+              <name_plural>Organizations</name_plural>
               <description/>
             </label>
           </labels>
@@ -7342,128 +7324,262 @@
         <action>can_manage_system_bundle_displays</action>
       </actions>
     </role>
-    <role code="cataloguer">
-      <name>Cataloguers</name>
-      <description>Confers actions needed by those editing catalogue entries</description>
-      <actions>
-        <action>can_search</action>
-        <action>can_quicksearch</action>
-        <action>can_browse</action>
-        <action>can_set_preferences</action>
-        <action>can_create_adv_search_forms</action>
-        <action>can_edit_adv_search_forms</action>
-        <action>can_delete_adv_search_forms</action>
-        <action>can_use_adv_search_forms</action>
-        <action>can_use_adv_search_forms</action>
-        <action>can_create_ca_bundle_displays</action>
-        <action>can_edit_ca_bundle_displays</action>
-        <action>can_delete_ca_bundle_displays</action>
-        <action>can_use_ca_bundle_displays</action>
-        <action>can_create_user_groups</action>
-        <action>can_create_sets</action>
-        <action>can_edit_sets</action>
-        <action>can_delete_sets</action>
-        <action>can_view_sets</action>
-        <action>can_create_ca_objects</action>
-        <action>can_edit_ca_objects</action>
-        <action>can_delete_ca_objects</action>
-        <action>can_search_ca_objects</action>
-        <action>can_browse_ca_objects</action>
-        <action>can_create_ca_object_lots</action>
-        <action>can_edit_ca_object_lots</action>
-        <action>can_delete_ca_object_lots</action>
-        <action>can_search_ca_object_lots</action>
-        <action>can_browse_ca_object_lots</action>
-        <action>can_create_ca_entities</action>
-        <action>can_edit_ca_entities</action>
-        <action>can_delete_ca_entities</action>
-        <action>can_search_ca_entities</action>
-        <action>can_browse_ca_entities</action>
-        <action>can_create_ca_places</action>
-        <action>can_edit_ca_places</action>
-        <action>can_delete_ca_places</action>
-        <action>can_search_ca_places</action>
-        <action>can_browse_ca_places</action>
-        <action>can_create_ca_occurrences</action>
-        <action>can_edit_ca_occurrences</action>
-        <action>can_delete_ca_occurrences</action>
-        <action>can_search_ca_occurrences</action>
-        <action>can_browse_ca_occurrences</action>
-        <action>can_create_ca_collections</action>
-        <action>can_edit_ca_collections</action>
-        <action>can_delete_ca_collections</action>
-        <action>can_search_ca_collections</action>
-        <action>can_browse_ca_collections</action>
-        <action>can_create_ca_storage_locations</action>
-        <action>can_edit_ca_storage_locations</action>
-        <action>can_delete_ca_storage_locations</action>
-        <action>can_search_ca_storage_locations</action>
-        <action>can_browse_ca_storage_locations</action>
-        <action>can_create_ca_lists</action>
-        <action>can_edit_ca_lists</action>
-        <action>can_delete_ca_lists</action>
-      </actions>
-    </role>
-    <role code="researcher">
-      <name>Researcher</name>
-      <description>Allows users to only search and view - but not edit - catalogue entries</description>
-      <actions>
-        <action>can_search</action>
-        <action>can_quicksearch</action>
-        <action>can_browse</action>
-        <action>can_set_preferences</action>
-        <action>can_use_adv_search_forms</action>
-        <action>can_create_user_groups</action>
-        <action>can_create_sets</action>
-        <action>can_edit_sets</action>
-        <action>can_delete_sets</action>
-        <action>can_view_sets</action>
-        <action>can_search_ca_object_lots</action>
-        <action>can_browse_ca_object_lots</action>
-        <action>can_search_ca_objects</action>
-        <action>can_browse_ca_objects</action>
-        <action>can_search_ca_entities</action>
-        <action>can_browse_ca_entities</action>
-        <action>can_search_ca_places</action>
-        <action>can_browse_ca_places</action>
-        <action>can_search_ca_occurrences</action>
-        <action>can_browse_ca_occurrences</action>
-        <action>can_search_ca_collections</action>
-        <action>can_browse_ca_collections</action>
-        <action>can_search_ca_storage_locations</action>
-        <action>can_browse_ca_storage_locations</action>
-      </actions>
-    </role>
-    <role code="moderator">
-      <name>User content moderator</name>
-      <description>Allows users to moderate user generated tags and comments</description>
-      <actions>
-        <action>can_manage_user_comments</action>
-        <action>can_manage_user_tags</action>
-      </actions>
-    </role>
-    <role code="marla_admin">
-      <name>MARLA Director / Archivist Admin</name>
-      <description>Full access to all catalog records, accession lots, Deed of Gift scans, and Donor PII.</description>
-      <actions>
-        <action>can_edit_ca_objects</action>
-        <action>can_edit_ca_object_lots</action>
-        <action>can_edit_ca_entities</action>
-        <action>can_edit_ca_occurrences</action>
-        <action>can_edit_ca_storage_locations</action>
-      </actions>
-    </role>
-    <role code="marla_volunteer">
-      <name>MARLA Student Worker / Volunteer Cataloger (No Donor PII)</name>
+    <role code="user">
+      <name>User</name>
       <description>
-        Can create and edit Physical Artifacts (ca_objects), Component Parts (A-F), Software IPs (ROMIndex),
-        and Storage Locations (MRL/BKR/ETL/BOX), but has NO access to Donor PII fields (donor_email,
-        donor_phone_primary, donor_phone_secondary) or Deed of Gift scans on Accession Lots.
+        Everyone who works in the catalog (student workers and staff). Full access to all records and their details,
+        donors included: create, edit, delete, search, browse, batch edit, import, export and sets. Cannot change how
+        CollectiveAccess is set up (users, roles, lists, metadata elements, relationship types, screens, mappings,
+        system displays and search forms, public site pages, access control).
       </description>
       <actions>
+        <action>allow_delete_media_after_import</action>
+        <action>can_access_deaccessioned_ca_collections</action>
+        <action>can_access_deaccessioned_ca_object_lots</action>
+        <action>can_access_deaccessioned_ca_objects</action>
+        <action>can_batch_delete_ca_collections</action>
+        <action>can_batch_delete_ca_entities</action>
+        <action>can_batch_delete_ca_loans</action>
+        <action>can_batch_delete_ca_movements</action>
+        <action>can_batch_delete_ca_object_lots</action>
+        <action>can_batch_delete_ca_object_representations</action>
+        <action>can_batch_delete_ca_objects</action>
+        <action>can_batch_delete_ca_occurrences</action>
+        <action>can_batch_delete_ca_places</action>
+        <action>can_batch_delete_ca_storage_locations</action>
+        <action>can_batch_delete_ca_tour_stops</action>
+        <action>can_batch_delete_ca_tours</action>
+        <action>can_batch_edit_ca_collections</action>
+        <action>can_batch_edit_ca_entities</action>
+        <action>can_batch_edit_ca_loans</action>
+        <action>can_batch_edit_ca_movements</action>
+        <action>can_batch_edit_ca_object_lots</action>
+        <action>can_batch_edit_ca_object_representations</action>
+        <action>can_batch_edit_ca_objects</action>
+        <action>can_batch_edit_ca_occurrences</action>
+        <action>can_batch_edit_ca_places</action>
+        <action>can_batch_edit_ca_storage_locations</action>
+        <action>can_batch_edit_ca_tour_stops</action>
+        <action>can_batch_edit_ca_tours</action>
+        <action>can_batch_export_metadata</action>
+        <action>can_batch_import_media</action>
+        <action>can_batch_import_metadata</action>
+        <action>can_browse_ca_collections</action>
+        <action>can_browse_ca_entities</action>
+        <action>can_browse_ca_loans</action>
+        <action>can_browse_ca_movements</action>
+        <action>can_browse_ca_object_lots</action>
+        <action>can_browse_ca_object_representations</action>
+        <action>can_browse_ca_objects</action>
+        <action>can_browse_ca_occurrences</action>
+        <action>can_browse_ca_places</action>
+        <action>can_browse_ca_representation_annotations</action>
+        <action>can_browse_ca_storage_locations</action>
+        <action>can_browse_ca_tours</action>
+        <action>can_change_type_ca_collections</action>
+        <action>can_change_type_ca_entities</action>
+        <action>can_change_type_ca_loans</action>
+        <action>can_change_type_ca_movements</action>
+        <action>can_change_type_ca_object_lots</action>
+        <action>can_change_type_ca_object_representations</action>
+        <action>can_change_type_ca_objects</action>
+        <action>can_change_type_ca_occurrences</action>
+        <action>can_change_type_ca_places</action>
+        <action>can_change_type_ca_sets</action>
+        <action>can_change_type_ca_storage_locations</action>
+        <action>can_change_type_ca_tours</action>
+        <action>can_create_adv_search_forms</action>
+        <action>can_create_ca_bundle_displays</action>
+        <action>can_create_ca_collections</action>
+        <action>can_create_ca_entities</action>
+        <action>can_create_ca_loans</action>
+        <action>can_create_ca_movements</action>
+        <action>can_create_ca_object_lots</action>
+        <action>can_create_ca_object_representations</action>
+        <action>can_create_ca_objects</action>
+        <action>can_create_ca_occurrences</action>
+        <action>can_create_ca_places</action>
+        <action>can_create_ca_representation_annotations</action>
+        <action>can_create_ca_storage_locations</action>
+        <action>can_create_ca_tours</action>
+        <action>can_create_sets</action>
+        <action>can_delete_adv_search_forms</action>
+        <action>can_delete_ca_bundle_displays</action>
+        <action>can_delete_ca_collections</action>
+        <action>can_delete_ca_entities</action>
+        <action>can_delete_ca_loans</action>
+        <action>can_delete_ca_movements</action>
+        <action>can_delete_ca_object_lots</action>
+        <action>can_delete_ca_object_representations</action>
+        <action>can_delete_ca_objects</action>
+        <action>can_delete_ca_occurrences</action>
+        <action>can_delete_ca_places</action>
+        <action>can_delete_ca_representation_annotations</action>
+        <action>can_delete_ca_storage_locations</action>
+        <action>can_delete_ca_tours</action>
+        <action>can_delete_own_sets</action>
+        <action>can_delete_sets</action>
+        <action>can_do_library_checkin</action>
+        <action>can_do_library_checkinout_for_anyone</action>
+        <action>can_do_library_checkout</action>
+        <action>can_do_library_self_checkin</action>
+        <action>can_do_library_self_checkout</action>
+        <action>can_do_search_reindex</action>
+        <action>can_download_ca_object_representations</action>
+        <action>can_download_media</action>
+        <action>can_duplicate_ca_bundle_displays</action>
+        <action>can_duplicate_ca_collections</action>
+        <action>can_duplicate_ca_entities</action>
+        <action>can_duplicate_ca_loans</action>
+        <action>can_duplicate_ca_movements</action>
+        <action>can_duplicate_ca_object_lots</action>
+        <action>can_duplicate_ca_object_representations</action>
+        <action>can_duplicate_ca_objects</action>
+        <action>can_duplicate_ca_occurrences</action>
+        <action>can_duplicate_ca_places</action>
+        <action>can_duplicate_ca_representation_annotations</action>
+        <action>can_duplicate_ca_sets</action>
+        <action>can_duplicate_ca_storage_locations</action>
+        <action>can_duplicate_ca_tours</action>
+        <action>can_duplicate_items_in_sets</action>
+        <action>can_edit_adv_search_forms</action>
+        <action>can_edit_ca_bundle_displays</action>
+        <action>can_edit_ca_collections</action>
+        <action>can_edit_ca_entities</action>
+        <action>can_edit_ca_loans</action>
+        <action>can_edit_ca_movements</action>
+        <action>can_edit_ca_object_lots</action>
+        <action>can_edit_ca_object_representations</action>
         <action>can_edit_ca_objects</action>
         <action>can_edit_ca_occurrences</action>
+        <action>can_edit_ca_places</action>
+        <action>can_edit_ca_representation_annotations</action>
         <action>can_edit_ca_storage_locations</action>
+        <action>can_edit_ca_tours</action>
+        <action>can_edit_sets</action>
+        <action>can_export_artefacts_canada</action>
+        <action>can_export_ca_collections</action>
+        <action>can_export_ca_entities</action>
+        <action>can_export_ca_loans</action>
+        <action>can_export_ca_movements</action>
+        <action>can_export_ca_object_lots</action>
+        <action>can_export_ca_object_representations</action>
+        <action>can_export_ca_objects</action>
+        <action>can_export_ca_occurrences</action>
+        <action>can_export_ca_places</action>
+        <action>can_export_ca_storage_locations</action>
+        <action>can_export_ca_tours</action>
+        <action>can_import_resourcespace</action>
+        <action>can_import_ulan</action>
+        <action>can_import_worldcat</action>
+        <action>can_manage_user_comments</action>
+        <action>can_manage_user_media_submissions</action>
+        <action>can_manage_user_tags</action>
+        <action>can_quickadd_ca_collections</action>
+        <action>can_quickadd_ca_entities</action>
+        <action>can_quickadd_ca_loans</action>
+        <action>can_quickadd_ca_movements</action>
+        <action>can_quickadd_ca_object_lots</action>
+        <action>can_quickadd_ca_objects</action>
+        <action>can_quickadd_ca_occurrences</action>
+        <action>can_quickadd_ca_places</action>
+        <action>can_quickadd_ca_sets</action>
+        <action>can_quickadd_ca_storage_locations</action>
+        <action>can_quicksearch</action>
+        <action>can_search_ca_collections</action>
+        <action>can_search_ca_entities</action>
+        <action>can_search_ca_loans</action>
+        <action>can_search_ca_movements</action>
+        <action>can_search_ca_object_lots</action>
+        <action>can_search_ca_object_representations</action>
+        <action>can_search_ca_objects</action>
+        <action>can_search_ca_occurrences</action>
+        <action>can_search_ca_places</action>
+        <action>can_search_ca_representation_annotations</action>
+        <action>can_search_ca_storage_locations</action>
+        <action>can_search_ca_tours</action>
+        <action>can_see_current_location_in_inspector_ca_collections</action>
+        <action>can_see_current_location_in_inspector_ca_object_lots</action>
+        <action>can_see_current_location_in_inspector_ca_object_representations</action>
+        <action>can_see_current_location_in_inspector_ca_objects</action>
+        <action>can_set_access_for_related_ca_collections</action>
+        <action>can_set_access_for_related_ca_entities</action>
+        <action>can_set_access_for_related_ca_loans</action>
+        <action>can_set_access_for_related_ca_movements</action>
+        <action>can_set_access_for_related_ca_object_lots</action>
+        <action>can_set_access_for_related_ca_object_representations</action>
+        <action>can_set_access_for_related_ca_objects</action>
+        <action>can_set_access_for_related_ca_occurences</action>
+        <action>can_set_access_for_related_ca_places</action>
+        <action>can_set_access_for_related_ca_representation_annotations</action>
+        <action>can_set_access_for_related_ca_storage_locations</action>
+        <action>can_set_access_for_related_ca_tours</action>
+        <action>can_set_home_location_ca_collections</action>
+        <action>can_set_home_location_ca_object_lots</action>
+        <action>can_set_home_location_ca_object_representations</action>
+        <action>can_set_home_location_ca_objects</action>
+        <action>can_set_home_location_ca_storage_locations</action>
+        <action>can_set_preferences</action>
+        <action>can_share_via_email</action>
+        <action>can_share_via_facebook</action>
+        <action>can_upload_media</action>
+        <action>can_use_adv_search_form_widget</action>
+        <action>can_use_adv_search_forms</action>
+        <action>can_use_ca_bundle_displays</action>
+        <action>can_use_counts_widget</action>
+        <action>can_use_downloads_widget</action>
+        <action>can_use_metadata_alerts</action>
+        <action>can_use_notifications_widget</action>
+        <action>can_use_recent_changes_widget</action>
+        <action>can_use_recent_comment_widget</action>
+        <action>can_use_recent_media_submissions_widget</action>
+        <action>can_use_recent_tag_widget</action>
+        <action>can_use_recently_created_widget_ca_collections</action>
+        <action>can_use_recently_created_widget_ca_entities</action>
+        <action>can_use_recently_created_widget_ca_object_lots</action>
+        <action>can_use_recently_created_widget_ca_object_representations</action>
+        <action>can_use_recently_created_widget_ca_objects</action>
+        <action>can_use_recently_created_widget_ca_occurrences</action>
+        <action>can_use_recently_created_widget_ca_places</action>
+        <action>can_use_recently_created_widget_ca_sets</action>
+        <action>can_use_records_by_status_widget_ca_collections</action>
+        <action>can_use_records_by_status_widget_ca_entities</action>
+        <action>can_use_records_by_status_widget_ca_object_lots</action>
+        <action>can_use_records_by_status_widget_ca_object_representations</action>
+        <action>can_use_records_by_status_widget_ca_objects</action>
+        <action>can_use_records_by_status_widget_ca_occurrences</action>
+        <action>can_use_records_by_status_widget_ca_places</action>
+        <action>can_use_records_by_status_widget_ca_sets</action>
+        <action>can_use_searchbuilder</action>
+        <action>can_use_spreadsheet_editor_ca_collections</action>
+        <action>can_use_spreadsheet_editor_ca_entities</action>
+        <action>can_use_spreadsheet_editor_ca_loans</action>
+        <action>can_use_spreadsheet_editor_ca_movements</action>
+        <action>can_use_spreadsheet_editor_ca_object_lots</action>
+        <action>can_use_spreadsheet_editor_ca_object_representations</action>
+        <action>can_use_spreadsheet_editor_ca_objects</action>
+        <action>can_use_spreadsheet_editor_ca_occurrences</action>
+        <action>can_use_spreadsheet_editor_ca_places</action>
+        <action>can_use_spreadsheet_editor_ca_storage_locations</action>
+        <action>can_use_spreadsheet_editor_ca_tour_stops</action>
+        <action>can_use_spreadsheet_editor_ca_tours</action>
+        <action>can_use_track_processing_widget</action>
+        <action>can_use_user_sorts</action>
+        <action>can_view_change_log_ca_collections</action>
+        <action>can_view_change_log_ca_entities</action>
+        <action>can_view_change_log_ca_loans</action>
+        <action>can_view_change_log_ca_movements</action>
+        <action>can_view_change_log_ca_object_lots</action>
+        <action>can_view_change_log_ca_object_representations</action>
+        <action>can_view_change_log_ca_objects</action>
+        <action>can_view_change_log_ca_occurrences</action>
+        <action>can_view_change_log_ca_places</action>
+        <action>can_view_change_log_ca_representation_annotations</action>
+        <action>can_view_change_log_ca_storage_locations</action>
+        <action>can_view_change_log_ca_tours</action>
+        <action>can_view_change_logs</action>
+        <action>can_view_my_change_logs</action>
+        <action>can_view_sets</action>
       </actions>
     </role>
   </roles>
@@ -7473,16 +7589,13 @@
       <description>System administrators</description>
       <roles>
         <role>admin</role>
-        <role>cataloguer</role>
-        <role>researcher</role>
-        <role>moderator</role>
       </roles>
     </group>
-    <group code="cataloguer">
-      <name>Cataloguers</name>
-      <description>Users who can add and edit catalogue entries</description>
+    <group code="user">
+      <name>Users</name>
+      <description>Everyone who works in the catalog</description>
       <roles>
-        <role>cataloguer</role>
+        <role>user</role>
       </roles>
     </group>
   </groups>

@@ -1124,8 +1124,9 @@ $qr = $db->query("SELECT item_id, idno FROM ca_list_items WHERE list_id = 24 AND
 while ($qr->nextRow()) {
     $ent_type_ids[$qr->get('idno')] = (int)$qr->get('item_id');
 }
-$type_donor_ind = $ent_type_ids['donor_individual'] ?? 135;
-$type_donor_org = $ent_type_ids['donor_organization'] ?? 136;
+// Entity types are "individual" and "organization" (they were donor_individual / donor_organization before 2026-11-05).
+$type_donor_ind = $ent_type_ids['individual'] ?? $ent_type_ids['donor_individual'] ?? 135;
+$type_donor_org = $ent_type_ids['organization'] ?? $ent_type_ids['donor_organization'] ?? 136;
 
 // Relationship types for ca_object_lots_x_entities (table 55)
 $lot_ent_rel_ids = [];
