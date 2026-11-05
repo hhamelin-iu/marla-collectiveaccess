@@ -7,6 +7,8 @@
 $data = $this->getVar('data');
 ?>
 <style>
+	/* CollectiveAccess forces box-sizing: content-box !important on every element; everything below assumes border-box. */
+	.mi, .mi *, .mi *::before, .mi *::after { box-sizing: border-box !important; }
 	.mi { max-width: 980px; font-size: 13px; color: #1e293b; }
 	.mi h1 { font-size: 20px; margin: 4px 0 2px; }
 	.mi .mi-sub { color: #64748b; margin-bottom: 14px; }
@@ -14,6 +16,10 @@ $data = $this->getVar('data');
 	.mi section h2 { font-size: 14px; margin: 0 0 10px; color: #990000; }
 	.mi label { display: block; font-weight: 600; margin: 8px 0 3px; }
 	.mi .mi-hint { font-weight: 400; color: #64748b; }
+	.mi label.mi-split, .mi .mi-f > label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+	.mi label, .mi .mi-link { line-height: 18px; }
+	.mi input[type=text], .mi select { height: 32px; }
+	.mi textarea { height: auto; }
 	.mi input[type=text], .mi select, .mi textarea { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 13px; }
 	.mi textarea { font-family: inherit; }
 	.mi .mi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 14px; }
@@ -82,41 +88,41 @@ $data = $this->getVar('data');
 
 		<div class="mi-grid">
 			<div class="mi-f" data-key="title">
-				<label for="mi-w-title">Title <a href="#" class="mi-link mi-srclink">+ source</a></label>
+				<label for="mi-w-title"><span>Title</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
 				<input type="text" id="mi-w-title">
 				<input type="text" class="mi-credit" id="mi-c-title" placeholder="Where did this come from?" style="display:none">
 			</div>
 			<div class="mi-f" data-key="date">
-				<label for="mi-w-date">Original release date <a href="#" class="mi-link mi-srclink">+ source</a></label>
+				<label for="mi-w-date"><span>Original release date</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
 				<input type="text" id="mi-w-date" placeholder="e.g. 2016-02-26 or 2016">
 				<input type="text" class="mi-credit" id="mi-c-date" placeholder="Where did this come from?" style="display:none">
 			</div>
 			<div class="mi-f" data-key="dev">
-				<label for="mi-w-dev">Developer <a href="#" class="mi-link mi-srclink">+ source</a></label>
+				<label for="mi-w-dev"><span>Developer</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
 				<input type="text" id="mi-w-dev">
 				<input type="text" class="mi-credit" id="mi-c-dev" placeholder="Where did this come from?" style="display:none">
 			</div>
 			<div class="mi-f" data-key="pub">
-				<label for="mi-w-pub">Publisher <a href="#" class="mi-link mi-srclink">+ source</a></label>
+				<label for="mi-w-pub"><span>Publisher</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
 				<input type="text" id="mi-w-pub">
 				<input type="text" class="mi-credit" id="mi-c-pub" placeholder="Where did this come from?" style="display:none">
 			</div>
 		</div>
 
 		<div class="mi-f" data-key="alts">
-			<label for="mi-w-alts">Alternate titles <span class="mi-hint">(one per line; other-language and shortened titles help searching)</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
+			<label for="mi-w-alts"><span>Alternate titles <span class="mi-hint">(one per line; other-language and shortened titles help searching)</span></span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
 			<textarea id="mi-w-alts" rows="2"></textarea>
 			<input type="text" class="mi-credit" id="mi-c-alts" placeholder="Where did this come from?" style="display:none">
 		</div>
 
 		<div class="mi-f" data-key="desc">
-			<label for="mi-w-desc">Description <a href="#" class="mi-link mi-srclink">+ source</a></label>
+			<label for="mi-w-desc"><span>Description</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
 			<textarea id="mi-w-desc" rows="5"></textarea>
 			<input type="text" class="mi-credit" id="mi-c-desc" placeholder="Where did this come from?" style="display:none">
 		</div>
 
 		<div class="mi-f" data-key="platforms">
-			<label>Released on <span class="mi-hint">(every platform this game came out on, not just your copy)</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
+			<label><span>Released on <span class="mi-hint">(every platform this game came out on, not just your copy)</span></span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
 			<div id="mi-w-plats" class="mi-chips"></div>
 			<div id="mi-w-sug" class="mi-chips" style="margin-top:4px"></div>
 			<div class="mi-addplat">
@@ -128,7 +134,7 @@ $data = $this->getVar('data');
 		</div>
 
 		<div class="mi-f" data-key="cover">
-			<label>Cover art <span class="mi-hint">(shown on the public catalog)</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
+			<label><span>Cover art <span class="mi-hint">(shown on the public catalog)</span></span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
 			<div id="mi-covers" class="mi-covers"></div>
 			<div style="margin-top:6px">
 				<button type="button" class="mi-link" id="mi-sgdb-load">Show SteamGridDB posters</button>
@@ -144,15 +150,15 @@ $data = $this->getVar('data');
 		<h2><span id="mi-n3">2</span>. This copy</h2>
 		<div class="mi-grid">
 			<div>
-				<label for="mi-title">Title as printed on the item <span class="mi-hint">(keep regional titles)</span></label>
-				<input type="text" id="mi-title">
+				<label for="mi-title">Title as printed on the item</label>
+				<input type="text" id="mi-title" placeholder="keep regional titles as printed">
 			</div>
 			<div>
 				<label for="mi-platform">Platform of this copy</label>
 				<select id="mi-platform"></select>
 			</div>
 			<div>
-				<label for="mi-edition">Edition / variant <span class="mi-hint">(optional)</span></label>
+				<label for="mi-edition">Edition / variant</label>
 				<input type="text" id="mi-edition" placeholder="e.g. Greatest Hits, Black Label">
 			</div>
 		</div>
@@ -164,7 +170,7 @@ $data = $this->getVar('data');
 		<h2><span id="mi-n4">3</span>. Accession and shelf</h2>
 		<div class="mi-grid">
 			<div>
-				<label for="mi-lot">Accession lot / donation batch <button type="button" class="mi-link" id="mi-newlot-link">+ new lot</button></label>
+				<label for="mi-lot" class="mi-split"><span>Accession lot</span> <button type="button" class="mi-link" id="mi-newlot-link">+ new lot</button></label>
 				<select id="mi-lot"></select>
 			</div>
 			<div>
@@ -233,7 +239,7 @@ $data = $this->getVar('data');
 		items.forEach(function (i) { $s.append($('<option>').val(i[value]).text(label(i))); });
 	}
 	function lotLabel(l) { return l.idno_stub + (l.name ? ' - ' + l.name.replace(/^Accession Lot [0-9.]+ ?/, '') : ''); }
-	fill('mi-lot', D.lots, 'lot_id', lotLabel, 'Choose a lot...');
+	fill('mi-lot', D.lots, 'lot_id', lotLabel, 'Choose the lot / donation batch...');
 	fill('mi-nl-type', D.lot_types, 'idno', function (t) { return t.label; });
 	fill('mi-location', D.locations, 'location_id', function (l) { return l.idno + (l.name && l.name !== l.idno ? ' - ' + l.name : ''); }, 'Not shelved yet');
 	fill('mi-condition', D.conditions, 'item_id', function (c) { return c.label; });
