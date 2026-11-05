@@ -243,6 +243,12 @@ class IntakeController extends ActionController {
 		return $r ? (int)$r[0]['type_id'] : null;
 	}
 
+	/** Is this lot number (YEAR.N) already used? For the live check on the new-lot screen. */
+	public function LotExists() {
+		$stub = trim($this->request->getParameter('idno_stub', pString));
+		return $this->json(['taken' => (bool)$this->rows("SELECT 1 FROM ca_object_lots WHERE idno_stub = ? AND deleted = 0", [$stub])]);
+	}
+
 	public function NextIdno() {
 		$stub = $this->lotStub((int)$this->request->getParameter('lot_id', pInteger));
 		return $this->json(['idno' => $stub ? $this->computeNextIdno($stub) : null]);

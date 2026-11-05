@@ -25,7 +25,68 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 		return ['description' => $this->getDescription(), 'errors' => [], 'warnings' => [], 'available' => true];
 	}
 
+	/**
+	 * New-lot screen only. CollectiveAccess numbers a new lot automatically and shows the next number
+	 * as the text "<2 on save>" in span#idno_stub_lot, with no way to change it. Replace that text with
+	 * a small number box that stays automatic until the student edits it:
+	 *  - untouched, nothing extra is submitted and the server numbers the lot as before;
+	 *  - edited, the box is submitted as idno_stub_lot and the server uses it;
+	 *  - either way the full number (year.number) is checked against existing lots as they type, and
+	 *    the server still refuses a duplicate when saving.
+	 * The year box is untouched; the suggested number follows it. Only a NEW lot has the span.
+	 */
+	private const LOT_SERIAL_JS = <<<'JS'
+document.addEventListener('DOMContentLoaded', function () {
+	var span = document.getElementById('idno_stub_lot');
+	var year = document.getElementById('idno_stub_year');
+	if (year && year.tagName === 'INPUT') { year.placeholder = 'Year'; }
+	if (span && span.tagName === 'INPUT') { span.placeholder = 'Batch'; return; }	// existing lot: plain inputs already
+	if (!span || span.tagName !== 'SPAN' || !year) { return; }
+	var checkUrl = __CHECK_URL__;
+	var input = document.createElement('input');
+	input.type = 'text'; input.maxLength = 6; input.autocomplete = 'off'; input.placeholder = 'Batch';
+	input.title = 'Numbered automatically. Change it only to use a different number.';
+	input.style.cssText = 'width:4.5em; margin-left:2px;';
+	var note = document.createElement('span');
+	note.style.cssText = 'margin-left:8px; font-size:12px;';
+	span.parentNode.insertBefore(input, span);
+	span.parentNode.insertBefore(note, span.nextSibling);
+	span.style.display = 'none';	// core keeps writing "<N on save>" here; it is only read now
+	var suggested = '', edited = false, timer = null, seq = 0;
+	function say(text, color) { note.textContent = text; note.style.color = color || ''; }
+	function check() {
+		clearTimeout(timer);
+		if (!edited) { say(''); return; }
+		var n = input.value.trim();
+		if (!/^[0-9]+$/.test(n)) { say('Numbers only', '#b91c1c'); return; }
+		timer = setTimeout(function () {
+			var mine = ++seq, idno = year.value.trim() + '.' + n;
+			fetch(checkUrl + (checkUrl.indexOf('?') < 0 ? '?' : '&') + 'idno_stub=' + encodeURIComponent(idno), {credentials: 'same-origin', headers: {'X-Requested-With': 'XMLHttpRequest'}})	// CA only skips its page layout for AJAX requests
+				.then(function (r) { return r.json(); })
+				.then(function (d) { if (mine === seq) { say(idno + (d.taken ? ' is already used' : ' is free'), d.taken ? '#b91c1c' : '#15803d'); } })
+				.catch(function () { if (mine === seq) { say(''); } });
+		}, 250);
+	}
+	function sync() {
+		var m = (span.textContent || '').match(/<\s*(\d+)\s[^>]*>/);
+		if (!m) { return; }
+		suggested = m[1];
+		if (!edited) { input.value = suggested; }
+		check();
+	}
+	input.addEventListener('input', function () { edited = true; input.name = input.value.trim() ? 'idno_stub_lot' : ''; check(); });
+	input.addEventListener('change', function () {
+		if (!input.value.trim()) { edited = false; input.name = ''; input.value = suggested; check(); }	// emptied: back to automatic
+	});
+	new MutationObserver(sync).observe(span, {childList: true, characterData: true, subtree: true});
+	sync();
+});
+JS;
+
 	public function hookRenderMenuBar($menu_bar) {
+		if (($req = $this->getRequest()) && strpos((string)$req->getModulePath(), 'object_lots') !== false) {
+			AssetLoadManager::addComplementaryScript(str_replace('__CHECK_URL__', json_encode(caNavUrl($req, 'marlaIntake', 'Intake', 'LotExists')), self::LOT_SERIAL_JS));
+		}
 		if (($req = $this->getRequest()) && $req->user && $req->user->canDoAction('can_create_ca_objects')) {
 			$menu_bar['New']['navigation'] = array_merge([
 				'marla_intake' => [
