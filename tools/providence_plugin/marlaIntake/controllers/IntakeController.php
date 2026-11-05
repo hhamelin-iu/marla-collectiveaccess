@@ -35,7 +35,7 @@ class IntakeController extends ActionController {
 		'promotional_merch' => ['Supplemental', 'Ephemera', 'Merchandise', 'Toy', 'Film', 'Music'],
 		'game_release' => ['VG', 'Release', 'Game'],
 	];
-	const ACCESSION_RE = '/^[12][0-9]{3}\.[0-9]+\.[0-9]+$/';
+	const ACCESSION_RE = '/^[0-9]{4}\.[0-9]+\.[0-9]+$/';
 	const CREDIT_LABELS = ['title' => 'Title', 'alts' => 'Alternate titles', 'date' => 'Release date', 'dev' => 'Developer',
 		'pub' => 'Publisher', 'desc' => 'Description', 'platforms' => 'Platforms', 'cover' => 'Cover art'];
 
@@ -96,9 +96,13 @@ class IntakeController extends ActionController {
 	public function Index() {
 		$this->view->setVar('data', [
 			'lots' => $this->rows("
-				SELECT l.lot_id, l.idno_stub, ll.name FROM ca_object_lots l
+				SELECT l.lot_id, l.idno_stub, ll.name,
+				  (SELECT GROUP_CONCAT(DISTINCT el.displayname ORDER BY el.displayname SEPARATOR ', ') FROM ca_object_lots_x_entities x
+				   JOIN ca_entities e ON e.entity_id = x.entity_id AND e.deleted = 0
+				   JOIN ca_entity_labels el ON el.entity_id = e.entity_id AND el.is_preferred = 1 WHERE x.lot_id = l.lot_id) donors
+				FROM ca_object_lots l
 				LEFT JOIN ca_object_lot_labels ll ON ll.lot_id = l.lot_id AND ll.is_preferred = 1
-				WHERE l.deleted = 0 ORDER BY (l.idno_stub = '0.1'), l.lot_id DESC"),
+				WHERE l.deleted = 0 ORDER BY (l.idno_stub = '0000.1'), l.lot_id DESC"),
 			'locations' => $this->rows("
 				SELECT s.location_id, s.idno, sl.name FROM ca_storage_locations s
 				LEFT JOIN ca_storage_location_labels sl ON sl.location_id = s.location_id AND sl.is_preferred = 1
@@ -109,6 +113,14 @@ class IntakeController extends ActionController {
 			'yes_no' => $this->terms('marla_yes_no'),
 			'classifications' => $this->terms('marla_classifications'),
 			'lot_types' => $this->terms('object_lot_types'),
+			'donor_types' => $this->terms('entity_types'),
+			'donors' => $this->rows("
+				SELECT el.displayname name, li.idno type FROM ca_entities e
+				JOIN ca_entity_labels el ON el.entity_id = e.entity_id AND el.is_preferred = 1
+				JOIN ca_list_items li ON li.item_id = e.type_id AND li.idno IN ('individual', 'organization')
+				WHERE e.deleted = 0 ORDER BY el.displayname"),
+			'lot_year' => date('Y'),
+			'next_batch' => $this->freeLotBatch(date('Y')),
 			'have_igdb' => $this->sources->haveIGDB(),
 			'have_sgdb' => $this->sources->haveSteamGridDB(),
 			'csrf' => caGenerateCSRFToken($this->request),
@@ -117,7 +129,9 @@ class IntakeController extends ActionController {
 				'covers' => caNavUrl($this->request, 'marlaIntake', 'Intake', 'Covers'),
 				'next_idno' => caNavUrl($this->request, 'marlaIntake', 'Intake', 'NextIdno'),
 				'save' => caNavUrl($this->request, 'marlaIntake', 'Intake', 'Save'),
-				'new_lot' => caNavUrl($this->request, 'marlaIntake', 'Intake', 'NewLot'),
+				'lot_exists' => caNavUrl($this->request, 'marlaIntake', 'Intake', 'LotExists'),
+				'next_batch' => caNavUrl($this->request, 'marlaIntake', 'Intake', 'NextLotBatch'),
+				'idno_exists' => caNavUrl($this->request, 'marlaIntake', 'Intake', 'IdnoExists'),
 			],
 		]);
 		$this->render('intake_html.php');
@@ -249,45 +263,118 @@ class IntakeController extends ActionController {
 		return $this->json(['taken' => (bool)$this->rows("SELECT 1 FROM ca_object_lots WHERE idno_stub = ? AND deleted = 0", [$stub])]);
 	}
 
+	/** Live check for the accession number box: is it well formed, and is it already used? */
+	public function IdnoExists() {
+		$idno = trim($this->request->getParameter('idno', pString));
+		return $this->json(['valid' => (bool)preg_match(self::ACCESSION_RE, $idno),
+		                    'taken' => $idno !== '' && (bool)ca_objects::find(['idno' => $idno, 'deleted' => 0], ['returnAs' => 'count'])]);
+	}
+
 	public function NextIdno() {
 		$stub = $this->lotStub((int)$this->request->getParameter('lot_id', pInteger));
 		return $this->json(['idno' => $stub ? $this->computeNextIdno($stub) : null]);
 	}
 
 	# -------------------------------------------------------
-	public function NewLot() {
-		if (!caValidateCSRFToken($this->request)) {
-			return $this->json(['ok' => false, 'errors' => [_t('Your session expired. Reload the page and try again.')]]);
-		}
-		$name = trim($this->request->getParameter('lot_name', pString));
-		$type_idno = $this->request->getParameter('lot_type', pString);
-		$type = null;
-		foreach ($this->terms('object_lot_types') as $t) { if ($t['idno'] === $type_idno) { $type = (int)$t['item_id']; } }
-		if ($name === '') { return $this->json(['ok' => false, 'errors' => [_t('Describe the donation, e.g. the donor name.')]]); }
-		if (!$type) { return $this->json(['ok' => false, 'errors' => [_t('Choose how the items arrived.')]]); }
+	/** A lot year as four digits (404 -> 0404), or null if it is not 1-4 digits. */
+	private static function padYear(string $year) : ?string {
+		return preg_match('/^[0-9]{1,4}$/', trim($year)) ? str_pad(trim($year), 4, '0', STR_PAD_LEFT) : null;
+	}
 
-		$year = date('Y');
+	/** The next free batch number for a lot year (YEAR.N): the highest N in use plus one. */
+	private function freeLotBatch(string $year) : int {
 		$max = 0;
-		foreach ($this->rows("SELECT idno_stub FROM ca_object_lots WHERE deleted = 0 AND idno_stub LIKE ?", [$year . '.%']) as $r) {
-			if (preg_match('/^' . $year . '\.([0-9]+)$/', $r['idno_stub'], $m)) { $max = max($max, (int)$m[1]); }
+		foreach ($this->rows("SELECT idno_stub FROM ca_object_lots WHERE deleted = 0 AND idno_stub LIKE ?", [str_replace(['%', '_'], ['\\%', '\\_'], $year) . '.%']) as $r) {
+			if (preg_match('/^' . preg_quote($year, '/') . '\.([0-9]+)$/', $r['idno_stub'], $m)) { $max = max($max, (int)$m[1]); }
 		}
-		$stub = $year . '.' . ($max + 1);
+		return $max + 1;
+	}
 
-		$locale_id = ca_locales::getDefaultCataloguingLocaleID();
-		$trans = new Transaction($this->db);
+	/** The suggested batch number for the year typed on the new-lot form. */
+	public function NextLotBatch() {
+		$year = self::padYear($this->request->getParameter('year', pString));
+		return $this->json(['batch' => $year !== null ? $this->freeLotBatch($year) : null]);
+	}
+
+	/**
+	 * The donor as an entity of the chosen type (Individual / Organization): an existing one with the
+	 * same name and type is reused, otherwise a new one is made. Runs inside the lot's transaction.
+	 */
+	private function donorEntityId(string $name, int $type_id, bool $is_person, Transaction $trans, ?string &$error, bool &$was_new = false) : ?int {
+		foreach ($this->rows("SELECT e.entity_id FROM ca_entities e JOIN ca_entity_labels l ON l.entity_id = e.entity_id AND l.is_preferred = 1
+		                      WHERE e.deleted = 0 AND e.type_id = ? AND l.displayname = ? LIMIT 1", [$type_id, $name]) as $r) {
+			return (int)$r['entity_id'];
+		}
+		$was_new = true;
+		$slug = trim(preg_replace('/[^a-z0-9]+/', '_', strtolower($name)), '_') ?: 'unnamed';
+		$idno = 'donor_' . $slug;
+		for ($n = 2; $this->rows("SELECT 1 FROM ca_entities WHERE idno = ? AND deleted = 0", [$idno]); $n++) { $idno = 'donor_' . $slug . '_' . $n; }
+		$t = new ca_entities();
+		$t->setTransaction($trans);
+		$t->setMode(ACCESS_WRITE);
+		$t->set(['type_id' => $type_id, 'idno' => $idno, 'status' => 0, 'access' => 0]);
+		$t->insert();
+		if (!$t->numErrors()) {
+			if ($is_person) {
+				$parts = preg_split('/\s+/u', $name);
+				$surname = array_pop($parts);
+				$label = ['forename' => join(' ', $parts), 'surname' => $surname, 'displayname' => $name];
+			} else {
+				$label = ['forename' => '', 'surname' => $name, 'displayname' => $name];
+			}
+			$t->addLabel($label, ca_locales::getDefaultCataloguingLocaleID(), null, true);
+		}
+		if ($t->numErrors()) { $error = join(' ', $t->getErrors()); return null; }
+		return (int)$t->getPrimaryKey();
+	}
+
+	/**
+	 * A new lot typed on the intake screen, checked but not yet created (Save creates it with the item,
+	 * in one transaction). Returns [fields, errors]; fields has the resolved stub, type ids and name.
+	 */
+	private function checkNewLot() : array {
+		$p = function ($name) { return trim($this->request->getParameter($name, pString)); };
+		$errors = [];
+		$year = self::padYear($p('lot_year'));
+		$batch = $p('lot_batch');
+		$name = $p('lot_name');
+		$donor = self::norm($p('donor_name'));
+		$type = null;
+		foreach ($this->terms('object_lot_types') as $t) { if ($t['idno'] === $p('lot_type')) { $type = (int)$t['item_id']; } }
+		$donor_type = null;
+		foreach ($this->terms('entity_types') as $t) { if ($t['idno'] === $p('donor_type')) { $donor_type = (int)$t['item_id']; } }
+		$stub = null;
+		if ($year === null) { $errors[] = _t('Enter the lot year (up to four digits, numbers only).'); }
+		elseif ($batch !== '' && !preg_match('/^[0-9]{1,6}$/', $batch)) { $errors[] = _t('The batch number is numbers only.'); }
+		else {
+			// An untouched batch box means automatic: the next free number, as on the regular lot screen.
+			$stub = $year . '.' . ($batch !== '' ? $batch : $this->freeLotBatch($year));
+			if ($this->rows("SELECT 1 FROM ca_object_lots WHERE idno_stub = ? AND deleted = 0", [$stub])) { $errors[] = _t('Lot %1 already exists.', $stub); }
+		}
+		if ($name === '') { $errors[] = _t('Describe the new lot, e.g. the donor name.'); }
+		if (!$type) { $errors[] = _t('Choose how the new lot arrived.'); }
+		if ($donor !== '' && !$donor_type) { $errors[] = _t('Choose whether the donor is an individual or an organization.'); }
+		return [['stub' => $stub, 'name' => $name, 'type' => $type, 'donor' => $donor, 'donor_type' => $donor_type,
+		         'donor_is_person' => $p('donor_type') === 'individual'], $errors];
+	}
+
+	/** Creates the checked lot (and its donor) inside the caller's transaction; the lot's id, or null with $error set. */
+	private function insertLot(array $lot, Transaction $trans, ?string &$error, array &$donor_info = []) : ?int {
 		$t = new ca_object_lots();
 		$t->setTransaction($trans);
 		$t->setMode(ACCESS_WRITE);
-		$t->set(['type_id' => $type, 'idno_stub' => $stub, 'status' => 0, 'access' => 0]);
+		$t->set(['type_id' => $lot['type'], 'idno_stub' => $lot['stub'], 'status' => 0, 'access' => 0]);
 		$t->insert();
-		if (!$t->numErrors()) { $t->addLabel(['name' => $name], $locale_id, null, true); }
-		if ($t->numErrors()) {
-			$trans->rollback();
-			return $this->json(['ok' => false, 'errors' => $t->getErrors()]);
+		if (!$t->numErrors()) { $t->addLabel(['name' => $lot['name']], ca_locales::getDefaultCataloguingLocaleID(), null, true); }
+		if (!$t->numErrors() && $lot['donor'] !== '') {
+			$was_new = false;
+			if (($entity_id = $this->donorEntityId($lot['donor'], $lot['donor_type'], $lot['donor_is_person'], $trans, $error, $was_new))) {
+				$t->addRelationship('ca_entities', $entity_id, 'donor');
+				$donor_info = ['name' => $lot['donor'], 'type' => $lot['donor_is_person'] ? 'individual' : 'organization', 'new' => $was_new];
+			} else { $error = $error ?: _t('The donor could not be created.'); return null; }
 		}
-		$trans->commit();
-		return $this->json(['ok' => true, 'lot' => ['lot_id' => (int)$t->getPrimaryKey(), 'idno_stub' => $stub, 'name' => $name],
-		                    'csrf' => caGenerateCSRFToken($this->request)]);
+		if ($t->numErrors()) { $error = _t('Lot') . ': ' . join('; ', $t->getErrors()); return null; }
+		return (int)$t->getPrimaryKey();
 	}
 
 	# -------------------------------------------------------
@@ -348,8 +435,19 @@ class IntakeController extends ActionController {
 
 		// ---- the copy
 		$title = trim($p('title'));
-		$lot_id = (int)$p('lot_id', pInteger);
-		$stub = $this->lotStub($lot_id);
+		$new_lot = $p('new_lot') === '1';
+		$new_lot_fields = null;
+		$donor_info = [];
+		if ($new_lot) {
+			// A lot typed on this screen is created together with the item, below.
+			$lot_id = 0;
+			[$new_lot_fields, $lot_errors] = $this->checkNewLot();
+			$stub = $new_lot_fields['stub'];
+			$errors = array_merge($errors, $lot_errors);
+		} else {
+			$lot_id = (int)$p('lot_id', pInteger);
+			$stub = $this->lotStub($lot_id);
+		}
 		$location_id = (int)$p('location_id', pInteger) ?: null;
 		$condition_id = (int)$p('condition_id', pInteger) ?: null;
 		$tag_status_id = (int)$p('tag_status_id', pInteger) ?: null;
@@ -359,8 +457,8 @@ class IntakeController extends ActionController {
 		$edition = trim($p('edition'));
 		$platform_token = trim($p('platform'));
 
-		if ($title === '') { $errors[] = _t('Enter the title as printed on the item.'); }
-		if (!$stub) { $errors[] = _t('Choose the accession lot (donation batch).'); }
+		if ($title === '') { $errors[] = _t('Enter the display title.'); }
+		if (!$stub && !$new_lot) { $errors[] = _t('Choose the accession lot (donation batch).'); }
 		foreach ([[$condition_id, 'marla_condition_grades', 'condition'], [$tag_status_id, 'marla_tag_status', 'label status'],
 		          [$tagged_id, 'marla_yes_no', 'label affixed']] as [$v, $lst, $what]) {
 			if ($v && !in_array($v, $this->itemIds($lst))) { $errors[] = _t('Unknown %1.', $what); }
@@ -433,6 +531,10 @@ class IntakeController extends ActionController {
 		$created_platforms = [];
 
 		try {
+			if ($new_lot) {
+				$lot_err = null;
+				if (!($lot_id = $this->insertLot($new_lot_fields, $trans, $lot_err, $donor_info))) { $errors[] = $lot_err; throw new Exception(); }
+			}
 			$platform_id = $platform_token !== '' ? $this->resolvePlatform($platform_token, $trans, $created_platforms) : null;
 			if ($platform_token !== '' && !$platform_id) { $errors[] = _t('Unknown platform for this copy.'); throw new Exception(); }
 
@@ -455,12 +557,18 @@ class IntakeController extends ActionController {
 
 				// platforms: the draft's chips; the copy's own platform is always included
 				$work_platforms = [];
+				$token_ids = [];
 				foreach ($list('w_platforms') as $tok) {
-					if (($pid = $this->resolvePlatform($tok, $trans, $created_platforms))) { $work_platforms[$pid] = true; }
+					if (($pid = $this->resolvePlatform($tok, $trans, $created_platforms))) { $work_platforms[$pid] = true; $token_ids[$tok] = $pid; }
 				}
 				if ($platform_id) { $work_platforms[$platform_id] = true; }
 				$igdb_platform_ids = [];
-				if ($game) { foreach ($game['platforms'] as $gp) { if ($gp['marla_item_id']) { $igdb_platform_ids[] = (int)$gp['marla_item_id']; } } }
+				if ($game) {
+					foreach ($game['platforms'] as $gp) {
+						if ($gp['marla_item_id']) { $igdb_platform_ids[] = (int)$gp['marla_item_id']; }
+						elseif (isset($token_ids['new:' . self::norm($gp['name'])])) { $igdb_platform_ids[] = $token_ids['new:' . self::norm($gp['name'])]; }	// IGDB platform MARLA's list lacked, created above
+					}
+				}
 
 				// credit line: the IGDB attribution, then each credit the student wrote
 				$note = '';
@@ -572,6 +680,8 @@ class IntakeController extends ActionController {
 				return in_array((int)$t['item_id'], $created_platforms, true);
 			})),
 			'next_idno' => $this->computeNextIdno($stub),
+			'lot' => $new_lot ? ['lot_id' => $lot_id, 'idno_stub' => $stub, 'name' => $new_lot_fields['name'], 'donors' => $donor_info['name'] ?? '', 'donor' => $donor_info ?: null] : null,
+			'next_batch' => $new_lot ? $this->freeLotBatch(explode('.', $stub)[0]) : null,
 			'csrf' => caGenerateCSRFToken($this->request),
 		]);
 	}

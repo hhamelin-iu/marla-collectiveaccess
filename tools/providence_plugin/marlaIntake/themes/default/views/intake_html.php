@@ -48,22 +48,48 @@ $data = $this->getVar('data');
 	.mi .mi-msg { padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; }
 	.mi .mi-err { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
 	.mi .mi-ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
-	.mi .mi-checks label { display: inline-block; font-weight: 400; margin: 2px 12px 2px 0; }
+	.mi .mi-locked input[readonly], .mi .mi-locked textarea[readonly] { background: #f8fafc; border-color: #e2e8f0; color: #334155; cursor: default; }
+	.mi .mi-f.mi-locked .mi-srclink, .mi .mi-f.mi-locked .mi-credit, .mi .mi-f.mi-locked .mi-addplat, .mi .mi-f.mi-locked #mi-w-sug, .mi .mi-f.mi-locked #mi-sgdb-load,
+	.mi .mi-f.mi-locked #mi-sgdb-match, .mi .mi-f.mi-locked #mi-sgdb, .mi .mi-f.mi-locked #mi-w-plats button, .mi .mi-f.mi-locked .mi-cover:not(.mi-sel) { display: none !important; }
+	.mi .mi-f.mi-locked .mi-cover { pointer-events: none; }
+	.mi .mi-ctl { position: relative; }
+	.mi .mi-ctl input[type=text] { padding-right: 30px; }
+	.mi .mi-pencil { display: none; position: absolute; right: 9px; top: 50%; transform: translateY(-50%); z-index: 2; text-decoration: none !important; font-size: 15px; line-height: 1; color: #64748b; cursor: pointer; }
+	.mi .mi-ctl-ta .mi-pencil { top: 8px; transform: none; right: 22px; }
+	.mi .mi-ctl-ta textarea { padding-right: 38px; }
+	.mi .mi-ctl-box { display: flex; align-items: flex-start; gap: 8px; }
+	.mi .mi-ctl-box .mi-pencil { position: static; transform: none; margin-top: 2px; }
+	.mi .mi-pencil:hover { color: #990000; }
+	.mi .mi-auto .mi-pencil { display: block; }
+	.mi .mi-checks { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+	.mi .mi-cgroup h4 { margin: 0 0 3px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #64748b; }
+	.mi .mi-cgroup label { display: block; font-weight: 400; margin: 2px 0; }
 	.mi .mi-log li { margin: 2px 0; }
 	.mi .mi-draft-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 	.mi .mi-f .mi-credit { margin-top: 4px; background: #fffbeb; border-color: #fcd34d; font-size: 12px; }
 	.mi .mi-chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 2px; }
 	.mi .mi-pc { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 9px; border-radius: 12px; background: #e0f2fe; color: #075985; font-size: 12px; }
+	.mi .mi-f.mi-locked .mi-pc { padding: 2px 9px; justify-content: center; }
 	.mi .mi-pc.mi-new { background: #fef3c7; color: #92400e; }
 	.mi .mi-pc button { border: 0; background: none; cursor: pointer; font-size: 14px; line-height: 1; color: inherit; padding: 0 4px; }
 	.mi .mi-sug { border: 1px dashed #94a3b8; background: #fff; color: #475569; border-radius: 12px; padding: 2px 9px; font-size: 12px; cursor: pointer; }
 	.mi .mi-addplat { display: flex; gap: 6px; margin-top: 6px; max-width: 360px; }
-	.mi .mi-compact { display: grid; grid-template-columns: 1fr 190px 110px; gap: 0 14px; margin-top: 4px; }
+	.mi .mi-compact { display: grid; grid-template-columns: 1fr 110px 190px; gap: 0 14px; margin-top: 4px; }
 	.mi .mi-compact label { font-size: 11px; font-weight: 500; color: #64748b; margin-top: 6px; }
 	.mi .mi-compact input, .mi .mi-compact select { font-size: 12px; padding: 4px 6px; }
 	.mi .mi-newlot { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; margin-top: 6px; display: none; }
-	.mi .mi-newlot .mi-grid { grid-template-columns: 1fr 180px auto; align-items: end; }
-	@media (max-width: 700px) { .mi .mi-compact { grid-template-columns: 1fr; } .mi .mi-newlot .mi-grid { grid-template-columns: 1fr; } }
+	.mi .mi-newlot .mi-grid { align-items: end; margin-bottom: 6px; }
+	.mi .mi-newlot .mi-nl1 { grid-template-columns: 150px 1fr 190px; }
+.mi .mi-ta { position: relative; display: block; }
+	.mi .mi-tasug { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; box-shadow: 0 4px 12px rgba(0,0,0,.12); max-height: 240px; overflow-y: auto; margin-top: 2px; }
+	.mi .mi-tasug div { padding: 6px 10px; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+	.mi .mi-tasug div.mi-act, .mi .mi-tasug div:hover { background: #fef2f2; }
+	.mi .mi-tasug small { color: #64748b; font-size: 11px; white-space: nowrap; align-self: center; }
+	.mi .mi-lotno { display: flex; align-items: center; gap: 3px; }
+	.mi .mi-lotno input { width: 100%; min-width: 0; }
+	.mi .mi-newlot .mi-nl2 { grid-template-columns: 1fr 190px; }
+	.mi #mi-newlot-flag { height: 32px; line-height: 32px; color: #475569; font-size: 12px; }
+	@media (max-width: 700px) { .mi .mi-compact { grid-template-columns: 1fr; } .mi .mi-newlot .mi-nl1, .mi .mi-newlot .mi-nl2 { grid-template-columns: 1fr; } }
 </style>
 
 <div class="mi">
@@ -72,8 +98,8 @@ $data = $this->getVar('data');
 	<div id="mi-msg"></div>
 
 	<section>
-		<h2>1. Which game or work is this?</h2>
-		<input type="text" id="mi-q" autocomplete="off" placeholder="Type the title, e.g. Stardew Valley">
+		<h2>1. Which work is this?</h2>
+		<input type="text" id="mi-q" autocomplete="off" placeholder="Type the title">
 		<div id="mi-status" class="mi-meta"></div>
 		<div id="mi-results" class="mi-results" style="display:none"></div>
 		<div id="mi-chosen" style="display:none; margin-top:10px"></div>
@@ -89,41 +115,41 @@ $data = $this->getVar('data');
 		<div class="mi-grid">
 			<div class="mi-f" data-key="title">
 				<label for="mi-w-title"><span>Title</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
-				<input type="text" id="mi-w-title">
+				<div class="mi-ctl"><input type="text" id="mi-w-title"><a href="#" class="mi-link mi-pencil" title="Edit this" aria-label="Edit this">&#9998;</a></div>
 				<input type="text" class="mi-credit" id="mi-c-title" placeholder="Where did this come from?" style="display:none">
 			</div>
 			<div class="mi-f" data-key="date">
 				<label for="mi-w-date"><span>Original release date</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
-				<input type="text" id="mi-w-date" placeholder="e.g. 2016-02-26 or 2016">
+				<div class="mi-ctl"><input type="text" id="mi-w-date" placeholder="e.g. 2016-02-26 or 2016"><a href="#" class="mi-link mi-pencil" title="Edit this" aria-label="Edit this">&#9998;</a></div>
 				<input type="text" class="mi-credit" id="mi-c-date" placeholder="Where did this come from?" style="display:none">
 			</div>
 			<div class="mi-f" data-key="dev">
 				<label for="mi-w-dev"><span>Developer</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
-				<input type="text" id="mi-w-dev">
+				<div class="mi-ctl"><input type="text" id="mi-w-dev"><a href="#" class="mi-link mi-pencil" title="Edit this" aria-label="Edit this">&#9998;</a></div>
 				<input type="text" class="mi-credit" id="mi-c-dev" placeholder="Where did this come from?" style="display:none">
 			</div>
 			<div class="mi-f" data-key="pub">
 				<label for="mi-w-pub"><span>Publisher</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
-				<input type="text" id="mi-w-pub">
+				<div class="mi-ctl"><input type="text" id="mi-w-pub"><a href="#" class="mi-link mi-pencil" title="Edit this" aria-label="Edit this">&#9998;</a></div>
 				<input type="text" class="mi-credit" id="mi-c-pub" placeholder="Where did this come from?" style="display:none">
 			</div>
 		</div>
 
 		<div class="mi-f" data-key="alts">
 			<label for="mi-w-alts"><span>Alternate titles <span class="mi-hint">(one per line; other-language and shortened titles help searching)</span></span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
-			<textarea id="mi-w-alts" rows="2"></textarea>
+			<div class="mi-ctl mi-ctl-ta"><textarea id="mi-w-alts" rows="2"></textarea><a href="#" class="mi-link mi-pencil" title="Edit this" aria-label="Edit this">&#9998;</a></div>
 			<input type="text" class="mi-credit" id="mi-c-alts" placeholder="Where did this come from?" style="display:none">
 		</div>
 
 		<div class="mi-f" data-key="desc">
 			<label for="mi-w-desc"><span>Description</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
-			<textarea id="mi-w-desc" rows="5"></textarea>
+			<div class="mi-ctl mi-ctl-ta"><textarea id="mi-w-desc" rows="5"></textarea><a href="#" class="mi-link mi-pencil" title="Edit this" aria-label="Edit this">&#9998;</a></div>
 			<input type="text" class="mi-credit" id="mi-c-desc" placeholder="Where did this come from?" style="display:none">
 		</div>
 
 		<div class="mi-f" data-key="platforms">
 			<label><span>Released on <span class="mi-hint">(every platform this game came out on, not just your copy)</span></span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
-			<div id="mi-w-plats" class="mi-chips"></div>
+			<div class="mi-ctl mi-ctl-box"><div id="mi-w-plats" class="mi-chips"></div><a href="#" class="mi-link mi-pencil" title="Edit this" aria-label="Edit this">&#9998;</a></div>
 			<div id="mi-w-sug" class="mi-chips" style="margin-top:4px"></div>
 			<div class="mi-addplat">
 				<input type="text" id="mi-w-plat-add" list="mi-plat-list" placeholder="Add a platform..." autocomplete="off">
@@ -135,7 +161,7 @@ $data = $this->getVar('data');
 
 		<div class="mi-f" data-key="cover">
 			<label><span>Cover art <span class="mi-hint">(shown on the public catalog)</span></span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
-			<div id="mi-covers" class="mi-covers"></div>
+			<div class="mi-ctl mi-ctl-box"><div id="mi-covers" class="mi-covers"></div><a href="#" class="mi-link mi-pencil" title="Edit this" aria-label="Edit this">&#9998;</a></div>
 			<div style="margin-top:6px">
 				<button type="button" class="mi-link" id="mi-sgdb-load">Show SteamGridDB posters</button>
 				<span id="mi-sgdb-match" style="display:none"> &middot; matched game: <select id="mi-sgdb-game" style="width:auto"></select></span>
@@ -150,8 +176,8 @@ $data = $this->getVar('data');
 		<h2><span id="mi-n3">2</span>. This copy</h2>
 		<div class="mi-grid">
 			<div>
-				<label for="mi-title">Title as printed on the item</label>
-				<input type="text" id="mi-title" placeholder="keep regional titles as printed">
+				<label for="mi-title">Display Title</label>
+				<input type="text" id="mi-title" placeholder="Romanized Regional Title">
 			</div>
 			<div>
 				<label for="mi-platform">Platform of this copy</label>
@@ -162,7 +188,7 @@ $data = $this->getVar('data');
 				<input type="text" id="mi-edition" placeholder="e.g. Greatest Hits, Black Label">
 			</div>
 		</div>
-		<label>Classification <span class="mi-hint">(picking a game from IGDB ticks Game, Video Game and Published Release; tick whatever else applies)</span></label>
+		<label>Classification</label>
 		<div id="mi-classes" class="mi-checks"></div>
 	</section>
 
@@ -172,10 +198,12 @@ $data = $this->getVar('data');
 			<div>
 				<label for="mi-lot" class="mi-split"><span>Accession lot</span> <button type="button" class="mi-link" id="mi-newlot-link">+ new lot</button></label>
 				<select id="mi-lot"></select>
+				<div id="mi-newlot-flag" style="display:none">New lot <b id="mi-newlot-no"></b>, created when you save</div>
 			</div>
 			<div>
 				<label for="mi-idno">Accession number</label>
-				<input type="text" id="mi-idno">
+				<input type="text" id="mi-idno" autocomplete="off">
+				<div class="mi-meta" id="mi-idno-msg"></div>
 			</div>
 			<div>
 				<label for="mi-location">Shelf / storage location</label>
@@ -187,17 +215,23 @@ $data = $this->getVar('data');
 			</div>
 		</div>
 		<div class="mi-newlot" id="mi-newlot">
-			<div class="mi-grid">
-				<div><label for="mi-nl-name">New lot: who or what is it from?</label><input type="text" id="mi-nl-name" placeholder="e.g. Jane Smith donation"></div>
+			<div class="mi-grid mi-nl1">
+				<div><label for="mi-nl-year">Lot number</label><span class="mi-lotno"><input type="text" id="mi-nl-year" maxlength="4" autocomplete="off" placeholder="Year"><span>.</span><input type="text" id="mi-nl-batch" maxlength="6" autocomplete="off" placeholder="Batch" title="Numbered automatically. Change it only to use a different number."></span></div>
+				<div><label for="mi-nl-name">Lot name / description</label><input type="text" id="mi-nl-name" placeholder="e.g. Jane Smith donation"></div>
 				<div><label for="mi-nl-type">Arrived as</label><select id="mi-nl-type"></select></div>
-				<div><button type="button" class="mi-btn2" id="mi-nl-create">Create lot</button></div>
 			</div>
-			<div class="mi-meta">The lot gets the next number of this year. Donor details and the deed of gift can be added to it later in Providence.</div>
+			<div class="mi-grid mi-nl2">
+				<div><label for="mi-nl-donor">Donor (optional)</label><span class="mi-ta"><input type="text" id="mi-nl-donor" autocomplete="off" placeholder="Start typing to pick an existing donor, or enter a new one"><div id="mi-donor-sug" class="mi-tasug" style="display:none"></div></span></div>
+				<div><label for="mi-nl-donor-type">Donor is</label><select id="mi-nl-donor-type"></select></div>
+			</div>
+			<div class="mi-meta" id="mi-nl-donor-msg"></div>
+			<div class="mi-meta" id="mi-nl-idno-msg"></div>
+			<div class="mi-meta">The lot is created when you save the item. The batch number is filled in automatically; change it only to use a different number. The deed of gift and other details can be added later in Providence.</div>
 		</div>
 		<div class="mi-compact">
-			<div><label for="mi-cnotes">Condition notes (optional)</label><input type="text" id="mi-cnotes"></div>
-			<div><label for="mi-tag-status">Label sticker</label><select id="mi-tag-status"></select></div>
-			<div><label for="mi-tagged">Affixed?</label><select id="mi-tagged"></select></div>
+			<div><label for="mi-cnotes">Initial Condition Report</label><input type="text" id="mi-cnotes"></div>
+			<div><label for="mi-tagged">Labeled</label><select id="mi-tagged"></select></div>
+			<div><label for="mi-tag-status">Label Notes</label><select id="mi-tag-status"></select></div>
 		</div>
 	</section>
 
@@ -214,6 +248,8 @@ $data = $this->getVar('data');
 (function ($) {
 	var D = <?= json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP); ?>;
 	var csrf = D.csrf;
+	var newLotMode = false;
+	function padYear(y) { y = $.trim(y); return /^[0-9]{1,4}$/.test(y) ? ('0000' + y).slice(-4) : y; }	// 404 -> 0404
 	var STICKY = ['mi-lot', 'mi-location', 'mi-condition', 'mi-tag-status', 'mi-tagged'];
 	var W = null;				// {mode: existing|igdb|manual, work_id, igdb_id, platformIds}
 	var draft = {plats: [], sugg: []};	// platform chips [{key, label, isNew}] and IGDB platforms MARLA has no term for
@@ -238,15 +274,39 @@ $data = $this->getVar('data');
 		if (blank) { $s.append($('<option value="">').text(blank)); }
 		items.forEach(function (i) { $s.append($('<option>').val(i[value]).text(label(i))); });
 	}
-	function lotLabel(l) { return l.idno_stub + (l.name ? ' - ' + l.name.replace(/^Accession Lot [0-9.]+ ?/, '') : ''); }
+	function lotLabel(l) {
+		var name = l.name ? l.name.replace(/^Accession Lot [0-9.]+ ?/, '') : '';
+		if (l.donors && name.toLowerCase().indexOf(l.donors.toLowerCase()) < 0) { name = (name ? name + ' \u00b7 ' : '') + l.donors; }	// the donor, unless the name already says it
+		return l.idno_stub + (name ? ' - ' + name : '');
+	}
 	fill('mi-lot', D.lots, 'lot_id', lotLabel, 'Choose the lot / donation batch...');
 	fill('mi-nl-type', D.lot_types, 'idno', function (t) { return t.label; });
+	fill('mi-nl-donor-type', D.donor_types, 'idno', function (t) { return t.label; });
+	$('#mi-nl-year').val(D.lot_year); $('#mi-nl-batch').val(D.next_batch);
 	fill('mi-location', D.locations, 'location_id', function (l) { return l.idno + (l.name && l.name !== l.idno ? ' - ' + l.name : ''); }, 'Not shelved yet');
 	fill('mi-condition', D.conditions, 'item_id', function (c) { return c.label; });
-	fill('mi-tag-status', D.tag_statuses, 'item_id', function (c) { return c.label; }, 'None / not recorded');
+	fill('mi-tag-status', D.tag_statuses, 'item_id', function (c) { return c.label; }, 'None');
 	fill('mi-tagged', D.yes_no, 'item_id', function (c) { return c.label; });
-	D.classifications.forEach(function (c) {
-		$('#mi-classes').append($('<label>').append($('<input type="checkbox">').val(c.item_id), ' ', esc(c.label)));
+	// Shown as vertical groups so related boxes sit together; a term not listed lands in Other.
+	var CLASS_GROUPS = [
+		['Media', ['Game', 'VG', 'BG', 'TTRPG', 'Literature', 'Film', 'Music']],
+		['Hardware', ['Hardware', 'Platform', 'Accessory', 'Parts', 'Dedicated Mini']],
+		['Extras', ['Supplemental', 'Ephemera', 'Merchandise', 'Toy', 'Tool']],
+		['Status', ['Release', 'Bootleg', 'Reproduction', 'Student Work']]
+	];
+	var grouped = {};
+	CLASS_GROUPS.forEach(function (g) { g[1].forEach(function (idno) { grouped[idno] = true; }); });
+	var groups = CLASS_GROUPS.map(function (g) {
+		return [g[0], D.classifications.filter(function (c) { return g[1].indexOf(c.idno) >= 0; })
+			.sort(function (a, b) { return g[1].indexOf(a.idno) - g[1].indexOf(b.idno); })];
+	});
+	groups.push(['Other', D.classifications.filter(function (c) { return !grouped[c.idno]; })]);
+	groups.forEach(function (g) {
+		if (!g[1].length) { return; }
+		var $g = $('<div class="mi-cgroup">').append($('<h4>').text(g[0])).appendTo('#mi-classes');
+		g[1].forEach(function (c) {
+			$g.append($('<label>').append($('<input type="checkbox">').val(c.item_id), ' ', esc(c.label)));
+		});
 	});
 	$('#mi-condition').val((D.conditions.filter(function (c) { return c.idno === 'untested'; })[0] || {}).item_id);
 	$('#mi-tagged').val((D.yes_no.filter(function (c) { return c.idno === '2_no'; })[0] || {}).item_id);
@@ -266,27 +326,131 @@ $data = $this->getVar('data');
 	$('#mi-classes').on('change', 'input', function () { classesTouched = true; });	// only people fire change events
 
 	function nextIdno() {
+		if (newLotMode) {	// a lot being created is empty, so this item is its first
+			var y = padYear($('#mi-nl-year').val()), b = $.trim($('#mi-nl-batch').val());
+			$('#mi-idno').val(/^[0-9]+$/.test(y) && /^[0-9]+$/.test(b) ? y + '.' + b + '.1' : '');
+			$('#mi-newlot-no').text(/^[0-9]+$/.test(y) && /^[0-9]+$/.test(b) ? y + '.' + b : '');
+			$('#mi-idno-msg').text('');
+			return;
+		}
 		var lot = $('#mi-lot').val();
-		if (!lot) { $('#mi-idno').val(''); return; }
-		$.getJSON(D.urls.next_idno, {lot_id: lot}, function (r) { $('#mi-idno').val(r.idno || ''); });
+		if (!lot) { $('#mi-idno').val(''); $('#mi-idno-msg').text(''); return; }
+		$.getJSON(D.urls.next_idno, {lot_id: lot}, function (r) { $('#mi-idno').val(r.idno || ''); $('#mi-idno-msg').text(''); });
 	}
 	nextIdno();
 	$('#mi-lot').on('change', nextIdno);
 
+	// Live check of the accession number, as for the lot number: well formed, in the chosen lot, not already used.
+	var idnoTimer = null, idnoSeq = 0;
+	function idnoSay(t, color) { $('#mi-idno-msg').text(t).css('color', color || ''); }
+	function lotPrefix() {
+		if (newLotMode) {
+			var y = padYear($('#mi-nl-year').val()), b = $.trim($('#mi-nl-batch').val());
+			return /^[0-9]+$/.test(y) && /^[0-9]+$/.test(b) ? y + '.' + b : '';
+		}
+		var t = $('#mi-lot option:selected').text();
+		return $('#mi-lot').val() ? t.split(' - ')[0] : '';
+	}
+	function checkIdno() {
+		clearTimeout(idnoTimer);
+		var v = $.trim($('#mi-idno').val());
+		if (!v) { idnoSay(''); return; }
+		var pre = lotPrefix();
+		if (pre && v.indexOf(pre + '.') !== 0) { idnoSay('Not in lot ' + pre + ': it should start with ' + pre + '.', '#b91c1c'); return; }
+		idnoTimer = setTimeout(function () {
+			var mine = ++idnoSeq;
+			$.getJSON(D.urls.idno_exists, {idno: v}, function (r) {
+				if (mine !== idnoSeq) { return; }
+				if (!r.valid) { idnoSay('Use the form YEAR.LOT.ITEM, e.g. 2024.12.3', '#b91c1c'); }
+				else if (r.taken) { idnoSay(v + ' is already used', '#b91c1c'); }
+				else { idnoSay(v + ' is free', '#15803d'); }
+			});
+		}, 250);
+	}
+	$('#mi-idno').on('input', checkIdno);
+
 	// ---- New lot, without leaving the screen -----------------------------------------
-	$('#mi-newlot-link').on('click', function () { $('#mi-newlot').toggle(); $('#mi-nl-name').focus(); });
-	$('#mi-nl-create').on('click', function () {
-		var $b = $(this).prop('disabled', true);
-		$.post(D.urls.new_lot, {csrfToken: csrf, lot_name: $('#mi-nl-name').val(), lot_type: $('#mi-nl-type').val()}, null, 'json').done(function (r) {
-			if (r.csrf) { csrf = r.csrf; }
-			if (!r.ok) { message('mi-err', r.errors.map(esc).join('<br>')); return; }
-			$('#mi-lot').prepend($('<option>').val(r.lot.lot_id).text(lotLabel(r.lot))).val(r.lot.lot_id).trigger('change');
-			store('mi-lot', r.lot.lot_id);
-			$('#mi-nl-name').val(''); $('#mi-newlot').hide();
-			message('mi-ok', 'Created lot <b>' + esc(r.lot.idno_stub) + '</b>.');
-		}).fail(function () { message('mi-err', 'The lot was not created (no reply). Check Manage > Lots before trying again.'); })
-		  .always(function () { $b.prop('disabled', false); });
-	});
+	// Donors: existing ones are suggested as you type (name and type); picking one sets the type. Anything
+	// else typed is created on Save.
+	var donorTypeLabel = {}; D.donor_types.forEach(function (t) { donorTypeLabel[t.idno] = t.label; });
+	var donorMatches = [], donorActive = -1;
+	function showDonorSug() {
+		var v = norm($('#mi-nl-donor').val()).toLowerCase(), $s = $('#mi-donor-sug').empty();
+		donorMatches = !v ? [] : D.donors.filter(function (d) { return d.name.toLowerCase().indexOf(v) >= 0; })
+			.sort(function (a, b) { return (b.name.toLowerCase().indexOf(v) === 0) - (a.name.toLowerCase().indexOf(v) === 0) || a.name.localeCompare(b.name); }).slice(0, 8);
+		donorActive = -1;
+		donorMatches.forEach(function (d, i) {
+			$s.append($('<div>').attr('data-i', i).append($('<span>').text(d.name), $('<small>').text(donorTypeLabel[d.type] || d.type)));
+		});
+		$s.toggle(donorMatches.length > 0);
+	}
+	function pickDonor(d) {
+		$('#mi-nl-donor').val(d.name); $('#mi-nl-donor-type').val(d.type);
+		$('#mi-donor-sug').hide(); donorHint();
+	}
+	function donorHint() {
+		var v = norm($('#mi-nl-donor').val()), $m = $('#mi-nl-donor-msg');
+		if (!v) { $m.text(''); return; }
+		var type = $('#mi-nl-donor-type').val(), typeText = $('#mi-nl-donor-type option:selected').text();
+		var same = D.donors.filter(function (d) { return d.name.toLowerCase() === v.toLowerCase(); });
+		if (same.some(function (d) { return d.type === type; })) { $m.text('Existing donor: ' + typeText).css('color', '#15803d'); }
+		else { $m.text('New donor: will be created as ' + typeText.toLowerCase()).css('color', '#64748b'); }
+	}
+	$('#mi-nl-donor').on('input', function () {
+		var v = norm(this.value).toLowerCase();
+		var hit = D.donors.filter(function (d) { return d.name.toLowerCase() === v; });
+		if (hit.length && !hit.some(function (d) { return d.type === $('#mi-nl-donor-type').val(); })) { $('#mi-nl-donor-type').val(hit[0].type); }	// an exact existing name brings its own type
+		showDonorSug(); donorHint();
+	}).on('keydown', function (e) {
+		var $items = $('#mi-donor-sug div');
+		if (!$items.length || !$('#mi-donor-sug').is(':visible')) { return; }
+		if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+			e.preventDefault();
+			donorActive = (donorActive + (e.key === 'ArrowDown' ? 1 : -1) + $items.length) % $items.length;
+			$items.removeClass('mi-act').eq(donorActive).addClass('mi-act');
+		} else if (e.key === 'Enter' && donorActive >= 0) { e.preventDefault(); pickDonor(donorMatches[donorActive]); }
+		else if (e.key === 'Escape') { $('#mi-donor-sug').hide(); }
+	}).on('blur', function () { setTimeout(function () { $('#mi-donor-sug').hide(); }, 150); donorHint(); })
+	  .on('focus', showDonorSug);
+	$('#mi-donor-sug').on('mousedown', 'div', function (e) { e.preventDefault(); pickDonor(donorMatches[$(this).data('i')]); });
+	$('#mi-nl-donor-type').on('change', donorHint);
+
+	// "+ new lot" swaps the lot choice for the new lot's fields; the lot is created by Save, with the item.
+	function setNewLot(on) {
+		newLotMode = on;
+		$('#mi-lot').toggle(!on); $('#mi-newlot-flag').toggle(on); $('#mi-newlot').toggle(on);
+		$('#mi-newlot-link').text(on ? 'use an existing lot' : '+ new lot');
+		if (on) { suggestBatch(); $('#mi-nl-name').focus(); }
+		nextIdno();
+	}
+	$('#mi-newlot-link').on('click', function () { setNewLot(!newLotMode); });
+	// Same behaviour as the Lot screen: the batch follows the year automatically until it is edited,
+	// emptying it goes back to automatic, and the full number is checked against existing lots.
+	var lotCheck = null, batchEdited = false, lotSeq = 0;
+	function lotSay(t, color) { $('#mi-nl-idno-msg').text(t).css('color', color || ''); }
+	function checkLot() {
+		clearTimeout(lotCheck);
+		var y = padYear($('#mi-nl-year').val()), b = $.trim($('#mi-nl-batch').val());
+		if (!batchEdited && !(b === '')) { lotSay(''); }
+		if (!/^[0-9]+$/.test(y)) { lotSay(y ? 'The year is numbers only' : '', '#b91c1c'); return; }
+		if (b !== '' && !/^[0-9]+$/.test(b)) { lotSay('The batch is numbers only', '#b91c1c'); return; }
+		if (!batchEdited) { lotSay(''); return; }
+		lotCheck = setTimeout(function () {
+			var mine = ++lotSeq, idno = y + '.' + b;
+			$.getJSON(D.urls.lot_exists, {idno_stub: idno}, function (r) {
+				if (mine === lotSeq) { lotSay(idno + (r.taken ? ' is already used' : ' is free'), r.taken ? '#b91c1c' : '#15803d'); }
+			});
+		}, 250);
+	}
+	function suggestBatch() {
+		var y = padYear($('#mi-nl-year').val());
+		if (!/^[0-9]{4}$/.test(y)) { return; }
+		$.getJSON(D.urls.next_batch, {year: y}, function (r) { if (r.batch && !batchEdited) { $('#mi-nl-batch').val(r.batch); } checkLot(); nextIdno(); });
+	}
+	$('#mi-nl-year').on('input', function () { suggestBatch(); checkLot(); nextIdno(); })
+		.on('change blur', function () { this.value = padYear(this.value); suggestBatch(); checkLot(); nextIdno(); });	// shown as four digits once you leave the box
+	$('#mi-nl-batch').on('input', function () { batchEdited = true; checkLot(); nextIdno(); })
+		.on('change', function () { if (!$.trim(this.value)) { batchEdited = false; suggestBatch(); } });
 
 	// ---- Platform of this copy: the Work's platforms first, then everything else -----
 	function releasedForCopy() {
@@ -301,7 +465,7 @@ $data = $this->getVar('data');
 		var released = releasedForCopy(), seen = {};
 		if (released.length) {
 			var $g = $('<optgroup label="Released on (this game)">');
-			released.forEach(function (p) { if (!seen[p.key]) { seen[p.key] = true; $g.append($('<option>').val(p.key).text(p.label + (p.isNew ? ' (new)' : ''))); } });
+			released.forEach(function (p) { if (!seen[p.key]) { seen[p.key] = true; $g.append($('<option>').val(p.key).text(p.label)); } });
 			$s.append($g);
 		}
 		var $o = $('<optgroup label="' + (released.length ? 'Other MARLA platforms' : 'MARLA platforms') + '">');
@@ -420,7 +584,42 @@ $data = $this->getVar('data');
 		startDraft('manual', null, q);
 	}
 
-	// ---- The draft Work: every field editable ----------------------------------------
+	// ---- The draft Work: after an IGDB pre-fill each field is read-only until its own pencil is pressed.
+	// Unlocked, the pencil becomes a revert arrow that puts the pre-filled value back and locks it again. ----
+	var orig = null;
+	var UNDO_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px" aria-hidden="true"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg>';
+	var FIELD_INPUTS = 'input:not([type=file]):not(.mi-credit), textarea';
+	function setPencil($f, locked) {
+		$f.find('.mi-pencil').html(locked ? '&#9998;' : UNDO_ICON).attr('title', locked ? 'Edit this' : 'Revert to the pre-filled value').attr('aria-label', locked ? 'Edit this' : 'Revert to the pre-filled value');
+	}
+	function setLocked(on) {
+		$('#mi-work').toggleClass('mi-auto', on);
+		$('#mi-work .mi-f').each(function () { $(this).toggleClass('mi-locked', on).find(FIELD_INPUTS).prop('readOnly', on); setPencil($(this), on); });
+	}
+	function revertField(key) {
+		switch (key) {
+			case 'title': case 'alts': case 'date': case 'dev': case 'pub': case 'desc': $('#mi-w-' + key).val(prefill[key]); break;
+			case 'platforms':
+				draft.plats = orig.plats.map(function (p) { return $.extend({}, p); }); draft.sugg = orig.sugg.slice();
+				renderPlats(); fillPlatforms(); break;
+			case 'cover': showCovers(orig.g); break;
+		}
+	}
+	$('#mi-work').on('click', '.mi-pencil', function (e) {
+		e.preventDefault();
+		var $f = $(this).closest('.mi-f');
+		if ($f.hasClass('mi-locked')) {
+			$f.removeClass('mi-locked').find(FIELD_INPUTS).prop('readOnly', false);
+			setPencil($f, false);
+			$f.find(FIELD_INPUTS).first().focus();
+		} else {
+			revertField($f.data('key'));
+			$f.find('.mi-credit').val('').hide();
+			$f.addClass('mi-locked').find(FIELD_INPUTS).prop('readOnly', true);
+			setPencil($f, true);
+		}
+	});
+
 	function startDraft(mode, g, q) {
 		W = {mode: mode, igdb_id: g ? g.igdb_id : ''};
 		draft = {plats: [], sugg: []};
@@ -429,7 +628,10 @@ $data = $this->getVar('data');
 			g.platforms.forEach(function (p) {
 				if (p.marla_item_id) {
 					if (!seen[p.marla_item_id]) { seen[p.marla_item_id] = true; draft.plats.push({key: 'id:' + p.marla_item_id, label: platformsById[p.marla_item_id]}); }
-				} else if (draft.sugg.indexOf(p.name) < 0) { draft.sugg.push(p.name); }
+				} else if (!draft.plats.some(function (q) { return q.label.toLowerCase() === norm(p.name).toLowerCase(); })) {
+					// IGDB lists it but MARLA's list does not: treated like any other, and added to the list on Save
+					draft.plats.push({key: 'new:' + norm(p.name), label: norm(p.name), isNew: true, fromIgdb: true});
+				}
 			});
 		}
 		prefill = {
@@ -437,6 +639,7 @@ $data = $this->getVar('data');
 			dev: g ? g.developers.join(', ') : '', pub: g ? g.publishers.join(', ') : '', desc: g ? (g.summary || '') : '',
 			platforms: draft.plats.map(function (p) { return p.key; }).sort().join('|'), cover: ''
 		};
+		orig = {g: g, plats: draft.plats.map(function (p) { return $.extend({}, p); }), sugg: draft.sugg.slice()};
 		$('#mi-w-title').val(prefill.title); $('#mi-w-alts').val(prefill.alts); $('#mi-w-date').val(prefill.date);
 		$('#mi-w-dev').val(prefill.dev); $('#mi-w-pub').val(prefill.pub); $('#mi-w-desc').val(prefill.desc);
 		$('#mi-work .mi-credit').val('').hide();
@@ -446,7 +649,8 @@ $data = $this->getVar('data');
 		renderPlats(); fillPlatforms();
 		showCovers(g);
 		autofillCopyTitle(prefill.title);
-		$('#mi-w-title').focus().select();
+		setLocked(mode === 'igdb');
+		if (mode !== 'igdb') { $('#mi-w-title').focus().select(); }
 	}
 
 	function currentValue(key) {
@@ -476,7 +680,8 @@ $data = $this->getVar('data');
 	function renderPlats() {
 		var $p = $('#mi-w-plats').empty();
 		draft.plats.forEach(function (p) {
-			$p.append($('<span class="mi-pc' + (p.isNew ? ' mi-new' : '') + '">').text(p.label + (p.isNew ? ' (new)' : ''))
+			var flag = p.isNew && !p.fromIgdb;
+			$p.append($('<span class="mi-pc' + (flag ? ' mi-new' : '') + '">').text(p.label + (flag ? ' (new)' : ''))
 				.append($('<button type="button" title="Remove" aria-label="Remove ' + esc(p.label) + '">').text('×').data('key', p.key)));
 		});
 		if (!draft.plats.length) { $p.append('<span class="mi-meta">None yet. Add the platforms below.</span>'); }
@@ -593,7 +798,12 @@ $data = $this->getVar('data');
 			if (cover.source === 'upload' && coverFile) { fd.append('cover_file', coverFile, coverFile.name); }
 		}
 		add('title', $('#mi-title').val()); add('platform', $('#mi-platform').val()); add('edition', $('#mi-edition').val());
-		add('lot_id', $('#mi-lot').val()); add('idno', $('#mi-idno').val()); add('location_id', $('#mi-location').val());
+		if (newLotMode) {
+			add('new_lot', '1'); add('lot_year', $('#mi-nl-year').val()); add('lot_batch', batchEdited ? $('#mi-nl-batch').val() : '');
+			add('lot_name', $('#mi-nl-name').val()); add('lot_type', $('#mi-nl-type').val());
+			add('donor_name', $('#mi-nl-donor').val()); add('donor_type', $('#mi-nl-donor-type').val());
+		} else { add('lot_id', $('#mi-lot').val()); }
+		add('idno', $('#mi-idno').val()); add('location_id', $('#mi-location').val());
 		add('condition_id', $('#mi-condition').val()); add('tag_status_id', $('#mi-tag-status').val()); add('tagged_id', $('#mi-tagged').val());
 		add('condition_notes', $('#mi-cnotes').val());
 		$('#mi-classes input:checked').each(function () { fd.append('classification_ids[]', this.value); });
@@ -607,9 +817,21 @@ $data = $this->getVar('data');
 				(w ? ' &middot; <a href="' + esc(w.editor_url) + '" target="_blank">Work: ' + esc(w.title) + (w.created ? ' (new)' : '') + '</a>' : '');
 			var extra = (np.length ? '<br>Added to the platform list: ' + np.map(function (p) { return esc(p.label); }).join(', ') + '. It shows with a generic icon until a curator assigns one.' : '') +
 				(r.warnings.length ? '<br>' + r.warnings.map(esc).join('<br>') : '');
-			message('mi-ok', '<b>Saved ' + esc(o.idno) + '</b> ' + esc(o.title) + ' &middot; ' + links + extra);
+			var lotNote = '';
+			if (r.lot) {
+				var dn = r.lot.donor;
+				lotNote = '<br>New lot <b>' + esc(r.lot.idno_stub) + '</b> created' + (dn ? ' with ' + (dn.new ? 'new ' : 'existing ') + esc(dn.type) + ' donor <b>' + esc(dn.name) + '</b>' : ' (no donor entered)') + '.';
+				if (dn && dn.new) { D.donors.push({name: dn.name, type: dn.type}); }
+			}
+			message('mi-ok', '<b>Saved ' + esc(o.idno) + '</b> ' + esc(o.title) + ' &middot; ' + links + lotNote + extra);
 			$('#mi-log-box').show();
 			$('#mi-log').prepend('<li><b>' + esc(o.idno) + '</b> ' + esc(o.title) + ' &middot; ' + links + '</li>');
+			if (r.lot) {	// the lot made by this save becomes the chosen one for the next items
+				$('#mi-lot').prepend($('<option>').val(r.lot.lot_id).text(lotLabel(r.lot))).val(r.lot.lot_id);
+				store('mi-lot', r.lot.lot_id);
+				$('#mi-nl-name, #mi-nl-donor').val(''); $('#mi-nl-donor-msg').text(''); batchEdited = false; $('#mi-nl-year').val(D.lot_year); $('#mi-nl-batch').val(r.next_batch || ''); lotSay('');
+				setNewLot(false);
+			}
 			// Next item: keep the sticky fields, clear the rest.
 			W = null; draft = {plats: [], sugg: []}; prefill = null; coverFile = null;
 			cover = {source: 'none', url: '', sgdb_game_id: null};
@@ -619,7 +841,7 @@ $data = $this->getVar('data');
 			setStepNumbers(false);
 			fillPlatforms();
 			classesTouched = false; setAutoClasses(false);
-			$('#mi-idno').val(r.next_idno || '');
+			$('#mi-idno').val(r.next_idno || ''); $('#mi-idno-msg').text('');
 			$('#mi-q').focus();
 		}).fail(function () {
 			message('mi-err', 'No reply from the server. Before saving again, search Find &gt; Objects for ' + esc($('#mi-idno').val()) + ' so the item is not entered twice.');
