@@ -116,3 +116,41 @@ While spreadsheets allow quick text entry, they failed completely for:
    - On mobile viewports, evaluate moving the facet sidebar into an off-canvas drawer to prevent pushing results below the fold.
 3. **Card Grid Alignment & Density:**
    - Review card layouts in `browse_results_images_html.php` to ensure platform icon rows and badges never create uneven card heights or empty visual gaps.
+
+---
+
+## 7. Notes for Future Sessions
+
+Things learned the hard way while building the MARLA Intake screen. Read before testing or deploying.
+
+### Driving the browser (the `chromium` MCP server on the user's Ungoogled Chromium)
+
+- **What it is.** A user-level MCP server named `chromium` (see `claude mcp list`). It runs `chrome-devtools-mcp` and attaches to the user's *own, already-running* Ungoogled Chromium. The address is built from `~/.config/chromium/DevToolsActivePort` (line 1 is the port, line 2 the websocket path) **when the MCP server starts**.
+- **Load the tools first.** They appear as `mcp__chromium__*` but are deferred: load them with ToolSearch before calling, e.g. `select:mcp__chromium__new_page,mcp__chromium__navigate_page,mcp__chromium__evaluate_script,mcp__chromium__take_screenshot,mcp__chromium__take_snapshot,mcp__chromium__list_pages`.
+- **Connecting needs the user.** Chromium must be running with remote debugging switched on (`chrome://inspect/#remote-debugging`). The first connection makes Chromium show an approval prompt. Until the user clicks Allow, every call fails with "timed out waiting for the browser connection". You cannot open that prompt yourself: ask the user to approve it, then retry. Port 9222 listening and `/json/version` returning 404 is normal for this mode, not a fault.
+- **Stale address.** If Chromium was restarted, `DevToolsActivePort` has changed but the MCP server still holds the old address. The user must restart the Claude session (or reconnect with `/mcp`).
+- **It is the user's real browser**, with their tabs and logins. Call `list_pages` first (page ids change), open your own tab with `new_page`, and do not navigate or close theirs.
+- **Prefer `evaluate_script` with selectors over snapshot uids.** Uids go stale after any DOM change, and one click on a stale uid pressed Save by mistake. Poll for results inside the script (`await new Promise(r => setTimeout(r, 500))`). Use its `filePath` option to write large output to a file instead of the chat.
+- **Providence login.** The Submit button is hidden, so `click` on it fails. Fill the username and password, then press Enter in the password field (`press_key Enter`). Ask the user for the login; never write passwords into files or commits.
+- **Two addresses, same server.** `http://localhost:8080` (Providence) and `https://marla-cms.lore-club.org` (through the Cloudflare tunnel); likewise `:8081` and `https://marla.lore-club.org` for the public catalog. Browser sessions are separate per address.
+- **Menus are cached per session.** After changing roles or entity types, an already-open tab keeps the old New menu until the user logs out and in.
+- **Fallbacks without the MCP server.** Playwright is not installed globally: `npm i playwright && npx playwright install chromium` in a scratch directory works. For Firefox, `firefox --headless --screenshot out.png file:///...` renders a local file with no login; copy the page's real stylesheets from `localhost:8080` to reproduce a layout bug. Always check Firefox as well as Chromium: it sizes form fields differently.
+
+### Test data and the shell
+
+- Tests write to the **live** database. List what a test created, then delete by **explicit ID**. The permission system blocks deletes chosen by a range (`object_id > N`) and blocks creating test user accounts. Take a backup before any data or permission change: `podman exec -e MYSQL_PWD=... marla-ca-db mariadb-dump -u ca_user --single-transaction collectiveaccess | gzip > ~/marla-backups/pre-<what>-<date>.sql.gz`.
+- Run PHP inside the container as the web user: `podman cp x.php marla-ca-web:/tmp/x.php && podman exec -u www-data marla-ca-web php /tmp/x.php`. If anything ran as root, `chown -R www-data:www-data /var/www/html/app/tmp` and clear `app/tmp/collectiveaccessCache/*`.
+- Deploy the staff-side plugin and screens with `bash tools/deploy_providence_config.sh` (copies `tools/providence_plugin/marlaIntake`, writes the API keys from the gitignored `tools/enrichment_config.json` to `/var/www/marla_secrets.json` in the container, flushes caches). Container config lives in the container's writable layer, so rerun it if the container is recreated.
+
+### Gotchas in CollectiveAccess
+
+- `base.css` forces `box-sizing: content-box !important` on every element. A custom page that assumes border-box overflows; add `.x, .x * { box-sizing: border-box !important }` (a class selector beats `*` even when both are `!important`).
+- `size="N"` and `cols="N"` boxes render ~25% wider in Firefox than in Chromium. `tools/providence_plugin/marlaIntake/themes/default/css/editor_fields.css` (loaded on every editor page by the plugin) pins them to Chromium's widths.
+- `fetch()` calls to CollectiveAccess endpoints need the header `X-Requested-With: XMLHttpRequest`, otherwise the JSON is wrapped in the full page layout (jQuery sends it automatically).
+- PHP method names are case-insensitive: a private `nextIdno()` collided with the controller action `NextIdno()`.
+- The new-lot identifier (`span#idno_stub_lot`, text `<N on save>`) is written by CollectiveAccess's own JavaScript; the plugin replaces it with an editable number box on the Lot editor only.
+- `ca_objects` need a type; the intake derives it from the ticked classifications (`IntakeController::TYPE_RULES`), so students never choose one.
+
+### Access model
+
+Two roles: `admin`, and `user` for everyone who works in the catalog (full access to all records and donor details; no changes to system setup). No role means no access. `tools/simplify_roles.php` defines both (dry run by default); the install profiles match it.
