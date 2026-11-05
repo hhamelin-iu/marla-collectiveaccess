@@ -3,14 +3,17 @@
  * MARLA Intake screen (New > MARLA Intake).
  *
  * The Playable Work field is a search box over the catalog's own Works and IGDB at
- * once. Choosing an IGDB result creates the Work at that moment, filled and tagged
- * from IGDB, and the person holding the item confirms the match. Choosing an existing
- * Work just links it. Nothing is enriched later.
+ * once. Choosing an IGDB result opens a draft Work, pre-filled from IGDB, in which every
+ * field (including cover art and the platforms it was released on) can be changed, each
+ * with an optional credit for where a change came from. Saving creates the Work and the
+ * copy together; a field the student left as IGDB gave it is tagged igdb, one they changed
+ * is tagged internal. Choosing an existing Work just links it. Nothing is enriched later.
  *
  *   Index     the form
  *   Search    ?q=      catalog Works + IGDB games (JSON)
  *   Covers    ?igdb_id=&title=&sgdb_game_id=   cover choices: IGDB, SteamGridDB (JSON)
  *   NextIdno  ?lot_id= next free accession number in a lot (JSON)
+ *   NewLot    POST     creates a donation lot with the next number of the year (JSON)
  *   Save      POST     creates the artifact (and Work), one transaction (JSON)
  */
 require_once(__CA_APP_DIR__ . '/plugins/marlaIntake/lib/MarlaGameSources.php');
@@ -33,8 +36,8 @@ class IntakeController extends ActionController {
 		'game_release' => ['VG', 'Release', 'Game'],
 	];
 	const ACCESSION_RE = '/^[12][0-9]{3}\.[0-9]+\.[0-9]+$/';
-	const IGDB_ATTRIBUTION = 'Metadata and box art provided by IGDB (Twitch Interactive)';
-	const SGDB_ATTRIBUTION = 'Metadata provided by IGDB (Twitch Interactive); poster art from SteamGridDB';
+	const CREDIT_LABELS = ['title' => 'Title', 'alts' => 'Alternate titles', 'date' => 'Release date', 'dev' => 'Developer',
+		'pub' => 'Publisher', 'desc' => 'Description', 'platforms' => 'Platforms', 'cover' => 'Cover art'];
 
 	private $sources;
 	private $db;
@@ -105,6 +108,7 @@ class IntakeController extends ActionController {
 			'tag_statuses' => $this->terms('marla_tag_status'),
 			'yes_no' => $this->terms('marla_yes_no'),
 			'classifications' => $this->terms('marla_classifications'),
+			'lot_types' => $this->terms('object_lot_types'),
 			'have_igdb' => $this->sources->haveIGDB(),
 			'have_sgdb' => $this->sources->haveSteamGridDB(),
 			'csrf' => caGenerateCSRFToken($this->request),
@@ -113,6 +117,7 @@ class IntakeController extends ActionController {
 				'covers' => caNavUrl($this->request, 'marlaIntake', 'Intake', 'Covers'),
 				'next_idno' => caNavUrl($this->request, 'marlaIntake', 'Intake', 'NextIdno'),
 				'save' => caNavUrl($this->request, 'marlaIntake', 'Intake', 'Save'),
+				'new_lot' => caNavUrl($this->request, 'marlaIntake', 'Intake', 'NewLot'),
 			],
 		]);
 		$this->render('intake_html.php');
@@ -155,7 +160,10 @@ class IntakeController extends ActionController {
 				'igdb_id' => (string)$t->get('ca_occurrences.igdb_id'),
 				'copies' => count($copies),
 				'owned_platforms' => array_keys($owned),
-				'platform_ids' => array_map('intval', $t->get('ca_occurrences.platform', ['returnAsArray' => true, 'idsOnly' => true]) ?: []),
+				'platform_ids' => array_values(array_unique(array_map('intval', array_column($this->rows("
+					SELECT v.item_id FROM ca_attributes a JOIN ca_attribute_values v ON v.attribute_id = a.attribute_id
+					WHERE a.table_num = 67 AND a.row_id = ? AND v.item_id IS NOT NULL
+					  AND a.element_id = (SELECT element_id FROM ca_metadata_elements WHERE element_code = 'platform')", [$id]), 'item_id')))),
 				'cover' => $rep['urls']['small'] ?? ($rep['urls']['thumbnail'] ?? ''),
 			];
 		}
@@ -241,17 +249,101 @@ class IntakeController extends ActionController {
 	}
 
 	# -------------------------------------------------------
+	public function NewLot() {
+		if (!caValidateCSRFToken($this->request)) {
+			return $this->json(['ok' => false, 'errors' => [_t('Your session expired. Reload the page and try again.')]]);
+		}
+		$name = trim($this->request->getParameter('lot_name', pString));
+		$type_idno = $this->request->getParameter('lot_type', pString);
+		$type = null;
+		foreach ($this->terms('object_lot_types') as $t) { if ($t['idno'] === $type_idno) { $type = (int)$t['item_id']; } }
+		if ($name === '') { return $this->json(['ok' => false, 'errors' => [_t('Describe the donation, e.g. the donor name.')]]); }
+		if (!$type) { return $this->json(['ok' => false, 'errors' => [_t('Choose how the items arrived.')]]); }
+
+		$year = date('Y');
+		$max = 0;
+		foreach ($this->rows("SELECT idno_stub FROM ca_object_lots WHERE deleted = 0 AND idno_stub LIKE ?", [$year . '.%']) as $r) {
+			if (preg_match('/^' . $year . '\.([0-9]+)$/', $r['idno_stub'], $m)) { $max = max($max, (int)$m[1]); }
+		}
+		$stub = $year . '.' . ($max + 1);
+
+		$locale_id = ca_locales::getDefaultCataloguingLocaleID();
+		$trans = new Transaction($this->db);
+		$t = new ca_object_lots();
+		$t->setTransaction($trans);
+		$t->setMode(ACCESS_WRITE);
+		$t->set(['type_id' => $type, 'idno_stub' => $stub, 'status' => 0, 'access' => 0]);
+		$t->insert();
+		if (!$t->numErrors()) { $t->addLabel(['name' => $name], $locale_id, null, true); }
+		if ($t->numErrors()) {
+			$trans->rollback();
+			return $this->json(['ok' => false, 'errors' => $t->getErrors()]);
+		}
+		$trans->commit();
+		return $this->json(['ok' => true, 'lot' => ['lot_id' => (int)$t->getPrimaryKey(), 'idno_stub' => $stub, 'name' => $name],
+		                    'csrf' => caGenerateCSRFToken($this->request)]);
+	}
+
+	# -------------------------------------------------------
+	/**
+	 * A platform from the form ("id:244" for a MARLA platform, "new:Linux" for one that is not in
+	 * the list yet) as a marla_platforms item id. A new one is added to the list, inside the save's
+	 * transaction, so a failed save leaves no stray term; the generic icon covers it publicly.
+	 */
+	private function resolvePlatform(string $token, Transaction $trans, array &$created) : ?int {
+		$token = trim($token);
+		if (strpos($token, 'id:') === 0) {
+			$id = (int)substr($token, 3);
+			return in_array($id, $this->itemIds('marla_platforms'), true) ? $id : null;
+		}
+		if (strpos($token, 'new:') !== 0) { return null; }
+		$name = trim(preg_replace('/\s+/u', ' ', substr($token, 4)));
+		if ($name === '' || mb_strlen($name) > 60) { return null; }
+		$key = mb_strtolower($name);
+		if (isset($created[$key])) { return $created[$key]; }
+		foreach ($this->terms('marla_platforms') as $t) {
+			if (mb_strtolower($t['label']) === $key || mb_strtolower($t['idno']) === $key) { return (int)$t['item_id']; }
+		}
+		$t_list = new ca_lists();
+		$t_list->setTransaction($trans);
+		$t_list->setMode(ACCESS_WRITE);
+		if (!$t_list->load(['list_code' => 'marla_platforms'])) { return null; }
+		$item = $t_list->addItem($name, true, false, null, null, $name, '', 0, 1);
+		if (!$item || !$item->getPrimaryKey()) { return null; }
+		$item->setMode(ACCESS_WRITE);
+		$item->addLabel(['name_singular' => $name, 'name_plural' => $name], ca_locales::getDefaultCataloguingLocaleID(), null, true);
+		return $created[$key] = (int)$item->getPrimaryKey();
+	}
+
+	private static function norm(string $s) : string {
+		return trim(preg_replace('/\s+/u', ' ', $s));
+	}
+
+	/** Validated local cover upload: [temp path with a proper extension] or [null, error]. */
+	private function takeUpload() : array {
+		$f = $_FILES['cover_file'] ?? null;
+		if (!$f || ($f['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) { return [null, _t('Choose an image file to upload, or pick another cover option.')]; }
+		if ($f['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'])) { return [null, _t('The cover image did not upload. Try again.')]; }
+		if ($f['size'] > 20 * 1024 * 1024) { return [null, _t('The cover image is over 20 MB.')]; }
+		$info = @getimagesize($f['tmp_name']);
+		$ext = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_GIF => 'gif', IMAGETYPE_WEBP => 'webp'][$info[2] ?? 0] ?? null;
+		if (!$ext) { return [null, _t('The cover must be a JPEG, PNG, GIF or WebP image.')]; }
+		$path = tempnam(sys_get_temp_dir(), 'marla_up_') . '.' . $ext;
+		return move_uploaded_file($f['tmp_name'], $path) ? [$path, null] : [null, _t('The cover image could not be stored.')];
+	}
+
 	public function Save() {
 		if (!caValidateCSRFToken($this->request)) {
 			return $this->json(['ok' => false, 'errors' => [_t('Your session expired. Reload the page and try again.')]]);
 		}
 		$p = function ($name, $type = pString) { return $this->request->getParameter($name, $type); };
+		$list = function ($name) { return array_values(array_filter(array_map('trim', (array)$this->request->getParameter($name, pArray)), 'strlen')); };
 		$errors = [];
 
+		// ---- the copy
 		$title = trim($p('title'));
 		$lot_id = (int)$p('lot_id', pInteger);
 		$stub = $this->lotStub($lot_id);
-		$platform_id = (int)$p('platform_id', pInteger) ?: null;
 		$location_id = (int)$p('location_id', pInteger) ?: null;
 		$condition_id = (int)$p('condition_id', pInteger) ?: null;
 		$tag_status_id = (int)$p('tag_status_id', pInteger) ?: null;
@@ -259,12 +351,13 @@ class IntakeController extends ActionController {
 		$class_ids = array_map('intval', (array)$this->request->getParameter('classification_ids', pArray));
 		$condition_notes = trim($p('condition_notes'));
 		$edition = trim($p('edition'));
+		$platform_token = trim($p('platform'));
 
 		if ($title === '') { $errors[] = _t('Enter the title as printed on the item.'); }
 		if (!$stub) { $errors[] = _t('Choose the accession lot (donation batch).'); }
-		foreach ([[$platform_id, 'marla_platforms', 'platform'], [$condition_id, 'marla_condition_grades', 'condition'],
-		          [$tag_status_id, 'marla_tag_status', 'label status'], [$tagged_id, 'marla_yes_no', 'label affixed']] as [$v, $list, $what]) {
-			if ($v && !in_array($v, $this->itemIds($list))) { $errors[] = _t('Unknown %1.', $what); }
+		foreach ([[$condition_id, 'marla_condition_grades', 'condition'], [$tag_status_id, 'marla_tag_status', 'label status'],
+		          [$tagged_id, 'marla_yes_no', 'label affixed']] as [$v, $lst, $what]) {
+			if ($v && !in_array($v, $this->itemIds($lst))) { $errors[] = _t('Unknown %1.', $what); }
 		}
 		$class_ids = array_values(array_intersect($class_ids, $this->itemIds('marla_classifications')));
 		$type_idno = $this->typeIdnoFor($class_ids);
@@ -273,7 +366,6 @@ class IntakeController extends ActionController {
 		if ($location_id && !$this->rows("SELECT 1 FROM ca_storage_locations WHERE location_id = ? AND deleted = 0", [$location_id])) {
 			$errors[] = _t('Unknown shelf / location.');
 		}
-
 		$idno = trim($p('idno'));
 		if ($stub) {
 			if ($idno === '') { $idno = $this->computeNextIdno($stub); }
@@ -282,29 +374,47 @@ class IntakeController extends ActionController {
 			elseif (ca_objects::find(['idno' => $idno, 'deleted' => 0], ['returnAs' => 'count'])) { $errors[] = _t("Accession number '%1' is already used.", $idno); }
 		}
 
-		// The Work: an existing one, one created from IGDB now, or one entered by hand.
+		// ---- the Work: an existing one, or a draft the student has edited (prefilled from IGDB or blank)
 		$work_mode = $p('work_mode');
 		$work_id = null;
-		$game = null;
+		$game = null;			// IGDB's own record, kept for provenance comparison and cover
+		$w = null;
 		if ($work_mode === 'existing') {
 			$work_id = (int)$p('work_id', pInteger);
 			if (!$work_id || !ca_occurrences::find(['occurrence_id' => $work_id, 'deleted' => 0], ['returnAs' => 'count'])) { $errors[] = _t('That Work no longer exists.'); }
-		} elseif ($work_mode === 'igdb') {
-			$igdb_id = (int)$p('igdb_id', pInteger);
-			if (!($game = $igdb_id ? $this->sources->getGame($igdb_id) : null)) {
-				$errors[] = _t('Could not load that game from IGDB. Try again, or enter the Work by hand.');
-			} elseif ($existing = $this->worksByIgdbId($game['same_work_ids'])) {
-				$work_id = reset($existing); $game = null; $work_mode = 'existing';	// already catalogued: link, never duplicate
+		} elseif (in_array($work_mode, ['igdb', 'manual'], true)) {
+			if ($work_mode === 'igdb') {
+				$igdb_id = (int)$p('igdb_id', pInteger);
+				if (!($game = $igdb_id ? $this->sources->getGame($igdb_id) : null)) {
+					$errors[] = _t('Could not reach IGDB to confirm that game. Try again in a moment.');
+				} elseif ($existing = $this->worksByIgdbId($game['same_work_ids'])) {
+					$work_id = reset($existing); $game = null; $work_mode = 'existing';	// catalogued meanwhile: link, never duplicate
+				}
 			}
-		} elseif ($work_mode === 'manual') {
-			if (($work_title = trim($p('work_title'))) === '') { $errors[] = _t('Enter the Work title.'); }
+			if ($work_mode !== 'existing') {
+				$w = ['title' => self::norm($p('w_title')), 'date' => self::norm($p('w_date')), 'dev' => self::norm($p('w_dev')),
+				      'pub' => self::norm($p('w_pub')), 'desc' => trim(str_replace("\r\n", "\n", $p('w_desc'))),
+				      'alts' => array_values(array_filter(array_map('trim', preg_split('/\R/u', $p('w_alts')))))];
+				if ($w['title'] === '') { $errors[] = _t('Enter the Work title.'); }
+				if (mb_strlen($w['title']) > 255) { $errors[] = _t('The Work title is too long.'); }
+			}
 		} elseif (in_array($type_idno, self::GAME_TYPES)) {
 			$errors[] = _t('Games need a Playable Work. Search for it above, or choose "Not on IGDB" to enter it by hand.');
 		}
-		$cover_source = $p('cover_source');
-		$cover_url = $p('cover_url');
-		if ($cover_source === 'steamgriddb' && !MarlaGameSources::isAllowedImageUrl((string)$cover_url)) { $errors[] = _t('Choose a SteamGridDB poster or switch back to the IGDB cover.'); }
+		$credits = [];
+		foreach (array_keys(self::CREDIT_LABELS) as $k) {
+			if (($c = self::norm($p("c_{$k}"))) !== '') { $credits[$k] = mb_substr($c, 0, 500); }
+		}
 
+		$cover_source = $p('cover_source');
+		$cover_url = (string)$p('cover_url');
+		$cover_path = null;
+		if ($w) {
+			if (!in_array($cover_source, ['igdb', 'steamgriddb', 'upload', 'none'], true)) { $cover_source = 'none'; }
+			if ($cover_source === 'igdb' && !($game && $game['cover_full'])) { $cover_source = 'none'; }
+			if ($cover_source === 'steamgriddb' && !MarlaGameSources::isAllowedImageUrl($cover_url)) { $errors[] = _t('Choose a SteamGridDB poster, or another cover option.'); }
+			if ($cover_source === 'upload' && !$errors) { [$cover_path, $up_err] = $this->takeUpload(); if ($up_err) { $errors[] = $up_err; } }
+		}
 		if ($errors) { return $this->json(['ok' => false, 'errors' => $errors]); }
 
 		$locale_id = ca_locales::getDefaultCataloguingLocaleID();
@@ -314,62 +424,83 @@ class IntakeController extends ActionController {
 			return false;
 		};
 		$work_created = false;
+		$created_platforms = [];
 
 		try {
-			if (!$work_id && in_array($work_mode, ['igdb', 'manual'])) {
+			$platform_id = $platform_token !== '' ? $this->resolvePlatform($platform_token, $trans, $created_platforms) : null;
+			if ($platform_token !== '' && !$platform_id) { $errors[] = _t('Unknown platform for this copy.'); throw new Exception(); }
+
+			if ($w) {
 				$t_work = new ca_occurrences();
 				$t_work->setTransaction($trans);
 				$t_work->set(['type_id' => self::WORK_TYPE, 'idno' => marlaIntakePlugin::newWorkIdno(), 'access' => 1, 'status' => 0]);
 				$t_work->insert();
 				if ($fail($t_work, _t('Work'))) { throw new Exception(); }
-				$work_title = $game ? $game['title'] : $work_title;
-				$t_work->addLabel(['name' => $work_title], $locale_id, null, true);
-				$alt = $game ? $game['alternative_names'] : [];
-				if (mb_strtolower($title) !== mb_strtolower($work_title)) { array_unshift($alt, $title); }	// printed title stays searchable
-				$seen = [mb_strtolower($work_title) => true];
-				foreach (array_slice($alt, 0, 15) as $a) {
+				$t_work->addLabel(['name' => $w['title']], $locale_id, null, true);
+				$alts = $w['alts'];
+				if (mb_strtolower($title) !== mb_strtolower($w['title'])) { array_unshift($alts, $title); }	// the printed title stays searchable
+				$seen = [mb_strtolower($w['title']) => true];
+				foreach (array_slice($alts, 0, 20) as $a) {
+					$a = mb_substr($a, 0, 255);
 					if (isset($seen[mb_strtolower($a)])) { continue; }
 					$seen[mb_strtolower($a)] = true;
-					$t_work->addLabel(['name' => mb_substr($a, 0, 255)], $locale_id, null, false);
+					$t_work->addLabel(['name' => $a], $locale_id, null, false);
 				}
 
+				// platforms: the draft's chips; the copy's own platform is always included
 				$work_platforms = [];
-				if ($game) {
-					foreach ($game['platforms'] as $gp) { if ($gp['marla_item_id']) { $work_platforms[$gp['marla_item_id']] = true; } }
-					$t_work->addAttribute(['igdb_id' => (string)$game['igdb_id']], 'igdb_id');
-					if ($game['summary']) { $t_work->addAttribute(['description' => $game['summary']], 'description'); }
-					if ($game['release_date']) { $t_work->addAttribute(['release_date' => $game['release_date']], 'release_date'); }
-					if ($game['developers']) { $t_work->addAttribute(['developer' => join(', ', $game['developers'])], 'developer'); }
-					if ($game['publishers']) { $t_work->addAttribute(['publisher' => join(', ', $game['publishers'])], 'publisher'); }
-					$t_work->addAttribute(['source_url' => $game['url']], 'source_url');
-					$t_work->addAttribute(['attribution_note' => $cover_source === 'steamgriddb' ? self::SGDB_ATTRIBUTION : self::IGDB_ATTRIBUTION], 'attribution_note');
-					if ($cover_source === 'steamgriddb' && ($sgdb_game_id = $p('sgdb_game_id', pInteger))) {
-						$t_work->addAttribute(['steamgriddb_id' => (string)$sgdb_game_id], 'steamgriddb_id');
-					}
+				foreach ($list('w_platforms') as $tok) {
+					if (($pid = $this->resolvePlatform($tok, $trans, $created_platforms))) { $work_platforms[$pid] = true; }
 				}
-				$igdb_platforms = $work_platforms;
 				if ($platform_id) { $work_platforms[$platform_id] = true; }
+				$igdb_platform_ids = [];
+				if ($game) { foreach ($game['platforms'] as $gp) { if ($gp['marla_item_id']) { $igdb_platform_ids[] = (int)$gp['marla_item_id']; } } }
+
+				// credit line: the IGDB attribution, then each credit the student wrote
+				$note = '';
+				if ($game) { $note = ($cover_source === 'igdb') ? 'Metadata and box art provided by IGDB (Twitch Interactive).' : 'Metadata provided by IGDB (Twitch Interactive).'; }
+				if ($game && $cover_source === 'steamgriddb') { $note .= ' Poster art from SteamGridDB.'; }
+				foreach ($credits as $k => $c) { $note .= ' ' . self::CREDIT_LABELS[$k] . ': ' . rtrim($c, '. ') . '.'; }
+				$note = trim($note);
+
+				if ($game) { $t_work->addAttribute(['igdb_id' => (string)$game['igdb_id']], 'igdb_id'); $t_work->addAttribute(['source_url' => $game['url']], 'source_url'); }
+				foreach (['desc' => 'description', 'date' => 'release_date', 'dev' => 'developer', 'pub' => 'publisher'] as $field => $element) {
+					if ($w[$field] !== '') { $t_work->addAttribute([$element => $w[$field]], $element); }
+				}
+				if ($note !== '') { $t_work->addAttribute(['attribution_note' => $note], 'attribution_note'); }
+				if ($cover_source === 'steamgriddb' && ($sgdb_game_id = $p('sgdb_game_id', pInteger))) {
+					$t_work->addAttribute(['steamgriddb_id' => (string)$sgdb_game_id], 'steamgriddb_id');
+				}
 				foreach (array_keys($work_platforms) as $item_id) { $t_work->addAttribute(['platform' => $item_id], 'platform'); }
 				$t_work->update();
 				if ($fail($t_work, _t('Work'))) { throw new Exception(); }
 				$work_id = (int)$t_work->getPrimaryKey();
 				$work_created = true;
 
-				// Provenance: IGDB values are tagged igdb (SteamGridDB ID steamgriddb); a
-				// platform IGDB does not list for the game, and a hand-entered Work, are internal.
+				// Provenance. Anything the student typed or changed is internal; a field left exactly as
+				// IGDB gave it is igdb. The comparison uses IGDB's own record, fetched above, not the browser.
 				$tdb = $trans->getDb();
 				$tdb->query("UPDATE ca_attributes SET value_source = 'internal' WHERE table_num = 67 AND row_id = ?", [$work_id]);
+				$set_source = function ($element, $source) use ($tdb, $work_id) {
+					$tdb->query("UPDATE ca_attributes SET value_source = ? WHERE table_num = 67 AND row_id = ?
+					             AND element_id = (SELECT element_id FROM ca_metadata_elements WHERE element_code = ?)", [$source, $work_id, $element]);
+				};
 				if ($game) {
-					$tdb->query("UPDATE ca_attributes a JOIN ca_metadata_elements e ON e.element_id = a.element_id
-					             SET a.value_source = IF(e.element_code = 'steamgriddb_id', 'steamgriddb', 'igdb')
-					             WHERE a.table_num = 67 AND a.row_id = ? AND e.element_code <> 'platform'", [$work_id]);
-					if ($igdb_platforms) {
+					$set_source('igdb_id', 'igdb'); $set_source('source_url', 'igdb');
+					$same = ['description' => self::norm($game['summary']) === self::norm($w['desc']),
+					         'release_date' => $game['release_date'] === $w['date'],
+					         'developer' => join(', ', $game['developers']) === $w['dev'],
+					         'publisher' => join(', ', $game['publishers']) === $w['pub']];
+					foreach ($same as $element => $is_same) { if ($is_same) { $set_source($element, 'igdb'); } }
+					if (!$credits) { $set_source('attribution_note', 'igdb'); }
+					if ($igdb_platform_ids) {
 						$tdb->query("UPDATE ca_attributes a JOIN ca_attribute_values v ON v.attribute_id = a.attribute_id
 						             SET a.value_source = 'igdb'
 						             WHERE a.table_num = 67 AND a.row_id = ? AND a.element_id = (SELECT element_id FROM ca_metadata_elements WHERE element_code = 'platform')
-						               AND v.item_id IN (?)", [$work_id, array_keys($igdb_platforms)]);
+						               AND v.item_id IN (?)", [$work_id, $igdb_platform_ids]);
 					}
 				}
+				if ($cover_source === 'steamgriddb') { $set_source('steamgriddb_id', 'steamgriddb'); }
 			}
 
 			$t = new ca_objects();
@@ -393,6 +524,7 @@ class IntakeController extends ActionController {
 			$trans->commit();
 		} catch (Exception $e) {
 			$trans->rollback();
+			if ($cover_path) { @unlink($cover_path); }
 			if (!$errors) { $errors[] = $e->getMessage() ?: _t('Could not save.'); }
 			return $this->json(['ok' => false, 'errors' => $errors]);
 		}
@@ -400,15 +532,21 @@ class IntakeController extends ActionController {
 		// Cover art, after the records are safely saved: a failed download is only a warning.
 		$warnings = [];
 		$t_work = $work_id ? new ca_occurrences($work_id) : null;
-		if ($work_created && $game && $cover_source !== 'none') {
-			$url = $cover_source === 'steamgriddb' ? $cover_url : $game['cover_full'];
-			$src = $cover_source === 'steamgriddb' ? 'steamgriddb' : 'igdb';
-			if ($url && ($path = MarlaGameSources::download($url))) {
+		if ($work_created && $cover_source !== 'none') {
+			$src = ['igdb' => 'igdb', 'steamgriddb' => 'steamgriddb', 'upload' => 'internal'][$cover_source];
+			$path = $cover_path;
+			$name = $cover_path ? basename($_FILES['cover_file']['name'] ?? 'cover') : null;
+			if (!$path) {
+				$url = $cover_source === 'steamgriddb' ? $cover_url : $game['cover_full'];
+				$path = MarlaGameSources::download($url);
+				$name = basename(parse_url($url, PHP_URL_PATH));
+			}
+			if ($path) {
 				$rep_id = $t_work->addRepresentation($path, caGetListItemID('object_representation_types', 'front'), $locale_id, 4, 1, true,
-					['source_id' => caGetListItemID('object_representation_sources', $src)], ['type_id' => $this->depictsTypeId(), 'original_filename' => basename(parse_url($url, PHP_URL_PATH))]);
+					['source_id' => caGetListItemID('object_representation_sources', $src)], ['type_id' => $this->depictsTypeId(), 'original_filename' => $name]);
 				@unlink($path);
 				if (!$rep_id) { $warnings[] = _t('Cover art could not be attached: %1', join('; ', $t_work->getErrors())); }
-			} elseif ($url) {
+			} else {
 				$warnings[] = _t('Cover art could not be downloaded. Add it later from the Work editor.');
 			}
 		}
@@ -424,6 +562,9 @@ class IntakeController extends ActionController {
 			             'editor_url' => caEditorUrl($this->request, 'ca_objects', $object_id)],
 			'work' => $work_id ? ['id' => $work_id, 'title' => $t_work->get('ca_occurrences.preferred_labels.name'), 'created' => $work_created,
 			                      'editor_url' => caEditorUrl($this->request, 'ca_occurrences', $work_id)] : null,
+			'new_platforms' => array_values(array_filter($this->terms('marla_platforms'), function ($t) use ($created_platforms) {
+				return in_array((int)$t['item_id'], $created_platforms, true);
+			})),
 			'next_idno' => $this->computeNextIdno($stub),
 			'csrf' => caGenerateCSRFToken($this->request),
 		]);

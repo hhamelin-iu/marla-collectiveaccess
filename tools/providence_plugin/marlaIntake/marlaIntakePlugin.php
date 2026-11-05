@@ -26,6 +26,10 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 	}
 
 	public function hookRenderMenuBar($menu_bar) {
+		// Plainer wording for the new-lot identifier (see themes/default/css/lot_editor.css).
+		if (($req = $this->getRequest()) && strpos((string)$req->getModulePath(), 'object_lots') !== false) {
+			MetaTagManager::addLink('stylesheet', __CA_URL_ROOT__ . '/app/plugins/marlaIntake/themes/default/css/lot_editor.css', 'text/css');
+		}
 		if (($req = $this->getRequest()) && $req->user && $req->user->canDoAction('can_create_ca_objects')) {
 			$menu_bar['New']['navigation'] = array_merge([
 				'marla_intake' => [

@@ -1,8 +1,8 @@
 <?php
 /**
  * MARLA Intake form. One screen per item: find the game (catalog + IGDB in one search),
- * describe this copy, shelve it, save. Lot, shelf, type and condition stay filled in
- * between saves so a donation box can be worked through quickly.
+ * check or correct the Work (every field editable, each with an optional credit), describe
+ * this copy, shelve it, save. Lot, shelf and condition stay filled in between saves.
  */
 $data = $this->getVar('data');
 ?>
@@ -15,6 +15,7 @@ $data = $this->getVar('data');
 	.mi label { display: block; font-weight: 600; margin: 8px 0 3px; }
 	.mi .mi-hint { font-weight: 400; color: #64748b; }
 	.mi input[type=text], .mi select, .mi textarea { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 13px; }
+	.mi textarea { font-family: inherit; }
 	.mi .mi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 14px; }
 	.mi #mi-q { font-size: 16px; padding: 9px 10px; }
 	.mi .mi-results { border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 6px; max-height: 460px; overflow-y: auto; }
@@ -36,38 +37,111 @@ $data = $this->getVar('data');
 	.mi .mi-cover.mi-sel { border-color: #990000; }
 	.mi .mi-btn { background: #990000; color: #fff; border: 0; border-radius: 5px; padding: 9px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
 	.mi .mi-btn[disabled] { opacity: .5; cursor: default; }
-	.mi .mi-link { background: none; border: 0; color: #006298; cursor: pointer; padding: 0; text-decoration: underline; font-size: 13px; }
+	.mi .mi-btn2 { background: #fff; color: #990000; border: 1px solid #990000; border-radius: 5px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+	.mi .mi-link { background: none; border: 0; color: #006298; cursor: pointer; padding: 0; text-decoration: underline; font-size: 12px; font-weight: 400; }
 	.mi .mi-msg { padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; }
 	.mi .mi-err { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
 	.mi .mi-ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
 	.mi .mi-checks label { display: inline-block; font-weight: 400; margin: 2px 12px 2px 0; }
 	.mi .mi-log li { margin: 2px 0; }
+	.mi .mi-draft-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+	.mi .mi-f .mi-credit { margin-top: 4px; background: #fffbeb; border-color: #fcd34d; font-size: 12px; }
+	.mi .mi-chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 2px; }
+	.mi .mi-pc { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 9px; border-radius: 12px; background: #e0f2fe; color: #075985; font-size: 12px; }
+	.mi .mi-pc.mi-new { background: #fef3c7; color: #92400e; }
+	.mi .mi-pc button { border: 0; background: none; cursor: pointer; font-size: 14px; line-height: 1; color: inherit; padding: 0 4px; }
+	.mi .mi-sug { border: 1px dashed #94a3b8; background: #fff; color: #475569; border-radius: 12px; padding: 2px 9px; font-size: 12px; cursor: pointer; }
+	.mi .mi-addplat { display: flex; gap: 6px; margin-top: 6px; max-width: 360px; }
+	.mi .mi-compact { display: grid; grid-template-columns: 1fr 190px 110px; gap: 0 14px; margin-top: 4px; }
+	.mi .mi-compact label { font-size: 11px; font-weight: 500; color: #64748b; margin-top: 6px; }
+	.mi .mi-compact input, .mi .mi-compact select { font-size: 12px; padding: 4px 6px; }
+	.mi .mi-newlot { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; margin-top: 6px; display: none; }
+	.mi .mi-newlot .mi-grid { grid-template-columns: 1fr 180px auto; align-items: end; }
+	@media (max-width: 700px) { .mi .mi-compact { grid-template-columns: 1fr; } .mi .mi-newlot .mi-grid { grid-template-columns: 1fr; } }
 </style>
 
 <div class="mi">
 	<h1>MARLA Intake</h1>
-	<div class="mi-sub">Search for the game, check the details of this copy, and save. Lot, shelf and condition stay filled in for the next item.</div>
+	<div class="mi-sub">Search for the game, correct anything that is wrong, describe this copy, and save. Lot, shelf and condition stay filled in for the next item.</div>
 	<div id="mi-msg"></div>
 
 	<section>
 		<h2>1. Which game or work is this?</h2>
-		<input type="text" id="mi-q" autocomplete="off" placeholder="Type the title, e.g. Final Fantasy VII">
+		<input type="text" id="mi-q" autocomplete="off" placeholder="Type the title, e.g. Stardew Valley">
 		<div id="mi-status" class="mi-meta"></div>
 		<div id="mi-results" class="mi-results" style="display:none"></div>
 		<div id="mi-chosen" style="display:none; margin-top:10px"></div>
-		<div id="mi-cover-box" style="display:none; margin-top:10px">
-			<label>Cover art for the new Work <span class="mi-hint">(IGDB box art unless you choose a SteamGridDB poster)</span></label>
+	</section>
+
+	<section id="mi-work" style="display:none">
+		<div class="mi-draft-head">
+			<h2>2. The Work <span class="mi-hint" id="mi-work-note"></span></h2>
+			<button type="button" class="mi-link" id="mi-change2">Choose a different game</button>
+		</div>
+		<div class="mi-sub" style="margin:0 0 4px">Nothing is saved until you press Save. Change anything that is wrong; if the change came from somewhere else, say where in the yellow box.</div>
+
+		<div class="mi-grid">
+			<div class="mi-f" data-key="title">
+				<label for="mi-w-title">Title <a href="#" class="mi-link mi-srclink">+ source</a></label>
+				<input type="text" id="mi-w-title">
+				<input type="text" class="mi-credit" id="mi-c-title" placeholder="Where did this come from?" style="display:none">
+			</div>
+			<div class="mi-f" data-key="date">
+				<label for="mi-w-date">Original release date <a href="#" class="mi-link mi-srclink">+ source</a></label>
+				<input type="text" id="mi-w-date" placeholder="e.g. 2016-02-26 or 2016">
+				<input type="text" class="mi-credit" id="mi-c-date" placeholder="Where did this come from?" style="display:none">
+			</div>
+			<div class="mi-f" data-key="dev">
+				<label for="mi-w-dev">Developer <a href="#" class="mi-link mi-srclink">+ source</a></label>
+				<input type="text" id="mi-w-dev">
+				<input type="text" class="mi-credit" id="mi-c-dev" placeholder="Where did this come from?" style="display:none">
+			</div>
+			<div class="mi-f" data-key="pub">
+				<label for="mi-w-pub">Publisher <a href="#" class="mi-link mi-srclink">+ source</a></label>
+				<input type="text" id="mi-w-pub">
+				<input type="text" class="mi-credit" id="mi-c-pub" placeholder="Where did this come from?" style="display:none">
+			</div>
+		</div>
+
+		<div class="mi-f" data-key="alts">
+			<label for="mi-w-alts">Alternate titles <span class="mi-hint">(one per line; other-language and shortened titles help searching)</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
+			<textarea id="mi-w-alts" rows="2"></textarea>
+			<input type="text" class="mi-credit" id="mi-c-alts" placeholder="Where did this come from?" style="display:none">
+		</div>
+
+		<div class="mi-f" data-key="desc">
+			<label for="mi-w-desc">Description <a href="#" class="mi-link mi-srclink">+ source</a></label>
+			<textarea id="mi-w-desc" rows="5"></textarea>
+			<input type="text" class="mi-credit" id="mi-c-desc" placeholder="Where did this come from?" style="display:none">
+		</div>
+
+		<div class="mi-f" data-key="platforms">
+			<label>Released on <span class="mi-hint">(every platform this game came out on, not just your copy)</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
+			<div id="mi-w-plats" class="mi-chips"></div>
+			<div id="mi-w-sug" class="mi-chips" style="margin-top:4px"></div>
+			<div class="mi-addplat">
+				<input type="text" id="mi-w-plat-add" list="mi-plat-list" placeholder="Add a platform..." autocomplete="off">
+				<button type="button" class="mi-btn2" id="mi-w-plat-btn">Add</button>
+			</div>
+			<datalist id="mi-plat-list"></datalist>
+			<input type="text" class="mi-credit" id="mi-c-platforms" placeholder="Where did this come from?" style="display:none">
+		</div>
+
+		<div class="mi-f" data-key="cover">
+			<label>Cover art <span class="mi-hint">(shown on the public catalog)</span> <a href="#" class="mi-link mi-srclink">+ source</a></label>
 			<div id="mi-covers" class="mi-covers"></div>
 			<div style="margin-top:6px">
 				<button type="button" class="mi-link" id="mi-sgdb-load">Show SteamGridDB posters</button>
 				<span id="mi-sgdb-match" style="display:none"> &middot; matched game: <select id="mi-sgdb-game" style="width:auto"></select></span>
 			</div>
 			<div id="mi-sgdb" class="mi-covers"></div>
+			<input type="file" id="mi-cover-file" accept="image/jpeg,image/png,image/gif,image/webp" style="display:none">
+			<input type="text" class="mi-credit" id="mi-c-cover" placeholder="Where is this image from?" style="display:none">
 		</div>
 	</section>
 
 	<section>
-		<h2>2. This copy</h2>
+		<h2><span id="mi-n3">2</span>. This copy</h2>
 		<div class="mi-grid">
 			<div>
 				<label for="mi-title">Title as printed on the item <span class="mi-hint">(keep regional titles)</span></label>
@@ -87,14 +161,14 @@ $data = $this->getVar('data');
 	</section>
 
 	<section>
-		<h2>3. Accession and shelf</h2>
+		<h2><span id="mi-n4">3</span>. Accession and shelf</h2>
 		<div class="mi-grid">
 			<div>
-				<label for="mi-lot">Accession lot / donation batch</label>
+				<label for="mi-lot">Accession lot / donation batch <button type="button" class="mi-link" id="mi-newlot-link">+ new lot</button></label>
 				<select id="mi-lot"></select>
 			</div>
 			<div>
-				<label for="mi-idno">Accession number <span class="mi-hint">(next free number)</span></label>
+				<label for="mi-idno">Accession number</label>
 				<input type="text" id="mi-idno">
 			</div>
 			<div>
@@ -105,17 +179,20 @@ $data = $this->getVar('data');
 				<label for="mi-condition">Condition</label>
 				<select id="mi-condition"></select>
 			</div>
-			<div>
-				<label for="mi-tag-status">Physical label status</label>
-				<select id="mi-tag-status"></select>
-			</div>
-			<div>
-				<label for="mi-tagged">Current label affixed?</label>
-				<select id="mi-tagged"></select>
-			</div>
 		</div>
-		<label for="mi-cnotes">Condition notes <span class="mi-hint">(optional)</span></label>
-		<textarea id="mi-cnotes" rows="2"></textarea>
+		<div class="mi-newlot" id="mi-newlot">
+			<div class="mi-grid">
+				<div><label for="mi-nl-name">New lot: who or what is it from?</label><input type="text" id="mi-nl-name" placeholder="e.g. Jane Smith donation"></div>
+				<div><label for="mi-nl-type">Arrived as</label><select id="mi-nl-type"></select></div>
+				<div><button type="button" class="mi-btn2" id="mi-nl-create">Create lot</button></div>
+			</div>
+			<div class="mi-meta">The lot gets the next number of this year. Donor details and the deed of gift can be added to it later in Providence.</div>
+		</div>
+		<div class="mi-compact">
+			<div><label for="mi-cnotes">Condition notes (optional)</label><input type="text" id="mi-cnotes"></div>
+			<div><label for="mi-tag-status">Label sticker</label><select id="mi-tag-status"></select></div>
+			<div><label for="mi-tagged">Affixed?</label><select id="mi-tagged"></select></div>
+		</div>
 	</section>
 
 	<button type="button" class="mi-btn" id="mi-save">Save and start the next item</button>
@@ -132,12 +209,21 @@ $data = $this->getVar('data');
 	var D = <?= json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP); ?>;
 	var csrf = D.csrf;
 	var STICKY = ['mi-lot', 'mi-location', 'mi-condition', 'mi-tag-status', 'mi-tagged'];
-	var work = null;	// {mode: existing|igdb|manual, ...}
-	var cover = {source: 'igdb', url: '', sgdb_game_id: null};
-	var platformsById = {};
-	D.platforms.forEach(function (p) { platformsById[p.item_id] = p.label; });
+	var W = null;				// {mode: existing|igdb|manual, work_id, igdb_id, platformIds}
+	var draft = {plats: [], sugg: []};	// platform chips [{key, label, isNew}] and IGDB platforms MARLA has no term for
+	var prefill = null;			// what the draft was filled with, to notice edits
+	var cover = {source: 'none', url: '', sgdb_game_id: null};
+	var coverFile = null, coverObjectUrl = null;
+	var platformsById = {}, platformByName = {};
+	function registerPlatform(p) {
+		platformsById[p.item_id] = p.label;
+		platformByName[p.label.toLowerCase()] = p; platformByName[p.idno.toLowerCase()] = p;
+		$('#mi-plat-list').append($('<option>').val(p.label));
+	}
+	D.platforms.forEach(registerPlatform);
 
 	function esc(s) { return $('<div>').text(s == null ? '' : String(s)).html(); }
+	function norm(s) { return $.trim(String(s == null ? '' : s).replace(/\s+/g, ' ')); }
 	function store(k, v) { try { localStorage.setItem('marlaIntake.' + k, v); } catch (e) {} }
 	function load(k) { try { return localStorage.getItem('marlaIntake.' + k); } catch (e) { return null; } }
 
@@ -146,10 +232,12 @@ $data = $this->getVar('data');
 		if (blank) { $s.append($('<option value="">').text(blank)); }
 		items.forEach(function (i) { $s.append($('<option>').val(i[value]).text(label(i))); });
 	}
-	fill('mi-lot', D.lots, 'lot_id', function (l) { return l.idno_stub + (l.name ? ' - ' + l.name.replace(/^Accession Lot [0-9.]+ ?/, '') : ''); }, 'Choose a lot...');
+	function lotLabel(l) { return l.idno_stub + (l.name ? ' - ' + l.name.replace(/^Accession Lot [0-9.]+ ?/, '') : ''); }
+	fill('mi-lot', D.lots, 'lot_id', lotLabel, 'Choose a lot...');
+	fill('mi-nl-type', D.lot_types, 'idno', function (t) { return t.label; });
 	fill('mi-location', D.locations, 'location_id', function (l) { return l.idno + (l.name && l.name !== l.idno ? ' - ' + l.name : ''); }, 'Not shelved yet');
 	fill('mi-condition', D.conditions, 'item_id', function (c) { return c.label; });
-	fill('mi-tag-status', D.tag_statuses, 'item_id', function (c) { return c.label; }, 'No label / not recorded');
+	fill('mi-tag-status', D.tag_statuses, 'item_id', function (c) { return c.label; }, 'None / not recorded');
 	fill('mi-tagged', D.yes_no, 'item_id', function (c) { return c.label; });
 	D.classifications.forEach(function (c) {
 		$('#mi-classes').append($('<label>').append($('<input type="checkbox">').val(c.item_id), ' ', esc(c.label)));
@@ -157,6 +245,7 @@ $data = $this->getVar('data');
 	$('#mi-condition').val((D.conditions.filter(function (c) { return c.idno === 'untested'; })[0] || {}).item_id);
 	$('#mi-tagged').val((D.yes_no.filter(function (c) { return c.idno === '2_no'; })[0] || {}).item_id);
 	STICKY.forEach(function (id) { var v = load(id); if (v !== null && $('#' + id + ' option[value="' + v + '"]').length) { $('#' + id).val(v); } });
+	STICKY.forEach(function (id) { $('#' + id).on('change', function () { store(id, $(this).val()); }); });
 
 	// Classification is what the student fills in; the item's record type follows from it
 	// on the server. Picking an IGDB game ticks the usual three, unless the student has
@@ -170,27 +259,6 @@ $data = $this->getVar('data');
 	}
 	$('#mi-classes').on('change', 'input', function () { classesTouched = true; });	// only people fire change events
 
-	// Platform of this copy: the Work's release platforms first, then everything else.
-	function fillPlatforms(releasedIds, unmapped) {
-		var $s = $('#mi-platform').empty().append('<option value="">Choose...</option>');
-		// SNES and Super Famicom (etc.) are one MARLA platform: list each once.
-		var released = (releasedIds || []).map(Number).filter(function (id, i, all) { return platformsById[id] && all.indexOf(id) === i; });
-		if (released.length) {
-			var $g = $('<optgroup label="Released on (this game)">');
-			released.forEach(function (id) { $g.append($('<option>').val(id).text(platformsById[id])); });
-			$s.append($g);
-		}
-		var $o = $('<optgroup label="' + (released.length ? 'Other MARLA platforms' : 'MARLA platforms') + '">');
-		D.platforms.forEach(function (p) { if (released.indexOf(parseInt(p.item_id, 10)) < 0) { $o.append($('<option>').val(p.item_id).text(p.label)); } });
-		$s.append($o);
-		if (released.length === 1) { $s.val(released[0]); }
-		$('#mi-platform-note').remove();
-		if (unmapped && unmapped.length) {
-			$s.after($('<div id="mi-platform-note" class="mi-meta">').text('Also released on ' + unmapped.join(', ') + ' (not in the MARLA platform list yet; ask a curator to add it).'));
-		}
-	}
-	fillPlatforms([]);
-
 	function nextIdno() {
 		var lot = $('#mi-lot').val();
 		if (!lot) { $('#mi-idno').val(''); return; }
@@ -198,7 +266,45 @@ $data = $this->getVar('data');
 	}
 	nextIdno();
 	$('#mi-lot').on('change', nextIdno);
-	STICKY.forEach(function (id) { $('#' + id).on('change', function () { store(id, $(this).val()); }); });
+
+	// ---- New lot, without leaving the screen -----------------------------------------
+	$('#mi-newlot-link').on('click', function () { $('#mi-newlot').toggle(); $('#mi-nl-name').focus(); });
+	$('#mi-nl-create').on('click', function () {
+		var $b = $(this).prop('disabled', true);
+		$.post(D.urls.new_lot, {csrfToken: csrf, lot_name: $('#mi-nl-name').val(), lot_type: $('#mi-nl-type').val()}, null, 'json').done(function (r) {
+			if (r.csrf) { csrf = r.csrf; }
+			if (!r.ok) { message('mi-err', r.errors.map(esc).join('<br>')); return; }
+			$('#mi-lot').prepend($('<option>').val(r.lot.lot_id).text(lotLabel(r.lot))).val(r.lot.lot_id).trigger('change');
+			store('mi-lot', r.lot.lot_id);
+			$('#mi-nl-name').val(''); $('#mi-newlot').hide();
+			message('mi-ok', 'Created lot <b>' + esc(r.lot.idno_stub) + '</b>.');
+		}).fail(function () { message('mi-err', 'The lot was not created (no reply). Check Manage > Lots before trying again.'); })
+		  .always(function () { $b.prop('disabled', false); });
+	});
+
+	// ---- Platform of this copy: the Work's platforms first, then everything else -----
+	function releasedForCopy() {
+		if (W && W.mode === 'existing') {
+			return (W.platformIds || []).filter(function (id) { return platformsById[id]; }).map(function (id) { return {key: 'id:' + id, label: platformsById[id]}; });
+		}
+		return W ? draft.plats : [];
+	}
+	function fillPlatforms() {
+		var $s = $('#mi-platform'), keep = $s.val();
+		$s.empty().append('<option value="">Choose...</option>');
+		var released = releasedForCopy(), seen = {};
+		if (released.length) {
+			var $g = $('<optgroup label="Released on (this game)">');
+			released.forEach(function (p) { if (!seen[p.key]) { seen[p.key] = true; $g.append($('<option>').val(p.key).text(p.label + (p.isNew ? ' (new)' : ''))); } });
+			$s.append($g);
+		}
+		var $o = $('<optgroup label="' + (released.length ? 'Other MARLA platforms' : 'MARLA platforms') + '">');
+		D.platforms.forEach(function (p) { if (!seen['id:' + p.item_id]) { $o.append($('<option>').val('id:' + p.item_id).text(p.label)); } });
+		$s.append($o);
+		if (keep && $s.find('option').filter(function () { return this.value === keep; }).length) { $s.val(keep); }
+		else if (released.length === 1) { $s.val(released[0].key); }
+	}
+	fillPlatforms();
 
 	// ---- Search: catalog Works and IGDB together -------------------------------------
 	var timer = null, seq = 0;
@@ -244,43 +350,54 @@ $data = $this->getVar('data');
 		var fresh = r.igdb.filter(function (g) { return !(g.in_catalog && localIds[g.in_catalog.occurrence_id]); });
 		if (fresh.length) {
 			$r.append('<div class="mi-group">From IGDB (creates a new Work unless marked In MARLA)</div>');
-			var plat = parseInt($('#mi-platform').val(), 10);
 			fresh.forEach(function (g) {
 				var meta = esc(g.year || 'year unknown') + (g.developers.length ? ' &middot; ' + esc(g.developers[0]) : '');
 				var badge = (g.game_type_label ? '<span class="mi-chip mi-warn">' + esc(g.game_type_label) + '</span>' : '') +
 					(g.in_catalog ? '<span class="mi-chip mi-lab">In MARLA as ' + esc(g.in_catalog.title) + '</span>' : '') +
 					(g.title_in_catalog ? '<span class="mi-chip mi-warn">A Work with this title is already in the catalog: use it unless this is a different game</span>' : '');
-				var plats = g.platforms.map(function (p) {
-					return '<span class="mi-chip' + (p.marla_item_id && p.marla_item_id === plat ? ' mi-on' : '') + '">' + esc(p.name) + '</span>';
-				}).join('');
+				var plats = g.platforms.map(function (p) { return '<span class="mi-chip">' + esc(p.name) + '</span>'; }).join('');
 				$r.append(card(g.cover_thumb, g.title, meta, '<div>' + badge + plats + '</div>').on('click keydown', act(function () { chooseIgdb(g); })));
 			});
 		}
 		if (!r.local.length && !fresh.length) { $r.append('<div class="mi-group">No matches for "' + esc(q) + '"</div>'); }
-		$r.append(card(null, 'Not on IGDB: enter the Work by hand', 'Use the title "' + esc(q) + '" for a new Work (merch, guides, prototypes, board games...)')
+		$r.append(card(null, 'Not on IGDB: enter the Work by hand', 'Start a blank Work titled "' + esc(q) + '" (merch, guides, prototypes, board games...)')
 			.on('click keydown', act(function () { chooseManual(q); })));
 	}
 
 	function act(fn) { return function (e) { if (e.type === 'click' || e.key === 'Enter') { e.preventDefault(); fn(); } }; }
 
-	function showChosen(img, title, lines) {
-		$('#mi-results').hide();
-		$('#mi-chosen').show().html('<div class="mi-chosen">' + (img ? '<img src="' + esc(img) + '" alt="">' : '') +
-			'<div><div class="mi-t" style="font-size:16px;font-weight:600">' + esc(title) + '</div>' + lines +
-			'<div style="margin-top:6px"><button type="button" class="mi-link" id="mi-change">Choose a different game</button></div></div></div>');
-		$('#mi-change').on('click', function () { work = null; $('#mi-chosen, #mi-cover-box').hide(); $('#mi-results').show(); $('#mi-q').focus(); });
-		// Fill the copy title from the pick, unless the student typed their own.
+	function setStepNumbers(draftShown) { $('#mi-n3').text(draftShown ? 3 : 2); $('#mi-n4').text(draftShown ? 4 : 3); }
+
+	function autofillCopyTitle(title) {
 		var $t = $('#mi-title');
 		if (!$.trim($t.val()) || $t.val() === $t.data('autofilled')) { $t.val(title).data('autofilled', title); }
-		$('#mi-title').focus().select();
 	}
 
+	function resetPick() {
+		W = null; draft = {plats: [], sugg: []}; prefill = null;
+		$('#mi-chosen, #mi-work').hide();
+		setStepNumbers(false);
+		fillPlatforms();
+		$('#mi-results').show();
+		$('#mi-q').focus();
+	}
+	$('#mi-change2').on('click', resetPick);
+
+	// An existing catalog Work is only linked; its details are edited in the Work editor.
 	function chooseExisting(w) {
-		work = {mode: 'existing', work_id: w.occurrence_id};
+		W = {mode: 'existing', work_id: w.occurrence_id, platformIds: w.platform_ids || []};
 		setAutoClasses(!!w.igdb_id);	// a Work with an IGDB ID is a video game
-		$('#mi-cover-box').hide();
-		fillPlatforms(w.platform_ids);
-		showChosen(w.cover, w.title, '<div class="mi-meta">Existing Work' + (w.copies ? ', ' + w.copies + ' in lab: ' : '') + '</div>' + chips(w.owned_platforms, 'mi-lab'));
+		$('#mi-work').hide(); setStepNumbers(false);
+		fillPlatforms();
+		$('#mi-results').hide();
+		$('#mi-chosen').show().html('<div class="mi-chosen">' + (w.cover ? '<img src="' + esc(w.cover) + '" alt="">' : '') +
+			'<div><div class="mi-t" style="font-size:16px;font-weight:600">' + esc(w.title) + '</div>' +
+			'<div class="mi-meta">Existing Work' + (w.copies ? ', ' + w.copies + ' in lab: ' : '') + '</div>' + chips(w.owned_platforms, 'mi-lab') +
+			'<div class="mi-meta">This copy will be linked to it. To change the Work itself, use its editor after saving.</div>' +
+			'<div style="margin-top:6px"><button type="button" class="mi-link" id="mi-change">Choose a different game</button></div></div></div>');
+		$('#mi-change').on('click', resetPick);
+		autofillCopyTitle(w.title);
+		$('#mi-title').focus().select();
 	}
 
 	function chooseIgdb(g) {
@@ -288,32 +405,108 @@ $data = $this->getVar('data');
 		if (g.title_in_catalog && !window.confirm('The catalog already has a Work titled "' + g.title + '" (listed at the top).\n\n' +
 				'Choose OK only if this copy is a different game that shares the title (e.g. a 2003 game vs the 1993 one). ' +
 				'Otherwise press Cancel and pick the catalog Work.')) { return; }
-		work = {mode: 'igdb', igdb_id: g.igdb_id, title: g.title};
 		setAutoClasses(true);
-		cover = {source: g.cover_full ? 'igdb' : 'none', url: '', sgdb_game_id: null};
-		fillPlatforms(g.platforms.map(function (p) { return p.marla_item_id; }).filter(Boolean),
-			g.platforms.filter(function (p) { return !p.marla_item_id; }).map(function (p) { return p.name; }));
-		var lines = '<div class="mi-meta">New Work from IGDB: ' + esc(g.year) + (g.developers.length ? ' &middot; ' + esc(g.developers.join(', ')) : '') +
-			(g.game_type_label ? ' &middot; <b>' + esc(g.game_type_label) + '</b>' : '') + ' &middot; <a href="' + esc(g.url) + '" target="_blank" rel="noopener">IGDB page</a></div>' +
-			(g.summary ? '<div class="mi-meta" style="max-width:640px">' + esc(g.summary.length > 260 ? g.summary.slice(0, 260) + '...' : g.summary) + '</div>' : '');
-		showChosen(g.cover_thumb, g.title, lines);
-		showCovers(g);
+		startDraft('igdb', g);
 	}
 
 	function chooseManual(q) {
-		work = {mode: 'manual', title: q};
 		setAutoClasses(false);
-		$('#mi-cover-box').hide();
-		fillPlatforms([]);
-		showChosen(null, q, '<div class="mi-meta">New Work entered by hand. Edit the title here if needed:</div><input type="text" id="mi-work-title" style="max-width:420px">');
-		$('#mi-work-title').val(q).on('input', function () { work.title = this.value; });
+		startDraft('manual', null, q);
 	}
 
-	// ---- Covers: IGDB by default, SteamGridDB on request -----------------------------
+	// ---- The draft Work: every field editable ----------------------------------------
+	function startDraft(mode, g, q) {
+		W = {mode: mode, igdb_id: g ? g.igdb_id : ''};
+		draft = {plats: [], sugg: []};
+		var seen = {};
+		if (g) {
+			g.platforms.forEach(function (p) {
+				if (p.marla_item_id) {
+					if (!seen[p.marla_item_id]) { seen[p.marla_item_id] = true; draft.plats.push({key: 'id:' + p.marla_item_id, label: platformsById[p.marla_item_id]}); }
+				} else if (draft.sugg.indexOf(p.name) < 0) { draft.sugg.push(p.name); }
+			});
+		}
+		prefill = {
+			title: g ? g.title : (q || ''), alts: g ? g.alternative_names.join('\n') : '', date: g ? (g.release_date || '') : '',
+			dev: g ? g.developers.join(', ') : '', pub: g ? g.publishers.join(', ') : '', desc: g ? (g.summary || '') : '',
+			platforms: draft.plats.map(function (p) { return p.key; }).sort().join('|'), cover: ''
+		};
+		$('#mi-w-title').val(prefill.title); $('#mi-w-alts').val(prefill.alts); $('#mi-w-date').val(prefill.date);
+		$('#mi-w-dev').val(prefill.dev); $('#mi-w-pub').val(prefill.pub); $('#mi-w-desc').val(prefill.desc);
+		$('#mi-work .mi-credit').val('').hide();
+		$('#mi-work-note').text(g ? '(pre-filled from IGDB)' : '(entered by hand)');
+		$('#mi-results, #mi-chosen').hide();
+		$('#mi-work').show(); setStepNumbers(true);
+		renderPlats(); fillPlatforms();
+		showCovers(g);
+		autofillCopyTitle(prefill.title);
+		$('#mi-w-title').focus().select();
+	}
+
+	function currentValue(key) {
+		switch (key) {
+			case 'title': return $('#mi-w-title').val(); case 'alts': return $('#mi-w-alts').val(); case 'date': return $('#mi-w-date').val();
+			case 'dev': return $('#mi-w-dev').val(); case 'pub': return $('#mi-w-pub').val(); case 'desc': return $('#mi-w-desc').val();
+			case 'platforms': return draft.plats.map(function (p) { return p.key; }).sort().join('|');
+			case 'cover': return cover.source === 'upload' ? 'upload' : '';
+		}
+		return '';
+	}
+
+	// A change from the prefill opens that field's credit box (IGDB drafts); "+ source" opens it any time.
+	function checkCredit(key) {
+		if (!prefill || !W || W.mode !== 'igdb') { return; }
+		var $f = $('#mi-work .mi-f[data-key="' + key + '"]'), $c = $f.find('.mi-credit');
+		var changed = norm(currentValue(key)) !== norm(prefill[key]);
+		if (changed) { $c.show(); } else if (!$.trim($c.val())) { $c.hide(); }
+	}
+	$('#mi-work').on('input change', 'input:not(.mi-credit):not([type=file]), textarea', function () {
+		var key = $(this).closest('.mi-f').data('key');
+		if (key) { checkCredit(key); }
+	});
+	$('#mi-work').on('click', '.mi-srclink', function (e) { e.preventDefault(); var $c = $(this).closest('.mi-f').find('.mi-credit'); $c.toggle(); if ($c.is(':visible')) { $c.focus(); } });
+
+	// ---- Released on: platform chips -------------------------------------------------
+	function renderPlats() {
+		var $p = $('#mi-w-plats').empty();
+		draft.plats.forEach(function (p) {
+			$p.append($('<span class="mi-pc' + (p.isNew ? ' mi-new' : '') + '">').text(p.label + (p.isNew ? ' (new)' : ''))
+				.append($('<button type="button" title="Remove" aria-label="Remove ' + esc(p.label) + '">').text('×').data('key', p.key)));
+		});
+		if (!draft.plats.length) { $p.append('<span class="mi-meta">None yet. Add the platforms below.</span>'); }
+		var $s = $('#mi-w-sug').empty();
+		if (draft.sugg.length) {
+			$s.append('<span class="mi-meta">IGDB also lists, not in the MARLA platform list yet (adds it):</span> ');
+			draft.sugg.forEach(function (n) { $s.append($('<button type="button" class="mi-sug">').text('+ ' + n).data('name', n)); });
+		}
+	}
+	function addPlat(name) {
+		name = norm(name);
+		if (!name) { return; }
+		var known = platformByName[name.toLowerCase()];
+		var key = known ? 'id:' + known.item_id : 'new:' + name;
+		if (!draft.plats.some(function (p) { return p.key === key || p.label.toLowerCase() === name.toLowerCase(); })) {
+			draft.plats.push({key: key, label: known ? known.label : name, isNew: !known});
+		}
+		draft.sugg = draft.sugg.filter(function (n) { return n.toLowerCase() !== name.toLowerCase(); });
+		renderPlats(); fillPlatforms(); checkCredit('platforms');
+	}
+	$('#mi-w-plats').on('click', 'button', function () {
+		var key = $(this).data('key');
+		draft.plats = draft.plats.filter(function (p) { return p.key !== key; });
+		renderPlats(); fillPlatforms(); checkCredit('platforms');
+	});
+	$('#mi-w-sug').on('click', '.mi-sug', function () { addPlat($(this).data('name')); });
+	$('#mi-w-plat-btn').on('click', function () { addPlat($('#mi-w-plat-add').val()); $('#mi-w-plat-add').val('').focus(); });
+	$('#mi-w-plat-add').on('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addPlat(this.value); this.value = ''; } });
+
+	// ---- Cover: IGDB by default; SteamGridDB, an uploaded file, or none -------------
 	function selectCover($el, c) {
-		$('.mi-cover').removeClass('mi-sel');
+		$('#mi-work .mi-cover').removeClass('mi-sel');
 		$el.addClass('mi-sel');
 		cover = c;
+		var $cr = $('#mi-c-cover');
+		if (c.source === 'upload') { $cr.show(); } else if (!$.trim($cr.val())) { $cr.hide(); }
 	}
 
 	function coverTile(img, caption, c) {
@@ -321,19 +514,45 @@ $data = $this->getVar('data');
 		return $t.on('click keydown', act(function () { selectCover($t, c); }));
 	}
 
-	function showCovers(g) {
-		$('#mi-cover-box').show();
-		$('#mi-sgdb').empty(); $('#mi-sgdb-match').hide();
-		$('#mi-sgdb-load').toggle(!!D.have_sgdb).data('title', g.title);
-		var $c = $('#mi-covers').empty();
-		if (g.cover_thumb) { $c.append(coverTile(g.cover_thumb, 'IGDB box art', {source: 'igdb', url: '', sgdb_game_id: null}).addClass('mi-sel')); }
-		$c.append(coverTile(null, 'No cover for now', {source: 'none', url: '', sgdb_game_id: null}));
-		if (!g.cover_thumb) { $c.find('.mi-cover').last().addClass('mi-sel'); }
+	function uploadTile(text) {
+		return $('<div class="mi-cover" tabindex="0" id="mi-up-tile">').html('<div class="mi-noimg" style="width:100%;height:120px;display:flex;align-items:center;justify-content:center;font-size:24px">+</div>' + esc(text))
+			.on('click keydown', act(function () { $('#mi-cover-file').trigger('click'); }));
 	}
+
+	function showCovers(g) {
+		coverFile = null;
+		if (coverObjectUrl) { URL.revokeObjectURL(coverObjectUrl); coverObjectUrl = null; }
+		$('#mi-cover-file').val('');
+		$('#mi-sgdb').empty(); $('#mi-sgdb-match').hide();
+		$('#mi-sgdb-load').toggle(!!D.have_sgdb);
+		var $c = $('#mi-covers').empty();
+		cover = {source: 'none', url: '', sgdb_game_id: null};
+		if (g && g.cover_thumb) {
+			$c.append(coverTile(g.cover_thumb, 'IGDB box art', {source: 'igdb', url: '', sgdb_game_id: null}).addClass('mi-sel'));
+			cover = {source: 'igdb', url: '', sgdb_game_id: null};
+		}
+		var $none = coverTile(null, 'No cover for now', {source: 'none', url: '', sgdb_game_id: null});
+		$c.append($none, uploadTile('Upload an image'));
+		if (cover.source === 'none') { $none.addClass('mi-sel'); }
+		$('#mi-c-cover').val('').hide();
+	}
+
+	$('#mi-cover-file').on('change', function () {
+		var f = this.files && this.files[0];
+		if (!f) { return; }
+		if (f.size > 20 * 1024 * 1024) { message('mi-err', 'That image is over 20 MB.'); this.value = ''; return; }
+		if (coverObjectUrl) { URL.revokeObjectURL(coverObjectUrl); }
+		coverFile = f; coverObjectUrl = URL.createObjectURL(f);
+		$('#mi-up-tile, #mi-your-tile').remove();
+		var $t = coverTile(coverObjectUrl, 'Your image', {source: 'upload', url: '', sgdb_game_id: null}).attr('id', 'mi-your-tile');
+		$('#mi-covers').append($t, uploadTile('Choose another'));
+		selectCover($t, {source: 'upload', url: '', sgdb_game_id: null});
+		$('#mi-c-cover').focus();
+	});
 
 	function loadSgdb(gameId) {
 		$('#mi-sgdb').html('<span class="mi-meta">Loading SteamGridDB posters...</span>');
-		$.getJSON(D.urls.covers, {title: $('#mi-sgdb-load').data('title'), sgdb_game_id: gameId || ''}).done(function (r) {
+		$.getJSON(D.urls.covers, {title: $('#mi-w-title').val() || (prefill && prefill.title) || '', sgdb_game_id: gameId || ''}).done(function (r) {
 			var $g = $('#mi-sgdb-game').empty();
 			r.sgdb_games.forEach(function (sg) { $g.append($('<option>').val(sg.id).text(sg.name + (sg.year ? ' (' + sg.year + ')' : ''))); });
 			$g.val(r.sgdb_game_id);
@@ -353,35 +572,46 @@ $data = $this->getVar('data');
 
 	$('#mi-save').on('click', function () {
 		var $b = $(this).prop('disabled', true).text('Saving...');
-		var payload = {
-			csrfToken: csrf,
-			work_mode: work ? work.mode : '',
-			work_id: work && work.work_id || '',
-			igdb_id: work && work.igdb_id || '',
-			work_title: work && work.mode === 'manual' ? work.title : '',
-			cover_source: cover.source, cover_url: cover.url, sgdb_game_id: cover.sgdb_game_id || '',
-			title: $('#mi-title').val(), platform_id: $('#mi-platform').val(), edition: $('#mi-edition').val(),
-			lot_id: $('#mi-lot').val(), idno: $('#mi-idno').val(), location_id: $('#mi-location').val(),
-			condition_id: $('#mi-condition').val(), tag_status_id: $('#mi-tag-status').val(), tagged_id: $('#mi-tagged').val(),
-			condition_notes: $('#mi-cnotes').val(),
-			classification_ids: $('#mi-classes input:checked').map(function () { return this.value; }).get()
-		};
-		$.post(D.urls.save, payload, null, 'json').done(function (r) {
+		var fd = new FormData();
+		function add(k, v) { fd.append(k, v == null ? '' : v); }
+		add('csrfToken', csrf);
+		add('work_mode', W ? W.mode : '');
+		if (W && W.mode === 'existing') { add('work_id', W.work_id); }
+		if (W && W.mode !== 'existing') {
+			add('igdb_id', W.igdb_id);
+			add('w_title', $('#mi-w-title').val()); add('w_alts', $('#mi-w-alts').val()); add('w_date', $('#mi-w-date').val());
+			add('w_dev', $('#mi-w-dev').val()); add('w_pub', $('#mi-w-pub').val()); add('w_desc', $('#mi-w-desc').val());
+			draft.plats.forEach(function (p) { fd.append('w_platforms[]', p.key); });
+			['title', 'alts', 'date', 'dev', 'pub', 'desc', 'platforms', 'cover'].forEach(function (k) { add('c_' + k, $('#mi-c-' + k).val()); });
+			add('cover_source', cover.source); add('cover_url', cover.url); add('sgdb_game_id', cover.sgdb_game_id || '');
+			if (cover.source === 'upload' && coverFile) { fd.append('cover_file', coverFile, coverFile.name); }
+		}
+		add('title', $('#mi-title').val()); add('platform', $('#mi-platform').val()); add('edition', $('#mi-edition').val());
+		add('lot_id', $('#mi-lot').val()); add('idno', $('#mi-idno').val()); add('location_id', $('#mi-location').val());
+		add('condition_id', $('#mi-condition').val()); add('tag_status_id', $('#mi-tag-status').val()); add('tagged_id', $('#mi-tagged').val());
+		add('condition_notes', $('#mi-cnotes').val());
+		$('#mi-classes input:checked').each(function () { fd.append('classification_ids[]', this.value); });
+
+		$.ajax({url: D.urls.save, type: 'POST', data: fd, processData: false, contentType: false, dataType: 'json'}).done(function (r) {
 			if (r.csrf) { csrf = r.csrf; }
 			if (!r.ok) { message('mi-err', r.errors.map(esc).join('<br>')); return; }
-			var o = r.object, w = r.work;
+			var o = r.object, w = r.work, np = r.new_platforms || [];
+			np.forEach(registerPlatform); D.platforms = D.platforms.concat(np);
 			var links = '<a href="' + esc(o.editor_url) + '" target="_blank">open it to add photos and parts</a>' +
 				(w ? ' &middot; <a href="' + esc(w.editor_url) + '" target="_blank">Work: ' + esc(w.title) + (w.created ? ' (new)' : '') + '</a>' : '');
-			message('mi-ok', '<b>Saved ' + esc(o.idno) + '</b> ' + esc(o.title) + ' &middot; ' + links +
-				(r.warnings.length ? '<br>' + r.warnings.map(esc).join('<br>') : ''));
+			var extra = (np.length ? '<br>Added to the platform list: ' + np.map(function (p) { return esc(p.label); }).join(', ') + '. It shows with a generic icon until a curator assigns one.' : '') +
+				(r.warnings.length ? '<br>' + r.warnings.map(esc).join('<br>') : '');
+			message('mi-ok', '<b>Saved ' + esc(o.idno) + '</b> ' + esc(o.title) + ' &middot; ' + links + extra);
 			$('#mi-log-box').show();
 			$('#mi-log').prepend('<li><b>' + esc(o.idno) + '</b> ' + esc(o.title) + ' &middot; ' + links + '</li>');
 			// Next item: keep the sticky fields, clear the rest.
-			work = null; cover = {source: 'igdb', url: '', sgdb_game_id: null};
+			W = null; draft = {plats: [], sugg: []}; prefill = null; coverFile = null;
+			cover = {source: 'none', url: '', sgdb_game_id: null};
 			$('#mi-q, #mi-title, #mi-edition, #mi-cnotes').val('');
 			$('#mi-title').removeData('autofilled');
-			$('#mi-results, #mi-chosen, #mi-cover-box').hide();
-			fillPlatforms([]);
+			$('#mi-results, #mi-chosen, #mi-work').hide();
+			setStepNumbers(false);
+			fillPlatforms();
 			classesTouched = false; setAutoClasses(false);
 			$('#mi-idno').val(r.next_idno || '');
 			$('#mi-q').focus();
