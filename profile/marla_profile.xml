@@ -129,9 +129,6 @@
         <item idno="temporary_deposit" enabled="1" default="0">
           <labels><label locale="en_US" preferred="1"><name_singular>Temporary Deposit</name_singular><name_plural>Temporary Deposits</name_plural></label></labels>
         </item>
-        <item idno="found_in_collection" enabled="1" default="0">
-          <labels><label locale="en_US" preferred="1"><name_singular>Found in Collection (Legacy / Batch 0)</name_singular><name_plural>Found in Collection</name_plural></label></labels>
-        </item>
       </items>
     </list>
 

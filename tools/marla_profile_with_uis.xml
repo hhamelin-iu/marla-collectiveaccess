@@ -722,15 +722,6 @@
             </label>
           </labels>
         </item>
-        <item idno="found_in_collection" enabled="1" default="0" access="0" value="found_in_collection" rank="73">
-          <labels>
-            <label locale="en_US" preferred="1">
-              <name_singular>Found in Collection (Legacy / Batch 0)</name_singular>
-              <name_plural>Found in Collection</name_plural>
-              <description/>
-            </label>
-          </labels>
-        </item>
       </items>
     </list>
     <list code="object_lot_sources" hierarchical="1" system="0" vocabulary="0">
