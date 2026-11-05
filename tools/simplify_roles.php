@@ -41,7 +41,7 @@ $excluded = [
 	'is_administrator', 'can_set_access_control', 'can_configure_user_interfaces', 'can_configure_metadata_elements',
 	'can_configure_relationship_types', 'can_configure_bundle_mappings', 'can_configure_locales',
 	'can_view_configuration_check', 'can_manage_system_search_forms', 'can_manage_system_bundle_displays',
-	'can_administrate_sets', 'can_configure_data_dictionary', 'can_export_configuration',
+	'can_configure_data_dictionary', 'can_export_configuration',
 	'can_manage_user_sorts', 'can_use_plugin_tools', 'can_view_system_statistics', 'can_view_non_local_system_statistics',
 	'can_view_logs', 'can_view_search_log',
 	// users, groups and the media uploader's admin

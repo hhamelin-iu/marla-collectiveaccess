@@ -7337,6 +7337,7 @@
         <action>can_access_deaccessioned_ca_collections</action>
         <action>can_access_deaccessioned_ca_object_lots</action>
         <action>can_access_deaccessioned_ca_objects</action>
+        <action>can_administrate_sets</action>
         <action>can_batch_delete_ca_collections</action>
         <action>can_batch_delete_ca_entities</action>
         <action>can_batch_delete_ca_loans</action>
