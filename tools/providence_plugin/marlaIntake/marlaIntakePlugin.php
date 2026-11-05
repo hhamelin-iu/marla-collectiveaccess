@@ -84,6 +84,10 @@ document.addEventListener('DOMContentLoaded', function () {
 JS;
 
 	public function hookRenderMenuBar($menu_bar) {
+		// Every editor: same text box widths in Firefox as in Chromium (see themes/default/css/editor_fields.css).
+		if (($req = $this->getRequest()) && strpos((string)$req->getModulePath(), 'editor') === 0) {
+			MetaTagManager::addLink('stylesheet', __CA_URL_ROOT__ . '/app/plugins/marlaIntake/themes/default/css/editor_fields.css?v=1', 'text/css');
+		}
 		if (($req = $this->getRequest()) && strpos((string)$req->getModulePath(), 'object_lots') !== false) {
 			AssetLoadManager::addComplementaryScript(str_replace('__CHECK_URL__', json_encode(caNavUrl($req, 'marlaIntake', 'Intake', 'LotExists')), self::LOT_SERIAL_JS));
 		}
