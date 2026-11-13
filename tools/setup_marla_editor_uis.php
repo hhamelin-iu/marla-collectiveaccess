@@ -37,15 +37,17 @@ $uis_config = [
                     'ca_objects_components_list' => ['label' => 'Component Parts (box, manual, disc...)'],
                     'ca_objects.part_code' => ['label' => 'Part Type (components only)'],
                     'ca_objects.part_sequence' => ['label' => 'Part Copy # (components only)'],
+                    'ca_objects.media_role' => ['label' => 'Media Role / Disc Identifier (e.g. Disc 1, Claire Disc, Cartridge)'],
+                    'ca_objects.rom_md5' => ['label' => 'Dumped ROM MD5 Checksum (Sanni OSCR V5)'],
+                    'ca_objects.rom_crc32' => ['label' => 'Dumped ROM CRC32 Checksum (Sanni OSCR V5)'],
                     'ca_objects.marla_classification' => ['label' => 'Classification'],
                     'status' => null,
                     'access' => null,
                 ]
             ],
             [
-                // Copy-level identifiers only. Work-level metadata (developer,
-                // publisher, IGDB / SteamGridDB / Wikidata IDs) lives on the Playable
-                // Work and is not duplicated here.
+                // Copy & Release metadata: edition, region, identifiers, and release-specific
+                // entities (publisher, port developer, distributor) for this physical release.
                 'idno' => 'publication',
                 'name' => 'Edition & Identifiers',
                 'is_default' => 0,
@@ -54,9 +56,10 @@ $uis_config = [
                     'ca_objects.region_code' => ['label' => 'Region'],
                     'ca_objects.language' => ['label' => 'Language'],
                     'ca_objects.release_date' => ['label' => 'Release Date of this Edition'],
+                    'ca_entities' => ['label' => 'Release Entities (Publisher, Port Developer, Distributor)', 'restrict_to_relationship_types' => ['publisher', 'developer', 'distributor']],
                     'nonpreferred_labels' => ['label' => 'Alternate Titles'],
-                    'ca_objects.upc_barcode' => ['label' => 'UPC / Barcode'],
-                    'ca_objects.isbn_code' => ['label' => 'ISBN Code'],
+                    'ca_objects.upc_barcode' => ['label' => 'UPC'],
+                    'ca_objects.isbn_code' => ['label' => 'ISBN'],
                     'ca_objects.serial_number' => ['label' => 'Hardware Serial Number'],
                     'ca_objects.mpn_code' => ['label' => 'Model / MPN Code'],
                     'ca_objects.sku_code' => ['label' => 'SKU Code'],
@@ -131,15 +134,21 @@ $uis_config = [
                     'access' => null,
                     'ca_occurrences.platform' => ['label' => 'Platform / System'],
                     'ca_occurrences.release_date' => ['label' => 'Original Release Date'],
-                    'ca_occurrences.publisher' => ['label' => 'Publisher'],
-                    'ca_occurrences.developer' => ['label' => 'Developer'],
+                    'ca_entities' => ['label' => 'Work Entities (Original Developers & Publishers)', 'restrict_to_relationship_types' => ['developer', 'publisher']],
+                    'ca_occurrences.publisher' => ['label' => 'Publisher (Legacy Summary Text)'],
+                    'ca_occurrences.developer' => ['label' => 'Developer (Legacy Summary Text)'],
                     'ca_occurrences.edition_variant' => ['label' => 'Edition / Version'],
                     'ca_occurrences.region_code' => ['label' => 'Region'],
                     'ca_occurrences.description' => ['label' => 'Description / Gameplay Notes'],
                     'ca_occurrences.ip_full_descriptor' => ['label' => 'IP Full Descriptor'],
                     'ca_occurrences.rom_installed_flag' => ['label' => 'ROM Installed on Arcade Station'],
+                    'ca_occurrences.flashcart_path' => ['label' => 'Flashcart / Kiosk File Path (SD Card)'],
+                    'ca_occurrences.media_part_count' => ['label' => 'Required Media Parts Count (Discs/Carts, Default 1)'],
+                    'ca_occurrences.media_roles' => ['label' => 'Required Media Roles (e.g. Leon Disc, Claire Disc)'],
+                    'ca_occurrences.rom_crc32' => ['label' => 'ROM CRC32 Checksum (No-Intro / Redump)'],
                     'ca_occurrences.rom_md5' => ['label' => 'ROM MD5 Checksum'],
                     'ca_occurrences.rom_sha1' => ['label' => 'ROM SHA-1 Checksum'],
+                    'ca_occurrences' => ['label' => 'Related Works / Child Builds / Contained Packages'],
                     'ca_occurrences.mobygames_id' => ['label' => 'MobyGames ID'],
                     'ca_occurrences.igdb_id' => ['label' => 'IGDB ID'],
                     'ca_occurrences.bgg_id' => ['label' => 'BGG ID'],
@@ -150,7 +159,6 @@ $uis_config = [
                     'ca_occurrences.attribution_note' => ['label' => 'Attribution Note'],
                     'nonpreferred_labels' => ['label' => 'Alternate Titles'],
                     'ca_objects' => ['label' => 'Related Physical Artifacts'],
-                    'ca_entities' => ['label' => 'Related Entities'],
                 ]
             ]
         ]

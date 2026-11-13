@@ -11,7 +11,7 @@ class MarlaGameSources {
 	const IGDB_URL = 'https://api.igdb.com/v4';
 	const SGDB_URL = 'https://www.steamgriddb.com/api/v2';
 
-	const IGDB_FIELDS = 'id,name,summary,storyline,first_release_date,game_type,parent_game,version_parent,total_rating_count,cover.image_id,
+	const IGDB_FIELDS = 'id,slug,name,summary,storyline,first_release_date,game_type,parent_game,version_parent,total_rating_count,cover.image_id,
 		involved_companies.developer,involved_companies.publisher,involved_companies.company.name,
 		platforms.id,platforms.name,alternative_names.name';
 
@@ -93,6 +93,12 @@ class MarlaGameSources {
 
 	public function getGame(int $igdb_id) : ?array {
 		$games = $this->igdb('games', "fields " . self::IGDB_FIELDS . "; where id = {$igdb_id};");
+		return $games ? $this->addSameWorkChildren([$this->normalize($games[0])])[0] : null;
+	}
+
+	public function getGameBySlug(string $slug) : ?array {
+		$safe = str_replace(['\\', '"'], ['', '\\"'], $slug);
+		$games = $this->igdb('games', "fields " . self::IGDB_FIELDS . "; where slug = \"{$safe}\"; limit 1;");
 		return $games ? $this->addSameWorkChildren([$this->normalize($games[0])])[0] : null;
 	}
 
@@ -198,7 +204,8 @@ class MarlaGameSources {
 			]))),
 			'cover_thumb' => $image_id ? self::coverUrl($image_id, 't_cover_big') : '',
 			'cover_full' => $image_id ? self::coverUrl($image_id, 't_1080p') : '',
-			'url' => 'https://www.igdb.com/games/' . (int)$g['id'],
+			'slug' => $g['slug'] ?? '',
+			'url' => 'https://www.igdb.com/games/' . (!empty($g['slug']) ? $g['slug'] : (int)$g['id']),
 		];
 	}
 
@@ -227,10 +234,10 @@ class MarlaGameSources {
 		}, array_slice($grids, 0, $limit));
 	}
 
-	/** Cover downloads are only accepted from the two image CDNs. */
+	/** Cover downloads are accepted from IGDB, SteamGridDB, and Open Library CDNs. */
 	public static function isAllowedImageUrl(string $url) : bool {
 		$host = parse_url($url, PHP_URL_HOST);
-		return (parse_url($url, PHP_URL_SCHEME) === 'https') && in_array($host, ['images.igdb.com', 'cdn2.steamgriddb.com'], true);
+		return (parse_url($url, PHP_URL_SCHEME) === 'https') && in_array($host, ['images.igdb.com', 'cdn2.steamgriddb.com', 'covers.openlibrary.org'], true);
 	}
 
 	public static function download(string $url) : ?string {
@@ -238,11 +245,192 @@ class MarlaGameSources {
 		$path = tempnam(sys_get_temp_dir(), 'marla_cover_') . (preg_match('/\.png$/i', $url) ? '.png' : '.jpg');
 		$fh = fopen($path, 'wb');
 		$c = curl_init($url);
-		curl_setopt_array($c, [CURLOPT_FILE => $fh, CURLOPT_TIMEOUT => 20, CURLOPT_FOLLOWLOCATION => false]);
+		curl_setopt_array($c, [CURLOPT_FILE => $fh, CURLOPT_TIMEOUT => 20, CURLOPT_FOLLOWLOCATION => true]);
 		$ok = curl_exec($c) && curl_getinfo($c, CURLINFO_HTTP_CODE) === 200;
 		curl_close($c);
 		fclose($fh);
 		if (!$ok || filesize($path) === 0) { @unlink($path); return null; }
 		return $path;
+	}
+
+	/**
+	 * UPC / EAN barcode lookup via UPCitemdb.
+	 * Returns ['barcode' => ..., 'title' => ..., 'description' => ..., 'brand' => ..., 'images' => ...] or [].
+	 */
+	public function searchByBarcode(string $barcode) : array {
+		$clean = preg_replace('/[^0-9]/', '', $barcode);
+		if (strlen($clean) < 8 || strlen($clean) > 14) { return []; }
+		$cands = [$clean];
+		if (strlen($clean) === 14) {
+			$cands[] = substr($clean, -12);
+			$cands[] = substr($clean, -13);
+			$cands[] = ltrim($clean, '0');
+		} elseif ($clean[0] === '0') {
+			$cands[] = ltrim($clean, '0');
+		} elseif (strlen($clean) === 12) {
+			$cands[] = '0' . $clean;
+		}
+		$cands = array_values(array_unique(array_filter($cands)));
+		foreach ($cands as $c) {
+			$url = 'https://api.upcitemdb.com/prod/trial/lookup?upc=' . rawurlencode($c);
+			$r = $this->http('GET', $url, ['User-Agent: MARLA-Intake/1.0']);
+			if ($r && !empty($r['items'][0]['title'])) {
+				$item = $r['items'][0];
+				$canonical_barcode = (strlen($clean) === 14 && substr($clean, 0, 2) === '00') ? substr($clean, -12) : (!empty($item['upc']) ? $item['upc'] : $clean);
+				$raw_title = trim($item['title'] ?? '');
+				$raw_desc = trim($item['description'] ?? '');
+				$plat = self::detectBarcodePlatform($raw_title) ?: self::detectBarcodePlatform($raw_desc);
+				return [
+					'barcode' => $canonical_barcode,
+					'title' => $raw_title,
+					'description' => $raw_desc,
+					'brand' => trim($item['brand'] ?? ''),
+					'category' => trim($item['category'] ?? ''),
+					'platform' => $plat,
+					'images' => $item['images'] ?? [],
+				];
+			}
+		}
+		return [];
+	}
+
+	/**
+	 * Detects the target video game platform from retail barcode product title or description.
+	 */
+	public static function detectBarcodePlatform(string $text) : ?string {
+		if (!$text) { return null; }
+		$patterns = [
+			'/\b(?:Nintendo\s+Switch\s+2|Switch\s+2)\b/i' => 'Nintendo Switch 2',
+			'/\b(?:Nintendo\s+Switch|Switch|SWI)\b/i' => 'Nintendo Switch',
+			'/\b(?:Nintendo\s+Wii\s+U|Wii\s*U)\b/i' => 'Wii U',
+			'/\b(?:Nintendo\s+Wii|Wii)\b/i' => 'Wii',
+			'/\b(?:New\s+Nintendo\s+3DS)\b/i' => 'New Nintendo 3DS',
+			'/\b(?:Nintendo\s+3DS|3DS)\b/i' => 'Nintendo 3DS',
+			'/\b(?:Nintendo\s+DS|NDS|\bDS\b)/i' => 'Nintendo DS',
+			'/\b(?:Nintendo\s+GameCube|GameCube|NGC)\b/i' => 'GameCube',
+			'/\b(?:Nintendo\s+64|N64)\b/i' => 'Nintendo 64',
+			'/\b(?:Super\s+Nintendo|SNES)\b/i' => 'SNES',
+			'/\b(?:Nintendo\s+Entertainment\s+System|NES)\b/i' => 'NES',
+			'/\b(?:Game\s*Boy\s+Advance|GBA)\b/i' => 'Game Boy Advance',
+			'/\b(?:Game\s*Boy\s+Color|GBC)\b/i' => 'Game Boy Color',
+			'/\b(?:Game\s*Boy)\b/i' => 'Game Boy',
+			'/\b(?:Virtual\s+Boy)\b/i' => 'Virtual Boy',
+			'/\b(?:PlayStation\s+5|PS5)\b/i' => 'PlayStation 5',
+			'/\b(?:PlayStation\s+4|PS4)\b/i' => 'PlayStation 4',
+			'/\b(?:PlayStation\s+3|PS3)\b/i' => 'PlayStation 3',
+			'/\b(?:PlayStation\s+2|PS2)\b/i' => 'PlayStation 2',
+			'/\b(?:PlayStation\s+Vita|PS\s*Vita|Vita)\b/i' => 'PS Vita',
+			'/\b(?:PlayStation\s+Portable|PSP)\b/i' => 'PSP',
+			'/\b(?:PlayStation|PS1|PSX)\b/i' => 'PlayStation',
+			'/\b(?:Xbox\s+Series\s+[XS]|Xbox\s+Series|XSX)\b/i' => 'Xbox Series X|S',
+			'/\b(?:Xbox\s+One|XBO)\b/i' => 'Xbox One',
+			'/\b(?:Xbox\s+360|X360)\b/i' => 'Xbox 360',
+			'/\b(?:Xbox)\b/i' => 'Xbox',
+			'/\b(?:Sega\s+Dreamcast|Dreamcast)\b/i' => 'Dreamcast',
+			'/\b(?:Sega\s+Saturn|Saturn)\b/i' => 'SEGA Saturn',
+			'/\b(?:Sega\s+Genesis|Genesis|Mega\s+Drive)\b/i' => 'Genesis',
+			'/\b(?:PC|Windows)\b/i' => 'PC',
+		];
+		foreach ($patterns as $pattern => $platform) {
+			if (preg_match($pattern, $text)) {
+				return $platform;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Checks if an IGDB game matches a specific platform name.
+	 */
+	public static function gameMatchesPlatform(array $g, string $targetPlatform) : bool {
+		$target = mb_strtolower(preg_replace('/[^a-z0-9]/', '', $targetPlatform));
+		if (!$target) { return true; }
+		foreach ($g['platforms'] ?? [] as $p) {
+			$pname = mb_strtolower(preg_replace('/[^a-z0-9]/', '', $p['name'] ?? ''));
+			if (!$pname) { continue; }
+			if ($pname === $target || strpos($pname, $target) !== false || strpos($target, $pname) !== false) {
+				return true;
+			}
+			// Explicit platform aliases
+			if ($target === 'nes' && strpos($pname, 'entertainment') !== false) { return true; }
+			if ($target === 'snes' && strpos($pname, 'supernintendo') !== false) { return true; }
+			if (($target === 'genesis' || $target === 'megadrive') && (strpos($pname, 'genesis') !== false || strpos($pname, 'megadrive') !== false)) { return true; }
+			if (($target === 'gamecube' || $target === 'ngc') && strpos($pname, 'gamecube') !== false) { return true; }
+			if (($target === 'nintendoswitch' || $target === 'switch') && strpos($pname, 'switch') !== false) { return true; }
+			if (($target === 'playstation5' || $target === 'ps5') && strpos($pname, '5') !== false && strpos($pname, 'playstation') !== false) { return true; }
+			if (($target === 'playstation4' || $target === 'ps4') && strpos($pname, '4') !== false && strpos($pname, 'playstation') !== false) { return true; }
+			if (($target === 'playstation3' || $target === 'ps3') && strpos($pname, '3') !== false && strpos($pname, 'playstation') !== false) { return true; }
+			if (($target === 'playstation2' || $target === 'ps2') && strpos($pname, '2') !== false && strpos($pname, 'playstation') !== false) { return true; }
+			if (($target === 'xboxseriesxs' || $target === 'xboxseries' || $target === 'xsx') && strpos($pname, 'series') !== false) { return true; }
+			if ($target === 'wiiu' && strpos($pname, 'wiiu') !== false) { return true; }
+		}
+		return false;
+	}
+
+	/**
+	 * Cleans retail product title (from UPCitemdb) for IGDB title search.
+	 * Removes embedded barcodes, platform suffixes, and publisher noise.
+	 */
+	public static function cleanBarcodeTitle(string $raw, string $barcode = '') : string {
+		$t = $raw;
+		if ($barcode) {
+			$t = str_replace($barcode, '', $t);
+			if (strlen($barcode) === 14) {
+				$t = str_replace(substr($barcode, -12), '', $t);
+			}
+		}
+		$t = preg_replace('/\b[0-9]{8,14}\b/', '', $t);
+
+		$noise = [
+			'Nintendo Switch', 'Nintendo Wii U', 'Nintendo 3DS', 'Nintendo DS', 'Nintendo 64', 'Game Boy Advance',
+			'PlayStation 5', 'PlayStation 4', 'PlayStation 3', 'PlayStation 2', 'PlayStation Vita',
+			'Xbox Series X', 'Xbox Series S', 'Xbox One', 'Xbox 360',
+			'Switch', 'Wii U', 'Wii', 'PS5', 'PS4', 'PS3', 'PS2', 'PSP', 'PS Vita', 'GBA', 'N64',
+			'Standard Edition', 'Day One Edition', 'Collector\'s Edition', 'Limited Edition', 'Pre-Owned',
+			'Electronic Arts', 'Take Two', 'Ubisoft', 'Bandai Namco', 'Square Enix', 'Capcom', 'Konami',
+			'Action & Adventure Game', 'Video Game Software', 'All'
+		];
+		foreach ($noise as $n) {
+			$t = preg_replace('/\b' . preg_quote($n, '/') . '\b/i', '', $t);
+		}
+		$t = trim(preg_replace('/[\-_:|]+/', ' ', $t));
+		$t = trim(preg_replace('/\s+/', ' ', $t));
+		return $t ?: $raw;
+	}
+
+	/**
+	 * ISBN lookup via Open Library API.
+	 * Returns book data array or null.
+	 */
+	public function searchByIsbn(string $isbn) : ?array {
+		$clean = strtoupper(preg_replace('/[^0-9X]/i', '', $isbn));
+		if (strlen($clean) !== 10 && strlen($clean) !== 13) { return null; }
+		$url = "https://openlibrary.org/api/books?bibkeys=ISBN:" . rawurlencode($clean) . "&format=json&jscmd=data";
+		$r = $this->http('GET', $url, ['User-Agent: MARLA-Intake/1.0']);
+		$key = "ISBN:{$clean}";
+		if (!$r || empty($r[$key])) { return null; }
+		$b = $r[$key];
+		$title = trim($b['title'] ?? '');
+		$authors = array_values(array_filter(array_column($b['authors'] ?? [], 'name')));
+		$pubs = array_values(array_filter(array_column($b['publishers'] ?? [], 'name')));
+		$date = trim($b['publish_date'] ?? '');
+		$cover = $b['cover']['large'] ?? ($b['cover']['medium'] ?? ($b['cover']['small'] ?? ''));
+		return [
+			'isbn' => $clean,
+			'title' => $title,
+			'developers' => $authors,
+			'publishers' => $pubs,
+			'release_date' => $date,
+			'year' => preg_match('/[0-9]{4}/', $date, $ym) ? $ym[0] : '',
+			'summary' => is_string($b['notes'] ?? null) ? $b['notes'] : '',
+			'cover_thumb' => $cover,
+			'cover_full' => $cover,
+			'url' => $b['url'] ?? "https://openlibrary.org/isbn/{$clean}",
+			'is_isbn' => true,
+			'platforms' => [],
+			'game_type' => 0,
+			'game_type_label' => 'Book',
+			'same_work_ids' => [],
+		];
 	}
 }

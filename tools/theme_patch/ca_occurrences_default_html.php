@@ -19,7 +19,46 @@ $vs_developer = $t_item->get('ca_occurrences.developer');
 $vs_publisher = $t_item->get('ca_occurrences.publisher');
 $vs_edition = $t_item->get('ca_occurrences.edition_variant');
 $vs_region = $t_item->get('ca_occurrences.region_code', ['convertCodesToDisplayText' => true]);
-$vs_description = $t_item->get('ca_occurrences.description');
+$vs_description = $t_item->get('ca_occurrences.description', ['convertLineBreaks' => false]);
+
+$o_db = $t_item->getDb();
+
+// Fetch linked Work Entities (ca_entities_x_occurrences)
+$va_work_developers = [];
+$qr_wd = $o_db->query("
+	SELECT el.displayname, e.entity_id FROM ca_entities_x_occurrences oxe
+	JOIN ca_entities e ON e.entity_id = oxe.entity_id AND e.deleted = 0
+	JOIN ca_entity_labels el ON el.entity_id = e.entity_id AND el.is_preferred = 1
+	JOIN ca_relationship_types rt ON rt.type_id = oxe.type_id AND rt.type_code IN ('developer', 'creator')
+	WHERE oxe.occurrence_id = ?
+	ORDER BY el.displayname
+", [$vn_occurrence_id]);
+while ($qr_wd->nextRow()) {
+	$va_work_developers[] = ['id' => (int)$qr_wd->get('entity_id'), 'name' => $qr_wd->get('displayname')];
+}
+if (!$va_work_developers && $vs_developer) {
+	foreach (array_filter(array_map('trim', preg_split('/\s*[,;\/]\s*/', $vs_developer))) as $dname) {
+		$va_work_developers[] = ['id' => null, 'name' => $dname];
+	}
+}
+
+$va_work_publishers = [];
+$qr_wp = $o_db->query("
+	SELECT el.displayname, e.entity_id FROM ca_entities_x_occurrences oxe
+	JOIN ca_entities e ON e.entity_id = oxe.entity_id AND e.deleted = 0
+	JOIN ca_entity_labels el ON el.entity_id = e.entity_id AND el.is_preferred = 1
+	JOIN ca_relationship_types rt ON rt.type_id = oxe.type_id AND rt.type_code = 'publisher'
+	WHERE oxe.occurrence_id = ?
+	ORDER BY el.displayname
+", [$vn_occurrence_id]);
+while ($qr_wp->nextRow()) {
+	$va_work_publishers[] = ['id' => (int)$qr_wp->get('entity_id'), 'name' => $qr_wp->get('displayname')];
+}
+if (!$va_work_publishers && $vs_publisher) {
+	foreach (array_filter(array_map('trim', preg_split('/\s*[,;\/]\s*/', $vs_publisher))) as $pname) {
+		$va_work_publishers[] = ['id' => null, 'name' => $pname];
+	}
+}
 
 // External Authorities & Attribution
 $vs_igdb = $t_item->get('ca_occurrences.igdb_id');
@@ -38,8 +77,71 @@ if ($vs_release_date && preg_match('/\b(19\d\d|20\d\d)\b/', $vs_release_date, $v
 // Breadcrumb & Browse URL
 $vs_browse_url = caNavUrl($this->request, '', 'Browse', 'occurrences');
 
-// Fetch linked physical artifacts (ca_objects)
-$va_object_ids = $t_item->get('ca_objects.object_id', ['returnAsArray' => true]);
+// Fetch contained playable works if this is a software_package compilation (ca_occurrences_x_occurrences)
+$va_contained_works = [];
+$qr_cw = $o_db->query("
+	SELECT o.occurrence_id, o.idno, l.name, li.idno as type_idno
+	FROM ca_occurrences_x_occurrences oxo
+	JOIN ca_occurrences o ON o.occurrence_id = oxo.occurrence_right_id AND o.deleted = 0
+	JOIN ca_list_items li ON li.item_id = o.type_id
+	JOIN ca_occurrence_labels l ON l.occurrence_id = o.occurrence_id AND l.is_preferred = 1
+	JOIN ca_relationship_types rt ON rt.type_id = oxo.type_id AND rt.type_code = 'package_contains_work'
+	WHERE oxo.occurrence_left_id = ?
+	ORDER BY oxo.rank, l.name
+", [$vn_occurrence_id]);
+while ($qr_cw->nextRow()) {
+	$vn_cw_id = (int)$qr_cw->get('occurrence_id');
+	$t_cw = new ca_occurrences($vn_cw_id);
+	$va_contained_works[] = [
+		'id' => $vn_cw_id,
+		'idno' => $qr_cw->get('idno'),
+		'name' => $qr_cw->get('name'),
+		'platform' => $t_cw->get('ca_occurrences.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ', ']),
+		'release_date' => $t_cw->get('ca_occurrences.release_date'),
+		'developer' => $t_cw->get('ca_occurrences.developer'),
+		'url' => caDetailUrl($this->request, 'ca_occurrences', $vn_cw_id),
+	];
+}
+
+// Fetch parent package(s) if this playable work is contained in a software_package compilation
+$va_parent_packages = [];
+$qr_pp = $o_db->query("
+	SELECT o.occurrence_id, o.idno, l.name, li.idno as type_idno
+	FROM ca_occurrences_x_occurrences oxo
+	JOIN ca_occurrences o ON o.occurrence_id = oxo.occurrence_left_id AND o.deleted = 0
+	JOIN ca_list_items li ON li.item_id = o.type_id
+	JOIN ca_occurrence_labels l ON l.occurrence_id = o.occurrence_id AND l.is_preferred = 1
+	JOIN ca_relationship_types rt ON rt.type_id = oxo.type_id AND rt.type_code = 'package_contains_work'
+	WHERE oxo.occurrence_right_id = ?
+	ORDER BY oxo.rank, l.name
+", [$vn_occurrence_id]);
+while ($qr_pp->nextRow()) {
+	$vn_pp_id = (int)$qr_pp->get('occurrence_id');
+	$t_pp = new ca_occurrences($vn_pp_id);
+	$va_parent_packages[] = [
+		'id' => $vn_pp_id,
+		'idno' => $qr_pp->get('idno'),
+		'name' => $qr_pp->get('name'),
+		'platform' => $t_pp->get('ca_occurrences.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ', ']),
+		'url' => caDetailUrl($this->request, 'ca_occurrences', $vn_pp_id),
+	];
+}
+
+// Fetch linked physical artifacts (ca_objects) with Parent Rollup & Deduplication
+$va_raw_object_ids = $t_item->get('ca_objects.object_id', ['returnAsArray' => true]) ?: [];
+$va_parent_map = [];
+
+foreach ($va_raw_object_ids as $vn_raw_id) {
+	$t_raw = new ca_objects($vn_raw_id);
+	if (!$t_raw->getPrimaryKey()) { continue; }
+	$vn_parent_id = (int)$t_raw->get('ca_objects.parent_id');
+	if ($vn_parent_id > 0) {
+		$va_parent_map[$vn_parent_id] = true;
+	} else {
+		$va_parent_map[$vn_raw_id] = true;
+	}
+}
+$va_object_ids = array_keys($va_parent_map);
 $va_physical_artifacts = [];
 
 if (is_array($va_object_ids) && count($va_object_ids) > 0) {
@@ -65,12 +167,32 @@ if (is_array($va_object_ids) && count($va_object_ids) > 0) {
 			}
 		}
 
+		$va_copy_publishers = [];
+		$qr_cp = $o_db->query("
+			SELECT el.displayname FROM ca_objects_x_entities oxe
+			JOIN ca_entities e ON e.entity_id = oxe.entity_id AND e.deleted = 0
+			JOIN ca_entity_labels el ON el.entity_id = e.entity_id AND el.is_preferred = 1
+			JOIN ca_relationship_types rt ON rt.type_id = oxe.type_id AND rt.type_code = 'publisher'
+			WHERE oxe.object_id = ? ORDER BY el.displayname", [$vn_obj_id]);
+		while ($qr_cp->nextRow()) { $va_copy_publishers[] = $qr_cp->get('displayname'); }
+
+		$va_copy_developers = [];
+		$qr_cd = $o_db->query("
+			SELECT el.displayname FROM ca_objects_x_entities oxe
+			JOIN ca_entities e ON e.entity_id = oxe.entity_id AND e.deleted = 0
+			JOIN ca_entity_labels el ON el.entity_id = e.entity_id AND el.is_preferred = 1
+			JOIN ca_relationship_types rt ON rt.type_id = oxe.type_id AND rt.type_code = 'developer'
+			WHERE oxe.object_id = ? ORDER BY el.displayname", [$vn_obj_id]);
+		while ($qr_cd->nextRow()) { $va_copy_developers[] = $qr_cd->get('displayname'); }
+
 		$va_physical_artifacts[] = [
 			'object_id' => $vn_obj_id,
 			'idno' => $t_obj->get('ca_objects.idno'),
 			'title' => $t_obj->get('ca_objects.preferred_labels.name'),
 			'type' => $t_obj->get('ca_objects.type_id', ['convertCodesToDisplayText' => true]),
 			'platform' => $t_obj->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ', ']),
+			'publishers' => $va_copy_publishers,
+			'developers' => $va_copy_developers,
 			'storage_location' => $t_obj->get('ca_storage_locations.preferred_labels', ['delimiter' => ' ➔ ']),
 			'location_idno' => $t_obj->get('ca_storage_locations.idno', ['delimiter' => ', ']),
 			'type_code' => $t_obj->getTypeCode(),
@@ -99,63 +221,166 @@ if (is_array($va_physical_artifacts)) {
 	}
 }
 
-// Printed guides and merch get a plain "Work" badge, not "Playable Work".
+// Fetch Software Builds & Digital Preservation Data (ROMIndex)
+$va_child_builds = [];
+$o_db = $t_item->getDb();
+$qr_b = $o_db->query("SELECT occurrence_id FROM ca_occurrences WHERE parent_id = ? AND deleted = 0", [$vn_occurrence_id]);
+while ($qr_b->nextRow()) {
+	$vn_bid = (int)$qr_b->get('occurrence_id');
+	$t_b = new ca_occurrences($vn_bid);
+	$va_child_builds[] = [
+		'id' => $vn_bid,
+		'idno' => $t_b->get('ca_occurrences.idno'),
+		'title' => $t_b->get('ca_occurrences.preferred_labels.name'),
+		'platform' => $t_b->get('ca_occurrences.platform', ['convertCodesToDisplayText' => true]),
+		'version' => $t_b->get('ca_occurrences.edition_variant'),
+		'md5' => $t_b->get('ca_occurrences.rom_md5'),
+		'crc32' => $t_b->get('ca_occurrences.rom_crc32'),
+		'installed' => in_array(strtolower((string)$t_b->get('ca_occurrences.rom_installed_flag')), ['1', 'yes', 'y', 'true']),
+		'flashcart_path' => $t_b->get('ca_occurrences.flashcart_path'),
+	];
+}
+
+$vs_work_md5 = $t_item->get('ca_occurrences.rom_md5');
+$vs_work_crc32 = $t_item->get('ca_occurrences.rom_crc32');
+$vs_work_installed = in_array(strtolower((string)$t_item->get('ca_occurrences.rom_installed_flag')), ['1', 'yes', 'y', 'true']);
+$vs_work_flashcart = $t_item->get('ca_occurrences.flashcart_path');
+
+if (count($va_child_builds) === 0 && ($vs_work_md5 || $vs_work_crc32 || $vs_work_installed || $vs_work_flashcart)) {
+	$va_child_builds[] = [
+		'id' => $vn_occurrence_id,
+		'idno' => $vs_idno,
+		'title' => $vs_edition ? $vs_title . ' (' . $vs_edition . ')' : $vs_title . ' (Canonical Build)',
+		'platform' => $vs_platform,
+		'version' => $vs_edition ?: 'Canonical Release',
+		'md5' => $vs_work_md5,
+		'crc32' => $vs_work_crc32,
+		'installed' => $vs_work_installed,
+		'flashcart_path' => $vs_work_flashcart,
+	];
+}
+
+// Badge logic: Software Package vs Playable Work vs Publication/Merch
 $vb_all_publications = count($va_physical_artifacts) > 0;
 foreach ($va_physical_artifacts as $art) {
 	if (!in_array($art['type_code'], ['publication_text', 'promotional_merch'])) { $vb_all_publications = false; }
 }
-$vs_work_badge = $vb_all_publications ? 'Work' : 'Playable Work';
+
+$vs_type_code = $t_item->getTypeCode();
+if ($vs_type_code === 'software_package') {
+	$vs_work_badge = 'Software Package / Compilation';
+	$vs_badge_color = '#7c3aed';
+} elseif ($vb_all_publications) {
+	$vs_work_badge = 'Work';
+	$vs_badge_color = '#475569';
+} else {
+	$vs_work_badge = 'Playable Work';
+	$vs_badge_color = '#2b547e';
+}
+$vs_prev_url = $this->getVar('previousURL');
+$vn_prev_id = (int)$this->getVar('previousID');
+$vs_next_url = $this->getVar('nextURL');
+$vn_next_id = (int)$this->getVar('nextID');
+
+$vs_prev_title = '';
+if ($vn_prev_id > 0) {
+	$t_prev = new ca_occurrences($vn_prev_id);
+	$vs_prev_title = $t_prev->get('ca_occurrences.preferred_labels.name');
+}
+$vs_next_title = '';
+if ($vn_next_id > 0) {
+	$t_next = new ca_occurrences($vn_next_id);
+	$vs_next_title = $t_next->get('ca_occurrences.preferred_labels.name');
+}
 ?>
 
-<div class="marla-work-detail-container" style="max-width: 1240px; margin: 0 auto; padding: 0 15px;">
+<div class="row marla-detail-row">
+	<?php if (($vn_prev_id > 0 && $vs_prev_url) || ($vn_next_id > 0 && $vs_next_url)) { ?>
+	<div class='col-xs-12 marla-nav-round-mobile'>
+		<?php if ($vn_prev_id > 0 && $vs_prev_url) { ?>
+			<a href="<?= $vs_prev_url; ?>" class="marla-nav-round-btn marla-nav-round-btn--sm" title="Previous<?= $vs_prev_title ? ': ' . htmlspecialchars($vs_prev_title) : ''; ?>" aria-label="Previous<?= $vs_prev_title ? ': ' . htmlspecialchars($vs_prev_title) : ''; ?>">
+				<i class="fa fa-chevron-left" aria-hidden="true"></i>
+			</a>
+		<?php } else { ?>
+			<span></span>
+		<?php } ?>
+		<?php if ($vn_next_id > 0 && $vs_next_url) { ?>
+			<a href="<?= $vs_next_url; ?>" class="marla-nav-round-btn marla-nav-round-btn--sm" title="Next<?= $vs_next_title ? ': ' . htmlspecialchars($vs_next_title) : ''; ?>" aria-label="Next<?= $vs_next_title ? ': ' . htmlspecialchars($vs_next_title) : ''; ?>">
+				<i class="fa fa-chevron-right" aria-hidden="true"></i>
+			</a>
+		<?php } ?>
+	</div>
+	<?php } ?>
+
+	<div class='navLeftRight col-xs-1 col-sm-1 col-md-1 col-lg-1'>
+		<?php if ($vn_prev_id > 0 && $vs_prev_url) { ?>
+		<div class="marla-nav-round-wrap marla-nav-round-wrap--left">
+			<a href="<?= $vs_prev_url; ?>" class="marla-nav-round-btn" title="Previous<?= $vs_prev_title ? ': ' . htmlspecialchars($vs_prev_title) : ''; ?>" aria-label="Previous<?= $vs_prev_title ? ': ' . htmlspecialchars($vs_prev_title) : ''; ?>">
+				<i class="fa fa-chevron-left" aria-hidden="true"></i>
+			</a>
+		</div>
+		<?php } ?>
+	</div><!-- end col -->
+
+	<div class='col-xs-12 col-sm-10 col-md-10 col-lg-10'>
+		<div class="marla-work-detail-container" style="max-width: 1240px; margin: 0 auto;">
+
 	<!-- Main Work Header -->
 	<div class="marla-work-header" style="border-bottom: 2px solid #990000; padding-bottom: 1rem; margin-bottom: 1.75rem;">
-		<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;">
-			<div style="flex-grow: 1;">
-				<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-					<span class="rvt-badge rvt-badge--info" style="background-color: #2b547e; color: #fff; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700;">
-						<?= $vs_work_badge; ?>
+		<div>
+			<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+				<span class="rvt-badge rvt-badge--info" style="background-color: <?= $vs_badge_color; ?>; color: #fff; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700;">
+					<?= $vs_work_badge; ?>
+				</span>
+				<?php if ($vs_idno) { ?>
+					<span style="font-family: monospace; font-size: 0.85rem; font-weight: 700; color: #555; background: #eef2f5; padding: 2px 8px; border-radius: 3px;">
+						ID: <?= htmlspecialchars($vs_idno); ?>
 					</span>
-					<?php if ($vs_idno) { ?>
-						<span style="font-family: monospace; font-size: 0.85rem; font-weight: 700; color: #555; background: #eef2f5; padding: 2px 8px; border-radius: 3px;">
-							ID: <?= htmlspecialchars($vs_idno); ?>
-						</span>
-					<?php } ?>
-				</div>
-				<h1 style="font-size: 2rem; font-weight: 800; color: #111; margin: 0 0 0.25rem 0; line-height: 1.2;">
-					<?= htmlspecialchars($vs_title); ?>
-				</h1>
-				<!-- In the Lab: what MARLA holds and where it is, before anything else -->
-				<div class="marla-inlab" role="region" aria-label="Copies in the MARLA lab">
-					<div class="marla-inlab__title"><i class="fa fa-map-marker" aria-hidden="true"></i> In the MARLA Lab</div>
-					<?php if (count($va_physical_artifacts) === 0) { ?>
-						<div class="marla-inlab__row marla-inlab__row--none">No physical copy in the lab collection yet.</div>
-					<?php } ?>
-					<?php foreach ($va_physical_artifacts as $art) {
-						list($vs_floor_status, $vs_floor_text) = marlaFloorStatus($art['location_idno']);
-					?>
-						<a class="marla-inlab__row marla-inlab__row--<?= $vs_floor_status; ?>" href="<?= $art['url']; ?>">
-							<span class="marla-inlab__platform"><?= htmlspecialchars($art['platform'] ?: $art['type']); ?></span>
-							<span class="marla-inlab__where">
-								<?php if ($art['storage_location']) { ?><strong><?= htmlspecialchars($art['storage_location']); ?></strong><br><?php } ?>
-								<?= $vs_floor_text; ?>
-							</span>
-							<span class="marla-inlab__id"><?= htmlspecialchars($art['idno']); ?></span>
-						</a>
-					<?php } ?>
-				</div>
-				<div style="font-size: 1rem; color: #555; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px;">
-					<?php if ($vs_year) { ?>
-						<span><i class="fa fa-calendar" style="color: #666;"></i> <strong>Year:</strong> <?= htmlspecialchars($vs_year); ?></span>
-					<?php } ?>
-					<?php if ($vs_developer) { ?>
-						<span>&bull;</span>
-						<span><i class="fa fa-code" style="color: #666;"></i> <strong>Dev:</strong> <?= htmlspecialchars($vs_developer); ?></span>
-					<?php } ?>
-				</div>
+				<?php } ?>
 			</div>
-			<div>
-				{{{previousLink}}}{{{resultsLink}}}{{{nextLink}}}
+			<h1 style="font-size: 2rem; font-weight: 800; color: #111; margin: 0 0 0.25rem 0; line-height: 1.2;">
+				<?= htmlspecialchars($vs_title); ?>
+			</h1>
+			<!-- In the Lab: what MARLA holds and where it is, before anything else -->
+			<div class="marla-inlab" role="region" aria-label="Copies in the MARLA lab">
+				<div class="marla-inlab__title"><i class="fa fa-map-marker" aria-hidden="true"></i> In the MARLA Lab</div>
+				<?php if (count($va_physical_artifacts) === 0) { ?>
+					<div class="marla-inlab__row marla-inlab__row--none">No physical copy in the lab collection yet.</div>
+				<?php } ?>
+				<?php foreach ($va_physical_artifacts as $art) {
+					list($vs_floor_status, $vs_floor_text) = marlaFloorStatus($art['location_idno']);
+					$vs_status_icon = 'fa-question-circle';
+					$vs_status_color = '#64748b';
+					if ($vs_floor_status === 'floor') {
+						$vs_status_icon = 'fa-check-circle';
+						$vs_status_color = '#1e7e34';
+					} elseif ($vs_floor_status === 'storage') {
+						$vs_status_icon = 'fa-archive';
+						$vs_status_color = '#8a5a00';
+					}
+				?>
+					<a class="marla-inlab__row marla-inlab__row--<?= $vs_floor_status; ?>" href="<?= $art['url']; ?>">
+						<span class="marla-inlab__platform"><?= htmlspecialchars($art['platform'] ?: $art['type']); ?></span>
+						<span class="marla-inlab__where">
+							<i class="fa <?= $vs_status_icon; ?>" style="color: <?= $vs_status_color; ?>; margin-right: 6px;" aria-hidden="true"></i>
+							<?php if ($art['storage_location']) { ?><strong><?= htmlspecialchars($art['storage_location']); ?></strong><br><?php } ?>
+							<?= $vs_floor_text; ?>
+						</span>
+						<span class="marla-inlab__id"><?= htmlspecialchars($art['idno']); ?></span>
+					</a>
+				<?php } ?>
+			</div>
+			<div style="font-size: 1rem; color: #555; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px;">
+				<?php if ($vs_year) { ?>
+					<span><i class="fa fa-calendar" style="color: #666;"></i> <strong>Year:</strong> <?= htmlspecialchars($vs_year); ?></span>
+				<?php } ?>
+				<?php if (!empty($va_work_developers)) { ?>
+					<span>&bull;</span>
+					<span><i class="fa fa-code" style="color: #666;"></i> <strong>Dev:</strong> <?= htmlspecialchars(join(', ', array_column($va_work_developers, 'name'))); ?></span>
+				<?php } elseif ($vs_developer) { ?>
+					<span>&bull;</span>
+					<span><i class="fa fa-code" style="color: #666;"></i> <strong>Dev:</strong> <?= htmlspecialchars($vs_developer); ?></span>
+				<?php } ?>
 			</div>
 		</div>
 	</div>
@@ -181,19 +406,39 @@ $vs_work_badge = $vb_all_publications ? 'Work' : 'Playable Work';
 						<label style="font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; color: #555; display: block; margin-bottom: 0.5rem;">
 							Curatorial Overview
 						</label>
+						<?php
+							$vs_clean_desc = preg_replace('/<br\s*\/?>/i', "\n", (string)$vs_description);
+							$vs_clean_desc = preg_replace('/<\/?p\s*\/?>/i', "\n\n", $vs_clean_desc);
+							$vs_clean_desc = strip_tags($vs_clean_desc);
+							$vs_clean_desc = preg_replace("/\n{3,}/", "\n\n", trim($vs_clean_desc));
+						?>
 						<div class="trimText" style="line-height: 1.6; color: #333; font-size: 0.95rem;">
-							<?= nl2br(htmlspecialchars($vs_description)); ?>
+							<?= nl2br(htmlspecialchars($vs_clean_desc, ENT_QUOTES, 'UTF-8')); ?>
 						</div>
 					</div>
 				<?php } ?>
 
 				<!-- Metadata Key-Value List -->
 				<div class="marla-meta-table" style="font-size: 0.925rem;">
+					<?php if (count($va_parent_packages) > 0) { ?>
+					<div style="display: flex; padding: 0.5rem 0; border-bottom: 1px solid #f0f0f0; align-items: flex-start;">
+						<div style="width: 140px; font-weight: 600; color: #555; padding-top: 2px;">Compilations</div>
+						<div style="flex-grow: 1; color: #111;">
+							<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+								<?php foreach ($va_parent_packages as $pkg) { ?>
+									<a href="<?= $pkg['url']; ?>" class="rvt-badge" style="background: #fdf4ff; color: #7c3aed; font-weight: 600; text-decoration: none; border: 1px solid #d8b4fe; font-size: 0.775rem;">
+										<i class="fa fa-cubes"></i> <?= htmlspecialchars($pkg['name']); ?>
+									</a>
+								<?php } ?>
+							</div>
+						</div>
+					</div>
+					<?php } ?>
 					<?php if ($vs_platform) { ?>
 					<div style="display: flex; padding: 0.5rem 0; border-bottom: 1px solid #f0f0f0; align-items: flex-start;">
 						<div style="width: 140px; font-weight: 600; color: #555; padding-top: 3px;">Released Platforms</div>
 						<div style="flex-grow: 1; color: #111;">
-							<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px;">
+							<div class="marla-detail-platforms" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px;">
 								<?= marlaGetPlatformIconsHtml($vs_platform, $this->request->getThemeUrlPath()); ?>
 							</div>
 							<div style="font-size: 0.875rem; color: #444; line-height: 1.4;"><?= htmlspecialchars($vs_platform); ?></div>
@@ -201,14 +446,40 @@ $vs_work_badge = $vb_all_publications ? 'Work' : 'Playable Work';
 					</div>
 					<?php } ?>
 
-					<?php if ($vs_developer) { ?>
+					<?php if (!empty($va_work_developers)) { ?>
+					<div style="display: flex; padding: 0.45rem 0; border-bottom: 1px solid #f0f0f0;">
+						<div style="width: 140px; font-weight: 600; color: #555;">Developer(s)</div>
+						<div style="flex-grow: 1; color: #111;">
+							<?php
+								$dev_htmls = [];
+								foreach ($va_work_developers as $d) {
+									$dev_htmls[] = $d['id'] ? '<a href="' . caDetailUrl($this->request, 'ca_entities', $d['id']) . '" style="color: #006298; text-decoration: none; font-weight: 500;">' . htmlspecialchars($d['name']) . '</a>' : htmlspecialchars($d['name']);
+								}
+								echo join(', ', $dev_htmls);
+							?>
+						</div>
+					</div>
+					<?php } elseif ($vs_developer) { ?>
 					<div style="display: flex; padding: 0.45rem 0; border-bottom: 1px solid #f0f0f0;">
 						<div style="width: 140px; font-weight: 600; color: #555;">Developer</div>
 						<div style="flex-grow: 1; color: #111;"><?= htmlspecialchars($vs_developer); ?></div>
 					</div>
 					<?php } ?>
 
-					<?php if ($vs_publisher) { ?>
+					<?php if (!empty($va_work_publishers)) { ?>
+					<div style="display: flex; padding: 0.45rem 0; border-bottom: 1px solid #f0f0f0;">
+						<div style="width: 140px; font-weight: 600; color: #555;">Publisher(s)</div>
+						<div style="flex-grow: 1; color: #111;">
+							<?php
+								$pub_htmls = [];
+								foreach ($va_work_publishers as $p) {
+									$pub_htmls[] = $p['id'] ? '<a href="' . caDetailUrl($this->request, 'ca_entities', $p['id']) . '" style="color: #006298; text-decoration: none; font-weight: 500;">' . htmlspecialchars($p['name']) . '</a>' : htmlspecialchars($p['name']);
+								}
+								echo join(', ', $pub_htmls);
+							?>
+						</div>
+					</div>
+					<?php } elseif ($vs_publisher) { ?>
 					<div style="display: flex; padding: 0.45rem 0; border-bottom: 1px solid #f0f0f0;">
 						<div style="width: 140px; font-weight: 600; color: #555;">Publisher</div>
 						<div style="flex-grow: 1; color: #111;"><?= htmlspecialchars($vs_publisher); ?></div>
@@ -276,6 +547,236 @@ $vs_work_badge = $vb_all_publications ? 'Work' : 'Playable Work';
 			</div>
 		</div>
 	</div>
+
+	<?php
+	$vb_has_related = (
+		(isset($va_parent_packages) && count($va_parent_packages) > 0) ||
+		(isset($va_contained_works) && count($va_contained_works) > 0)
+	);
+	if ($vb_has_related) {
+	?>
+	<!-- Full-Width Section: Related -->
+	<style>
+		/* Centered platform icons in Related cards and detail views */
+		.marla-detail-platforms .bResultItemPlatforms,
+		.marla-meta-table .bResultItemPlatforms {
+			border-top: none !important;
+			padding-top: 0 !important;
+			margin: 0 !important;
+			display: inline-flex !important;
+			align-items: center !important;
+			gap: 5px !important;
+			line-height: 1 !important;
+		}
+		.marla-detail-platforms .platform-icon-wrapper,
+		.marla-meta-table .platform-icon-wrapper {
+			display: inline-flex !important;
+			align-items: center !important;
+			justify-content: center !important;
+			padding: 0 !important;
+			margin: 0 !important;
+			line-height: 1 !important;
+			height: 16px !important;
+		}
+		.marla-detail-platforms .platform-icon,
+		.marla-meta-table .platform-icon {
+			display: block !important;
+			height: 15px !important;
+			width: auto !important;
+			max-height: 15px !important;
+			max-width: 22px !important;
+			margin: 0 !important;
+			vertical-align: middle !important;
+		}
+	</style>
+	<div class="row" style="margin-top: 1.5rem;">
+		<div class="col-xs-12">
+			<div style="background: #ffffff; border: 1px solid #d4dbe0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+				<div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+					<h2 style="font-size: 1.2rem; font-weight: 800; color: #1e293b; margin: 0; display: flex; align-items: center; gap: 8px;">
+						<i class="fa fa-link" style="color: #4f46e5;"></i> Related
+					</h2>
+				</div>
+
+				<div style="padding: 1.5rem;">
+					<?php if (count($va_parent_packages) > 0) { ?>
+					<div>
+						<div style="font-size: 0.85rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 12px 0; display: flex; align-items: center; gap: 8px;">
+							<i class="fa fa-cubes" style="color: #6366f1;"></i> Compilations &amp; Bundles
+							<span class="rvt-badge" style="font-size: 0.7rem; background: #6366f1; color: #fff; font-weight: 700;">
+								<?= count($va_parent_packages); ?>
+							</span>
+						</div>
+						<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px;">
+							<?php foreach ($va_parent_packages as $pkg) { ?>
+								<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+									<div>
+										<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+											<span class="rvt-badge" style="font-size: 0.7rem; background: #6366f1; color: #fff; font-weight: 700;">
+												Compilation
+											</span>
+											<span style="font-family: monospace; font-size: 0.75rem; color: #64748b; background: #f1f5f9; padding: 2px 6px; border-radius: 3px;">
+												ID: <?= htmlspecialchars($pkg['idno']); ?>
+											</span>
+										</div>
+										<h4 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0 0 6px 0; line-height: 1.3;">
+											<a href="<?= $pkg['url']; ?>" style="color: #1e293b; text-decoration: none;">
+												<?= htmlspecialchars($pkg['name']); ?>
+											</a>
+										</h4>
+										<?php if ($pkg['platform']) { ?>
+											<div class="marla-detail-platforms" style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: #475569; margin-bottom: 4px; line-height: 1.4;">
+												<?= marlaGetPlatformIconsHtml($pkg['platform'], $this->request->getThemeUrlPath()); ?>
+												<span style="display: inline-flex; align-items: center;"><?= htmlspecialchars($pkg['platform']); ?></span>
+											</div>
+										<?php } ?>
+										<?php if ($pkg['developer'] || $pkg['release_date']) { ?>
+											<div style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">
+												<?= htmlspecialchars(join(' • ', array_filter([$pkg['developer'], $pkg['release_date']]))); ?>
+											</div>
+										<?php } ?>
+									</div>
+									<div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; justify-content: flex-end;">
+										<a href="<?= $pkg['url']; ?>" class="rvt-button rvt-button--secondary" style="font-size: 0.8rem; padding: 5px 12px; text-decoration: none; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 4px; background: #fff; font-weight: 600;">
+											View Compilation &rarr;
+										</a>
+									</div>
+								</div>
+							<?php } ?>
+						</div>
+					</div>
+					<?php } ?>
+
+					<?php if (count($va_parent_packages) > 0 && count($va_contained_works) > 0) { ?>
+					<hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 1.5rem 0;">
+					<?php } ?>
+
+					<?php if (count($va_contained_works) > 0) { ?>
+					<div>
+						<div style="font-size: 0.85rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 12px 0; display: flex; align-items: center; gap: 8px;">
+							<i class="fa fa-gamepad" style="color: #0284c7;"></i> Included Playable Works
+							<span class="rvt-badge" style="font-size: 0.7rem; background: #0284c7; color: #fff; font-weight: 700;">
+								<?= count($va_contained_works); ?>
+							</span>
+						</div>
+						<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px;">
+							<?php foreach ($va_contained_works as $cw) { ?>
+								<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+									<div>
+										<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+											<span class="rvt-badge" style="font-size: 0.7rem; background: #0284c7; color: #fff; font-weight: 700;">
+												Playable Work
+											</span>
+											<span style="font-family: monospace; font-size: 0.75rem; color: #64748b; background: #f1f5f9; padding: 2px 6px; border-radius: 3px;">
+												ID: <?= htmlspecialchars($cw['idno']); ?>
+											</span>
+										</div>
+										<h4 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0 0 6px 0; line-height: 1.3;">
+											<a href="<?= $cw['url']; ?>" style="color: #1e293b; text-decoration: none;">
+												<?= htmlspecialchars($cw['name']); ?>
+											</a>
+										</h4>
+										<?php if ($cw['platform']) { ?>
+											<div class="marla-detail-platforms" style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: #475569; margin-bottom: 4px; line-height: 1.4;">
+												<?= marlaGetPlatformIconsHtml($cw['platform'], $this->request->getThemeUrlPath()); ?>
+												<span style="display: inline-flex; align-items: center;"><?= htmlspecialchars($cw['platform']); ?></span>
+											</div>
+										<?php } ?>
+										<?php if ($cw['developer'] || $cw['release_date']) { ?>
+											<div style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">
+												<?= htmlspecialchars(join(' • ', array_filter([$cw['developer'], $cw['release_date']]))); ?>
+											</div>
+										<?php } ?>
+									</div>
+									<div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; justify-content: flex-end;">
+										<a href="<?= $cw['url']; ?>" class="rvt-button rvt-button--secondary" style="font-size: 0.8rem; padding: 5px 12px; text-decoration: none; color: #0284c7; border: 1px solid #bae6fd; border-radius: 4px; background: #fff; font-weight: 600;">
+											View Game Record &rarr;
+										</a>
+									</div>
+								</div>
+							<?php } ?>
+						</div>
+					</div>
+					<?php } ?>
+				</div>
+			</div>
+		</div>
+	</div>
+	<?php } ?>
+
+	<?php if (count($va_child_builds) > 0) { ?>
+	<!-- Full-Width Section: Software Builds & Digital Preservation (ROMIndex) -->
+	<div class="row" style="margin-top: 1.5rem;">
+		<div class="col-xs-12">
+			<div style="background: #ffffff; border: 1px solid #d4dbe0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+				<div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 1.1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+					<div>
+						<h2 style="font-size: 1.2rem; font-weight: 800; color: #1e293b; margin: 0; display: flex; align-items: center; gap: 8px;">
+							<i class="fa fa-microchip" style="color: #0284c7;"></i> Software Builds &amp; Preservation Registry (ROMIndex)
+							<span class="rvt-badge rvt-badge--info" style="font-size: 0.75rem; background: #0284c7; color: #fff;">
+								<?= count($va_child_builds); ?> <?= count($va_child_builds) === 1 ? 'Build' : 'Builds'; ?> Documented
+							</span>
+						</h2>
+						<p style="margin: 3px 0 0 0; color: #64748b; font-size: 0.85rem;">
+							Canonical ROM/ISO revisions, cryptographic checksums (Sanni OSCR / No-Intro), and lab flashcart deployments.
+						</p>
+					</div>
+				</div>
+
+				<div style="padding: 1rem 1.5rem; overflow-x: auto;">
+					<table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+						<thead>
+							<tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; text-align: left; font-size: 0.775rem; text-transform: uppercase; letter-spacing: 0.5px; color: #475569;">
+								<th style="padding: 8px 10px;">Build / Revision</th>
+								<th style="padding: 8px 10px;">Platform</th>
+								<th style="padding: 8px 10px;">CRC32 Checksum</th>
+								<th style="padding: 8px 10px;">MD5 Checksum</th>
+								<th style="padding: 8px 10px;">Lab Flashcart Status</th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php foreach ($va_child_builds as $b) { ?>
+								<tr style="border-bottom: 1px solid #f1f5f9;">
+									<td style="padding: 8px 10px; font-weight: 600; color: #0f172a;">
+										<?= htmlspecialchars($b['title']); ?>
+										<?php if ($b['version']) { ?>
+											<span style="font-size: 0.75rem; color: #64748b; font-weight: 400;">(<?= htmlspecialchars($b['version']); ?>)</span>
+										<?php } ?>
+									</td>
+									<td style="padding: 8px 10px; color: #334155;">
+										<?= htmlspecialchars($b['platform'] ?: 'Multi-Platform'); ?>
+									</td>
+									<td style="padding: 8px 10px; font-family: monospace; font-size: 0.8rem; color: #0369a1;">
+										<?= $b['crc32'] ? htmlspecialchars($b['crc32']) : '<span style="color:#94a3b8">—</span>'; ?>
+									</td>
+									<td style="padding: 8px 10px; font-family: monospace; font-size: 0.8rem; color: #475569;">
+										<?= $b['md5'] ? htmlspecialchars($b['md5']) : '<span style="color:#94a3b8">—</span>'; ?>
+									</td>
+									<td style="padding: 8px 10px;">
+										<?php if ($b['installed']) { ?>
+											<span class="rvt-badge" style="background: #dcfce7; color: #166534; font-weight: 600; font-size: 0.75rem;">
+												<i class="fa fa-check-circle"></i> Playable on Arcade Kiosk / Flashcart
+											</span>
+											<?php if ($b['flashcart_path']) { ?>
+												<div style="font-family: monospace; font-size: 0.75rem; color: #64748b; margin-top: 2px;">
+													<?= htmlspecialchars($b['flashcart_path']); ?>
+												</div>
+											<?php } ?>
+										<?php } else { ?>
+											<span class="rvt-badge" style="background: #f1f5f9; color: #64748b; font-size: 0.75rem;">
+												Archival Reference
+											</span>
+										<?php } ?>
+									</td>
+								</tr>
+							<?php } ?>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+	<?php } ?>
 
 	<!-- Full-Width Section: Physical Artifacts & Lab Holdings -->
 	<div class="row" style="margin-top: 1.5rem; margin-bottom: 2.5rem;">
@@ -358,6 +859,20 @@ $vs_work_badge = $vb_all_publications ? 'Work' : 'Playable Work';
 											</div>
 										<?php } ?>
 
+										<!-- Release Publisher & Developer -->
+										<?php if (!empty($art['publishers'])) { ?>
+											<div style="font-size: 0.825rem; color: #4a5568; margin-bottom: 0.45rem; display: flex; align-items: center; gap: 6px;">
+												<i class="fa fa-building-o" style="color: #64748b;"></i>
+												<strong>Pub:</strong> <?= htmlspecialchars(join(', ', $art['publishers'])); ?>
+											</div>
+										<?php } ?>
+										<?php if (!empty($art['developers'])) { ?>
+											<div style="font-size: 0.825rem; color: #4a5568; margin-bottom: 0.45rem; display: flex; align-items: center; gap: 6px;">
+												<i class="fa fa-code" style="color: #64748b;"></i>
+												<strong>Dev / Port:</strong> <?= htmlspecialchars(join(', ', $art['developers'])); ?>
+											</div>
+										<?php } ?>
+
 										<!-- Included Component Parts -->
 										<?php if (count($art['components']) > 0) { ?>
 											<div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed #cbd5e0;">
@@ -397,7 +912,19 @@ $vs_work_badge = $vb_all_publications ? 'Work' : 'Playable Work';
 			</div>
 		</div>
 	</div>
-</div>
+</div><!-- end marla-work-detail-container -->
+	</div><!-- end col-xs-12 col-sm-10 col-md-10 col-lg-10 -->
+
+	<div class='navLeftRight col-xs-1 col-sm-1 col-md-1 col-lg-1'>
+		<?php if ($vn_next_id > 0 && $vs_next_url) { ?>
+		<div class="marla-nav-round-wrap marla-nav-round-wrap--right">
+			<a href="<?= $vs_next_url; ?>" class="marla-nav-round-btn" title="Next<?= $vs_next_title ? ': ' . htmlspecialchars($vs_next_title) : ''; ?>" aria-label="Next<?= $vs_next_title ? ': ' . htmlspecialchars($vs_next_title) : ''; ?>">
+				<i class="fa fa-chevron-right" aria-hidden="true"></i>
+			</a>
+		</div>
+		<?php } ?>
+	</div><!-- end col -->
+</div><!-- end row -->
 
 <script type='text/javascript'>
 	jQuery(document).ready(function() {
@@ -413,6 +940,101 @@ $vs_work_badge = $vb_all_publications ? 'Work' : 'Playable Work';
 </script>
 
 <style>
+/* Flanking Round Arrow Navigation */
+@media (min-width: 768px) {
+	.marla-detail-row {
+		display: flex !important;
+		align-items: stretch !important;
+	}
+	.marla-nav-round-mobile {
+		display: none !important;
+	}
+	.navLeftRight {
+		position: relative !important;
+		padding: 0 !important;
+	}
+	.marla-nav-round-wrap {
+		display: flex !important;
+		justify-content: center !important;
+		align-items: center !important;
+		padding-top: 15px !important;
+		position: sticky !important;
+		top: 90px !important;
+		z-index: 50 !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.marla-nav-round-mobile {
+		display: flex !important;
+		justify-content: space-between !important;
+		align-items: center !important;
+		margin-bottom: 0.75rem !important;
+		padding: 0 4px !important;
+	}
+	.navLeftRight {
+		display: none !important;
+	}
+}
+
+.marla-nav-round-btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 48px !important;
+	height: 48px !important;
+	border-radius: 50% !important;
+	background: #ffffff !important;
+	border: 1px solid #d0d7de !important;
+	color: #334155 !important;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+	text-decoration: none !important;
+	transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+	cursor: pointer !important;
+}
+
+.marla-nav-round-btn--sm {
+	width: 40px !important;
+	height: 40px !important;
+}
+
+.marla-nav-round-btn i {
+	font-size: 1.15rem !important;
+	line-height: 1 !important;
+	color: #334155 !important;
+	transition: color 0.2s ease !important;
+}
+
+.marla-nav-round-wrap--left .marla-nav-round-btn i {
+	margin-right: 2px !important;
+}
+
+.marla-nav-round-wrap--right .marla-nav-round-btn i {
+	margin-left: 2px !important;
+}
+
+.marla-nav-round-btn:hover,
+.marla-nav-round-btn:focus {
+	background: #990000 !important;
+	border-color: #990000 !important;
+	color: #ffffff !important;
+	box-shadow: 0 6px 16px rgba(153, 0, 0, 0.28), 0 2px 4px rgba(153, 0, 0, 0.12) !important;
+	text-decoration: none !important;
+}
+
+.marla-nav-round-wrap--left .marla-nav-round-btn:hover {
+	transform: translateX(-3px) scale(1.05) !important;
+}
+
+.marla-nav-round-wrap--right .marla-nav-round-btn:hover {
+	transform: translateX(3px) scale(1.05) !important;
+}
+
+.marla-nav-round-btn:hover i,
+.marla-nav-round-btn:focus i {
+	color: #ffffff !important;
+}
+
 /* In the MARLA Lab strip (Work header) */
 .marla-inlab { margin: 0.75rem 0 0.5rem 0; border: 1px solid #d8dee4; border-left: 4px solid #990000; border-radius: 6px; background: #fff; overflow: hidden; }
 .marla-inlab__title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #990000; padding: 8px 12px 4px; }
@@ -421,10 +1043,6 @@ $vs_work_badge = $vb_all_publications ? 'Work' : 'Playable Work';
 .marla-inlab__row:focus-visible { outline: 3px solid #006298; outline-offset: -3px; }
 .marla-inlab__platform { flex: 0 0 auto; font-weight: 800; font-size: 0.95rem; background: #1e293b; color: #fff; padding: 3px 10px; border-radius: 12px; }
 .marla-inlab__where { flex: 1 1 auto; font-size: 0.9rem; line-height: 1.35; }
-.marla-inlab__where::before { font-family: FontAwesome; margin-right: 6px; }
-.marla-inlab__row--floor .marla-inlab__where::before { content: "\f00c"; color: #1e7e34; }
-.marla-inlab__row--storage .marla-inlab__where::before { content: "\f187"; color: #8a5a00; }
-.marla-inlab__row--unknown .marla-inlab__where::before { content: "\f128"; color: #666; }
 .marla-inlab__row--none { color: #555; font-size: 0.9rem; }
 .marla-inlab__id { flex: 0 0 auto; font-family: monospace; font-size: 0.8rem; color: #555; }
 @media (max-width: 480px) { .marla-inlab__id { display: none; } }

@@ -111,6 +111,7 @@ class IntakeController extends ActionController {
 			'conditions' => $this->terms('marla_condition_grades'),
 			'tag_statuses' => $this->terms('marla_tag_status'),
 			'yes_no' => $this->terms('marla_yes_no'),
+			'part_codes' => $this->terms('marla_part_codes'),
 			'classifications' => $this->terms('marla_classifications'),
 			'lot_types' => $this->terms('object_lot_types'),
 			'donor_types' => $this->terms('entity_types'),
@@ -118,6 +119,10 @@ class IntakeController extends ActionController {
 				SELECT el.displayname name, li.idno type FROM ca_entities e
 				JOIN ca_entity_labels el ON el.entity_id = e.entity_id AND el.is_preferred = 1
 				JOIN ca_list_items li ON li.item_id = e.type_id AND li.idno IN ('individual', 'organization')
+				WHERE e.deleted = 0 ORDER BY el.displayname"),
+			'entities' => $this->rows("
+				SELECT DISTINCT el.displayname name FROM ca_entities e
+				JOIN ca_entity_labels el ON el.entity_id = e.entity_id AND el.is_preferred = 1
 				WHERE e.deleted = 0 ORDER BY el.displayname"),
 			'lot_year' => date('Y'),
 			'next_batch' => $this->freeLotBatch(date('Y')),
@@ -166,12 +171,35 @@ class IntakeController extends ActionController {
 			$owned = [];
 			foreach ($copies as $c) { foreach (array_filter(explode(',', (string)$c['platforms'])) as $p) { $owned[$p] = true; } }
 			$rep = $t->getPrimaryRepresentation(['thumbnail', 'small']);
+
+			// Fetch linked entities (ca_entities_x_occurrences)
+			$devs = array_column($this->rows("
+				SELECT el.displayname FROM ca_entities_x_occurrences oxe
+				JOIN ca_entities e ON e.entity_id = oxe.entity_id AND e.deleted = 0
+				JOIN ca_entity_labels el ON el.entity_id = e.entity_id AND el.is_preferred = 1
+				JOIN ca_relationship_types rt ON rt.type_id = oxe.type_id AND rt.type_code IN ('developer', 'creator')
+				WHERE oxe.occurrence_id = ? ORDER BY el.displayname", [$id]), 'displayname');
+			$pubs = array_column($this->rows("
+				SELECT el.displayname FROM ca_entities_x_occurrences oxe
+				JOIN ca_entities e ON e.entity_id = oxe.entity_id AND e.deleted = 0
+				JOIN ca_entity_labels el ON el.entity_id = e.entity_id AND el.is_preferred = 1
+				JOIN ca_relationship_types rt ON rt.type_id = oxe.type_id AND rt.type_code = 'publisher'
+				WHERE oxe.occurrence_id = ? ORDER BY el.displayname", [$id]), 'displayname');
+			if (!$devs && ($legacy_dev = (string)$t->get('ca_occurrences.developer'))) {
+				$devs = array_values(array_filter(array_map('trim', preg_split('/\s*[,;\/]\s*/', $legacy_dev))));
+			}
+			if (!$pubs && ($legacy_pub = (string)$t->get('ca_occurrences.publisher'))) {
+				$pubs = array_values(array_filter(array_map('trim', preg_split('/\s*[,;\/]\s*/', $legacy_pub))));
+			}
+
 			$out[] = [
 				'occurrence_id' => $id,
 				'title' => $t->get('ca_occurrences.preferred_labels.name'),
 				'alt_titles' => array_slice($t->get('ca_occurrences.nonpreferred_labels.name', ['returnAsArray' => true]) ?: [], 0, 3),
 				'year' => substr((string)$t->get('ca_occurrences.release_date', ['dateFormat' => 'iso8601']), 0, 4),
 				'igdb_id' => (string)$t->get('ca_occurrences.igdb_id'),
+				'developers' => $devs,
+				'publishers' => $pubs,
 				'copies' => count($copies),
 				'owned_platforms' => array_keys($owned),
 				'platform_ids' => array_values(array_unique(array_map('intval', array_column($this->rows("
@@ -199,12 +227,224 @@ class IntakeController extends ActionController {
 		return $map;
 	}
 
-	public function Search() {
-		$text = trim($this->request->getParameter('q', pString));
-		if (mb_strlen($text) < 2) { return $this->json(['local' => [], 'igdb' => []]); }
+	/** Works in the catalog matching a UPC/EAN or ISBN barcode on an existing copy (ca_objects). */
+	private function worksByBarcode(string $barcode) : array {
+		$clean = preg_replace('/[^0-9X]/i', '', $barcode);
+		if (strlen($clean) < 8 || strlen($clean) > 14) { return []; }
+		$cands = [$clean];
+		if (strlen($clean) === 14 && ctype_digit($clean)) {
+			$cands[] = substr($clean, -12);
+			$cands[] = substr($clean, -13);
+			$cands[] = ltrim($clean, '0');
+		} elseif ($clean[0] === '0') {
+			$cands[] = ltrim($clean, '0');
+		} elseif (strlen($clean) === 12 && ctype_digit($clean)) {
+			$cands[] = '0' . $clean;
+		}
+		$cands = array_values(array_unique(array_filter($cands)));
+		$in = join(',', array_fill(0, count($cands), '?'));
 
-		$local = $this->localWorks($text);
-		$igdb = $this->sources->searchGames($text);
+		$rows = $this->rows("
+			SELECT DISTINCT o.object_id, o.idno, ol.name object_title, v.value_longtext1 barcode_val, x.occurrence_id
+			FROM ca_attributes a
+			JOIN ca_metadata_elements e ON e.element_id = a.element_id AND e.element_code IN ('upc_barcode', 'isbn_code')
+			JOIN ca_attribute_values v ON v.attribute_id = a.attribute_id
+			JOIN ca_objects o ON o.object_id = a.row_id AND a.table_num = 57 AND o.deleted = 0
+			LEFT JOIN ca_object_labels ol ON ol.object_id = o.object_id AND ol.is_preferred = 1
+			LEFT JOIN ca_objects_x_occurrences x ON x.object_id = o.object_id
+			WHERE v.value_longtext1 IN ({$in})", $cands);
+
+		if (!$rows) { return []; }
+		$occ_ids = array_values(array_unique(array_filter(array_map('intval', array_column($rows, 'occurrence_id')))));
+		$described = $this->describeWorks($occ_ids);
+		$by_occ = array_column($described, null, 'occurrence_id');
+
+		$out = [];
+		foreach ($rows as $r) {
+			$occ_id = (int)$r['occurrence_id'];
+			if ($occ_id && isset($by_occ[$occ_id])) {
+				$item = $by_occ[$occ_id];
+				$item['matched_barcode'] = $r['barcode_val'];
+				$item['matched_copy_idno'] = $r['idno'];
+				$item['matched_copy_title'] = $r['object_title'];
+				$out[] = $item;
+			}
+		}
+		return $out;
+	}
+
+	/** Works in the catalog matching an external ID attribute on ca_occurrences (igdb_id, wikidata_id, etc.). */
+	private function worksByExternalId(string $element_code, string $val) : array {
+		$rows = $this->rows("
+			SELECT DISTINCT a.row_id occurrence_id
+			FROM ca_attributes a
+			JOIN ca_metadata_elements e ON e.element_id = a.element_id AND e.element_code = ?
+			JOIN ca_attribute_values v ON v.attribute_id = a.attribute_id
+			JOIN ca_occurrences o ON o.occurrence_id = a.row_id AND a.table_num = 67 AND o.deleted = 0
+			WHERE v.value_longtext1 = ?", [$element_code, $val]);
+		return $this->describeWorks(array_values(array_unique(array_map('intval', array_column($rows, 'occurrence_id')))));
+	}
+
+	public function Search() {
+		$raw = trim($this->request->getParameter('q', pString));
+		if (mb_strlen($raw) < 2) { return $this->json(['local' => [], 'igdb' => [], 'igdb_available' => $this->sources->haveIGDB()]); }
+
+		$local = [];
+		$igdb = [];
+		$detected_type = 'text';
+		$detected_val = $raw;
+		$scanned_barcode = null;
+		$barcode_platform = null;
+
+		// 1. Direct Service ID or URL
+		if (preg_match('/^igdb:\s*([0-9]+)$/i', $raw, $m)) {
+			$detected_type = 'igdb_id';
+			$detected_val = (int)$m[1];
+			if ($game = $this->sources->getGame((int)$detected_val)) {
+				$game['direct_match'] = true;
+				$game['badge'] = "Direct IGDB #{$detected_val}";
+				$igdb[] = $game;
+			}
+			$local = $this->worksByExternalId('igdb_id', (string)$detected_val);
+		} elseif (preg_match('/^igdb:\s*([a-z0-9_-]+)$/i', $raw, $m)) {
+			$detected_type = 'igdb_slug';
+			$detected_val = $m[1];
+			if ($game = $this->sources->getGameBySlug($detected_val)) {
+				$game['direct_match'] = true;
+				$game['badge'] = "Direct IGDB: {$detected_val}";
+				$igdb[] = $game;
+			}
+		} elseif (preg_match('#https?://(?:www\.)?igdb\.com/games/([a-z0-9_-]+)#i', $raw, $m)) {
+			$detected_type = 'igdb_url';
+			$detected_val = $m[1];
+			$game = ctype_digit($detected_val) ? $this->sources->getGame((int)$detected_val) : $this->sources->getGameBySlug($detected_val);
+			if ($game) {
+				$game['direct_match'] = true;
+				$game['badge'] = "Direct IGDB: " . (!empty($game['slug']) ? $game['slug'] : $game['igdb_id']);
+				$igdb[] = $game;
+			}
+		} elseif (preg_match('/^(?:wikidata|wd):\s*(Q[0-9]+)$/i', $raw, $m) || preg_match('/^(Q[0-9]{4,})$/i', $raw, $m)) {
+			$detected_type = 'wikidata';
+			$detected_val = strtoupper($m[1]);
+			$local = $this->worksByExternalId('wikidata_id', $detected_val);
+		} elseif (preg_match('/^(?:steamgriddb|sgdb):\s*([0-9]+)$/i', $raw, $m) || preg_match('#https?://(?:www\.)?steamgriddb\.com/game/([0-9]+)#i', $raw, $m)) {
+			$detected_type = 'steamgriddb';
+			$detected_val = (string)(int)$m[1];
+			$local = $this->worksByExternalId('steamgriddb_id', $detected_val);
+		} elseif (preg_match('/^(?:mobygames|moby):\s*([0-9]+)$/i', $raw, $m)) {
+			$detected_type = 'mobygames';
+			$detected_val = (string)(int)$m[1];
+			$local = $this->worksByExternalId('mobygames_id', $detected_val);
+		}
+
+		// 2. ISBN Detection (prefix isbn: or 10 digits/X or 13 digits starting with 978/979)
+		$clean_isbn = strtoupper(preg_replace('/[^0-9X]/i', '', $raw));
+		$is_isbn_prefix = (bool)preg_match('/^isbn:\s*/i', $raw);
+		$is_isbn_10 = (strlen($clean_isbn) === 10 && preg_match('/^[0-9]{9}[0-9X]$/', $clean_isbn));
+		$is_isbn_13 = (strlen($clean_isbn) === 13 && preg_match('/^97[89][0-9]{10}$/', $clean_isbn));
+		$is_isbn_pattern = $is_isbn_prefix || $is_isbn_10 || $is_isbn_13;
+
+		if ($is_isbn_pattern && $detected_type === 'text') {
+			$detected_type = 'isbn';
+			$detected_val = $clean_isbn;
+			$scanned_barcode = $clean_isbn;
+
+			$local_matches = $this->worksByBarcode($clean_isbn);
+			$local = array_merge($local, $local_matches);
+
+			if ($book = $this->sources->searchByIsbn($clean_isbn)) {
+				$book['matched_isbn'] = $clean_isbn;
+				$igdb[] = $book;
+			}
+		}
+
+		// 3. UPC / Barcode Detection (prefix upc: / barcode: or 8, 11, 12, 14 digits or non-Bookland 13 digits)
+		$clean_upc = preg_replace('/[^0-9]/', '', $raw);
+		$len_upc = strlen($clean_upc);
+		$is_upc_prefix = (bool)preg_match('/^(?:upc|barcode):\s*/i', $raw);
+		$is_upc_pattern = $is_upc_prefix ||
+			in_array($len_upc, [8, 11, 12, 14], true) ||
+			($len_upc === 13 && substr($clean_upc, 0, 3) !== '978' && substr($clean_upc, 0, 3) !== '979');
+
+		if ($is_upc_pattern && $detected_type === 'text') {
+			$canonical_upc = ($len_upc === 14 && substr($clean_upc, 0, 2) === '00') ? substr($clean_upc, -12) : $clean_upc;
+			$detected_type = 'barcode';
+			$detected_val = $canonical_upc;
+			$scanned_barcode = $canonical_upc;
+
+			$local_matches = $this->worksByBarcode($clean_upc);
+			$local = array_merge($local, $local_matches);
+
+			$upc_prod = $this->sources->searchByBarcode($clean_upc);
+			if ($upc_prod && !empty($upc_prod['title'])) {
+				$canonical_upc = !empty($upc_prod['barcode']) ? $upc_prod['barcode'] : $canonical_upc;
+				$detected_val = $canonical_upc;
+				$scanned_barcode = $canonical_upc;
+				$barcode_platform = $upc_prod['platform'] ?? null;
+
+				$clean_title = MarlaGameSources::cleanBarcodeTitle($upc_prod['title'], $clean_upc);
+				$igdb_matches = $this->sources->searchGames($clean_title);
+
+				// Filter to the matching platform if identified from retail barcode
+				if ($barcode_platform && $igdb_matches) {
+					$platform_matches = array_values(array_filter($igdb_matches, function($g) use ($barcode_platform) {
+						return MarlaGameSources::gameMatchesPlatform($g, $barcode_platform);
+					}));
+					if ($platform_matches) {
+						$igdb_matches = $platform_matches;
+					}
+				}
+
+				foreach ($igdb_matches as &$g) {
+					$g['matched_barcode'] = $canonical_upc;
+					$g['barcode_product_title'] = $upc_prod['title'];
+					$g['barcode_platform'] = $barcode_platform;
+				}
+				unset($g);
+				$igdb = array_merge($igdb, $igdb_matches);
+
+				if (!$igdb_matches) {
+					$igdb[] = [
+						'igdb_id' => null,
+						'title' => $clean_title,
+						'summary' => $upc_prod['description'],
+						'developers' => [],
+						'publishers' => array_filter([$upc_prod['brand']]),
+						'platforms' => $barcode_platform ? [['name' => $barcode_platform]] : [],
+						'game_type' => 0,
+						'game_type_label' => $upc_prod['category'] ?: 'Retail Product',
+						'popularity' => 0,
+						'same_work_ids' => [],
+						'cover_thumb' => $upc_prod['images'][0] ?? '',
+						'cover_full' => $upc_prod['images'][0] ?? '',
+						'matched_barcode' => $canonical_upc,
+						'from_barcode' => true,
+						'barcode_product_title' => $upc_prod['title'],
+						'barcode_platform' => $barcode_platform,
+						'url' => '',
+					];
+				}
+			}
+		}
+
+		// 4. If plain text or numeric ID query without hit: standard search
+		if ($detected_type === 'text') {
+			if (ctype_digit($raw) && strlen($raw) >= 1 && strlen($raw) <= 7) {
+				if ($game = $this->sources->getGame((int)$raw)) {
+					$game['direct_match'] = true;
+					$game['badge'] = "Direct IGDB #{$raw}";
+					$igdb[] = $game;
+				}
+			}
+
+			$local_works = $this->localWorks($raw);
+			$local = array_merge($local, $local_works);
+
+			$igdb_results = $this->sources->searchGames($raw);
+			$igdb = array_merge($igdb, $igdb_results);
+		}
+
+		// Deduplicate and decorate IGDB results against catalog
 		$in_catalog = $this->worksByIgdbId(array_merge([], ...array_column($igdb, 'same_work_ids')));
 		$known = $this->describeWorks(array_values(array_diff(array_unique($in_catalog), array_column($local, 'occurrence_id'))));
 		$local = array_merge($local, $known);
@@ -213,14 +453,22 @@ class IntakeController extends ActionController {
 		foreach ($local as $w) { $local_titles[mb_strtolower($w['title'])] = true; }
 		foreach ($igdb as &$g) {
 			$g['in_catalog'] = null;
-			foreach ($g['same_work_ids'] as $sid) {
+			foreach ($g['same_work_ids'] ?? [] as $sid) {
 				if (isset($in_catalog[$sid])) { $g['in_catalog'] = $by_id[$in_catalog[$sid]] ?? null; break; }
 			}
-			// Same title as a catalog Work but a different IGDB record: usually the same game.
-			$g['title_in_catalog'] = !$g['in_catalog'] && isset($local_titles[mb_strtolower($g['title'])]);
+			$g['title_in_catalog'] = !$g['in_catalog'] && isset($local_titles[mb_strtolower($g['title'] ?? '')]);
 		}
 		unset($g);
-		return $this->json(['local' => $local, 'igdb' => $igdb, 'igdb_available' => $this->sources->haveIGDB()]);
+
+		return $this->json([
+			'local' => array_values(array_column($local, null, 'occurrence_id')),
+			'igdb' => $igdb,
+			'igdb_available' => $this->sources->haveIGDB(),
+			'detected_type' => $detected_type,
+			'detected_value' => (string)$detected_val,
+			'scanned_barcode' => $scanned_barcode,
+			'scanned_platform' => $barcode_platform,
+		]);
 	}
 
 	public function Covers() {
@@ -326,6 +574,38 @@ class IntakeController extends ActionController {
 		}
 		if ($t->numErrors()) { $error = join(' ', $t->getErrors()); return null; }
 		return (int)$t->getPrimaryKey();
+	}
+
+	/**
+	 * Find or create an Organization entity by name.
+	 */
+	public function resolveOrgEntityId(string $name, ?Transaction $trans = null) : ?int {
+		$name = trim($name);
+		if ($name === '') { return null; }
+		$tdb = $trans ? $trans->getDb() : $this->db;
+
+		foreach ($this->rows("SELECT e.entity_id FROM ca_entities e
+		                      JOIN ca_entity_labels l ON l.entity_id = e.entity_id AND l.is_preferred = 1
+		                      WHERE e.deleted = 0 AND l.displayname = ? LIMIT 1", [$name]) as $r) {
+			return (int)$r['entity_id'];
+		}
+
+		$slug = trim(preg_replace('/[^a-z0-9]+/', '_', strtolower($name)), '_') ?: 'entity';
+		$idno = 'org_' . $slug;
+		for ($n = 2; $this->rows("SELECT 1 FROM ca_entities WHERE idno = ? AND deleted = 0", [$idno]); $n++) {
+			$idno = 'org_' . $slug . '_' . $n;
+		}
+
+		$t = new ca_entities();
+		if ($trans) { $t->setTransaction($trans); }
+		$t->setMode(ACCESS_WRITE);
+		$org_type_id = caGetListItemID('entity_types', 'organization') ?: 1;
+		$t->set(['type_id' => $org_type_id, 'idno' => $idno, 'status' => 0, 'access' => 1]);
+		$t->insert();
+		if ($t->numErrors()) { return null; }
+		$eid = (int)$t->getPrimaryKey();
+		$t->addLabel(['forename' => '', 'surname' => $name, 'displayname' => $name], ca_locales::getDefaultCataloguingLocaleID(), null, true);
+		return $eid;
 	}
 
 	/**
@@ -456,6 +736,8 @@ class IntakeController extends ActionController {
 		$condition_notes = trim($p('condition_notes'));
 		$edition = trim($p('edition'));
 		$platform_token = trim($p('platform'));
+		$upc = trim($p('upc'));
+		$isbn = trim($p('isbn'));
 
 		if ($title === '') { $errors[] = _t('Enter the display title.'); }
 		if (!$stub && !$new_lot) { $errors[] = _t('Choose the accession lot (donation batch).'); }
@@ -514,11 +796,31 @@ class IntakeController extends ActionController {
 		$cover_url = (string)$p('cover_url');
 		$cover_path = null;
 		if ($w) {
-			if (!in_array($cover_source, ['igdb', 'steamgriddb', 'upload', 'none'], true)) { $cover_source = 'none'; }
+			if (!in_array($cover_source, ['igdb', 'steamgriddb', 'upload', 'openlibrary', 'none'], true)) { $cover_source = 'none'; }
 			if ($cover_source === 'igdb' && !($game && $game['cover_full'])) { $cover_source = 'none'; }
 			if ($cover_source === 'steamgriddb' && !MarlaGameSources::isAllowedImageUrl($cover_url)) { $errors[] = _t('Choose a SteamGridDB poster, or another cover option.'); }
+			if ($cover_source === 'openlibrary' && !MarlaGameSources::isAllowedImageUrl($cover_url)) { $errors[] = _t('Invalid Open Library cover image.'); }
 			if ($cover_source === 'upload' && !$errors) { [$cover_path, $up_err] = $this->takeUpload(); if ($up_err) { $errors[] = $up_err; } }
 		}
+		$components_raw = $this->request->getParameter('components_json', pString);
+		$components = $components_raw ? json_decode($components_raw, true) : [];
+		if (!is_array($components)) { $components = []; }
+
+		// Pre-validate child idnos so collision throws before saving
+		if ($stub && count($components) > 0) {
+			foreach ($components as $c) {
+				$ccode = strtoupper(trim((string)($c['code'] ?? '')));
+				$cseq = (int)($c['seq'] ?? 1);
+				if ($cseq <= 0) { $cseq = 1; }
+				if (in_array($ccode, ['A', 'B', 'C', 'D', 'E', 'F'])) {
+					$cidno = $idno . $ccode . $cseq;
+					if (ca_objects::find(['idno' => $cidno, 'deleted' => 0], ['returnAs' => 'count'])) {
+						$errors[] = _t("Component accession number '%1' is already used.", $cidno);
+					}
+				}
+			}
+		}
+
 		if ($errors) { return $this->json(['ok' => false, 'errors' => $errors]); }
 
 		$locale_id = ca_locales::getDefaultCataloguingLocaleID();
@@ -537,6 +839,39 @@ class IntakeController extends ActionController {
 			}
 			$platform_id = $platform_token !== '' ? $this->resolvePlatform($platform_token, $trans, $created_platforms) : null;
 			if ($platform_token !== '' && !$platform_id) { $errors[] = _t('Unknown platform for this copy.'); throw new Exception(); }
+
+			// Extract Work-level and Copy-level entities (support arrays and delimited text)
+			$w_devs = $this->request->getParameter('w_devs', pArray) ?: [];
+			if (!$w_devs && ($raw_wdev = trim($p('w_dev', pString)))) {
+				$w_devs = preg_split('/\s*[,;\n]\s*/', $raw_wdev);
+			}
+			$w_devs = array_values(array_unique(array_filter(array_map('trim', (array)$w_devs))));
+
+			$w_pubs = $this->request->getParameter('w_pubs', pArray) ?: [];
+			if (!$w_pubs && ($raw_wpub = trim($p('w_pub', pString)))) {
+				$w_pubs = preg_split('/\s*[,;\n]\s*/', $raw_wpub);
+			}
+			$w_pubs = array_values(array_unique(array_filter(array_map('trim', (array)$w_pubs))));
+
+			$copy_devs = $this->request->getParameter('copy_devs', pArray) ?: [];
+			if (!$copy_devs && ($raw_cdev = trim($p('copy_dev', pString)))) {
+				$copy_devs = preg_split('/\s*[,;\n]\s*/', $raw_cdev);
+			}
+			$copy_devs = array_values(array_unique(array_filter(array_map('trim', (array)$copy_devs))));
+
+			$copy_pubs = $this->request->getParameter('copy_pubs', pArray) ?: [];
+			if (!$copy_pubs && ($raw_cpub = trim($p('copy_pub', pString)))) {
+				$copy_pubs = preg_split('/\s*[,;\n]\s*/', $raw_cpub);
+			}
+			$copy_pubs = array_values(array_unique(array_filter(array_map('trim', (array)$copy_pubs))));
+
+			// If release-specific entities are not provided, inherit from Work
+			if (empty($copy_pubs) && !empty($w_pubs)) {
+				$copy_pubs = $w_pubs;
+			}
+			if (empty($copy_devs) && !empty($w_devs)) {
+				$copy_devs = $w_devs;
+			}
 
 			if ($w) {
 				$t_work = new ca_occurrences();
@@ -578,9 +913,15 @@ class IntakeController extends ActionController {
 				$note = trim($note);
 
 				if ($game) { $t_work->addAttribute(['igdb_id' => (string)$game['igdb_id']], 'igdb_id'); $t_work->addAttribute(['source_url' => $game['url']], 'source_url'); }
-				foreach (['desc' => 'description', 'date' => 'release_date', 'dev' => 'developer', 'pub' => 'publisher'] as $field => $element) {
+				if ($isbn !== '') { $t_work->addAttribute(['isbn_code' => $isbn], 'isbn_code'); }
+				foreach (['desc' => 'description', 'date' => 'release_date'] as $field => $element) {
 					if ($w[$field] !== '') { $t_work->addAttribute([$element => $w[$field]], $element); }
 				}
+				$dev_summary = !empty($w_devs) ? join(', ', $w_devs) : $w['dev'];
+				if ($dev_summary !== '') { $t_work->addAttribute(['developer' => $dev_summary], 'developer'); }
+				$pub_summary = !empty($w_pubs) ? join(', ', $w_pubs) : $w['pub'];
+				if ($pub_summary !== '') { $t_work->addAttribute(['publisher' => $pub_summary], 'publisher'); }
+
 				if ($note !== '') { $t_work->addAttribute(['attribution_note' => $note], 'attribution_note'); }
 				if ($cover_source === 'steamgriddb' && ($sgdb_game_id = $p('sgdb_game_id', pInteger))) {
 					$t_work->addAttribute(['steamgriddb_id' => (string)$sgdb_game_id], 'steamgriddb_id');
@@ -590,6 +931,18 @@ class IntakeController extends ActionController {
 				if ($fail($t_work, _t('Work'))) { throw new Exception(); }
 				$work_id = (int)$t_work->getPrimaryKey();
 				$work_created = true;
+
+				// Link Work Entities (ca_entities_x_occurrences)
+				foreach ($w_devs as $dev_name) {
+					if ($eid = $this->resolveOrgEntityId($dev_name, $trans)) {
+						$t_work->addRelationship('ca_entities', $eid, 'developer');
+					}
+				}
+				foreach ($w_pubs as $pub_name) {
+					if ($eid = $this->resolveOrgEntityId($pub_name, $trans)) {
+						$t_work->addRelationship('ca_entities', $eid, 'publisher');
+					}
+				}
 
 				// Provenance. Anything the student typed or changed is internal; a field left exactly as
 				// IGDB gave it is igdb. The comparison uses IGDB's own record, fetched above, not the browser.
@@ -601,10 +954,12 @@ class IntakeController extends ActionController {
 				};
 				if ($game) {
 					$set_source('igdb_id', 'igdb'); $set_source('source_url', 'igdb');
+					$igdb_devs = array_values(array_filter(array_map('trim', $game['developers'] ?? [])));
+					$igdb_pubs = array_values(array_filter(array_map('trim', $game['publishers'] ?? [])));
 					$same = ['description' => self::norm($game['summary']) === self::norm($w['desc']),
 					         'release_date' => $game['release_date'] === $w['date'],
-					         'developer' => join(', ', $game['developers']) === $w['dev'],
-					         'publisher' => join(', ', $game['publishers']) === $w['pub']];
+					         'developer' => (count(array_diff($igdb_devs, $w_devs)) === 0 && count(array_diff($w_devs, $igdb_devs)) === 0),
+					         'publisher' => (count(array_diff($igdb_pubs, $w_pubs)) === 0 && count(array_diff($w_pubs, $igdb_pubs)) === 0)];
 					foreach ($same as $element => $is_same) { if ($is_same) { $set_source($element, 'igdb'); } }
 					if (!$credits) { $set_source('attribution_note', 'igdb'); }
 					if ($igdb_platform_ids) {
@@ -625,16 +980,126 @@ class IntakeController extends ActionController {
 			$t->addLabel(['name' => $title], $locale_id, null, true);
 			$attrs = ['platform' => $platform_id, 'condition_grade' => $condition_id ?: caGetListItemID('marla_condition_grades', 'untested'),
 			          'tag_status' => $tag_status_id, 'tagged_flag' => $tagged_id ?: caGetListItemID('marla_yes_no', '2_no'),
-			          'condition_notes' => $condition_notes, 'edition_variant' => $edition];
-			foreach ($attrs as $element => $v) { if ($v) { $t->addAttribute([$element => $v], $element); } }
+			          'condition_notes' => $condition_notes, 'edition_variant' => $edition,
+			          'upc_barcode' => $upc, 'isbn_code' => $isbn];
+			foreach ($attrs as $element => $v) { if ($v !== '' && $v !== null) { $t->addAttribute([$element => $v], $element); } }
 			foreach ($class_ids as $c) { $t->addAttribute(['marla_classification' => $c], 'marla_classification'); }
 			$t->update();
 			if ($fail($t, $idno)) { throw new Exception(); }
 			if ($location_id) { $t->addRelationship('ca_storage_locations', $location_id, 'stored_at'); }
 			if ($work_id) { $t->addRelationship('ca_occurrences', $work_id, 'contains_ip'); }
+
+			// Link Release Entities (ca_objects_x_entities)
+			foreach ($copy_pubs as $pub_name) {
+				if ($eid = $this->resolveOrgEntityId($pub_name, $trans)) {
+					$t->addRelationship('ca_entities', $eid, 'publisher');
+				}
+			}
+			foreach ($copy_devs as $dev_name) {
+				if ($eid = $this->resolveOrgEntityId($dev_name, $trans)) {
+					$t->addRelationship('ca_entities', $eid, 'developer');
+				}
+			}
 			if ($fail($t, $idno)) { throw new Exception(); }
 			$object_id = (int)$t->getPrimaryKey();
 			$trans->getDb()->query("UPDATE ca_attributes SET value_source = 'internal' WHERE table_num = 57 AND row_id = ?", [$object_id]);
+
+			// Create Child Component Parts (A-F) inside the same atomic transaction
+			$created_components = [];
+			$part_type_map = [
+				'A' => caGetListItemID('object_types', 'part_a_content'),
+				'B' => caGetListItemID('object_types', 'part_b_box'),
+				'C' => caGetListItemID('object_types', 'part_c_manual'),
+				'D' => caGetListItemID('object_types', 'part_d_ephemera'),
+				'E' => caGetListItemID('object_types', 'part_e_peripheral'),
+				'F' => caGetListItemID('object_types', 'part_f_bonus'),
+			];
+
+			foreach ($components as $comp) {
+				$code = strtoupper(trim((string)($comp['code'] ?? '')));
+				if (!isset($part_type_map[$code])) { continue; }
+				$seq = (int)($comp['seq'] ?? 1);
+				if ($seq <= 0) { $seq = 1; }
+				$child_idno = $idno . $code . $seq;
+				$comp_name = trim((string)($comp['name'] ?? ''));
+				if ($comp_name === '') {
+					$default_names = [
+						'A' => 'Game Media',
+						'B' => 'Game Box / Case',
+						'C' => 'Instruction Manual',
+						'D' => 'Ephemera',
+						'E' => 'Peripheral',
+						'F' => 'Bonus Content'
+					];
+					$comp_name = $default_names[$code] ?? "Part {$code}{$seq}";
+				}
+				$full_child_title = "[{$title}] {$comp_name}";
+
+				$t_child = new ca_objects();
+				$t_child->setTransaction($trans);
+				$t_child->set([
+					'parent_id' => $object_id,
+					'type_id' => $part_type_map[$code],
+					'idno' => $child_idno,
+					'lot_id' => $lot_id,
+					'access' => 1,
+					'status' => 0
+				]);
+				$t_child->insert();
+				if ($fail($t_child, $child_idno)) { throw new Exception(); }
+				$t_child->addLabel(['name' => $full_child_title], $locale_id, null, true);
+
+				$c_cond = !empty($comp['condition_id']) ? (int)$comp['condition_id'] : ($condition_id ?: caGetListItemID('marla_condition_grades', 'untested'));
+				$c_tag = !empty($comp['tagged_id']) ? (int)$comp['tagged_id'] : ($tagged_id ?: caGetListItemID('marla_yes_no', '2_no'));
+				$c_tag_status = !empty($comp['tag_status_id']) ? (int)$comp['tag_status_id'] : $tag_status_id;
+				$c_notes = trim((string)($comp['notes'] ?? ''));
+
+				$c_attrs = [
+					'part_code' => $code,
+					'part_sequence' => (string)$seq,
+					'condition_grade' => $c_cond,
+					'tagged_flag' => $c_tag,
+					'tag_status' => $c_tag_status,
+					'condition_notes' => $c_notes,
+					'platform' => $platform_id,
+				];
+				if ($code === 'A') {
+					if (!empty($comp['role'])) { $c_attrs['media_role'] = trim((string)$comp['role']); }
+					if (!empty($comp['rom_md5'])) { $c_attrs['rom_md5'] = strtolower(trim((string)$comp['rom_md5'])); }
+					if (!empty($comp['rom_crc32'])) { $c_attrs['rom_crc32'] = strtoupper(trim((string)$comp['rom_crc32'])); }
+				}
+				foreach ($c_attrs as $el => $val) {
+					if ($val !== '' && $val !== null) { $t_child->addAttribute([$el => $val], $el); }
+				}
+				$t_child->update();
+				if ($fail($t_child, $child_idno)) { throw new Exception(); }
+
+				// Storage location: override or inherit from parent
+				$c_loc_id = !empty($comp['location_id']) ? (int)$comp['location_id'] : $location_id;
+				if ($c_loc_id) {
+					$t_child->addRelationship('ca_storage_locations', $c_loc_id, 'stored_at');
+				}
+
+				// If Part A (Media), link to Playable Work
+				if ($code === 'A') {
+					$c_work_id = !empty($comp['work_id']) ? (int)$comp['work_id'] : $work_id;
+					if ($c_work_id) {
+						$t_child->addRelationship('ca_occurrences', $c_work_id, 'contains_ip');
+					}
+				}
+
+				if ($fail($t_child, $child_idno)) { throw new Exception(); }
+				$child_obj_id = (int)$t_child->getPrimaryKey();
+				$trans->getDb()->query("UPDATE ca_attributes SET value_source = 'internal' WHERE table_num = 57 AND row_id = ?", [$child_obj_id]);
+				$created_components[] = [
+					'id' => $child_obj_id,
+					'idno' => $child_idno,
+					'name' => $comp_name,
+					'code' => $code,
+					'seq' => $seq
+				];
+			}
+
 			$trans->commit();
 		} catch (Exception $e) {
 			$trans->rollback();
@@ -647,11 +1112,11 @@ class IntakeController extends ActionController {
 		$warnings = [];
 		$t_work = $work_id ? new ca_occurrences($work_id) : null;
 		if ($work_created && $cover_source !== 'none') {
-			$src = ['igdb' => 'igdb', 'steamgriddb' => 'steamgriddb', 'upload' => 'internal'][$cover_source];
+			$src = ['igdb' => 'igdb', 'steamgriddb' => 'steamgriddb', 'upload' => 'internal', 'openlibrary' => 'openlibrary'][$cover_source] ?? 'internal';
 			$path = $cover_path;
 			$name = $cover_path ? basename($_FILES['cover_file']['name'] ?? 'cover') : null;
 			if (!$path) {
-				$url = $cover_source === 'steamgriddb' ? $cover_url : $game['cover_full'];
+				$url = in_array($cover_source, ['steamgriddb', 'openlibrary']) ? $cover_url : ($game ? $game['cover_full'] : $cover_url);
 				$path = MarlaGameSources::download($url);
 				$name = basename(parse_url($url, PHP_URL_PATH));
 			}
@@ -674,6 +1139,7 @@ class IntakeController extends ActionController {
 			'warnings' => $warnings,
 			'object' => ['id' => $object_id, 'idno' => $idno, 'title' => $title,
 			             'editor_url' => caEditorUrl($this->request, 'ca_objects', $object_id)],
+			'components' => $created_components,
 			'work' => $work_id ? ['id' => $work_id, 'title' => $t_work->get('ca_occurrences.preferred_labels.name'), 'created' => $work_created,
 			                      'editor_url' => caEditorUrl($this->request, 'ca_occurrences', $work_id)] : null,
 			'new_platforms' => array_values(array_filter($this->terms('marla_platforms'), function ($t) use ($created_platforms) {
