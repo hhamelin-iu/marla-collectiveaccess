@@ -147,12 +147,13 @@ Things learned the hard way while building the MARLA Intake screen. Read before 
 
 - Tests write to the **live** database. List what a test created, then delete by **explicit ID**. The permission system blocks deletes chosen by a range (`object_id > N`) and blocks creating test user accounts. Take a backup before any data or permission change: `podman exec -e MYSQL_PWD=... marla-ca-db mariadb-dump -u ca_user --single-transaction collectiveaccess | gzip > ~/marla-backups/pre-<what>-<date>.sql.gz`.
 - Run PHP inside the container as the web user: `podman cp x.php marla-ca-web:/tmp/x.php && podman exec -u www-data marla-ca-web php /tmp/x.php`. If anything ran as root, `chown -R www-data:www-data /var/www/html/app/tmp` and clear `app/tmp/collectiveaccessCache/*`.
-- Deploy the staff-side plugin and screens with `bash tools/deploy_providence_config.sh` (copies `tools/providence_plugin/marlaIntake`, writes the API keys from the gitignored `tools/enrichment_config.json` to `/var/www/marla_secrets.json` in the container, flushes caches). Container config lives in the container's writable layer, so rerun it if the container is recreated.
+- Deploy the public Pawtucket child theme (`pawtucket/themes/marla/` + `pawtucket/plugins/marlaTheme/`) with `bash tools/deploy_pawtucket_theme.sh`.
+- Deploy the staff-side Providence config, global theme (`providence/themes/default/{css/local.css,graphics/logos/logo.svg}`), `marlaIntake` plugin, and `bootstrap_marla.php --apply` with `bash tools/deploy_providence_config.sh` (writes API keys from the gitignored `tools/enrichment_config.json` to `/var/www/marla_secrets.json` and flushes caches). For a fresh CollectiveAccess 2.0 environment, `docker/providence.Dockerfile`, `docker/pawtucket.Dockerfile`, and `compose.yaml` build and mount these modular directories without modifying upstream core files.
 
 ### Gotchas in CollectiveAccess
 
 - `base.css` forces `box-sizing: content-box !important` on every element. A custom page that assumes border-box overflows; add `.x, .x * { box-sizing: border-box !important }` (a class selector beats `*` even when both are `!important`).
-- `size="N"` and `cols="N"` boxes render ~25% wider in Firefox than in Chromium. `tools/providence_plugin/marlaIntake/themes/default/css/editor_fields.css` (loaded on every editor page by the plugin) pins them to Chromium's widths.
+- `size="N"` and `cols="N"` boxes render ~25% wider in Firefox than in Chromium. `providence/themes/default/css/local.css` (loaded globally across all Providence views via `pageHeader.php`) pins them to Chromium's widths alongside MARLA's global IU Crimson & slate styling.
 - `fetch()` calls to CollectiveAccess endpoints need the header `X-Requested-With: XMLHttpRequest`, otherwise the JSON is wrapped in the full page layout (jQuery sends it automatically).
 - PHP method names are case-insensitive: a private `nextIdno()` collided with the controller action `NextIdno()`.
 - The new-lot identifier (`span#idno_stub_lot`, text `<N on save>`) is written by CollectiveAccess's own JavaScript; the plugin replaces it with an editable number box on the Lot editor only.

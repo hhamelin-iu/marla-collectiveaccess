@@ -46,26 +46,28 @@ MARLA adheres to the **FRBR (Functional Requirements for Bibliographic Records)*
 
 ```
 collectiveaccess/
+├── docker/                            # Reproducible CollectiveAccess 2.0 Dockerfiles, Apache/PHP config, env-var setup
+├── pawtucket/                         # Standalone Pawtucket child theme & plugin (zero core-file edits)
+│   ├── conf/local/app.conf            # Marketing URL override
+│   ├── plugins/marlaTheme/            # BrowseController redirect hook to marla theme Browse/Index
+│   └── themes/marla/                  # Rivet 3 child theme (assets/pawtucket/css/marla.css, helpers/marlaHelpers.php, views/)
+├── providence/                        # Global Providence UI branding (CSS + logo)
+│   └── themes/default/
+│       ├── css/local.css              # Global IU Crimson/slate theme, editor & inspector cards, Firefox field sizing
+│       └── graphics/logos/logo.svg    # MARLA • ROM Archive header logo
 ├── data/                              # Legacy and raw input spreadsheets
 ├── import_ready/                      # Normalized CSV imports (Works, Objects, Parts)
 ├── mappings/                          # CollectiveAccess data importer mappings (XLSX)
 ├── profile/                           # Core XML installation profiles (marla_profile.xml)
 ├── tools/                             # Automation, enrichment, and administration scripts
-│   ├── theme_patch/                   # Live Pawtucket theme customizations (Rivet 3)
-│   │   ├── browse.conf                # Facet configurations for Works and Objects
-│   │   ├── search.conf                # Search criteria and weight definitions
-│   │   ├── main.css                   # IU Rivet 3 styling, badges, and responsive overrides
-│   │   ├── pageHeader.php             # Responsive header with mobile hamburger menu
-│   │   ├── pageFooter.php             # University footer and legal notices
-│   │   ├── themeHelpers.php           # Helper functions (platform icons, badges, metadata)
-│   │   ├── ca_occurrences_default_html.php # Work detail view with owned holdings breakdown
-│   │   ├── ca_objects_default_html.php     # Artifact detail view with components & tags
-│   │   ├── browse_results_images_html.php  # Grid card view for Browse Works & Artifacts
-│   │   └── browse_results_html.php         # List view for search and browse
+│   ├── bootstrap_marla.php            # Unified idempotent schema/role/entity/UI bootstrapper (dry run or --apply)
 │   ├── platform-icons/                # Curated SVG icons for gaming consoles & platforms
-│   ├── providence_plugin/marlaIntake/ # MARLA Intake screen (catalog + IGDB search) and provenance save hooks
+│   ├── providence_plugin/marlaIntake/ # MARLA Intake screen & global save/inspector hooks
+│   │   ├── controllers/IntakeController.php # Intake endpoints & atomic save transaction
+│   │   ├── lib/                       # MarlaGameSources, MarlaDonorHelper, MarlaCatalogLookup, MarlaIpJustification
+│   │   └── themes/default/            # Modular CSS, JS (lot_editor, marla_dashboard, intake_*), and partials/
 │   ├── enrich_catalog.py              # Legacy: post-hoc enrichment of the imported catalog
-│   ├── ingest_igdb_platforms.py       # Ingests all historical release platforms from IGDB
+│   ├── ingest_igdb_platforms.py       # Ingests all historical release platforms from IGDB (legacy, do not rerun)
 │   ├── align_work_english_titles.php  # Promotes English/Latin canonical titles on Works
 │   ├── update_classification_names.php# Updates list 48 classifications to human-readable names
 │   ├── clean_multi_platform.php       # Purges placeholder Multi-Platform attributes
@@ -76,8 +78,8 @@ collectiveaccess/
 │   ├── authority_crosswalk.json       # Generated crosswalk dictionary (700+ game mappings)
 │   ├── enrichment_config.json         # API keys and threshold settings (private)
 │   ├── enrichment_config.example.json # Template for enrichment API keys
-│   ├── deploy_pawtucket_theme.sh      # Hot-deployment script to container with cache flush
-│   ├── deploy_providence_config.sh    # Providence overrides: numbering, unique IDs, editor screens
+│   ├── deploy_pawtucket_theme.sh      # Deploys pawtucket/ (marla theme + marlaTheme plugin + local app.conf) & flushes cache
+│   ├── deploy_providence_config.sh    # Deploys providence/, providence_patch/, marlaIntake plugin & runs bootstrap_marla.php
 │   ├── providence_patch/              # Providence config overrides (local app.conf, ID numbering)
 │   ├── intake_batch.py                # Batch accessioning from intake/*.csv (validate, then --apply)
 │   ├── lint_catalog.py                # Read-only data integrity linter (lint_allowlist.json for exceptions)
@@ -88,7 +90,7 @@ collectiveaccess/
 ├── intake/                            # intake_template.csv (blank) and intake_example.csv
 ├── logs/                              # internal_data_changes.csv audit trail, enrichment run logs
 ├── docs/                              # Sweep records (SWEEP_2026-11-03.md)
-├── compose.yaml                       # Declarative container stack (see header for cutover)
+├── compose.yaml                       # Declarative container stack (builds from docker/ & mounts pawtucket/ + providence/)
 └── volumes/                           # Persistent container volumes (MariaDB & media; gitignored)
 ```
 
@@ -132,7 +134,10 @@ Converts MARLA's internal cataloging shorthand (e.g., `VG`, `BG`, `TTRPG`, `Rele
 - `Parts` -> **Replacement Parts**
 
 ### `deploy_pawtucket_theme.sh`
-Synchronizes the local `tools/theme_patch/` directory into the active `marla-ca-pawtucket` container and purges both template caches and `CompositeCache`.
+Deploys the standalone Pawtucket child theme (`pawtucket/themes/marla/`), `marlaTheme` plugin (`pawtucket/plugins/marlaTheme/`), and `pawtucket/conf/local/app.conf` into `marla-ca-pawtucket` (and configures `setup.php` for `__CA_THEME__ = 'marla'`), then purges template and `CompositeCache` caches.
+
+### `deploy_providence_config.sh`
+Deploys `tools/providence_patch/`, global Providence styling (`providence/themes/default/{css/local.css,graphics/logos/logo.svg}`), and the modular `tools/providence_plugin/marlaIntake/` plugin, writes API secrets to `/var/www/marla_secrets.json`, and runs `tools/bootstrap_marla.php --apply`.
 
 ---
 

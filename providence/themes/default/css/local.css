@@ -1,0 +1,788 @@
+/*
+ * MARLA Providence Global Theme Overrides (loaded via Providence themes/default/views/pageFormat/pageHeader.php)
+ *
+ * Harmonizes Providence 2.0 with the IU Crimson (#990000) & slate design tokens used across
+ * Pawtucket and the MARLA mirror site, softens form containers, styles custom MARLA inspector/dashboard
+ * cards, and preserves cross-browser form sizing parity.
+ */
+
+:root {
+	--marla-crimson: #990000;
+	--marla-crimson-dark: #7a0000;
+	--marla-crimson-soft: #fdf2f2;
+	--marla-crimson-border: #e5b8b8;
+	--marla-ink: #1e293b;
+	--marla-slate: #334155;
+	--marla-muted: #64748b;
+	--marla-border: #cbd5e1;
+	--marla-border-soft: #e2e8f0;
+	--marla-surface: #ffffff;
+	--marla-surface-soft: #f8fafc;
+	--marla-bg: #eef1f5;
+	--marla-radius: 6px;
+}
+
+/* --- Page shell & typography --- */
+body {
+	background-color: var(--marla-bg);
+	color: var(--marla-ink);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+#main {
+	background-color: var(--marla-bg);
+}
+
+#mainContent,
+#mainContentFull {
+	background-color: var(--marla-surface);
+	border-radius: 0 0 var(--marla-radius) var(--marla-radius);
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+/* --- Links & accents (replace stock #138290 / #107784 cyan) --- */
+a,
+a:link,
+a:visited,
+a font {
+	color: var(--marla-crimson);
+}
+
+a:hover,
+a:focus {
+	color: var(--marla-crimson-dark);
+}
+
+.subTitle {
+	color: var(--marla-ink);
+	border-bottom: 2px solid var(--marla-border-soft);
+}
+
+/* --- Top navigation bar --- */
+#topNav {
+	background-color: #ffffff !important;
+	border-bottom: 2px solid var(--marla-crimson);
+	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
+}
+
+#logo {
+	padding-top: 2px;
+}
+
+.sf-menu a:hover,
+.sf-menu a:focus,
+.sf-menu li:hover > a,
+.sf-menu li.sfHover > a {
+	color: var(--marla-crimson) !important;
+}
+
+.sf-menu ul li:hover,
+.sf-menu ul li.sfHover,
+.sf-menu ul a:hover {
+	background-color: var(--marla-crimson-soft) !important;
+	color: var(--marla-crimson-dark) !important;
+}
+
+#quickSearchForm input[type="text"],
+.quickSearchBox input[type="text"] {
+	border: 1px solid var(--marla-border);
+	border-radius: 4px;
+	padding: 3px 8px;
+}
+
+#quickSearchForm input[type="text"]:focus,
+.quickSearchBox input[type="text"]:focus {
+	outline: none;
+	border-color: var(--marla-crimson);
+	box-shadow: 0 0 0 2px rgba(153, 0, 0, 0.14);
+}
+
+/* --- Left sidebar & inspector --- */
+#leftNav {
+	background-color: var(--marla-surface-soft);
+	border-right: 1px solid var(--marla-border-soft);
+}
+
+#leftNav h2 a,
+#leftNav h2 span {
+	color: var(--marla-slate);
+	border-right: none;
+}
+
+#leftNav h2 a:hover,
+#leftNav h3 a:hover,
+#leftNav h4 a:hover,
+#leftNav ul.arrow li a:hover {
+	color: var(--marla-crimson);
+}
+
+#leftNav ul.arrow li.sf-menu-selected a,
+#leftNav ul.arrow li a.selected {
+	color: var(--marla-crimson);
+	font-weight: 600;
+}
+
+#leftNav .resultCount,
+#leftNav .resultLink:hover {
+	color: var(--marla-crimson);
+}
+
+#leftNav div.browseTargetIndicator,
+#leftNav div.inspectorInfo {
+	border-radius: var(--marla-radius);
+}
+
+/* Custom MARLA inspector boxes (replaces inline #0284c7 styles) */
+.marla-inspector-box {
+	margin-top: 14px;
+	padding: 10px;
+	background: var(--marla-surface);
+	border: 1px solid var(--marla-border);
+	border-top: 3px solid var(--marla-crimson);
+	border-radius: var(--marla-radius);
+	font-size: 11px;
+	line-height: 1.4;
+	color: var(--marla-ink);
+}
+
+.marla-inspector-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 6px;
+}
+
+.marla-inspector-title {
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	font-size: 10px;
+	color: var(--marla-crimson);
+}
+
+.marla-inspector-title .fa {
+	margin-right: 4px;
+}
+
+.marla-inspector-badge {
+	font-size: 9px;
+	font-weight: 600;
+	color: var(--marla-muted);
+	background: var(--marla-border-soft);
+	padding: 1px 6px;
+	border-radius: 3px;
+}
+
+.marla-inspector-status {
+	border-radius: 4px;
+	padding: 6px 8px;
+	margin-bottom: 8px;
+	font-size: 10px;
+}
+
+.marla-inspector-status.ok {
+	background: #ecfdf5;
+	border: 1px solid #6ee7b7;
+	color: #065f46;
+}
+
+.marla-inspector-status.alert {
+	background: #fff1f2;
+	border: 1px solid #fca5a5;
+	color: #9f1239;
+}
+
+.marla-inspector-status.teal {
+	background: #f0fdfa;
+	border: 1px solid #99f6e4;
+	color: #0f766e;
+}
+
+.marla-inspector-status-head {
+	font-weight: 800;
+	font-size: 12px;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.marla-inspector-status.ok .marla-inspector-status-head .fa { color: #059669; font-size: 14px; }
+.marla-inspector-status.alert .marla-inspector-status-head .fa { color: #dc2626; font-size: 14px; }
+
+.marla-inspector-status-sub {
+	font-size: 10px;
+	margin-top: 2px;
+	opacity: 0.9;
+}
+
+.marla-inspector-card {
+	background: var(--marla-surface-soft);
+	border: 1px solid var(--marla-border-soft);
+	border-radius: 4px;
+	padding: 5px 7px;
+	margin-bottom: 8px;
+	font-size: 10px;
+}
+
+.marla-inspector-subcard {
+	background: var(--marla-surface);
+	border: 1px solid var(--marla-border-soft);
+	border-radius: 4px;
+	padding: 5px 6px;
+	margin-bottom: 4px;
+}
+
+.marla-inspector-pills {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 8px;
+	font-size: 10px;
+}
+
+.marla-inspector-pill {
+	flex: 1;
+	background: var(--marla-surface-soft);
+	border: 1px solid var(--marla-border-soft);
+	padding: 3px 5px;
+	border-radius: 3px;
+	color: var(--marla-slate);
+	text-align: center;
+}
+
+.marla-inspector-pill.ok {
+	background: #f0fdf4;
+	border-color: #bbf7d0;
+	color: #166534;
+}
+
+.marla-inspector-section {
+	font-weight: 700;
+	font-size: 10px;
+	color: #475569;
+	text-transform: uppercase;
+	margin-bottom: 4px;
+	display: flex;
+	justify-content: space-between;
+}
+
+.marla-inspector-count {
+	color: var(--marla-crimson);
+}
+
+.marla-inspector-empty {
+	color: #94a3b8;
+	font-style: italic;
+	font-size: 10px;
+	margin-bottom: 6px;
+}
+
+.marla-inspector-list {
+	max-height: 140px;
+	overflow-y: auto;
+	margin-bottom: 8px;
+	border: 1px solid var(--marla-border-soft);
+	border-radius: 4px;
+	background: var(--marla-surface);
+}
+
+.marla-inspector-item {
+	padding: 4px 6px;
+	border-bottom: 1px solid #f1f5f9;
+	font-size: 10px;
+}
+
+.marla-inspector-item:last-child {
+	border-bottom: none;
+}
+
+.marla-inspector-item-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+}
+
+.marla-inspector-link {
+	font-weight: 700;
+	color: var(--marla-crimson) !important;
+	text-decoration: none !important;
+	font-size: 11px;
+}
+
+.marla-inspector-link:hover {
+	text-decoration: underline !important;
+}
+
+.marla-inspector-row {
+	margin-bottom: 3px;
+	color: var(--marla-slate);
+	font-size: 10px;
+}
+
+.marla-inspector-meta {
+	color: var(--marla-muted);
+}
+
+.marla-inspector-note {
+	color: var(--marla-muted);
+	font-size: 9.5px;
+	margin-top: 2px;
+}
+
+.marla-inspector-mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 9px;
+	color: #475569;
+	margin-top: 2px;
+	word-break: break-all;
+}
+
+.marla-inspector-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 3px;
+}
+
+.marla-inspector-chip {
+	background: var(--marla-surface);
+	border: 1px solid var(--marla-border);
+	padding: 1px 5px;
+	border-radius: 3px;
+	font-size: 9px;
+	font-weight: 600;
+	color: var(--marla-crimson) !important;
+	text-decoration: none !important;
+}
+
+.marla-inspector-chip:hover {
+	background: var(--marla-crimson-soft);
+}
+
+.marla-inspector-diag {
+	background: #fffbeb;
+	border: 1px solid #fde68a;
+	border-radius: 4px;
+	padding: 5px 6px;
+	font-size: 10px;
+	color: #92400e;
+}
+
+.marla-inspector-diag-head {
+	font-weight: 700;
+}
+
+.marla-inspector-diag ul {
+	margin: 2px 0 0 12px;
+	padding: 0;
+}
+
+/* --- Control boxes, buttons, and editor bundles --- */
+div.control-box {
+	background-color: var(--marla-surface-soft);
+	border: 1px solid var(--marla-border-soft);
+	border-radius: var(--marla-radius) !important;
+	padding: 6px 8px;
+	margin-bottom: 12px;
+	box-sizing: border-box;
+	width: 100%;
+}
+
+a.form-button:hover,
+span.form-button:hover,
+a.form-button:focus,
+a.dom-button-focus,
+span.form-button-behavior-hover,
+a.deleteButton span.form-button:hover,
+#leftNav .form-button a:hover {
+	color: var(--marla-crimson);
+}
+
+.bundleLabel {
+	background-color: #f1f5f9;
+	border: 1px solid var(--marla-border-soft);
+	border-bottom: none;
+	border-radius: var(--marla-radius) var(--marla-radius) 0 0;
+	color: var(--marla-ink);
+	padding-top: 6px;
+}
+
+.bundleContainer {
+	border: 1px solid var(--marla-border-soft);
+	border-radius: 0 0 var(--marla-radius) var(--marla-radius);
+	background-color: var(--marla-surface);
+	padding: 8px 10px;
+}
+
+.sectionBox {
+	margin-bottom: 14px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="url"],
+select,
+textarea {
+	border: 1px solid var(--marla-border);
+	border-radius: 4px;
+	padding: 4px 6px;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="search"]:focus,
+input[type="url"]:focus,
+select:focus,
+textarea:focus {
+	outline: none;
+	border-color: var(--marla-crimson);
+	box-shadow: 0 0 0 2px rgba(153, 0, 0, 0.12);
+}
+
+/* --- Dashboard & Login welcoming styling --- */
+.dashboardWelcomeMessage,
+#dashboardControls {
+	border-radius: var(--marla-radius);
+}
+
+.portlet {
+	border: 1px solid var(--marla-border-soft) !important;
+	border-radius: var(--marla-radius) !important;
+	overflow: hidden;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.portlet-header {
+	background: var(--marla-surface-soft) !important;
+	border-bottom: 1px solid var(--marla-border-soft) !important;
+	color: var(--marla-ink) !important;
+}
+
+#loginBox {
+	border: 1px solid var(--marla-border) !important;
+	border-top: 3px solid var(--marla-crimson) !important;
+	border-radius: var(--marla-radius) !important;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.marla-dash-banner {
+	margin: 0 0 14px 0;
+	padding: 14px 18px;
+	background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+	border: 1px solid var(--marla-border);
+	border-left: 4px solid var(--marla-crimson);
+	border-radius: var(--marla-radius);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.marla-dash-banner-text h2 {
+	margin: 0 0 4px 0;
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--marla-ink);
+}
+
+.marla-dash-banner-text p {
+	margin: 0;
+	font-size: 12px;
+	color: var(--marla-muted);
+}
+
+.marla-dash-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.marla-dash-btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 7px 13px;
+	border-radius: var(--marla-radius);
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: none !important;
+	border: 1px solid var(--marla-border);
+	background: var(--marla-surface);
+	color: var(--marla-ink) !important;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.marla-dash-btn:hover {
+	background: var(--marla-surface-soft);
+	border-color: #94a3b8;
+	color: var(--marla-crimson) !important;
+}
+
+.marla-dash-btn.primary {
+	background: var(--marla-crimson);
+	border-color: var(--marla-crimson);
+	color: #ffffff !important;
+}
+
+.marla-dash-btn.primary:hover {
+	background: var(--marla-crimson-dark);
+	border-color: var(--marla-crimson-dark);
+	color: #ffffff !important;
+}
+
+/*
+ * Global Firefox editor sizing parity + Lot Donor Picker
+ * (Moved out of editor-only asset loading so all Providence views render identically.)
+ */
+input[type="text"][size="1"] { width: 23px; }
+input[type="text"][size="2"] { width: 30px; }
+input[type="text"][size="3"] { width: 36px; }
+input[type="text"][size="4"] { width: 42px; }
+input[type="text"][size="5"] { width: 48px; }
+input[type="text"][size="6"] { width: 54px; }
+input[type="text"][size="7"] { width: 60px; }
+input[type="text"][size="8"] { width: 66px; }
+input[type="text"][size="9"] { width: 72px; }
+input[type="text"][size="10"] { width: 78px; }
+input[type="text"][size="11"] { width: 84px; }
+input[type="text"][size="12"] { width: 91px; }
+input[type="text"][size="13"] { width: 97px; }
+input[type="text"][size="14"] { width: 103px; }
+input[type="text"][size="15"] { width: 109px; }
+input[type="text"][size="16"] { width: 115px; }
+input[type="text"][size="17"] { width: 121px; }
+input[type="text"][size="18"] { width: 127px; }
+input[type="text"][size="19"] { width: 133px; }
+input[type="text"][size="20"] { width: 139px; }
+input[type="text"][size="21"] { width: 145px; }
+input[type="text"][size="22"] { width: 152px; }
+input[type="text"][size="23"] { width: 158px; }
+input[type="text"][size="24"] { width: 164px; }
+input[type="text"][size="25"] { width: 170px; }
+input[type="text"][size="26"] { width: 176px; }
+input[type="text"][size="27"] { width: 182px; }
+input[type="text"][size="28"] { width: 188px; }
+input[type="text"][size="29"] { width: 194px; }
+input[type="text"][size="30"] { width: 200px; }
+input[type="text"][size="31"] { width: 206px; }
+input[type="text"][size="32"] { width: 213px; }
+input[type="text"][size="33"] { width: 219px; }
+input[type="text"][size="34"] { width: 225px; }
+input[type="text"][size="35"] { width: 231px; }
+input[type="text"][size="36"] { width: 237px; }
+input[type="text"][size="37"] { width: 243px; }
+input[type="text"][size="38"] { width: 249px; }
+input[type="text"][size="39"] { width: 255px; }
+input[type="text"][size="40"] { width: 261px; }
+input[type="text"][size="41"] { width: 267px; }
+input[type="text"][size="42"] { width: 274px; }
+input[type="text"][size="43"] { width: 280px; }
+input[type="text"][size="44"] { width: 286px; }
+input[type="text"][size="45"] { width: 292px; }
+input[type="text"][size="46"] { width: 298px; }
+input[type="text"][size="47"] { width: 304px; }
+input[type="text"][size="48"] { width: 310px; }
+input[type="text"][size="49"] { width: 316px; }
+input[type="text"][size="50"] { width: 322px; }
+input[type="text"][size="51"] { width: 328px; }
+input[type="text"][size="52"] { width: 335px; }
+input[type="text"][size="53"] { width: 341px; }
+input[type="text"][size="54"] { width: 347px; }
+input[type="text"][size="55"] { width: 353px; }
+input[type="text"][size="56"] { width: 359px; }
+input[type="text"][size="57"] { width: 365px; }
+input[type="text"][size="58"] { width: 371px; }
+input[type="text"][size="59"] { width: 377px; }
+input[type="text"][size="60"] { width: 383px; }
+input[type="text"][size="61"] { width: 389px; }
+input[type="text"][size="62"] { width: 396px; }
+input[type="text"][size="63"] { width: 402px; }
+input[type="text"][size="64"] { width: 408px; }
+input[type="text"][size="65"] { width: 414px; }
+input[type="text"][size="66"] { width: 420px; }
+input[type="text"][size="67"] { width: 426px; }
+input[type="text"][size="68"] { width: 432px; }
+input[type="text"][size="69"] { width: 438px; }
+input[type="text"][size="70"] { width: 444px; }
+input[type="text"][size="71"] { width: 450px; }
+input[type="text"][size="72"] { width: 457px; }
+input[type="text"][size="73"] { width: 463px; }
+input[type="text"][size="74"] { width: 469px; }
+input[type="text"][size="75"] { width: 475px; }
+input[type="text"][size="76"] { width: 481px; }
+input[type="text"][size="77"] { width: 487px; }
+input[type="text"][size="78"] { width: 493px; }
+input[type="text"][size="79"] { width: 499px; }
+input[type="text"][size="80"] { width: 505px; }
+textarea[cols="1"] { width: 22px; }
+textarea[cols="2"] { width: 28px; }
+textarea[cols="3"] { width: 34px; }
+textarea[cols="4"] { width: 40px; }
+textarea[cols="5"] { width: 46px; }
+textarea[cols="6"] { width: 52px; }
+textarea[cols="7"] { width: 58px; }
+textarea[cols="8"] { width: 64px; }
+textarea[cols="9"] { width: 70px; }
+textarea[cols="10"] { width: 76px; }
+textarea[cols="11"] { width: 83px; }
+textarea[cols="12"] { width: 89px; }
+textarea[cols="13"] { width: 95px; }
+textarea[cols="14"] { width: 101px; }
+textarea[cols="15"] { width: 107px; }
+textarea[cols="16"] { width: 113px; }
+textarea[cols="17"] { width: 119px; }
+textarea[cols="18"] { width: 125px; }
+textarea[cols="19"] { width: 131px; }
+textarea[cols="20"] { width: 137px; }
+textarea[cols="21"] { width: 144px; }
+textarea[cols="22"] { width: 150px; }
+textarea[cols="23"] { width: 156px; }
+textarea[cols="24"] { width: 162px; }
+textarea[cols="25"] { width: 168px; }
+textarea[cols="26"] { width: 174px; }
+textarea[cols="27"] { width: 180px; }
+textarea[cols="28"] { width: 186px; }
+textarea[cols="29"] { width: 192px; }
+textarea[cols="30"] { width: 198px; }
+textarea[cols="31"] { width: 205px; }
+textarea[cols="32"] { width: 211px; }
+textarea[cols="33"] { width: 217px; }
+textarea[cols="34"] { width: 223px; }
+textarea[cols="35"] { width: 229px; }
+textarea[cols="36"] { width: 235px; }
+textarea[cols="37"] { width: 241px; }
+textarea[cols="38"] { width: 247px; }
+textarea[cols="39"] { width: 253px; }
+textarea[cols="40"] { width: 259px; }
+textarea[cols="41"] { width: 266px; }
+textarea[cols="42"] { width: 272px; }
+textarea[cols="43"] { width: 278px; }
+textarea[cols="44"] { width: 284px; }
+textarea[cols="45"] { width: 290px; }
+textarea[cols="46"] { width: 296px; }
+textarea[cols="47"] { width: 302px; }
+textarea[cols="48"] { width: 308px; }
+textarea[cols="49"] { width: 314px; }
+textarea[cols="50"] { width: 320px; }
+textarea[cols="51"] { width: 327px; }
+textarea[cols="52"] { width: 333px; }
+textarea[cols="53"] { width: 339px; }
+textarea[cols="54"] { width: 345px; }
+textarea[cols="55"] { width: 351px; }
+textarea[cols="56"] { width: 357px; }
+textarea[cols="57"] { width: 363px; }
+textarea[cols="58"] { width: 369px; }
+textarea[cols="59"] { width: 375px; }
+textarea[cols="60"] { width: 381px; }
+textarea[cols="61"] { width: 388px; }
+textarea[cols="62"] { width: 394px; }
+textarea[cols="63"] { width: 400px; }
+textarea[cols="64"] { width: 406px; }
+textarea[cols="65"] { width: 412px; }
+textarea[cols="66"] { width: 418px; }
+textarea[cols="67"] { width: 424px; }
+textarea[cols="68"] { width: 430px; }
+textarea[cols="69"] { width: 436px; }
+textarea[cols="70"] { width: 442px; }
+textarea[cols="71"] { width: 449px; }
+textarea[cols="72"] { width: 455px; }
+textarea[cols="73"] { width: 461px; }
+textarea[cols="74"] { width: 467px; }
+textarea[cols="75"] { width: 473px; }
+textarea[cols="76"] { width: 479px; }
+textarea[cols="77"] { width: 485px; }
+textarea[cols="78"] { width: 491px; }
+textarea[cols="79"] { width: 497px; }
+textarea[cols="80"] { width: 503px; }
+textarea[cols="81"] { width: 510px; }
+textarea[cols="82"] { width: 516px; }
+textarea[cols="83"] { width: 522px; }
+textarea[cols="84"] { width: 528px; }
+textarea[cols="85"] { width: 534px; }
+textarea[cols="86"] { width: 540px; }
+textarea[cols="87"] { width: 546px; }
+textarea[cols="88"] { width: 552px; }
+textarea[cols="89"] { width: 558px; }
+textarea[cols="90"] { width: 564px; }
+textarea[cols="91"] { width: 571px; }
+textarea[cols="92"] { width: 577px; }
+textarea[cols="93"] { width: 583px; }
+textarea[cols="94"] { width: 589px; }
+textarea[cols="95"] { width: 595px; }
+textarea[cols="96"] { width: 601px; }
+textarea[cols="97"] { width: 607px; }
+textarea[cols="98"] { width: 613px; }
+textarea[cols="99"] { width: 619px; }
+textarea[cols="100"] { width: 625px; }
+textarea[cols="101"] { width: 632px; }
+textarea[cols="102"] { width: 638px; }
+textarea[cols="103"] { width: 644px; }
+textarea[cols="104"] { width: 650px; }
+textarea[cols="105"] { width: 656px; }
+textarea[cols="106"] { width: 662px; }
+textarea[cols="107"] { width: 668px; }
+textarea[cols="108"] { width: 674px; }
+textarea[cols="109"] { width: 680px; }
+textarea[cols="110"] { width: 686px; }
+textarea[cols="111"] { width: 693px; }
+textarea[cols="112"] { width: 699px; }
+textarea[cols="113"] { width: 705px; }
+textarea[cols="114"] { width: 711px; }
+textarea[cols="115"] { width: 717px; }
+textarea[cols="116"] { width: 723px; }
+textarea[cols="117"] { width: 729px; }
+textarea[cols="118"] { width: 735px; }
+textarea[cols="119"] { width: 741px; }
+textarea[cols="120"] { width: 747px; }
+textarea[cols="121"] { width: 754px; }
+textarea[cols="122"] { width: 760px; }
+textarea[cols="123"] { width: 766px; }
+textarea[cols="124"] { width: 772px; }
+textarea[cols="125"] { width: 778px; }
+textarea[cols="126"] { width: 784px; }
+textarea[cols="127"] { width: 790px; }
+textarea[cols="128"] { width: 796px; }
+textarea[cols="129"] { width: 802px; }
+textarea[cols="130"] { width: 808px; }
+textarea[cols="131"] { width: 815px; }
+textarea[cols="132"] { width: 821px; }
+textarea[cols="133"] { width: 827px; }
+textarea[cols="134"] { width: 833px; }
+textarea[cols="135"] { width: 839px; }
+textarea[cols="136"] { width: 845px; }
+textarea[cols="137"] { width: 851px; }
+textarea[cols="138"] { width: 857px; }
+textarea[cols="139"] { width: 863px; }
+textarea[cols="140"] { width: 869px; }
+textarea[cols="141"] { width: 876px; }
+textarea[cols="142"] { width: 882px; }
+textarea[cols="143"] { width: 888px; }
+textarea[cols="144"] { width: 894px; }
+textarea[cols="145"] { width: 900px; }
+textarea[cols="146"] { width: 906px; }
+textarea[cols="147"] { width: 912px; }
+textarea[cols="148"] { width: 918px; }
+textarea[cols="149"] { width: 924px; }
+textarea[cols="150"] { width: 930px; }
+
+/* Donors fields inside Providence ObjectLotEditor */
+.marla-lot-has-donors .caNewItemList,
+.marla-lot-has-donors .caAddItemButton { display: none !important; }
+.marla-lot-donors { clear: both; }
+.marla-lot-donor-inline { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.marla-lot-donor-tbl { border-collapse: collapse; border-spacing: 0; margin-top: 4px; }
+.marla-lot-donor-tbl td { padding: 0 12px 2px 0; vertical-align: top; }
+.marla-lot-donor-tbl .formLabel, .marla-lot-donors .labelInfo > .formLabel { margin-bottom: 4px; }
+.marla-lot-donor-tbl label, .marla-lot-donors label { cursor: default; }
+.marla-lot-donor-hint { margin: 2px 0 3px; color: var(--marla-muted); font-size: 11px; }
+.marla-lot-donor-ac-sub { opacity: 0.7; font-size: 11px; margin-left: 8px; }
+.marla-lot-donors .caDeleteItemButton .caIcon { font-size: 18px; color: #888888; margin-top: -1px; }
+.marla-lot-donors .caDeleteItemButton:hover .caIcon { color: #eb0000; }
+.marla-lot-add-bar { padding-left: 10px !important; }
+.marla-lot-add-bar a { margin-right: 16px; }
+@media (max-width: 720px) {
+	.marla-lot-donor-tbl, .marla-lot-donor-tbl tbody, .marla-lot-donor-tbl tr, .marla-lot-donor-tbl td { display: block; width: 100%; }
+	.marla-lot-donor-tbl td { padding-right: 0; }
+}

@@ -14,13 +14,32 @@ podman cp "$PAW_DIR/plugins/marlaTheme" marla-ca-pawtucket:/var/www/html/app/plu
 podman cp "$PAW_DIR/conf/local/app.conf" marla-ca-pawtucket:/var/www/html/app/conf/local/app.conf
 podman exec marla-ca-pawtucket chown -R www-data:www-data /var/www/html/themes/marla /var/www/html/app/plugins/marlaTheme /var/www/html/app/conf/local/app.conf
 
-# Ensure active theme in setup.php selects 'marla' (safe idempotent update for legacy images)
-podman exec marla-ca-pawtucket php -r '
-$f = "/var/www/html/setup.php";
-$c = file_get_contents($f);
-$new = preg_replace("/\$_CA_THEMES_BY_DEVICE\s*=\s*\[[^\]]+\];/s", "\$_CA_THEMES_BY_DEVICE = [\n\t\"_default_\" => getenv(\"CA_THEME\") ?: \"marla\"\n];", $c, 1);
-if ($new && $new !== $c) { file_put_contents($f, $new); echo "Updated setup.php default theme to marla\n"; }
-'
+# Ensure active theme in setup.php selects 'marla' and remove any legacy injected MARLA helpers from core themeHelpers.php
+podman exec -i marla-ca-pawtucket php <<'EOF'
+<?php
+$setup = "/var/www/html/setup.php";
+$c = file_get_contents($setup);
+$new = preg_replace(
+    '/\$_CA_THEMES_BY_DEVICE\s*=\s*\[[^\]]+\];/s',
+    "\$_CA_THEMES_BY_DEVICE = [\n\t'_default_' => getenv('CA_THEME') ?: 'marla'\n];",
+    $c,
+    1
+);
+if ($new && $new !== $c) {
+    file_put_contents($setup, $new);
+    echo "Updated setup.php default theme to marla\n";
+}
+
+$th = "/var/www/html/app/helpers/themeHelpers.php";
+$tc = file_get_contents($th);
+if (strpos($tc, "function marlaGetPlatformList") !== false) {
+    $cleaned = preg_replace('/\R*#\s*-+\R+\/\*\*\R+\s*\*\s*Parse platform string.*$/s', "\n", $tc, 1);
+    if ($cleaned && $cleaned !== $tc && strpos($cleaned, "function marlaGetPlatformList") === false) {
+        file_put_contents($th, $cleaned);
+        echo "Removed legacy injected MARLA helpers from app/helpers/themeHelpers.php\n";
+    }
+}
+EOF
 
 # Bump CSS cache-busting asset suffix and clear runtime caches
 STAMP=$(date +%Y%m%d%H%M)

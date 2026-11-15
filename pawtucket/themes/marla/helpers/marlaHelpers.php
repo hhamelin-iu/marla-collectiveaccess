@@ -3,6 +3,7 @@
  * MARLA custom Pawtucket view helpers (platform badges, lab availability, dynamic classification/URLs).
  */
 
+if (!function_exists('marlaGetPlatformList')) {
 function marlaGetPlatformList($ps_platform_string) {
 	if (!$ps_platform_string) { return []; }
 	$va_tokens = preg_split("/[;,]\\s*/", trim($ps_platform_string));
@@ -119,6 +120,7 @@ function marlaGetPlatformList($ps_platform_string) {
 	}
 
 	return $va_platforms;
+}
 }
 # ---------------------------------------
 /**

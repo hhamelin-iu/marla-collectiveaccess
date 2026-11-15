@@ -79,6 +79,8 @@ services:
       - ./tools/providence_plugin/marlaIntake:/var/www/html/app/plugins/marlaIntake:z
       - ./tools/providence_patch/app.conf:/var/www/html/app/conf/local/app.conf:ro,z
       - ./tools/providence_patch/multipart_id_numbering.conf:/var/www/html/app/conf/local/multipart_id_numbering.conf:ro,z
+      - ./providence/themes/default/css/local.css:/var/www/html/themes/default/css/local.css:ro,z
+      - ./providence/themes/default/graphics/logos/logo.svg:/var/www/html/themes/default/graphics/logos/logo.svg:ro,z
     ports:
       - "127.0.0.1:8080:80"
     networks: [marla-net]

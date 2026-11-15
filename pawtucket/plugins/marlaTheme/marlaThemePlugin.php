@@ -35,7 +35,7 @@ class marlaThemePlugin extends BaseApplicationPlugin {
         ];
     }
 
-    public function getRoleActionList() {
+    public static function getRoleActionList() {
         return [];
     }
 }
