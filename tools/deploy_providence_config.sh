@@ -16,11 +16,13 @@ podman cp "$PATCH_DIR/multipart_id_numbering.conf" marla-ca-web:$CONF_LOCAL/mult
 # 2. Local app.conf (component types, unique accession numbers)
 podman cp "$PATCH_DIR/app.conf" marla-ca-web:$CONF_LOCAL/app.conf
 
-# 2b. Global Providence UI theme (local.css + MARLA header emblem)
-PROVIDENCE_THEME_DIR="$(cd "$DIR/.." && pwd)/providence/themes/default"
+# 2b. Global Providence UI theme (local.css + MARLA header emblem) & widgets
+PROVIDENCE_DIR="$(cd "$DIR/.." && pwd)/providence"
+PROVIDENCE_THEME_DIR="$PROVIDENCE_DIR/themes/default"
 podman cp "$PROVIDENCE_THEME_DIR/css/local.css" marla-ca-web:/var/www/html/themes/default/css/local.css
 podman cp "$PROVIDENCE_THEME_DIR/graphics/logos/marla_emblem.png" marla-ca-web:/var/www/html/themes/default/graphics/logos/marla_emblem.png
-podman exec marla-ca-web chown www-data:www-data /var/www/html/themes/default/css/local.css /var/www/html/themes/default/graphics/logos/marla_emblem.png
+podman cp "$PROVIDENCE_DIR/app/widgets/recentlyCreated/recentlyCreatedWidget.php" marla-ca-web:/var/www/html/app/widgets/recentlyCreated/recentlyCreatedWidget.php
+podman exec marla-ca-web chown www-data:www-data /var/www/html/themes/default/css/local.css /var/www/html/themes/default/graphics/logos/marla_emblem.png /var/www/html/app/widgets/recentlyCreated/recentlyCreatedWidget.php
 
 # 3. Run idempotent bootstrapper (statuses, entity types, roles, editor UIs)
 podman exec marla-ca-web mkdir -p /tmp/marla-tools

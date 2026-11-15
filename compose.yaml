@@ -81,6 +81,7 @@ services:
       - ./tools/providence_patch/multipart_id_numbering.conf:/var/www/html/app/conf/local/multipart_id_numbering.conf:ro,z
       - ./providence/themes/default/css/local.css:/var/www/html/themes/default/css/local.css:ro,z
       - ./providence/themes/default/graphics/logos/marla_emblem.png:/var/www/html/themes/default/graphics/logos/marla_emblem.png:ro,z
+      - ./providence/app/widgets/recentlyCreated/recentlyCreatedWidget.php:/var/www/html/app/widgets/recentlyCreated/recentlyCreatedWidget.php:ro,z
     ports:
       - "127.0.0.1:8080:80"
     networks: [marla-net]

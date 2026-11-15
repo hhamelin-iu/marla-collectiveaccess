@@ -51,7 +51,8 @@ collectiveaccess/
 │   ├── conf/local/app.conf            # Marketing URL override
 │   ├── plugins/marlaTheme/            # BrowseController redirect hook to marla theme Browse/Index
 │   └── themes/marla/                  # Rivet 3 child theme (assets/pawtucket/css/marla.css, helpers/marlaHelpers.php, views/)
-├── providence/                        # Global Providence UI branding (CSS + logo)
+├── providence/                        # Global Providence UI branding (CSS + logo) & widget overrides
+│   ├── app/widgets/recentlyCreated/   # Adds whole-artifacts vs components toggle in Recently Created widget
 │   └── themes/default/
 │       ├── css/local.css              # Global IU Crimson/slate theme, editor & inspector cards, Firefox field sizing
 │       └── graphics/logos/marla_emblem.png # MARLA favicon emblem paired beside CollectiveAccess wordmark
