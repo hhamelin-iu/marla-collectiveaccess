@@ -16,9 +16,13 @@ podman cp "$PATCH_DIR/multipart_id_numbering.conf" marla-ca-web:$CONF_LOCAL/mult
 # 2. Local app.conf (component types, unique accession numbers)
 podman cp "$PATCH_DIR/app.conf" marla-ca-web:$CONF_LOCAL/app.conf
 
-# 3. Editor screens (Quick Intake tab)
-podman cp "$DIR/setup_marla_editor_uis.php" marla-ca-web:/tmp/setup_marla_editor_uis.php
-podman exec -u www-data marla-ca-web php /tmp/setup_marla_editor_uis.php | grep -E "ERROR|successfully"
+# 3. Run idempotent bootstrapper (statuses, entity types, roles, editor UIs)
+podman exec marla-ca-web mkdir -p /tmp/marla-tools
+for f in bootstrap_marla.php add_review_status.php simplify_entity_types.php simplify_roles.php setup_marla_editor_uis.php; do
+    podman cp "$DIR/$f" "marla-ca-web:/tmp/marla-tools/$f"
+done
+podman exec -u www-data marla-ca-web php /tmp/marla-tools/bootstrap_marla.php --apply | grep -E "ERROR|successfully|Bootstrapping|Added|updated|created|Stage" || true
+podman exec marla-ca-web rm -rf /tmp/marla-tools
 
 # 4. MARLA Intake plugin (New > MARLA Intake) and the API keys it needs. The keys
 # come from the gitignored enrichment_config.json and are written outside the web root.

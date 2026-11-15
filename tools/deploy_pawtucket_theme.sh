@@ -1,73 +1,31 @@
-#!/usr/bin/env bash
+#!/bin/bash
+# Deploy MARLA Pawtucket child theme (pawtucket/themes/marla) + plugin (marlaTheme)
+# Works both when bind-mounted via compose.yaml and against legacy non-mounted containers.
 set -e
 
-DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PATCH_DIR="$DIR/theme_patch"
+DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$DIR/.." && pwd)"
+PAW_DIR="$ROOT/pawtucket"
 
-echo "=== Deploying Pawtucket Theme Updates ==="
+echo "Deploying MARLA child theme, plugin, and config to marla-ca-pawtucket..."
 
-# 1. Configs
-podman cp "$PATCH_DIR/browse.conf" marla-ca-pawtucket:/var/www/html/themes/default/conf/browse.conf
-podman cp "$PATCH_DIR/search.conf" marla-ca-pawtucket:/var/www/html/themes/default/conf/search.conf
-podman cp "$PATCH_DIR/app.conf" marla-ca-pawtucket:/var/www/html/themes/default/conf/app.conf
+podman cp "$PAW_DIR/themes/marla" marla-ca-pawtucket:/var/www/html/themes/
+podman cp "$PAW_DIR/plugins/marlaTheme" marla-ca-pawtucket:/var/www/html/app/plugins/
+podman cp "$PAW_DIR/conf/local/app.conf" marla-ca-pawtucket:/var/www/html/app/conf/local/app.conf
+podman exec marla-ca-pawtucket chown -R www-data:www-data /var/www/html/themes/marla /var/www/html/app/plugins/marlaTheme /var/www/html/app/conf/local/app.conf
 
-# 2. Detail views
-podman cp "$PATCH_DIR/ca_objects_default_html.php" marla-ca-pawtucket:/var/www/html/themes/default/views/Details/ca_objects_default_html.php
-podman cp "$PATCH_DIR/ca_occurrences_default_html.php" marla-ca-pawtucket:/var/www/html/themes/default/views/Details/ca_occurrences_default_html.php
-
-# 3. Front view
-podman cp "$PATCH_DIR/front_page_html.php" marla-ca-pawtucket:/var/www/html/themes/default/views/Front/front_page_html.php
-
-# 4. Browse views
-podman cp "$PATCH_DIR/browse_results_images_html.php" marla-ca-pawtucket:/var/www/html/themes/default/views/Browse/browse_results_images_html.php
-podman cp "$PATCH_DIR/browse_results_html.php" marla-ca-pawtucket:/var/www/html/themes/default/views/Browse/browse_results_html.php
-
-# 5. Page format
-podman cp "$PATCH_DIR/pageHeader.php" marla-ca-pawtucket:/var/www/html/themes/default/views/pageFormat/pageHeader.php
-podman cp "$PATCH_DIR/pageFooter.php" marla-ca-pawtucket:/var/www/html/themes/default/views/pageFormat/pageFooter.php
-
-# 6. Helpers & CSS
-podman cp "$PATCH_DIR/themeHelpers.php" marla-ca-pawtucket:/var/www/html/app/helpers/themeHelpers.php
-podman cp "$PATCH_DIR/main.css" marla-ca-pawtucket:/var/www/html/themes/default/assets/pawtucket/css/main.css
-
-# 7. Update BrowseController.php to handle index action
+# Ensure active theme in setup.php selects 'marla' (safe idempotent update for legacy images)
 podman exec marla-ca-pawtucket php -r '
-$f = "/var/www/html/app/controllers/BrowseController.php";
-$code = file_get_contents($f);
-if (strpos($code, "function Index()") === false) {
-    $target = "public function __call(\$ps_function, \$pa_args) {";
-    $replacement = "public function Index() {
-        \$va_browse_types = caGetBrowseTypes(array(\x27forMenuBar\x27 => true));
-        \$vs_first_target = key(\$va_browse_types);
-        if (!\$vs_first_target) { \$vs_first_target = \x27occurrences\x27; }
-        \$this->response->setRedirect(caNavUrl(\$this->request, \x27\x27, \x27Browse\x27, \$vs_first_target));
-        return;
-    }\n\n    " . $target;
-    $code = str_replace($target, $replacement, $code);
-    file_put_contents($f, $code);
-    echo "Added Index() method to BrowseController.php\n";
-}
+$f = "/var/www/html/setup.php";
+$c = file_get_contents($f);
+$new = preg_replace("/\$_CA_THEMES_BY_DEVICE\s*=\s*\[[^\]]+\];/s", "\$_CA_THEMES_BY_DEVICE = [\n\t\"_default_\" => getenv(\"CA_THEME\") ?: \"marla\"\n];", $c, 1);
+if ($new && $new !== $c) { file_put_contents($f, $new); echo "Updated setup.php default theme to marla\n"; }
 '
 
-# 8. Bump the asset cache-busting suffix so browsers (and visitors' phones) fetch
-#    the new CSS/JS instead of a cached copy.
-SUFFIX="$(date +%Y%m%d%H%M)"
-podman exec marla-ca-pawtucket sed -i "s/^asset_suffix = .*/asset_suffix = $SUFFIX/" /var/www/html/app/conf/assets.conf /var/www/html/themes/default/conf/assets.conf
-echo "Asset suffix: $SUFFIX"
+# Bump CSS cache-busting asset suffix and clear runtime caches
+STAMP=$(date +%Y%m%d%H%M)
+podman exec marla-ca-pawtucket sed -i "s/^asset_suffix.*/asset_suffix = $STAMP/" /var/www/html/themes/marla/conf/assets.conf
+podman exec marla-ca-pawtucket rm -rf /var/www/html/app/tmp/*
+podman exec marla-ca-pawtucket rm -rf /tmp/caCache* /tmp/*Cache* 2>/dev/null || true
 
-# 9. Clear cache & fix permissions in marla-ca-pawtucket
-podman exec marla-ca-pawtucket bash -c '
-rm -rf /var/www/html/app/tmp/collectiveaccessCache/*
-chown -R www-data:www-data /var/www/html/app/tmp
-chmod -R 777 /var/www/html/app/tmp
-chown -R www-data:www-data /var/www/html/themes/default
-'
-
-# 10. Also clear cache in marla-ca-web
-podman exec marla-ca-web bash -c '
-rm -rf /var/www/html/app/tmp/collectiveaccessCache/*
-chown -R www-data:www-data /var/www/html/app/tmp
-chmod -R 777 /var/www/html/app/tmp
-'
-
-echo "=== Deployment Complete ==="
+echo "Deployment complete (asset_suffix=$STAMP)."

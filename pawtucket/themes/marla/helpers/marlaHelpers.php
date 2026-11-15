@@ -1,0 +1,387 @@
+<?php
+/**
+ * MARLA custom Pawtucket view helpers (platform badges, lab availability, dynamic classification/URLs).
+ */
+
+function marlaGetPlatformList($ps_platform_string) {
+	if (!$ps_platform_string) { return []; }
+	$va_tokens = preg_split("/[;,]\\s*/", trim($ps_platform_string));
+	$va_platforms = [];
+	$va_seen_icons = [];
+
+	foreach ($va_tokens as $vs_token) {
+		$vs_raw = trim($vs_token);
+		if (!$vs_raw) { continue; }
+		$vs_lower = strtolower($vs_raw);
+		if (in_array($vs_lower, ["n/a", "none", "print", "canon canoscan lide210", "multi-platform", "multi platform"])) {
+			continue;
+		}
+
+		$vs_icon = null;
+		$vs_label = $vs_raw;
+
+		if (strpos($vs_lower, "switch") !== false) {
+			$vs_icon = "switch";
+			$vs_label = "Nintendo Switch";
+		} elseif (strpos($vs_lower, "wii u") !== false || strpos($vs_lower, "wiiu") !== false) {
+			$vs_icon = "wiiu";
+			$vs_label = "Wii U";
+		} elseif (strpos($vs_lower, "wii") !== false) {
+			$vs_icon = "wii";
+			$vs_label = "Nintendo Wii";
+		} elseif (strpos($vs_lower, "gamecube") !== false) {
+			$vs_icon = "gamecube";
+			$vs_label = "Nintendo GameCube";
+		} elseif (strpos($vs_lower, "3ds") !== false || strpos($vs_lower, "nintendo ds") !== false || $vs_lower === "ds") {
+			$vs_icon = "ds";
+			$vs_label = "Nintendo DS / 3DS";
+		} elseif (strpos($vs_lower, "game boy") !== false || strpos($vs_lower, "gameboy") !== false || $vs_lower === "gba") {
+			$vs_icon = "gameboy";
+			$vs_label = "Game Boy";
+		} elseif (strpos($vs_lower, "nintendo 64") !== false || $vs_lower === "n64") {
+			$vs_icon = "nintendo";
+			$vs_label = "Nintendo 64";
+		} elseif (strpos($vs_lower, "snes") !== false || strpos($vs_lower, "super nintendo") !== false) {
+			$vs_icon = "nintendo";
+			$vs_label = "Super Nintendo";
+		} elseif (strpos($vs_lower, "nes") !== false || strpos($vs_lower, "famicom") !== false) {
+			$vs_icon = "nintendo";
+			$vs_label = "NES / Famicom";
+		} elseif (strpos($vs_lower, "virtual boy") !== false) {
+			$vs_icon = "nintendo";
+			$vs_label = "Virtual Boy";
+		} elseif (strpos($vs_lower, "nintendo") !== false) {
+			$vs_icon = "nintendo";
+			$vs_label = "Nintendo";
+		} elseif (strpos($vs_lower, "ps vita") !== false || strpos($vs_lower, "vita") !== false) {
+			$vs_icon = "psvita";
+			$vs_label = "PlayStation Vita";
+		} elseif (strpos($vs_lower, "psp") !== false || strpos($vs_lower, "portable") !== false) {
+			$vs_icon = "psp";
+			$vs_label = "PlayStation Portable";
+		} elseif (strpos($vs_lower, "playstation 4") !== false || $vs_lower === "ps4") {
+			$vs_icon = "playstation4";
+			$vs_label = "PlayStation 4";
+		} elseif (strpos($vs_lower, "playstation 3") !== false || $vs_lower === "ps3") {
+			$vs_icon = "playstation3";
+			$vs_label = "PlayStation 3";
+		} elseif (strpos($vs_lower, "playstation 2") !== false || $vs_lower === "ps2") {
+			$vs_icon = "playstation2";
+			$vs_label = "PlayStation 2";
+		} elseif (strpos($vs_lower, "playstation") !== false || $vs_lower === "ps1") {
+			$vs_icon = "playstation";
+			$vs_label = "PlayStation";
+		} elseif (strpos($vs_lower, "xbox 360") !== false) {
+			$vs_icon = "xbox";
+			$vs_label = "Xbox 360";
+		} elseif (strpos($vs_lower, "xbox one") !== false) {
+			$vs_icon = "xbox";
+			$vs_label = "Xbox One";
+		} elseif (strpos($vs_lower, "xbox") !== false) {
+			$vs_icon = "xbox";
+			$vs_label = "Xbox";
+		} elseif (strpos($vs_lower, "windows") !== false || $vs_lower === "pc") {
+			$vs_icon = "windows";
+			$vs_label = "PC / Windows";
+		} elseif (strpos($vs_lower, "dos") !== false) {
+			$vs_icon = "windows";
+			$vs_label = "DOS";
+		} elseif (strpos($vs_lower, "commodore") !== false || strpos($vs_lower, "c64") !== false || strpos($vs_lower, "vic-20") !== false || strpos($vs_lower, "128") !== false) {
+			$vs_icon = "commodore";
+			$vs_label = "Commodore";
+		} elseif (strpos($vs_lower, "sega") !== false || strpos($vs_lower, "genesis") !== false || strpos($vs_lower, "saturn") !== false || strpos($vs_lower, "dreamcast") !== false || strpos($vs_lower, "game gear") !== false) {
+			$vs_icon = "sega";
+			$vs_label = "Sega";
+		} elseif (strpos($vs_lower, "atari") !== false) {
+			$vs_icon = "atari";
+			$vs_label = "Atari";
+		} elseif (strpos($vs_lower, "vr") !== false || strpos($vs_lower, "quest") !== false || strpos($vs_lower, "oculus") !== false) {
+			$vs_icon = "vr";
+			$vs_label = "VR / Meta Quest";
+		} elseif (strpos($vs_lower, "android") !== false || strpos($vs_lower, "ios") !== false) {
+			$vs_icon = "mobile";
+			$vs_label = "Mobile (iOS / Android)";
+		} elseif (strpos($vs_lower, "dvd") !== false) {
+			$vs_icon = "disc";
+			$vs_label = "DVD / Optical";
+		} else {
+			$vs_icon = "gamepad";
+			$vs_label = $vs_raw;
+		}
+
+		if (!isset($va_seen_icons[$vs_icon])) {
+			$va_seen_icons[$vs_icon] = true;
+			$va_platforms[] = [
+				"icon" => $vs_icon,
+				"label" => $vs_label
+			];
+		}
+	}
+
+	return $va_platforms;
+}
+# ---------------------------------------
+/**
+ * Render platform icons HTML for browse and search cards
+ *
+ * @param string $ps_platform_string
+ * @param string $ps_theme_url
+ * @return string
+ */
+function marlaGetPlatformIconsHtml($ps_platform_string, $ps_theme_url = "") {
+	if (!$ps_theme_url) { $ps_theme_url = "/themes/default"; }
+	$va_platforms = marlaGetPlatformList($ps_platform_string);
+	if (!sizeof($va_platforms)) { return ""; }
+
+	$vs_html = "<div class='bResultItemPlatforms'>";
+	foreach ($va_platforms as $va_plat) {
+		$vs_icon_url = $ps_theme_url . "/assets/pawtucket/graphics/platform-icons/" . $va_plat["icon"] . ".svg";
+		$vs_label_escaped = htmlspecialchars($va_plat["label"], ENT_QUOTES, "UTF-8");
+		$vs_html .= "<span class='platform-icon-wrapper' data-title='{$vs_label_escaped}' tabindex='0'>";
+		$vs_html .= "<img class='platform-icon' src='{$vs_icon_url}' alt='{$vs_label_escaped}' title='{$vs_label_escaped}' />";
+		$vs_html .= "</span>";
+	}
+	$vs_html .= "</div>";
+	return $vs_html;
+}
+# ---------------------------------------
+/**
+ * Floor guidance for a storage location code. MRL-* is the playable arcade room
+ * (IT 420); BKR / BOX / ETL are storage that needs staff retrieval.
+ *
+ * @param string $vs_loc_idno Storage location idno(s), comma-delimited
+ * @return array [status code, visitor-facing text]
+ */
+function marlaFloorStatus($vs_loc_idno) {
+	$vs_code = strtoupper(trim(explode(',', (string)$vs_loc_idno)[0]));
+	if ($vs_code === '') { return ['unknown', 'Location not yet recorded: ask lab staff']; }
+	if (strpos($vs_code, 'MRL') === 0) { return ['floor', 'In the arcade room (IT 420)']; }
+	return ['storage', 'In archive storage: ask staff to retrieve'];
+}
+# ---------------------------------------
+/**
+ * One-line "In lab" summary for a Work browse card: the platforms of the physical
+ * copies MARLA holds, kept visually separate from the historical release icons.
+ *
+ * @param SearchResult $qr_res Current result row (ca_occurrences)
+ * @return string
+ */
+function marlaGetOwnedLineHtml($qr_res) {
+	$vs_raw = $qr_res->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';']);
+	$va_owned = [];
+	foreach (preg_split('/\s*;\s*/', (string)$vs_raw) as $vs_p) {
+		if ($vs_p && !in_array(strtolower($vs_p), ['print', 'multi-platform'])) { $va_owned[$vs_p] = true; }
+	}
+	if (!sizeof($va_owned)) {
+		return "<div class='bResultItemOwned bResultItemOwned--none'>Not in lab collection</div>";
+	}
+	$vs_list = htmlspecialchars(join(', ', array_keys($va_owned)), ENT_QUOTES, 'UTF-8');
+	return "<div class='bResultItemOwned'><span class='bResultItemOwned__label'>In lab:</span> {$vs_list}</div>";
+}
+# ---------------------------------------
+/**
+ * Render platform badge HTML with inline icon and label on a single line
+ *
+ * @param string $ps_platform_string
+ * @param string $ps_theme_url
+ * @param string $ps_suffix Optional count or note e.g. "1 copy"
+ * @param bool $pb_owned_style Whether to use owned archive badge accent
+ * @return string
+ */
+function marlaGetPlatformBadgeHtml($ps_platform_string, $ps_theme_url = "", $ps_suffix = "", $pb_owned_style = false, $ps_link_url = "") {
+	if (!$ps_theme_url) { $ps_theme_url = "/themes/default"; }
+	$va_platforms = marlaGetPlatformList($ps_platform_string);
+	if (!sizeof($va_platforms)) { return ""; }
+
+	$vs_extra_class = $pb_owned_style ? " marla-badge--platform-owned" : "";
+	$vs_html = "";
+	foreach ($va_platforms as $va_plat) {
+		$vs_icon_url = $ps_theme_url . "/assets/pawtucket/graphics/platform-icons/" . $va_plat["icon"] . ".svg";
+		$vs_label_escaped = htmlspecialchars($va_plat["label"], ENT_QUOTES, "UTF-8");
+		$vs_suffix_html = "";
+		if ($ps_suffix) {
+			$vs_suffix_escaped = htmlspecialchars($ps_suffix, ENT_QUOTES, "UTF-8");
+			$vs_suffix_html = " <span style='background:#006298; color:#fff; font-size:0.7rem; font-weight:700; padding:1px 6px; border-radius:10px; margin-left:4px; vertical-align:middle;'>{$vs_suffix_escaped}</span>";
+		}
+		$vs_tag = $ps_link_url ? "a" : "span";
+		$vs_href = $ps_link_url ? " href='" . htmlspecialchars($ps_link_url, ENT_QUOTES, "UTF-8") . "'" : "";
+		$vs_html .= "<{$vs_tag}{$vs_href} class='marla-badge marla-badge--platform{$vs_extra_class}'>";
+		$vs_html .= "<img class='marla-platform-badge-icon' src='{$vs_icon_url}' alt='{$vs_label_escaped}' />";
+		$vs_html .= "<span>{$vs_label_escaped}</span>{$vs_suffix_html}";
+		$vs_html .= "</{$vs_tag}>";
+	}
+	return $vs_html;
+}
+# ---------------------------------------
+/**
+ * Render release year and developer / publisher metadata line for cards
+ *
+ * @param SearchResult $qr_res
+ * @param string $vs_table
+ * @return string
+ */
+function marlaGetGameMetaHtml($qr_res, $vs_table) {
+	$vs_date = $qr_res->get("{$vs_table}.release_date");
+	if (!$vs_date && $vs_table === "ca_objects") {
+		$vs_date = $qr_res->get("ca_occurrences.release_date");
+	}
+	$vs_year = "";
+	if ($vs_date && preg_match("/\\b(19\\d\\d|20\\d\\d)\\b/", $vs_date, $va_m)) {
+		$vs_year = $va_m[1];
+	}
+
+	$vs_dev = $qr_res->get("{$vs_table}.developer");
+	if (!$vs_dev && $vs_table === "ca_objects") {
+		$vs_dev = $qr_res->get("ca_occurrences.developer");
+	}
+	$vs_pub = $qr_res->get("{$vs_table}.publisher");
+	if (!$vs_pub && $vs_table === "ca_objects") {
+		$vs_pub = $qr_res->get("ca_occurrences.publisher");
+	}
+
+	$vs_credit = $vs_dev ? $vs_dev : $vs_pub;
+	$vs_credit_short = $vs_credit;
+	if (strpos($vs_credit_short, ";") !== false) {
+		$va_parts = explode(";", $vs_credit_short);
+		$vs_credit_short = trim($va_parts[0]);
+	} elseif (strpos($vs_credit_short, ",") !== false) {
+		$va_parts = explode(",", $vs_credit_short);
+		$vs_credit_short = trim($va_parts[0]);
+	}
+
+	if (!$vs_year && !$vs_credit_short) {
+		return "";
+	}
+
+	$vs_html = "<div class='bResultItemMeta'>";
+	if ($vs_year) {
+		$vs_html .= "<span class='bResultItemYear'>{$vs_year}</span>";
+	}
+	if ($vs_year && $vs_credit_short) {
+		$vs_html .= "<span class='bResultItemSep'>&bull;</span>";
+	}
+	if ($vs_credit_short) {
+		$vs_full_credit_escaped = htmlspecialchars($vs_credit, ENT_QUOTES, "UTF-8");
+		$vs_short_credit_escaped = htmlspecialchars($vs_credit_short, ENT_QUOTES, "UTF-8");
+		$vs_html .= "<span class='bResultItemDev' title='{$vs_full_credit_escaped}'>{$vs_short_credit_escaped}</span>";
+	}
+	$vs_html .= "</div>";
+
+	return $vs_html;
+}
+# ---------------------------------------
+/**
+ * Render thumbnail source badge overlay for game cards
+ *
+ * @param SearchResult $qr_res
+ * @param string $vs_table
+ * @param string $vs_thumbnail
+ * @param RequestHTTP $po_request
+ * @param int $vn_id
+ * @return string
+ */
+function marlaGetThumbnailSourceBadgeHtml($qr_res, $vs_table, $vs_thumbnail, $po_request = null, $vn_id = null) {
+	if (!$vs_thumbnail || strpos($vs_thumbnail, 'bResultItemImgPlaceholder') !== false) {
+		return '';
+	}
+
+	$vs_source_text = $qr_res->get("{$vs_table}.ca_object_representations.source_id", array("convertCodesToDisplayText" => true));
+	if (!$vs_source_text) {
+		$vs_source_text = $qr_res->get("ca_object_representations.source_id", array("convertCodesToDisplayText" => true));
+	}
+	if (!$vs_source_text && $vs_table === 'ca_objects') {
+		$vs_source_text = $qr_res->get("ca_occurrences.ca_object_representations.source_id", array("convertCodesToDisplayText" => true));
+	}
+	if (!$vs_source_text && $vs_table === 'ca_occurrences') {
+		$vs_source_text = $qr_res->get("ca_objects.ca_object_representations.source_id", array("convertCodesToDisplayText" => true));
+	}
+
+	if (!$vs_source_text) {
+		return '';
+	}
+
+	$vs_source_lower = strtolower(trim($vs_source_text));
+	$vs_class = 'source-default';
+	if (strpos($vs_source_lower, 'steamgrid') !== false || $vs_source_lower === 'steamgriddb') {
+		$vs_badge_text = 'SteamGridDB';
+		$vs_tooltip = 'Cover art via SteamGridDB';
+		$vs_class = 'source-steamgriddb';
+	} elseif (strpos($vs_source_lower, 'igdb') !== false) {
+		$vs_badge_text = 'IGDB';
+		$vs_tooltip = 'Cover art via IGDB';
+		$vs_class = 'source-igdb';
+	} elseif (strpos($vs_source_lower, 'moby') !== false) {
+		$vs_badge_text = 'MobyGames';
+		$vs_tooltip = 'Cover art via MobyGames';
+		$vs_class = 'source-mobygames';
+	} elseif (strpos($vs_source_lower, 'internal') !== false || strpos($vs_source_lower, 'marla') !== false) {
+		$vs_badge_text = 'MARLA';
+		$vs_tooltip = 'MARLA curatorial lab photo';
+		$vs_class = 'source-marla';
+	} elseif (strpos($vs_source_lower, 'wiki') !== false) {
+		$vs_badge_text = 'Wikipedia';
+		$vs_tooltip = 'Cover art via Wikipedia / Wikimedia';
+		$vs_class = 'source-wikipedia';
+	} else {
+		$vs_badge_text = htmlspecialchars($vs_source_text, ENT_QUOTES, 'UTF-8');
+		$vs_tooltip = "Cover art via {$vs_badge_text}";
+		$vs_class = 'source-other';
+	}
+
+	$vs_badge_escaped = htmlspecialchars($vs_badge_text, ENT_QUOTES, 'UTF-8');
+	$vs_tooltip_escaped = htmlspecialchars($vs_tooltip, ENT_QUOTES, 'UTF-8');
+
+	if ($po_request && $vn_id) {
+		$vs_detail_url = caDetailUrl($po_request, $vs_table, $vn_id);
+		return "<span class='thumb-source-badge {$vs_class}' onclick=\"window.location.href='{$vs_detail_url}'; return false;\" data-title='{$vs_tooltip_escaped}' aria-label='{$vs_tooltip_escaped}'>{$vs_badge_escaped}</span>";
+	}
+
+	return "<span class='thumb-source-badge {$vs_class}' data-title='{$vs_tooltip_escaped}' aria-label='{$vs_tooltip_escaped}'>{$vs_badge_escaped}</span>";
+}
+
+/**
+ * Returns the external marketing mirror base URL without trailing slash.
+ * Resolves MARLA_MARKETING_URL env var -> theme/app.conf marla_marketing_url -> default.
+ */
+function marlaGetMarketingUrl($po_request = null) {
+	$vs_env = getenv('MARLA_MARKETING_URL');
+	if (is_string($vs_env) && strlen(trim($vs_env))) {
+		return rtrim(trim($vs_env), '/');
+	}
+	if ($po_request && is_object($po_request->config)) {
+		$vs_cfg = $po_request->config->get('marla_marketing_url');
+		if (is_string($vs_cfg) && strlen(trim($vs_cfg))) {
+			return rtrim(trim($vs_cfg), '/');
+		}
+	}
+	return 'https://marla-test.lore-club.org';
+}
+
+/**
+ * Returns a cached map of marla_classifications identifiers/labels -> list item_id.
+ */
+function marlaGetClassificationIdMap() {
+	static $va_cache = null;
+	if ($va_cache !== null) {
+		return $va_cache;
+	}
+	$va_cache = [];
+	$o_db = new Db();
+	$qr = $o_db->query("
+		SELECT li.item_id, li.idno, ll.name_singular, ll.name_plural
+		FROM ca_list_items li
+		JOIN ca_lists l ON l.list_id = li.list_id AND l.list_code = 'marla_classifications'
+		LEFT JOIN ca_list_item_labels ll ON ll.item_id = li.item_id
+		WHERE li.deleted = 0 AND li.parent_id IS NOT NULL
+	");
+	while ($qr->nextRow()) {
+		$vn_id = (int)$qr->get('item_id');
+		foreach (['idno', 'name_singular', 'name_plural'] as $vs_col) {
+			$vs_key = trim((string)$qr->get($vs_col));
+			if ($vs_key !== '') {
+				$va_cache[$vs_key] = $vn_id;
+			}
+		}
+	}
+	return $va_cache;
+}

@@ -1,83 +1,438 @@
-<?php
-/* ----------------------------------------------------------------------
- * views/pageFormat/pageHeader.php : 
- * ----------------------------------------------------------------------
- * CollectiveAccess
- * Open-source collections management software
- * ----------------------------------------------------------------------
- *
- * Software by Whirl-i-Gig (http://www.whirl-i-gig.com)
- * Copyright 2014-2025 Whirl-i-Gig
- *
- * For more information visit http://www.CollectiveAccess.org
- *
- * This program is free software; you may redistribute it and/or modify it under
- * the terms of the provided license as published by Whirl-i-Gig
- *
- * CollectiveAccess is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTIES whatsoever, including any implied warranty of 
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  
- *
- * This source code is free and modifiable under the terms of 
- * GNU General Public License. (http://www.gnu.org/copyleft/gpl.html). See
- * the "license.txt" file for details, or visit the CollectiveAccess web site at
- * http://www.CollectiveAccess.org
- *
- * ----------------------------------------------------------------------
- */
-$lightboxDisplayName = caGetLightboxDisplayName();
-$lightbox_sectionHeading = ucFirst($lightboxDisplayName["section_heading"]);
+/* MARLA Pawtucket Child Theme Stylesheet (loaded after default/main.css & theme.css) */
 
-# Collect the user links: they are output twice, once for toggle menu and once for nav
-$user_links = array();
-if($this->request->isLoggedIn()){
-	$user_links[] = '<li role="presentation" class="dropdown-header">'.trim($this->request->user->get("fname")." ".$this->request->user->get("lname")).', '.$this->request->user->get("email").'</li>';
-	$user_links[] = '<li class="divider nav-divider"></li>';
-	if(caDisplayLightbox($this->request)){
-		$user_links[] = "<li>".caNavLink($this->request, $lightbox_sectionHeading, '', '', 'Lightbox', 'Index', array())."</li>";
-	}
-	$user_links[] = "<li>".caNavLink($this->request, _t('User Profile'), '', '', 'LoginReg', 'profileForm', array())."</li>";
-	
-	if ($this->request->config->get('use_submission_interface')) {
-		$user_links[] = "<li>".caNavLink($this->request, _t('Submit content'), '', '', 'Contribute', 'List', array())."</li>";
-	}
-	$user_links[] = "<li>".caNavLink($this->request, _t('Logout'), '', '', 'LoginReg', 'Logout', array())."</li>";
-} else {	
-	if (!$this->request->config->get(['dontAllowRegistrationAndLogin', 'dont_allow_registration_and_login']) || $this->request->config->get('pawtucket_requires_login')) { $user_links[] = "<li><a href='#' onclick='caMediaPanel.showPanel(\"".caNavUrl($this->request, '', 'LoginReg', 'LoginForm', array())."\"); return false;' >"._t("Login")."</a></li>"; }
-	if (!$this->request->config->get(['dontAllowRegistrationAndLogin', 'dont_allow_registration_and_login']) && !$this->request->config->get('dontAllowRegistration')) { $user_links[] = "<li><a href='#' onclick='caMediaPanel.showPanel(\"".caNavUrl($this->request, '', 'LoginReg', 'RegisterForm', array())."\"); return false;' >"._t("Register")."</a></li>"; }
+/* IU Crimson overrides over stock Pawtucket default main.css */
+a, a:hover { color: #990000; }
+.form-control:focus { border-color: #990000; }
+.btn-default,
+.btn-default:hover,
+.btn-default:focus,
+.btn-default:active,
+.btn-default.active,
+.open .dropdown-toggle.btn-default,
+.filterMenuFacetList li.active,
+.caMediaOverlayControls a:hover,
+.browse .btn,
+.sets .btn,
+.searchBuilderSubmit {
+    background-color: #990000;
 }
-$has_user_links = (sizeof($user_links) > 0);
-$vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingUrl($this->request) : 'https://marla-test.lore-club.org';
+#bRefineButton {
+    background: #990000;
+}
+div.browseFacetItem a:hover,
+#footer ul a,
+.detail H6 a,
+a.readmore-js-toggle {
+    color: #990000;
+}
+#detailRepresentationThumbnails a img {
+    border: 1px solid #dddddd;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    background-color: #f7f7f7;
+    border-radius: 3px;
+    height: auto;
+    margin: 0;
+    padding: 4px;
+    width: 100%;
+}
 
-?><!DOCTYPE html>
-<html lang="en">
-	<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0"/>
-	<!-- Indiana University Official Favicons -->
-	<link rel="icon" type="image/x-icon" href="/favicon.ico?v=iu"/>
-	<link rel="shortcut icon" href="https://assets.iu.edu/favicon.ico"/>
-	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=iu"/>
-	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=iu"/>
-	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=iu"/>
-	<?= MetaTagManager::getHTML(); ?>
-	<?= AssetLoadManager::getLoadHTML($this->request); ?>
+/* Browse Grid & Thumbnail Source Badges */
+#browseResultsContainer,
+.jscroll-inner,
+.jscroll-added {
+	display: flex;
+	flex-wrap: wrap;
+	width: 100%;
+	flex: 0 0 100%;
+}
+#browseResultsContainer {
+	margin-top: 20px;
+	position: relative;
+}
+.bResultItemCol {
+	height: auto;
+	margin-bottom: 24px;
+	display: flex;
+	float: none !important;
+}
+.jscroll-next-parent,
+.jscroll-loading {
+	width: 100% !important;
+	text-align: center !important;
+	margin: 20px 0 !important;
+	flex: 0 0 100% !important;
+}
+#browseResultsContainer div[style*="clear:both"],
+.jscroll-inner div[style*="clear:both"],
+.jscroll-added div[style*="clear:both"] {
+	display: none !important;
+}
+.bResultItemContent {
+	height: auto;
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	overflow: visible;
+}
+.bResultItem {
+	background-color: #FFFFFF;
+	-webkit-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+	border-radius: 6px;
+	line-height: 1.2em;
+	padding: 10px;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	transition: -webkit-box-shadow 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.bSetsSelectMultiple{
+	display:none;	
+}
+.bResultItem .bSetsSelectMultiple, .bResultListItem .bSetsSelectMultiple{
+	position:absolute;
+	right:12px;
+	top:12px;
+	z-index:10;
+}
+.bResultItem:hover .bSetsSelectMultiple, .bResultItem:focus .bSetsSelectMultiple, .bResultItem:active .bSetsSelectMultiple{
+	right:12px;
+	top:12px;
+}
+.bResultItem .bResultItemImg {
+	width: 100%;
+	aspect-ratio: 3 / 4;
+	height: auto;
+	max-height: none;
+	min-height: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #f7f7f7;
+	border: 1px solid #eef0f2;
+	border-radius: 4px;
+	overflow: hidden;
+	margin-bottom: 8px;
+	flex-shrink: 0;
+	position: relative;
+}
+.bResultItem .bResultItemImg a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	text-decoration: none;
+}
+.bResultItem .bResultItemImg img,
+.bResultItemImg img {
+	width: 100%;
+	height: 100%;
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+	display: block;
+	margin: auto;
+	border: none;
+	border-radius: 2px;
+}
+.bResultItem img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+.bResultItem:hover, .bResultItem:focus, .bResultItem:active {
+	height: 100%;
+	margin: 0;
+	position: relative;
+	z-index: 10;
+	-webkit-box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+	transform: translateY(-2px);
+}
+.bResultItemExpandedInfo {
+	display: none !important;
+	height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	overflow: hidden !important;
+}
+.bResultItemImgPlaceholder {
+	background-color: transparent;
+	border: none;
+	border-radius: 0;
+	color: #98a2b3;
+	margin: 0;
+	padding: 0;
+	text-align: center;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+}
+.bResultItemImgPlaceholder i,
+.bResultItemImgPlaceholder .fa {
+	font-size: 2.5rem;
+	color: #b0b7be;
+	margin-bottom: 6px;
+}
+.bResultItemImgPlaceholder::after {
+	content: 'No Artwork';
+	display: block;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #adb5bd;
+}
+.thumb-source-badge,
+a.thumb-source-badge,
+span.thumb-source-badge,
+.bResultItemImg a.thumb-source-badge,
+.bResultItemImg span.thumb-source-badge {
+	position: absolute;
+	bottom: 6px;
+	right: 6px;
+	z-index: 5;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: auto;
+	max-width: max-content;
+	height: auto;
+	min-width: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 2px 6px;
+	font-size: 8.5px;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	line-height: 1;
+	text-transform: uppercase;
+	color: #ffffff;
+	background-color: rgba(15, 23, 42, 0.78);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+	border-radius: 3px;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	text-decoration: none;
+	cursor: pointer;
+	pointer-events: auto;
+	user-select: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.thumb-source-badge:hover,
+.thumb-source-badge:focus {
+	background-color: rgba(15, 23, 42, 0.94);
+	border-color: rgba(255, 255, 255, 0.45);
+	color: #ffffff;
+	text-decoration: none;
+	transform: translateY(-1px);
+}
+.thumb-source-badge::after {
+	content: attr(data-title);
+	position: absolute;
+	bottom: calc(100% + 5px);
+	right: 0;
+	background-color: rgba(15, 23, 42, 0.95);
+	color: #ffffff;
+	padding: 4px 8px;
+	border-radius: 4px;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	text-transform: none;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+	transform: translateY(2px);
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+	z-index: 100;
+}
+.thumb-source-badge:hover::after,
+.thumb-source-badge:focus::after {
+	opacity: 1;
+	transform: translateY(0);
+}
+.thumb-source-badge.source-steamgriddb {
+	background-color: rgba(14, 30, 48, 0.82);
+	border-color: rgba(102, 192, 244, 0.35);
+}
+.thumb-source-badge.source-igdb {
+	background-color: rgba(24, 18, 43, 0.82);
+	border-color: rgba(145, 71, 255, 0.35);
+}
+.thumb-source-badge.source-mobygames {
+	background-color: rgba(36, 28, 12, 0.82);
+	border-color: rgba(234, 179, 8, 0.35);
+}
+.thumb-source-badge.source-marla {
+	background-color: rgba(43, 13, 16, 0.82);
+	border-color: rgba(239, 68, 68, 0.35);
+}
+.bResultItem .bResultItemText {
+	margin-top: 0;
+	padding-top: 8px;
+	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	box-sizing: border-box;
+}
 
-	<!-- Indiana University Rivet 3 Design System -->
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-	<link rel="stylesheet" href="https://unpkg.com/rivet-core@3.0.0-alpha.9/dist/rivet.css"/>
-	<link rel="stylesheet" href="https://unpkg.com/rivet-core@3.0.0-alpha.9/dist/rivet-stickers.css"/>
-	<link rel="stylesheet" href="https://unpkg.com/rivet-core@3.0.0-alpha.9/dist/rivet-icons.css"/>
 
-	<title><?= (MetaTagManager::getWindowTitle()) ? MetaTagManager::getWindowTitle() : $this->request->config->get("app_display_name"); ?></title>
-	
-	<script type="text/javascript">
-		jQuery(document).ready(function() {
-    		jQuery('#browse-menu').on('click mouseover mouseout mousemove mouseenter',function(e) { e.stopPropagation(); });
-    	});
-	</script>
-	<style id="marla-standardized-thumbnails">
+/* MultiSearch Thumbnails */
+.multisearchImgPlaceholder{
+	background-color: #F7F7F7;
+	border: 1px dashed #D0D5DD;
+	border-radius: 4px;
+	color: #ADB5BD;
+	padding: 0;
+	width: 100%;
+	aspect-ratio: 3 / 4;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 10px;
+	box-sizing: border-box;
+}
+.multisearchImgPlaceholder i,
+.multisearchImgPlaceholder .fa {
+	font-size: 2rem;
+	color: #B0B7BE;
+	margin-bottom: 4px;
+}
+.multisearchImgPlaceholder::after {
+	content: 'No Artwork';
+	display: block;
+	font-size: 9px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #ADB5BD;
+}
+.multisearch .multisearchResult img {
+	width: 100%;
+	aspect-ratio: 3 / 4;
+	height: auto;
+	object-fit: contain;
+	background-color: #f7f7f7;
+	border-radius: 3px;
+	margin-bottom: 5px;
+}
+.multisearch .authoritySet {
+
+/* MARLA Badges & Owned Status */
+/* ==========================================================================
+   MARLA Badge Component (Shared across Objects, Occurrences, Search, Browse)
+   ========================================================================== */
+.marla-badge {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 0.4rem !important;
+	padding: 0.25rem 0.65rem !important;
+	border-radius: 9999px !important;
+	font-size: 0.825rem !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	text-decoration: none !important;
+	vertical-align: middle !important;
+	transition: all 0.15s ease-in-out !important;
+	white-space: nowrap !important;
+}
+
+.marla-badge--category {
+	background: #990000;
+	color: #fff !important;
+}
+.marla-badge--category:hover {
+	background: #7a0000;
+	color: #fff !important;
+}
+
+.marla-badge--platform {
+	background: #f1f5f9 !important;
+	color: #1e293b !important;
+	border: 1px solid #cbd5e1 !important;
+}
+.marla-badge--platform:hover {
+	background: #e2e8f0 !important;
+	color: #0f172a !important;
+}
+
+.marla-badge--platform-owned {
+	background: #eef5fc !important;
+	border: 1px solid #b9d5ed !important;
+	color: #006298 !important;
+}
+.marla-badge--platform-owned:hover {
+	background: #e0effa !important;
+	color: #004d77 !important;
+}
+
+.marla-badge--tag {
+	background: #eef4f8;
+	color: #006298 !important;
+	border: 1px solid #d0e2ec;
+}
+.marla-badge--tag:hover {
+	background: #006298;
+	color: #fff !important;
+}
+
+.marla-platform-badge-icon {
+	display: inline-block !important;
+	height: 14px !important;
+	max-height: 14px !important;
+	width: auto !important;
+	max-width: 18px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	vertical-align: middle !important;
+	object-fit: contain !important;
+	line-height: 1 !important;
+}
+
+
+/* ---------------------------------------------------------------
+ * Work card: "In lab" line (what MARLA holds) above the historical
+ * release icon row. Fixed two-line box keeps card rows even.
+ * --------------------------------------------------------------- */
+.bResultItemOwned {
+	font-size: 0.8rem;
+	line-height: 1.3;
+	font-weight: 700;
+	color: #1e293b;
+	margin: 6px 0 4px;
+	min-height: 2.6em;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.bResultItemOwned__label {
+	color: #990000;
+	text-transform: uppercase;
+	font-size: 0.7rem;
+	letter-spacing: 0.4px;
+	margin-right: 2px;
+}
+.bResultItemOwned--none {
+	color: #595959;
+	font-weight: 400;
+	font-style: italic;
+}
+
+/* Layout, Rivet Header & Footer */
 /* ==========================================================================
    MARLA - Standardized 3:4 Aspect Ratio Thumbnails & Placeholders
    ========================================================================== */
@@ -1294,220 +1649,277 @@ footer .rvt-sr-only {
 .navLeftRight {
 	min-height: 120px !important;
 }
-	</style>
-</head>
-<body class="rvt-page">
-	<a class="rvt-skip-link" href="#main-content">Skip to main content</a>
 
-	<!-- Indiana University Rivet Header exactly matching marlalab site -->
-	<header class="rvt-header" data-site-header="">
-		<div class="rvt-header__inner">
-			<!-- IU Lockup & Trident -->
-			<a class="rvt-lockup" href="<?= $vs_marketing_url; ?>/" target="_self">
-				<div class="rvt-lockup__tab">
-					<rvt-logo-iu tab="true"/>
-				</div>
-				<div class="rvt-lockup__body">
-					<div class="rvt-lockup__title">Media Arts Research and Learning Arcade</div>
-					<div class="rvt-lockup__subtitle">Indiana University Indianapolis</div>
-				</div>
-			</a>
+/* Front Page Hero & Featured Cards */
+/* ==========================================================================
+   MARLA Front Page Rivet Styles
+   ========================================================================== */
+.marla-front-container {
+	padding-top: 1rem;
+	padding-bottom: 3rem;
+}
 
-			<!-- Global Site Navigation -->
-			<div class="rvt-header__controls">
-				<nav class="rvt-header-menu" data-rvt-priority-nav="" aria-label="Main Site Navigation">
-					<ul class="rvt-header-menu__list" data-rvt-priority-nav-links="">
-						<li class="rvt-header-menu__item">
-							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/about/" target="_self">About</a>
-						</li>
-						<li class="rvt-header-menu__item">
-							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/collections/" target="_self">Explore Collections</a>
-						</li>
-						<li class="rvt-header-menu__item">
-							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/blog/" target="_self">Blog</a>
-						</li>
-						<li class="rvt-header-menu__item">
-							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/contact/" target="_self">Contact</a>
-						</li>
-					</ul>
-				</nav>
-			</div>
+/* Hero Section */
+.marla-hero {
+	border-bottom: 1px solid #e0e0e0;
+	padding-bottom: 2.5rem;
+}
 
-			<!-- Header Buttons: Mobile Menu and Search -->
-			<div class="rvt-header__buttons">
-				<button aria-label="Toggle menu" class="rvt-header__button rvt-header__button--mobile-menu" data-rvt-dialog-trigger="mobile-menu">
-					<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor" focusable="false" height="16" viewBox="0 0 16 16" width="16"><path d="M15 4H1V2h14v2Zm0 5H1V7h14v2ZM1 14h14v-2H1v2Z"/></svg>
-				</button>
-				<button aria-label="Toggle search bar" class="rvt-header__button" data-rvt-dialog-trigger="search-bar">
-					<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor" focusable="false" height="16" viewBox="0 0 16 16" width="16"><path d="M7 2a5 5 0 1 0 0 10A5 5 0 0 0 7 2ZM0 7a7 7 0 1 1 12.606 4.192l3.101 3.1-1.414 1.415-3.1-3.1A7 7 0 0 1 0 7Z"/></svg>
-				</button>
-			</div>
-		</div>
+.marla-hero__title {
+	font-family: var(--rvt-font-family-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+	font-weight: 700 !important;
+	color: #14181a !important;
+	font-size: 2.25rem !important;
+	line-height: 1.2 !important;
+	margin-top: 0 !important;
+	margin-bottom: 0.75rem !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.02em !important;
+}
 
-		<!-- Mobile Navigation Drawer -->
-		<div aria-describedby="dialog-description" aria-labelledby="dialog-title" aria-modal="true" class="rvt-header__mobile-menu" data-rvt-dialog="mobile-menu" data-rvt-dialog-darken-page="" data-rvt-dialog-disable-page-interaction="" data-rvt-dialog-modal="" hidden="" id="mobile-menu" role="dialog" tabindex="-1">
-			<nav aria-label="Global" class="rvt-sidenav" data-rvt-sidenav="">
-				<span class="rvt-sidenav__label [ rvt-p-left-sm ]">Site navigation</span>
-				<ul class="rvt-sidenav__list [ rvt-p-top-xs ]">
-					<li class="rvt-sidenav__item">
-						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/about/" target="_self">About</a>
-					</li>
-					<li class="rvt-sidenav__item">
-						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/collections/" target="_self">Explore Collections</a>
-					</li>
-					<li class="rvt-sidenav__item">
-						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/blog/" target="_self">Blog</a>
-					</li>
-					<li class="rvt-sidenav__item">
-						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/contact/" target="_self">Contact</a>
-					</li>
-				</ul>
-			</nav>
-			<button aria-label="Toggle menu" class="rvt-header__button rvt-header__button--mobile-menu-close" data-rvt-dialog-close="mobile-menu" role="button">
-				<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor" focusable="false" height="16" viewBox="0 0 16 16" width="16"><path d="m3.5 2.086 4.5 4.5 4.5-4.5L13.914 3.5 9.414 8l4.5 4.5-1.414 1.414-4.5-4.5-4.5 4.5L2.086 12.5l4.5-4.5-4.5-4.5L3.5 2.086Z"/></svg>
-			</button>
-		</div>
+.marla-hero__lead {
+	font-size: 1.125rem !important;
+	line-height: 1.6 !important;
+	color: #343c42 !important;
+	max-width: 52rem;
+	margin: 0 !important;
+	font-weight: 350 !important;
+}
 
-		<!-- Search Bar Slide-Down Dialog -->
-		<div aria-label="search" aria-modal="true" class="rvt-header__search-bar" data-rvt-dialog="search-bar" data-rvt-dialog-disable-page-interaction="" data-rvt-dialog-modal="" hidden="true" id="search-bar" role="dialog" tabindex="-1">
-			<div class="rvt-header__search-bar-inner">
-				<form action="<?= caNavUrl($this->request, '', 'MultiSearch', 'Index'); ?>" class="rvt-container" method="get">
-					<label class="rvt-label rvt-sr-only" for="search">Search the catalog</label>
-					<div class="rvt-input-group [ rvt-m-top-none rvt-gap-xs ]">
-						<div class="rvt-input-group__prepend [ rvt-p-all-sm rvt-flex rvt-items-center rvt-justify-center rvt-color-crimson-500 ]">
-							<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor" focusable="false" height="16" viewBox="0 0 16 16" width="16">
-								<path d="M7 2a5 5 0 1 0 0 10A5 5 0 0 0 7 2ZM0 7a7 7 0 1 1 12.606 4.192l3.101 3.1-1.414 1.415-3.1-3.1A7 7 0 0 1 0 7Z"/>
-							</svg>
-						</div>
-						<input class="rvt-text-input rvt-input-group__input [ rvt-border-all-none ]" id="search" name="search" placeholder="Search the catalog..." type="text"/>
-						<div class="rvt-input-group__append [ rvt-flex rvt-gap-xs ]">
-							<button class="rvt-button rvt-button--solid" type="submit">
-								<span>Search</span>
-							</button>
-							<button class="rvt-button rvt-sr-only rvt-focusable" data-rvt-dialog-close="search-bar" type="button">
-								Close search
-							</button>
-						</div>
-					</div>
-				</form>
-			</div>
-		</div>
-	</header>
+.marla-hero__search-box {
+	max-width: 48rem;
+}
 
-	<main id="main-content">
-		<!-- Hairline Divider Matching MARLA Layout -->
-		<div class="rvt-container">
-			<hr aria-hidden="true" class="rvt-m-all-none"/>
-		</div>
+.marla-search-form .rvt-input-group {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: stretch !important;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+	border: 1px solid #b9c1c6;
+	border-radius: 4px;
+	overflow: hidden;
+	height: 48px !important;
+	background-color: #ffffff;
+}
 
-		<!-- Native Rivet Breadcrumbs -->
-		<?php
-		$vs_controller = $this->request->getController();
-		$vs_action = $this->request->getAction();
-		$vs_action_extra = urldecode($this->request->getActionExtra());
-		// Detail URLs carry the accession number / identifier (use_identifiers_in_urls = 1),
-		// or "id:123" for internal IDs. Resolve to the primary key for the breadcrumb.
-		$vn_item_id = 0;
-		if (preg_match('/^id:(\d+)$/', $vs_action_extra, $va_id_m)) {
-			$vn_item_id = (int)$va_id_m[1];
-		} elseif (in_array($vs_action, ['occurrences', 'objects']) && strlen($vs_action_extra)) {
-			$t_lookup = Datamodel::getInstance(($vs_action === 'objects') ? 'ca_objects' : 'ca_occurrences', true);
-			if ($t_lookup && $t_lookup->load(['idno' => $vs_action_extra, 'deleted' => 0])) {
-				$vn_item_id = (int)$t_lookup->getPrimaryKey();
-			} elseif (ctype_digit($vs_action_extra)) {
-				$vn_item_id = (int)$vs_action_extra;
-			}
-		}
+.marla-search-form .rvt-input-group__prepend {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	height: 100% !important;
+	padding: 0 0.85rem !important;
+	border: none !important;
+	margin: 0 !important;
+	color: #990000 !important;
+}
 
-		$va_crumbs = [
-			['label' => 'Home', 'url' => $vs_marketing_url . '/'],
-			['label' => 'Explore Collections', 'url' => $vs_marketing_url . '/collections/'],
-		];
+.marla-search-form .rvt-text-input {
+	flex-grow: 1 !important;
+	height: 100% !important;
+	border: none !important;
+	outline: none !important;
+	box-shadow: none !important;
+	font-size: 1.05rem !important;
+	padding: 0 0.85rem !important;
+	margin: 0 !important;
+	line-height: normal !important;
+	display: flex !important;
+	align-items: center !important;
+}
 
-		$vs_front_url = caNavUrl($this->request, '', 'Front', 'Index');
-		$vs_works_browse_url = caNavUrl($this->request, '', 'Browse', 'occurrences');
-		$vs_artifacts_browse_url = caNavUrl($this->request, '', 'Browse', 'objects');
+.marla-search-form .rvt-input-group__append {
+	display: flex !important;
+	align-items: stretch !important;
+	height: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+}
 
-		if ($vs_controller === 'Front' || ($vs_controller === 'Index' && $vs_action === 'Index')) {
-			$va_crumbs[] = ['label' => 'ROM Collection', 'url' => null];
-		} elseif ($vs_controller === 'Browse') {
-			$va_crumbs[] = ['label' => 'ROM Collection', 'url' => $vs_front_url];
-			if ($vs_action === 'occurrences') {
-				$va_crumbs[] = ['label' => 'Browse Works', 'url' => null];
-			} elseif ($vs_action === 'objects') {
-				$va_crumbs[] = ['label' => 'Browse Artifacts', 'url' => null];
-			} else {
-				$va_crumbs[] = ['label' => 'Browse', 'url' => null];
-			}
-		} elseif ($vs_controller === 'Detail') {
-			$va_crumbs[] = ['label' => 'ROM Collection', 'url' => $vs_front_url];
-			if ($vs_action === 'occurrences') {
-				$va_crumbs[] = ['label' => 'Browse Works', 'url' => $vs_works_browse_url];
-				$t_occ = ($vn_item_id > 0) ? new ca_occurrences($vn_item_id) : null;
-				$vs_title = ($t_occ && $t_occ->getPrimaryKey()) ? $t_occ->getLabelForDisplay() : 'Work Detail';
-				$va_crumbs[] = ['label' => $vs_title, 'url' => null];
-			} elseif ($vs_action === 'objects') {
-				$t_obj = ($vn_item_id > 0) ? new ca_objects($vn_item_id) : null;
-				if ($t_obj && $t_obj->getPrimaryKey()) {
-					$vn_parent_id = (int)$t_obj->get('ca_objects.parent_id');
-					if ($vn_parent_id > 0) {
-						$t_parent = new ca_objects($vn_parent_id);
-						$va_parent_occs = $t_parent->get('ca_occurrences.occurrence_id', ['returnAsArray' => true]);
-						if (!empty($va_parent_occs)) {
-							$vn_occ_id = reset($va_parent_occs);
-							$t_occ = new ca_occurrences($vn_occ_id);
-							$va_crumbs[] = ['label' => 'Browse Works', 'url' => $vs_works_browse_url];
-							$va_crumbs[] = ['label' => $t_occ->getLabelForDisplay(), 'url' => caDetailUrl($this->request, 'ca_occurrences', $vn_occ_id)];
-						} else {
-							$va_crumbs[] = ['label' => 'Browse Artifacts', 'url' => $vs_artifacts_browse_url];
-						}
-						$va_crumbs[] = ['label' => $t_parent->getLabelForDisplay(), 'url' => caDetailUrl($this->request, 'ca_objects', $vn_parent_id)];
-						$va_crumbs[] = ['label' => $t_obj->getLabelForDisplay(), 'url' => null];
-					} else {
-						// Top-level artifact
-						$va_occs = $t_obj->get('ca_occurrences.occurrence_id', ['returnAsArray' => true]);
-						if (!empty($va_occs)) {
-							$vn_occ_id = reset($va_occs);
-							$t_occ = new ca_occurrences($vn_occ_id);
-							$va_crumbs[] = ['label' => 'Browse Works', 'url' => $vs_works_browse_url];
-							$va_crumbs[] = ['label' => $t_occ->getLabelForDisplay(), 'url' => caDetailUrl($this->request, 'ca_occurrences', $vn_occ_id)];
-							$va_crumbs[] = ['label' => $t_obj->getLabelForDisplay(), 'url' => null];
-						} else {
-							$va_crumbs[] = ['label' => 'Browse Artifacts', 'url' => $vs_artifacts_browse_url];
-							$va_crumbs[] = ['label' => $t_obj->getLabelForDisplay(), 'url' => null];
-						}
-					}
-				} else {
-					$va_crumbs[] = ['label' => 'Browse Artifacts', 'url' => $vs_artifacts_browse_url];
-					$va_crumbs[] = ['label' => 'Artifact Detail', 'url' => null];
-				}
-			} else {
-				$va_crumbs[] = ['label' => 'Detail', 'url' => null];
-			}
-		} elseif ($vs_controller === 'Search' || $vs_controller === 'MultiSearch') {
-			$va_crumbs[] = ['label' => 'ROM Collection', 'url' => $vs_front_url];
-			$va_crumbs[] = ['label' => 'Search Results', 'url' => null];
-		} else {
-			$va_crumbs[] = ['label' => 'ROM Collection', 'url' => $vs_front_url];
-			$va_crumbs[] = ['label' => ucfirst($vs_controller), 'url' => null];
-		}
-		?>
-		<div class="rvt-container [ rvt-m-top-md ]">
-			<nav aria-label="Breadcrumbs" role="navigation">
-				<ol class="rvt-breadcrumbs">
-					<?php foreach ($va_crumbs as $vn_idx => $va_c) { 
-						$vb_is_last = ($vn_idx === count($va_crumbs) - 1) || empty($va_c['url']);
-						if ($vb_is_last) { ?>
-							<li aria-current="page"><?= htmlspecialchars($va_c['label']); ?></li>
-						<?php } else { ?>
-							<li>
-								<a href="<?= htmlspecialchars($va_c['url']); ?>" target="_self"><?= htmlspecialchars($va_c['label']); ?></a>
-							</li>
-						<?php } 
-					} ?>
-				</ol>
-			</nav>
-		</div>
+.marla-search-form .rvt-button,
+.marla-search-form .rvt-button--solid {
+	height: 100% !important;
+	min-height: 100% !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	border: none !important;
+	outline: none !important;
+	box-shadow: none !important;
+	background-color: #990000 !important;
+	color: #ffffff !important;
+	border-radius: 0 !important;
+	padding: 0 1.75rem !important;
+	margin: 0 !important;
+	font-size: 1rem !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	cursor: pointer !important;
+	transition: background-color 0.15s ease !important;
+}
 
-		<div class="rvt-container [ rvt-m-top-md rvt-m-bottom-xxl ]">
-			<div role="main" id="main"><div id="pageArea" <?= caGetPageCSSClasses(); ?>>
+.marla-search-form .rvt-button:hover,
+.marla-search-form .rvt-button--solid:hover {
+	background-color: #7a0000 !important;
+	color: #ffffff !important;
+}
+
+.marla-search-form .rvt-button:focus,
+.marla-search-form .rvt-button--solid:focus {
+	outline: 2px solid #510606 !important;
+	outline-offset: -2px !important;
+}
+
+/* Section Headers */
+.marla-section-title {
+	font-family: var(--rvt-font-family-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+	font-weight: 700 !important;
+	color: #14181a !important;
+	font-size: 1.5rem !important;
+	line-height: 1.25 !important;
+	margin: 0 0 0.25rem 0 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.02em !important;
+}
+
+.marla-section-subtitle {
+	color: #465367 !important;
+	font-size: 0.95rem !important;
+	margin: 0 !important;
+	font-weight: 350 !important;
+}
+
+/* Featured Grid */
+.marla-featured-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 1.5rem;
+	margin-top: 1rem;
+}
+
+.marla-game-card {
+	background-color: #ffffff;
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.marla-game-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+	border-color: #b9c1c6;
+}
+
+.marla-game-card__media-link {
+	display: block;
+	background-color: #f7f9fb;
+	text-decoration: none !important;
+}
+
+.marla-game-card__media-wrapper {
+	aspect-ratio: 3 / 4;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	background-color: #f7f9fb;
+}
+
+.marla-game-card__media-wrapper img {
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: cover !important;
+	display: block !important;
+}
+
+.marla-game-card__placeholder {
+	aspect-ratio: 3 / 4;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #f7f9fb;
+}
+
+.marla-game-card__body {
+	padding: 1rem;
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+}
+
+.marla-platform-pill {
+	display: inline-block;
+	background-color: #f9f3eb;
+	color: #6d0808;
+	font-size: 0.75rem;
+	font-weight: 650;
+	letter-spacing: 0.02em;
+	padding: 2px 8px;
+	border-radius: 4px;
+	margin-bottom: 0.5rem;
+	align-self: flex-start;
+}
+
+.marla-game-card__title {
+	font-size: 1rem !important;
+	font-weight: 650 !important;
+	line-height: 1.35 !important;
+	margin: 0 !important;
+	flex-grow: 1;
+}
+
+.marla-game-card__title a {
+	color: #14181a !important;
+	text-decoration: none !important;
+}
+
+.marla-game-card__title a:hover {
+	color: #990000 !important;
+	text-decoration: underline !important;
+}
+
+/* Categories Grid */
+.marla-categories-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 1.5rem;
+}
+
+.marla-info-card {
+	background-color: #ffffff;
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+	padding: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.marla-info-card__icon {
+	margin-bottom: 1rem;
+}
+
+.marla-info-card__title {
+	font-size: 1.2rem !important;
+	font-weight: 700 !important;
+	color: #14181a !important;
+	margin: 0 0 0.5rem 0 !important;
+}
+
+.marla-info-card__text {
+	color: #343c42 !important;
+	font-size: 0.95rem !important;
+	line-height: 1.5 !important;
+	margin: 0 0 1rem 0 !important;
+	flex-grow: 1;
+}
+
+.marla-info-card .rvt-button {
+	align-self: flex-start;
+}
