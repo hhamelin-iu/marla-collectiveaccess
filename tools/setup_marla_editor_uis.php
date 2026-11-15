@@ -16,14 +16,21 @@ $locale_id = 1; // en_US
 // ---------------------------------------------------------------------------
 $t_lot_type_list = new ca_lists();
 if ($t_lot_type_list->load(['list_code' => 'object_lot_types'])) {
+    $t_lot_type_list->setMode(ACCESS_WRITE);
+    $t_lot_type_list->set('default_sort', 1); // Sort by rank so Donation precedes Acquisition
+    $t_lot_type_list->update();
+
     $lot_type_labels = [
-        'gift'     => ['s' => 'Donation',    'p' => 'Donations'],
-        'purchase' => ['s' => 'Acquisition', 'p' => 'Acquisitions'],
+        'gift'              => ['s' => 'Donation',          'p' => 'Donations',          'rank' => 10],
+        'purchase'          => ['s' => 'Acquisition',       'p' => 'Acquisitions',       'rank' => 20],
+        'temporary_deposit' => ['s' => 'Temporary Deposit', 'p' => 'Temporary Deposits', 'rank' => 30],
     ];
     foreach ($lot_type_labels as $idno => $lbl) {
         $t_item = ca_list_items::find(['list_id' => $t_lot_type_list->getPrimaryKey(), 'idno' => $idno, 'deleted' => 0], ['returnAs' => 'firstModelInstance']);
         if ($t_item) {
             $t_item->setMode(ACCESS_WRITE);
+            $t_item->set('rank', $lbl['rank']);
+            $t_item->update();
             $t_item->replaceLabel(['name_singular' => $lbl['s'], 'name_plural' => $lbl['p']], $locale_id, null, true);
         }
     }

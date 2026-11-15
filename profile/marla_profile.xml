@@ -115,7 +115,7 @@
     </list>
 
     <!-- Object Lot Types (Accessions.xlsx) -->
-    <list code="object_lot_types" hierarchical="0" system="1" vocabulary="0">
+    <list code="object_lot_types" hierarchical="0" system="1" vocabulary="0" defaultSort="1">
       <labels>
         <label locale="en_US"><name>Accession Batch / Lot Types</name></label>
       </labels>
