@@ -65,7 +65,7 @@ collectiveaccess/
 │   ├── providence_plugin/marlaIntake/ # MARLA Intake screen & global save/inspector hooks
 │   │   ├── controllers/IntakeController.php # Intake endpoints & atomic save transaction
 │   │   ├── lib/                       # MarlaGameSources, MarlaDonorHelper, MarlaCatalogLookup, MarlaIpJustification
-│   │   └── themes/default/            # Modular CSS, JS (lot_editor, marla_dashboard, intake_*), and partials/
+│   │   └── themes/default/            # Modular CSS, JS (lot_editor, intake_*), and partials/
 │   ├── enrich_catalog.py              # Legacy: post-hoc enrichment of the imported catalog
 │   ├── ingest_igdb_platforms.py       # Ingests all historical release platforms from IGDB (legacy, do not rerun)
 │   ├── align_work_english_titles.php  # Promotes English/Latin canonical titles on Works

@@ -28,20 +28,9 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 	public function hookRenderMenuBar($menu_bar) {
 		$req = $this->getRequest();
 		$mod_path = $req ? (string)$req->getModulePath() : '';
-		$controller = $req ? (string)$req->getController() : '';
 
 		if ($req && strpos($mod_path, 'marlaIntake') === 0) {
 			MetaTagManager::addLink('stylesheet', __CA_URL_ROOT__ . '/app/plugins/marlaIntake/themes/default/css/intake.css?v=1', 'text/css');
-		}
-		if ($req && $req->user && $controller === 'Dashboard') {
-			$dash_links = json_encode([
-				'intake' => caNavUrl($req, 'marlaIntake', 'Intake', 'Index'),
-				'objects' => caNavUrl($req, 'find', 'SearchObjects', 'Index'),
-				'works' => caNavUrl($req, 'find', 'SearchOccurrences', 'Index'),
-				'lots' => caNavUrl($req, 'find', 'SearchObjectLots', 'Index'),
-			]);
-			AssetLoadManager::addComplementaryScript("window.MARLA_DASH_LINKS = {$dash_links};");
-			MetaTagManager::addScript(__CA_URL_ROOT__ . '/app/plugins/marlaIntake/themes/default/js/marla_dashboard.js?v=1', 'text/javascript');
 		}
 		if ($req && strpos($mod_path, 'object_lots') !== false) {
 			$lot_urls = json_encode([
