@@ -144,7 +144,7 @@ class MarlaIpJustification {
 
             $parent_id = (int)$t_obj->get('ca_objects.parent_id');
             $obj_type = $t_obj->getTypeCode();
-            $part_code = strtoupper(trim((string)$t_obj->get('ca_objects.part_code', ['convertCodesToDisplayText' => false])));
+            $part_code = self::resolvePartCodeIdno($t_obj);
 
             if ($parent_id > 0) {
                 // It is a child component part
@@ -161,7 +161,7 @@ class MarlaIpJustification {
                         $ch_id = (int)$ch['object_id'];
                         if (isset($processed_objects[$ch_id])) { continue; }
                         $t_ch = new ca_objects($ch_id);
-                        $ch_part_code = strtoupper(trim((string)$t_ch->get('ca_objects.part_code')));
+                        $ch_part_code = self::resolvePartCodeIdno($t_ch);
                         $ch_type = $t_ch->getTypeCode();
                         if ($ch_part_code === 'A' || $ch_type === 'part_a_content' || self::isMediaObject($t_ch)) {
                             $media_atoms[$ch_id] = self::extractMediaAtomInfo($t_ch, 'part_of_parent_' . $oid);
@@ -302,6 +302,27 @@ class MarlaIpJustification {
     }
 
     /**
+     * Resolve ca_objects.part_code to its normalized list item idno ('A'-'F').
+     * Handles raw list item IDs returned by CollectiveAccess when convertCodesToDisplayText is false.
+     */
+    public static function resolvePartCodeIdno(ca_objects $t_obj) : string {
+        $raw = trim((string)$t_obj->get('ca_objects.part_code', ['convertCodesToDisplayText' => false]));
+        if ($raw === '') { return ''; }
+        if (ctype_digit($raw)) {
+            $idno = function_exists('caGetListItemIdno') ? trim((string)caGetListItemIdno((int)$raw)) : '';
+            if ($idno === '' && ($db = $t_obj->getDb())) {
+                $qr = $db->query("SELECT idno FROM ca_list_items WHERE item_id = ? LIMIT 1", [(int)$raw]);
+                if ($qr->nextRow()) { $idno = trim((string)$qr->get('idno')); }
+            }
+            if ($idno !== '') { return strtoupper($idno); }
+        }
+        if (preg_match('/^([A-F])\b/i', $raw, $m)) {
+            return strtoupper($m[1]);
+        }
+        return strtoupper($raw);
+    }
+
+    /**
      * Check if an object qualifies as a data-bearing media atom
      */
     protected static function isMediaObject(ca_objects $t_obj) {
@@ -335,7 +356,7 @@ class MarlaIpJustification {
             'object_id' => $oid,
             'idno' => $t_obj->get('ca_objects.idno'),
             'name' => $name,
-            'part_code' => strtoupper(trim((string)$t_obj->get('ca_objects.part_code'))),
+            'part_code' => self::resolvePartCodeIdno($t_obj),
             'part_sequence' => $seq > 0 ? $seq : 1,
             'media_role' => trim((string)$t_obj->get('ca_objects.media_role')),
             'condition' => $t_obj->get('ca_objects.condition_grade', ['convertCodesToDisplayText' => true]),

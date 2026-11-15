@@ -138,11 +138,14 @@
         <label locale="en_US"><name>Accession Lot Statuses</name></label>
       </labels>
       <items>
-        <item idno="accessioned" enabled="1" default="1">
-          <labels><label locale="en_US" preferred="1"><name_singular>Accessioned</name_singular><name_plural>Accessioned</name_plural></label></labels>
+        <item idno="potential_acquisition" enabled="1" default="0">
+          <labels><label locale="en_US" preferred="1"><name_singular>Potential Acquisition</name_singular><name_plural>Potential Acquisitions</name_plural></label></labels>
         </item>
         <item idno="pending_intake" enabled="1" default="0">
-          <labels><label locale="en_US" preferred="1"><name_singular>Pending Intake / Inspection</name_singular><name_plural>Pending Intake / Inspection</name_plural></label></labels>
+          <labels><label locale="en_US" preferred="1"><name_singular>Pending Accession / Intake</name_singular><name_plural>Pending Accession / Intake</name_plural></label></labels>
+        </item>
+        <item idno="accessioned" enabled="1" default="1">
+          <labels><label locale="en_US" preferred="1"><name_singular>Accessioned</name_singular><name_plural>Accessioned</name_plural></label></labels>
         </item>
         <item idno="cataloged" enabled="1" default="0">
           <labels><label locale="en_US" preferred="1"><name_singular>Fully Cataloged &amp; Tagged</name_singular><name_plural>Fully Cataloged &amp; Tagged</name_plural></label></labels>
@@ -240,6 +243,10 @@
     <!-- Accession Lot Elements -->
     <metadataElement code="deed_signed_date" datatype="DateRange">
       <labels><label locale="en_US"><name>Deed of Gift Signed Date</name></label></labels>
+      <settings>
+        <setting name="useDatePicker">1</setting>
+        <setting name="datePickerDateFormat">yy-mm-dd</setting>
+      </settings>
       <typeRestrictions>
         <restriction code="r_lot_deed_date"><table>ca_object_lots</table></restriction>
       </typeRestrictions>

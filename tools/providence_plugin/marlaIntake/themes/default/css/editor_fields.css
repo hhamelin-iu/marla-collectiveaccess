@@ -236,3 +236,23 @@ textarea[cols="147"] { width: 912px; }
 textarea[cols="148"] { width: 918px; }
 textarea[cols="149"] { width: 924px; }
 textarea[cols="150"] { width: 930px; }
+
+/* Donors fields inside Providence ObjectLotEditor */
+.marla-lot-has-donors .caNewItemList,
+.marla-lot-has-donors .caAddItemButton { display: none !important; }
+.marla-lot-donors { clear: both; }
+.marla-lot-donor-inline { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.marla-lot-donor-tbl { border-collapse: collapse; border-spacing: 0; margin-top: 4px; }
+.marla-lot-donor-tbl td { padding: 0 12px 2px 0; vertical-align: top; }
+.marla-lot-donor-tbl .formLabel, .marla-lot-donors .labelInfo > .formLabel { margin-bottom: 4px; }
+.marla-lot-donor-tbl label, .marla-lot-donors label { cursor: default; }
+.marla-lot-donor-hint { margin: 2px 0 3px; color: #666666; font-size: 11px; }
+.marla-lot-donor-ac-sub { opacity: 0.7; font-size: 11px; margin-left: 8px; }
+.marla-lot-donors .caDeleteItemButton .caIcon { font-size: 18px; color: #888888; margin-top: -1px; }
+.marla-lot-donors .caDeleteItemButton:hover .caIcon { color: #eb0000; }
+.marla-lot-add-bar { padding-left: 10px !important; }
+.marla-lot-add-bar a { margin-right: 16px; }
+@media (max-width: 720px) {
+	.marla-lot-donor-tbl, .marla-lot-donor-tbl tbody, .marla-lot-donor-tbl tr, .marla-lot-donor-tbl td { display: block; width: 100%; }
+	.marla-lot-donor-tbl td { padding-right: 0; }
+}

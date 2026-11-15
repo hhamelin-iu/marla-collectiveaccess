@@ -9,6 +9,74 @@ require_once(file_exists(__DIR__ . '/setup.php') ? __DIR__ . '/setup.php' : '/va
 
 $locale_id = 1; // en_US
 
+// ---------------------------------------------------------------------------
+// Schema/List Maintenance (Idempotent): ensure object_lot_statuses supports
+// the full donation-batch lifecycle and deed_signed_date enables date picker.
+// ---------------------------------------------------------------------------
+$t_lot_status_list = new ca_lists();
+$had_potential_acquisition = false;
+if ($t_lot_status_list->load(['list_code' => 'object_lot_statuses'])) {
+    $lot_status_defs = [
+        ['idno' => 'potential_acquisition', 'label_s' => 'Potential Acquisition', 'label_p' => 'Potential Acquisitions', 'default' => 0, 'rank' => 1],
+        ['idno' => 'pending_intake',        'label_s' => 'Pending Accession / Intake', 'label_p' => 'Pending Accession / Intake', 'default' => 0, 'rank' => 2],
+        ['idno' => 'accessioned',           'label_s' => 'Accessioned', 'label_p' => 'Accessioned', 'default' => 1, 'rank' => 3],
+        ['idno' => 'cataloged',             'label_s' => 'Fully Cataloged & Tagged', 'label_p' => 'Fully Cataloged & Tagged', 'default' => 0, 'rank' => 4],
+    ];
+    $t_existing_pa = ca_list_items::find(['list_id' => $t_lot_status_list->getPrimaryKey(), 'idno' => 'potential_acquisition', 'deleted' => 0], ['returnAs' => 'firstModelInstance']);
+    $had_potential_acquisition = (bool)$t_existing_pa;
+
+    foreach ($lot_status_defs as $def) {
+        $t_item = ca_list_items::find(['list_id' => $t_lot_status_list->getPrimaryKey(), 'idno' => $def['idno'], 'deleted' => 0], ['returnAs' => 'firstModelInstance']);
+        if (!$t_item) {
+            $t_item = $t_lot_status_list->addItem($def['idno'], true, $def['default'], null, null, $def['idno'], '', 0, $def['rank']);
+            if ($t_item && $t_item->getPrimaryKey()) {
+                $t_item->setMode(ACCESS_WRITE);
+                $t_item->set('rank', $def['rank']);
+                $t_item->update();
+                $t_item->addLabel(['name_singular' => $def['label_s'], 'name_plural' => $def['label_p']], $locale_id, null, true);
+                echo "Added object_lot_statuses term '{$def['idno']}' (id=" . $t_item->getPrimaryKey() . ")\n";
+            } else {
+                echo "ERROR adding object_lot_statuses term '{$def['idno']}': " . join('; ', $t_lot_status_list->getErrors()) . "\n";
+            }
+        } else {
+            $t_item->setMode(ACCESS_WRITE);
+            $t_item->set('rank', $def['rank']);
+            $t_item->set('is_enabled', 1);
+            $t_item->set('is_default', $def['default']);
+            $t_item->update();
+            $t_item->replaceLabel(['name_singular' => $def['label_s'], 'name_plural' => $def['label_p']], $locale_id, null, true);
+        }
+    }
+
+    // One-time backfill for historical Accessions.xlsx lots imported before potential_acquisition existed.
+    if (!$had_potential_acquisition) {
+        $backfill_map = [
+            'potential_acquisition' => ['2024.8', '2024.9', '2024.32', '2024.36', '2024.41', '2024.45'],
+            'pending_intake'        => ['2024.18', '2024.19', '2024.30', '2025.1', '2025.2', '2025.3', '2025.4', '2025.15', '2025.16', '2025.17', '2025.18', '2026.1'],
+        ];
+        $acc_id = (int)caGetListItemID('object_lot_statuses', 'accessioned');
+        foreach ($backfill_map as $st_idno => $stubs) {
+            $target_id = (int)caGetListItemID('object_lot_statuses', $st_idno);
+            if ($target_id && $acc_id) {
+                $db_bf = new Db();
+                $db_bf->query(
+                    "UPDATE ca_object_lots SET lot_status_id = ? WHERE deleted = 0 AND lot_status_id = ? AND idno_stub IN (?)",
+                    [$target_id, $acc_id, $stubs]
+                );
+                echo "Backfilled {$st_idno} on imported Accessions.xlsx lots (" . $db_bf->affectedRows() . " rows)\n";
+            }
+        }
+    }
+}
+
+$t_deed_el = new ca_metadata_elements();
+if ($t_deed_el->load(['element_code' => 'deed_signed_date'])) {
+    $t_deed_el->setMode(ACCESS_WRITE);
+    $t_deed_el->setSetting('useDatePicker', 1);
+    $t_deed_el->setSetting('datePickerDateFormat', 'yy-mm-dd');
+    $t_deed_el->update();
+}
+
 $uis_config = [
     [
         'code' => 'marla_object_ui',
@@ -23,10 +91,10 @@ $uis_config = [
                 'name' => 'Quick Intake',
                 'is_default' => 1,
                 'placements' => [
-                    'preferred_labels' => ['label' => 'Title as printed on the item (keep regional title)'],
-                    'idno' => ['label' => 'Accession Number (YYYY.LOT.ITEM, e.g. 2024.12.3)'],
+                    'preferred_labels' => ['label' => 'Title (as printed on item)'],
+                    'idno' => ['label' => 'Accession Identifier (YYYY.LOT.ITEM, e.g. 2024.12.3)'],
                     'ca_object_lots' => ['label' => 'Accession Lot / Donation Batch'],
-                    'ca_occurrences' => ['label' => 'Playable Work (type a title to link or create)'],
+                    'ca_occurrences' => ['label' => 'Work / Intellectual Property (link or create)'],
                     'ca_objects.platform' => ['label' => 'Platform of THIS copy'],
                     'ca_storage_locations' => ['label' => 'Shelf / Storage Location'],
                     'ca_objects.condition_grade' => ['label' => 'Condition Grade'],
@@ -34,13 +102,13 @@ $uis_config = [
                     'ca_objects.tag_status' => ['label' => 'Physical Label Status'],
                     'ca_objects.tagged_flag' => ['label' => 'Current Label Affixed'],
                     'ca_object_representations' => ['label' => 'Photos / Scans of this Copy'],
-                    'ca_objects_components_list' => ['label' => 'Component Parts (box, manual, disc...)'],
+                    'ca_objects_components_list' => ['label' => 'Parts (box, manual, disc...)'],
                     'ca_objects.part_code' => ['label' => 'Part Type (components only)'],
                     'ca_objects.part_sequence' => ['label' => 'Part Copy # (components only)'],
                     'ca_objects.media_role' => ['label' => 'Media Role / Disc Identifier (e.g. Disc 1, Claire Disc, Cartridge)'],
                     'ca_objects.rom_md5' => ['label' => 'Dumped ROM MD5 Checksum (Sanni OSCR V5)'],
                     'ca_objects.rom_crc32' => ['label' => 'Dumped ROM CRC32 Checksum (Sanni OSCR V5)'],
-                    'ca_objects.marla_classification' => ['label' => 'Classification'],
+                    'ca_objects.marla_classification' => ['label' => 'Type / Classification'],
                     'status' => null,
                     'access' => null,
                 ]
@@ -55,9 +123,9 @@ $uis_config = [
                     'ca_objects.edition_variant' => ['label' => 'Edition / Variant (e.g. Greatest Hits)'],
                     'ca_objects.region_code' => ['label' => 'Region'],
                     'ca_objects.language' => ['label' => 'Language'],
-                    'ca_objects.release_date' => ['label' => 'Release Date of this Edition'],
-                    'ca_entities' => ['label' => 'Release Entities (Publisher, Port Developer, Distributor)', 'restrict_to_relationship_types' => ['publisher', 'developer', 'distributor']],
-                    'nonpreferred_labels' => ['label' => 'Alternate Titles'],
+                    'ca_objects.release_date' => ['label' => 'Date Issued (this Edition)'],
+                    'ca_entities' => ['label' => 'Publishers & Contributors (Port Developer, Distributor)', 'restrict_to_relationship_types' => ['publisher', 'developer', 'distributor']],
+                    'nonpreferred_labels' => ['label' => 'Alternative Titles'],
                     'ca_objects.upc_barcode' => ['label' => 'UPC'],
                     'ca_objects.isbn_code' => ['label' => 'ISBN'],
                     'ca_objects.serial_number' => ['label' => 'Hardware Serial Number'],
@@ -65,8 +133,8 @@ $uis_config = [
                     'ca_objects.sku_code' => ['label' => 'SKU Code'],
                     'ca_objects.asin_code' => ['label' => 'ASIN Code'],
                     'ca_objects.loc_number' => ['label' => 'Library of Congress Number'],
-                    'ca_objects.dimensions_cm' => ['label' => 'Dimensions (cm)'],
-                    'ca_objects.description' => ['label' => 'Copy Description'],
+                    'ca_objects.dimensions_cm' => ['label' => 'Extent / Dimensions (cm)'],
+                    'ca_objects.description' => ['label' => 'Description'],
                     'ca_objects.mobygames_id' => ['label' => 'MobyGames Game ID'],
                     'ca_objects.consolevariations_id' => ['label' => 'ConsoleVariations ID'],
                     'ca_objects.bgg_id' => ['label' => 'BoardGameGeek ID'],
@@ -80,10 +148,10 @@ $uis_config = [
                 'name' => 'Hierarchy, Relations & Provenance',
                 'is_default' => 0,
                 'placements' => [
-                    'hierarchy_location' => ['label' => 'Parent Item & Component Parts Hierarchy', 'open_hierarchy' => 1],
-                    'ca_objects' => ['label' => 'Cross-Referenced Related Objects'],
-                    'ca_entities' => ['label' => 'Related Entities (Donors, Creators)'],
-                    'ca_objects.provenance_notes' => ['label' => 'Provenance Notes'],
+                    'hierarchy_location' => ['label' => 'Parts & Parent Item Hierarchy', 'open_hierarchy' => 1],
+                    'ca_objects' => ['label' => 'Related Items'],
+                    'ca_entities' => ['label' => 'Related Creators & Contributors (Donors, Creators)'],
+                    'ca_objects.provenance_notes' => ['label' => 'Provenance'],
                     'ca_objects.rom_md5' => ['label' => 'ROM MD5 Hash'],
                     'ca_objects.rom_sha1' => ['label' => 'ROM SHA-1 Hash'],
                     'ca_places' => ['label' => 'Related Places'],
@@ -96,7 +164,7 @@ $uis_config = [
         'code' => 'marla_entity_ui',
         'name' => 'MARLA Entity Editor',
         'table' => 'ca_entities',
-        'replace_screens' => false,
+        'replace_screens' => true,
         'screens' => [
             [
                 'idno' => 'basic',
@@ -104,15 +172,16 @@ $uis_config = [
                 'is_default' => 1,
                 'placements' => [
                     'preferred_labels' => ['label' => 'Entity Name / Organization'],
-                    'idno' => ['label' => 'Identifier'],
-                    'status' => null,
-                    'access' => null,
-                    'ca_entities.donor_email' => ['label' => 'Donor Email (Restricted)'],
-                    'ca_entities.donor_phone_primary' => ['label' => 'Donor Primary Phone (Restricted)'],
-                    'ca_entities.donor_phone_secondary' => ['label' => 'Donor Secondary Phone (Restricted)'],
+                    'ca_entities.donor_email' => ['label' => 'Donor E-mail (Restricted)'],
+                    'ca_entities.donor_phone_primary' => ['label' => 'Phone 1 / Primary Phone (Restricted)'],
+                    'ca_entities.donor_phone_secondary' => ['label' => 'Phone 2 / Secondary Phone (Restricted)'],
                     'nonpreferred_labels' => ['label' => 'Alternate Names / Aliases'],
+                    'idno' => ['label' => 'Identifier'],
+                    'ca_object_lots' => ['label' => 'Related Donation Lots'],
                     'ca_objects' => ['label' => 'Related Objects'],
                     'ca_occurrences' => ['label' => 'Related Intellectual Properties'],
+                    'status' => null,
+                    'access' => null,
                 ]
             ]
         ]
@@ -128,27 +197,27 @@ $uis_config = [
                 'name' => 'Basic Info',
                 'is_default' => 1,
                 'placements' => [
-                    'preferred_labels' => ['label' => 'Work / Game Title'],
-                    'idno' => ['label' => 'ROMIndex ID'],
+                    'preferred_labels' => ['label' => 'Title'],
+                    'idno' => ['label' => 'Identifier (ROMIndex ID)'],
                     'status' => null,
                     'access' => null,
                     'ca_occurrences.platform' => ['label' => 'Platform / System'],
-                    'ca_occurrences.release_date' => ['label' => 'Original Release Date'],
-                    'ca_entities' => ['label' => 'Work Entities (Original Developers & Publishers)', 'restrict_to_relationship_types' => ['developer', 'publisher']],
+                    'ca_occurrences.release_date' => ['label' => 'Date Issued (Original)'],
+                    'ca_entities' => ['label' => 'Creators & Publishers', 'restrict_to_relationship_types' => ['developer', 'publisher']],
                     'ca_occurrences.publisher' => ['label' => 'Publisher (Legacy Summary Text)'],
-                    'ca_occurrences.developer' => ['label' => 'Developer (Legacy Summary Text)'],
+                    'ca_occurrences.developer' => ['label' => 'Creator / Developer (Legacy Summary Text)'],
                     'ca_occurrences.edition_variant' => ['label' => 'Edition / Version'],
                     'ca_occurrences.region_code' => ['label' => 'Region'],
-                    'ca_occurrences.description' => ['label' => 'Description / Gameplay Notes'],
+                    'ca_occurrences.description' => ['label' => 'Description'],
                     'ca_occurrences.ip_full_descriptor' => ['label' => 'IP Full Descriptor'],
                     'ca_occurrences.rom_installed_flag' => ['label' => 'ROM Installed on Arcade Station'],
                     'ca_occurrences.flashcart_path' => ['label' => 'Flashcart / Kiosk File Path (SD Card)'],
-                    'ca_occurrences.media_part_count' => ['label' => 'Required Media Parts Count (Discs/Carts, Default 1)'],
+                    'ca_occurrences.media_part_count' => ['label' => 'Extent (Required Media Parts Count)'],
                     'ca_occurrences.media_roles' => ['label' => 'Required Media Roles (e.g. Leon Disc, Claire Disc)'],
                     'ca_occurrences.rom_crc32' => ['label' => 'ROM CRC32 Checksum (No-Intro / Redump)'],
                     'ca_occurrences.rom_md5' => ['label' => 'ROM MD5 Checksum'],
                     'ca_occurrences.rom_sha1' => ['label' => 'ROM SHA-1 Checksum'],
-                    'ca_occurrences' => ['label' => 'Related Works / Child Builds / Contained Packages'],
+                    'ca_occurrences' => ['label' => 'Related Works / Compilations'],
                     'ca_occurrences.mobygames_id' => ['label' => 'MobyGames ID'],
                     'ca_occurrences.igdb_id' => ['label' => 'IGDB ID'],
                     'ca_occurrences.bgg_id' => ['label' => 'BGG ID'],
@@ -156,9 +225,9 @@ $uis_config = [
                     'ca_occurrences.tmdb_id' => ['label' => 'TMDb ID'],
                     'ca_occurrences.musicbrainz_id' => ['label' => 'MusicBrainz ID'],
                     'ca_occurrences.source_url' => ['label' => 'Source URL'],
-                    'ca_occurrences.attribution_note' => ['label' => 'Attribution Note'],
-                    'nonpreferred_labels' => ['label' => 'Alternate Titles'],
-                    'ca_objects' => ['label' => 'Related Physical Artifacts'],
+                    'ca_occurrences.attribution_note' => ['label' => 'Rights & Attribution'],
+                    'nonpreferred_labels' => ['label' => 'Alternative Titles'],
+                    'ca_objects' => ['label' => 'Related Physical Items'],
                 ]
             ]
         ]
@@ -187,7 +256,7 @@ $uis_config = [
         'code' => 'marla_lot_ui',
         'name' => 'MARLA Donation Lot Editor',
         'table' => 'ca_object_lots',
-        'replace_screens' => false,
+        'replace_screens' => true,
         'screens' => [
             [
                 'idno' => 'basic',
@@ -195,13 +264,14 @@ $uis_config = [
                 'is_default' => 1,
                 'placements' => [
                     'preferred_labels' => ['label' => 'Lot Name / Description'],
-                    'idno_stub' => ['label' => 'Lot Number'],
-                    'status' => null,
-                    'access' => null,
+                    'idno_stub' => ['label' => 'Lot Number (YYYY.Batch, e.g. 2026.2)'],
+                    'lot_status_id' => ['label' => 'Accession / Lot Status'],
                     'ca_object_lots.deed_signed_date' => ['label' => 'Deed of Gift Signed Date'],
-                    'ca_object_lots.iu_foundation_sent' => ['label' => 'IU Foundation Documentation Sent'],
+                    'ca_object_lots.iu_foundation_sent' => ['label' => 'Deed of Gift Sent to IU Foundation?'],
+                    'ca_entities' => ['label' => 'Donors'],
                     'ca_objects' => ['label' => 'Objects in this Lot'],
-                    'ca_entities' => ['label' => 'Donor / Associated Entities'],
+                    'status' => ['label' => 'Internal Workflow Status'],
+                    'access' => null,
                 ]
             ]
         ]
@@ -279,13 +349,16 @@ foreach ($uis_config as $ui_info) {
 
     $ui_id = $t_ui->getPrimaryKey();
 
-    // If replace_screens is true, delete old screens that are not in the new configuration
+    // If replace_screens is true, delete old screens (including unlabeled orphans) that are not in the new configuration
     if (!empty($ui_info['replace_screens'])) {
         $desired_idnos = array_column($ui_info['screens'], 'idno');
-        $existing_screens = $t_ui->getScreens();
-        foreach ($existing_screens as $sid => $sinfo) {
-            if (!in_array($sinfo['idno'], $desired_idnos)) {
-                echo "    Deleting obsolete screen '{$sinfo['idno']}' (id={$sid})...\n";
+        $db_scr = new Db();
+        $qr_scr = $db_scr->query("SELECT screen_id, idno FROM ca_editor_ui_screens WHERE ui_id = ?", [$ui_id]);
+        while ($qr_scr->nextRow()) {
+            $sid = (int)$qr_scr->get('screen_id');
+            $s_idno = (string)$qr_scr->get('idno');
+            if ($s_idno === '' || !in_array($s_idno, $desired_idnos, true)) {
+                echo "    Deleting obsolete screen '{$s_idno}' (id={$sid})...\n";
                 $t_old_s = new ca_editor_ui_screens($sid);
                 $t_old_s->setMode(ACCESS_WRITE);
                 $t_old_s->delete(true);

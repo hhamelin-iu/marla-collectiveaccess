@@ -24,11 +24,13 @@ podman exec -u www-data marla-ca-web php /tmp/setup_marla_editor_uis.php | grep 
 # come from the gitignored enrichment_config.json and are written outside the web root.
 podman exec marla-ca-web rm -rf /var/www/html/app/plugins/marlaIntake
 podman cp "$DIR/providence_plugin/marlaIntake" marla-ca-web:/var/www/html/app/plugins/marlaIntake
+if [ -f "$DIR/enrichment_config.json" ]; then
 python3 -c '
 import json, sys
 c = json.load(open(sys.argv[1]))
 print(json.dumps({k: c.get(k, "") for k in ("twitch_client_id", "twitch_client_secret", "steamgriddb_api_key")}))
 ' "$DIR/enrichment_config.json" | podman exec -i marla-ca-web sh -c 'umask 077; cat > /var/www/marla_secrets.json; chown www-data:www-data /var/www/marla_secrets.json'
+fi
 podman exec marla-ca-web chown -R www-data:www-data /var/www/html/app/plugins/marlaIntake
 
 # 5. Clear caches

@@ -96,14 +96,14 @@
 	$vs_parts_subheading = "";
 	if (is_array($va_children) && sizeof($va_children) > 0) {
 		$va_display_parts = $va_children;
-		$vs_parts_heading = "Included Parts &amp; Components";
-		$vs_parts_subheading = "Physical components preserved with this catalog entry";
+		$vs_parts_heading = "Parts";
+		$vs_parts_subheading = "Physical parts included with this item";
 	} elseif ($t_parent && $t_parent->getPrimaryKey()) {
 		$va_siblings = $t_parent->getHierarchyChildren();
 		if (is_array($va_siblings) && sizeof($va_siblings) > 1) {
 			$va_display_parts = $va_siblings;
-			$vs_parts_heading = "All Components in this Accession Set";
-			$vs_parts_subheading = "Physical components preserved with parent item: " . htmlspecialchars($t_parent->get('ca_objects.preferred_labels'));
+			$vs_parts_heading = "All Parts in this Set";
+			$vs_parts_subheading = "Part of " . htmlspecialchars($t_parent->get('ca_objects.preferred_labels'));
 		}
 	}
 
@@ -237,7 +237,7 @@
 					<!-- Core Details Table -->
 					<div class="marla-meta-table" style="margin-bottom: 1.5rem;">
 						<div class="marla-meta-row" style="display: flex; padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0;">
-							<div style="width: 140px; font-weight: 600; color: #555;">Accession ID</div>
+							<div style="width: 140px; font-weight: 600; color: #555;">Accession Identifier</div>
 							<div style="flex-grow: 1; font-family: monospace; font-size: 1.05rem; font-weight: 700; color: #990000;">
 								<?= htmlspecialchars($t_object->get('ca_objects.idno')); ?>
 							</div>
@@ -252,14 +252,14 @@
 
 						<?php if ($vs_date = $t_object->get('ca_objects.release_date')) { ?>
 						<div class="marla-meta-row" style="display: flex; padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0;">
-							<div style="width: 140px; font-weight: 600; color: #555;">Release Date</div>
+							<div style="width: 140px; font-weight: 600; color: #555;">Date Issued</div>
 							<div style="flex-grow: 1;"><?= htmlspecialchars($vs_date); ?></div>
 						</div>
 						<?php } ?>
 
 						<?php if ($vs_dev = $t_object->get('ca_objects.developer')) { ?>
 						<div class="marla-meta-row" style="display: flex; padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0;">
-							<div style="width: 140px; font-weight: 600; color: #555;">Developer</div>
+							<div style="width: 140px; font-weight: 600; color: #555;">Creator</div>
 							<div style="flex-grow: 1;"><?= htmlspecialchars($vs_dev); ?></div>
 						</div>
 						<?php } ?>
@@ -320,7 +320,7 @@
 					<!-- Description -->
 					<?php if ($vs_desc = $t_object->get('ca_objects.description')) { ?>
 						<div class="unit" style="margin-bottom: 1.5rem;">
-							<label style="font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; color: #555;">Overview &amp; Curatorial Description</label>
+							<label style="font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; color: #555;">Description</label>
 							<div class="trimText" style="line-height: 1.6; color: #333; margin-top: 0.35rem;">
 								<?= nl2br($vs_desc); ?>
 							</div>
@@ -337,13 +337,13 @@
 						'UPC / Barcode' => $vs_upc,
 						'Serial #' => $vs_serial,
 						'Part / Model #' => $vs_mpn,
-						'Authority Source' => $vs_source_url ? "<a href='{$vs_source_url}' target='_blank' rel='noopener'>View Reference Source <i class='fa fa-external-link'></i></a>" : null
+						'Source' => $vs_source_url ? "<a href='{$vs_source_url}' target='_blank' rel='noopener'>View Source <i class='fa fa-external-link'></i></a>" : null
 					]);
 
 					if (sizeof($va_authorities) > 0) { ?>
 						<div class="marla-authorities-box" style="margin: 1.5rem 0; padding: 1rem; background: #fdfdfd; border: 1px dashed #ccc; border-radius: 4px;">
 							<div style="font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; color: #555; margin-bottom: 0.5rem;">
-								Authority Identifiers &amp; Commercial Codes
+								Identifiers
 							</div>
 							<div style="display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.875rem;">
 								<?php foreach ($va_authorities as $vs_k => $vs_v) { ?>
@@ -364,18 +364,18 @@
 					<div class="row">
 						<div class="col-sm-12">		
 							{{{<ifcount code="ca_entities" min="1"><div class="unit">
-								<ifcount code="ca_entities" min="1" max="1"><label>Related person / studio</label></ifcount>
-								<ifcount code="ca_entities" min="2"><label>Related people / studios</label></ifcount>
+								<ifcount code="ca_entities" min="1" max="1"><label>Creator / Contributor</label></ifcount>
+								<ifcount code="ca_entities" min="2"><label>Creators / Contributors</label></ifcount>
 								<unit relativeTo="ca_entities" delimiter="<br/>"><l>^ca_entities.preferred_labels</l> (^relationship_typename)</unit>
 							</div></ifcount>}}}
 							
 							{{{<ifcount code="ca_occurrences" min="1"><div class="unit">
-								<label>Playable Work / ROMIndex Record</label>
+								<label>Work Record</label>
 								<unit relativeTo="ca_occurrences" delimiter="<br/>"><l>^ca_occurrences.preferred_labels</l> (^relationship_typename)</unit>
 							</div></ifcount>}}}
 							
 							{{{<ifcount code="ca_places" min="1"><div class="unit">
-								<label>Place of Origin / Manufacture</label>
+								<label>Place of Origin</label>
 								<unit relativeTo="ca_places" delimiter="<br/>"><l>^ca_places.preferred_labels</l> (^relationship_typename)</unit>
 							</div></ifcount>}}}
 						</div>

@@ -418,6 +418,7 @@ class MarlaGameSources {
 		return [
 			'isbn' => $clean,
 			'title' => $title,
+			'authors' => $authors,
 			'developers' => $authors,
 			'publishers' => $pubs,
 			'release_date' => $date,

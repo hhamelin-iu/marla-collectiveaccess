@@ -334,7 +334,7 @@ if ($vn_next_id > 0) {
 				</span>
 				<?php if ($vs_idno) { ?>
 					<span style="font-family: monospace; font-size: 0.85rem; font-weight: 700; color: #555; background: #eef2f5; padding: 2px 8px; border-radius: 3px;">
-						ID: <?= htmlspecialchars($vs_idno); ?>
+						Identifier: <?= htmlspecialchars($vs_idno); ?>
 					</span>
 				<?php } ?>
 			</div>
@@ -372,14 +372,14 @@ if ($vn_next_id > 0) {
 			</div>
 			<div style="font-size: 1rem; color: #555; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px;">
 				<?php if ($vs_year) { ?>
-					<span><i class="fa fa-calendar" style="color: #666;"></i> <strong>Year:</strong> <?= htmlspecialchars($vs_year); ?></span>
+					<span><i class="fa fa-calendar" style="color: #666;"></i> <strong>Date Issued:</strong> <?= htmlspecialchars($vs_year); ?></span>
 				<?php } ?>
 				<?php if (!empty($va_work_developers)) { ?>
 					<span>&bull;</span>
-					<span><i class="fa fa-code" style="color: #666;"></i> <strong>Dev:</strong> <?= htmlspecialchars(join(', ', array_column($va_work_developers, 'name'))); ?></span>
+					<span><i class="fa fa-code" style="color: #666;"></i> <strong>Creator:</strong> <?= htmlspecialchars(join(', ', array_column($va_work_developers, 'name'))); ?></span>
 				<?php } elseif ($vs_developer) { ?>
 					<span>&bull;</span>
-					<span><i class="fa fa-code" style="color: #666;"></i> <strong>Dev:</strong> <?= htmlspecialchars($vs_developer); ?></span>
+					<span><i class="fa fa-code" style="color: #666;"></i> <strong>Creator:</strong> <?= htmlspecialchars($vs_developer); ?></span>
 				<?php } ?>
 			</div>
 		</div>
@@ -404,7 +404,7 @@ if ($vn_next_id > 0) {
 				<?php if ($vs_description) { ?>
 					<div style="margin-bottom: 1.5rem;">
 						<label style="font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; color: #555; display: block; margin-bottom: 0.5rem;">
-							Curatorial Overview
+							Description
 						</label>
 						<?php
 							$vs_clean_desc = preg_replace('/<br\s*\/?>/i', "\n", (string)$vs_description);
@@ -422,7 +422,7 @@ if ($vn_next_id > 0) {
 				<div class="marla-meta-table" style="font-size: 0.925rem;">
 					<?php if (count($va_parent_packages) > 0) { ?>
 					<div style="display: flex; padding: 0.5rem 0; border-bottom: 1px solid #f0f0f0; align-items: flex-start;">
-						<div style="width: 140px; font-weight: 600; color: #555; padding-top: 2px;">Compilations</div>
+						<div style="width: 140px; font-weight: 600; color: #555; padding-top: 2px;">Part of</div>
 						<div style="flex-grow: 1; color: #111;">
 							<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
 								<?php foreach ($va_parent_packages as $pkg) { ?>
@@ -448,7 +448,7 @@ if ($vn_next_id > 0) {
 
 					<?php if (!empty($va_work_developers)) { ?>
 					<div style="display: flex; padding: 0.45rem 0; border-bottom: 1px solid #f0f0f0;">
-						<div style="width: 140px; font-weight: 600; color: #555;">Developer(s)</div>
+						<div style="width: 140px; font-weight: 600; color: #555;">Creator(s)</div>
 						<div style="flex-grow: 1; color: #111;">
 							<?php
 								$dev_htmls = [];
@@ -461,7 +461,7 @@ if ($vn_next_id > 0) {
 					</div>
 					<?php } elseif ($vs_developer) { ?>
 					<div style="display: flex; padding: 0.45rem 0; border-bottom: 1px solid #f0f0f0;">
-						<div style="width: 140px; font-weight: 600; color: #555;">Developer</div>
+						<div style="width: 140px; font-weight: 600; color: #555;">Creator</div>
 						<div style="flex-grow: 1; color: #111;"><?= htmlspecialchars($vs_developer); ?></div>
 					</div>
 					<?php } ?>
@@ -488,7 +488,7 @@ if ($vn_next_id > 0) {
 
 					<?php if ($vs_release_date) { ?>
 					<div style="display: flex; padding: 0.45rem 0; border-bottom: 1px solid #f0f0f0;">
-						<div style="width: 140px; font-weight: 600; color: #555;">Release Date</div>
+						<div style="width: 140px; font-weight: 600; color: #555;">Date Issued</div>
 						<div style="flex-grow: 1; color: #111;"><?= htmlspecialchars($vs_release_date); ?></div>
 					</div>
 					<?php } ?>
@@ -525,7 +525,7 @@ if ($vn_next_id > 0) {
 					?>
 					<?php if (count($va_auth_links) > 0) { ?>
 					<div style="display: flex; padding: 0.45rem 0; border-bottom: 1px solid #f0f0f0; align-items: center;">
-						<div style="width: 140px; font-weight: 600; color: #555;">Authority Links</div>
+						<div style="width: 140px; font-weight: 600; color: #555;">Identifiers</div>
 						<div style="flex-grow: 1; display: flex; flex-wrap: wrap; gap: 6px;">
 							<?= implode(' ', $va_auth_links); ?>
 						</div>
@@ -534,7 +534,7 @@ if ($vn_next_id > 0) {
 
 					<?php if ($vs_attribution) { ?>
 					<div style="display: flex; padding: 0.45rem 0; font-size: 0.85rem; color: #666;">
-						<div style="width: 140px; font-weight: 600; color: #555;">Attribution</div>
+						<div style="width: 140px; font-weight: 600; color: #555;">Source / Attribution</div>
 						<div style="flex-grow: 1;">
 							<?= htmlspecialchars($vs_attribution); ?>
 							<?php if ($vs_source_url) { ?>
@@ -747,10 +747,10 @@ if ($vn_next_id > 0) {
 										<?= htmlspecialchars($b['platform'] ?: 'Multi-Platform'); ?>
 									</td>
 									<td style="padding: 8px 10px; font-family: monospace; font-size: 0.8rem; color: #0369a1;">
-										<?= $b['crc32'] ? htmlspecialchars($b['crc32']) : '<span style="color:#94a3b8">—</span>'; ?>
+										<?= $b['crc32'] ? htmlspecialchars($b['crc32']) : '<span style="color:#94a3b8">-</span>'; ?>
 									</td>
 									<td style="padding: 8px 10px; font-family: monospace; font-size: 0.8rem; color: #475569;">
-										<?= $b['md5'] ? htmlspecialchars($b['md5']) : '<span style="color:#94a3b8">—</span>'; ?>
+										<?= $b['md5'] ? htmlspecialchars($b['md5']) : '<span style="color:#94a3b8">-</span>'; ?>
 									</td>
 									<td style="padding: 8px 10px;">
 										<?php if ($b['installed']) { ?>
@@ -869,7 +869,7 @@ if ($vn_next_id > 0) {
 										<?php if (!empty($art['developers'])) { ?>
 											<div style="font-size: 0.825rem; color: #4a5568; margin-bottom: 0.45rem; display: flex; align-items: center; gap: 6px;">
 												<i class="fa fa-code" style="color: #64748b;"></i>
-												<strong>Dev / Port:</strong> <?= htmlspecialchars(join(', ', $art['developers'])); ?>
+												<strong>Creator / Contributor:</strong> <?= htmlspecialchars(join(', ', $art['developers'])); ?>
 											</div>
 										<?php } ?>
 
@@ -877,7 +877,7 @@ if ($vn_next_id > 0) {
 										<?php if (count($art['components']) > 0) { ?>
 											<div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed #cbd5e0;">
 												<div style="font-size: 0.775rem; font-weight: 700; text-transform: uppercase; color: #718096; letter-spacing: 0.5px; margin-bottom: 6px;">
-													Included Parts &amp; Components (<?= count($art['components']); ?>)
+													Parts (<?= count($art['components']); ?>)
 												</div>
 												<div style="display: flex; flex-wrap: wrap; gap: 4px;">
 													<?php foreach ($art['components'] as $comp) { ?>
