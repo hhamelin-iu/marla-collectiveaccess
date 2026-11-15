@@ -29,8 +29,13 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 		$req = $this->getRequest();
 		$mod_path = $req ? (string)$req->getModulePath() : '';
 
+		if ($req) {
+			$local_css_v = @filemtime(__CA_THEME_DIR__ . '/css/local.css') ?: 1;
+			MetaTagManager::addLink('stylesheet', __CA_URL_ROOT__ . '/themes/default/css/local.css?v=' . $local_css_v, 'text/css');
+		}
 		if ($req && strpos($mod_path, 'marlaIntake') === 0) {
-			MetaTagManager::addLink('stylesheet', __CA_URL_ROOT__ . '/app/plugins/marlaIntake/themes/default/css/intake.css?v=1', 'text/css');
+			$intake_css_v = @filemtime(__DIR__ . '/themes/default/css/intake.css') ?: 1;
+			MetaTagManager::addLink('stylesheet', __CA_URL_ROOT__ . '/app/plugins/marlaIntake/themes/default/css/intake.css?v=' . $intake_css_v, 'text/css');
 		}
 		if ($req && strpos($mod_path, 'object_lots') !== false) {
 			$lot_urls = json_encode([

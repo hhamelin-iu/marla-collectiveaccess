@@ -16,11 +16,11 @@ podman cp "$PATCH_DIR/multipart_id_numbering.conf" marla-ca-web:$CONF_LOCAL/mult
 # 2. Local app.conf (component types, unique accession numbers)
 podman cp "$PATCH_DIR/app.conf" marla-ca-web:$CONF_LOCAL/app.conf
 
-# 2b. Global Providence UI theme (local.css + MARLA logo)
+# 2b. Global Providence UI theme (local.css + MARLA header emblem)
 PROVIDENCE_THEME_DIR="$(cd "$DIR/.." && pwd)/providence/themes/default"
 podman cp "$PROVIDENCE_THEME_DIR/css/local.css" marla-ca-web:/var/www/html/themes/default/css/local.css
-podman cp "$PROVIDENCE_THEME_DIR/graphics/logos/logo.svg" marla-ca-web:/var/www/html/themes/default/graphics/logos/logo.svg
-podman exec marla-ca-web chown www-data:www-data /var/www/html/themes/default/css/local.css /var/www/html/themes/default/graphics/logos/logo.svg
+podman cp "$PROVIDENCE_THEME_DIR/graphics/logos/marla_emblem.png" marla-ca-web:/var/www/html/themes/default/graphics/logos/marla_emblem.png
+podman exec marla-ca-web chown www-data:www-data /var/www/html/themes/default/css/local.css /var/www/html/themes/default/graphics/logos/marla_emblem.png
 
 # 3. Run idempotent bootstrapper (statuses, entity types, roles, editor UIs)
 podman exec marla-ca-web mkdir -p /tmp/marla-tools

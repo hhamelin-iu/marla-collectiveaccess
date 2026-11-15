@@ -54,7 +54,7 @@ collectiveaccess/
 ├── providence/                        # Global Providence UI branding (CSS + logo)
 │   └── themes/default/
 │       ├── css/local.css              # Global IU Crimson/slate theme, editor & inspector cards, Firefox field sizing
-│       └── graphics/logos/logo.svg    # MARLA • ROM Archive header logo
+│       └── graphics/logos/marla_emblem.png # MARLA favicon emblem paired beside CollectiveAccess wordmark
 ├── data/                              # Legacy and raw input spreadsheets
 ├── import_ready/                      # Normalized CSV imports (Works, Objects, Parts)
 ├── mappings/                          # CollectiveAccess data importer mappings (XLSX)
@@ -137,7 +137,7 @@ Converts MARLA's internal cataloging shorthand (e.g., `VG`, `BG`, `TTRPG`, `Rele
 Deploys the standalone Pawtucket child theme (`pawtucket/themes/marla/`), `marlaTheme` plugin (`pawtucket/plugins/marlaTheme/`), and `pawtucket/conf/local/app.conf` into `marla-ca-pawtucket` (and configures `setup.php` for `__CA_THEME__ = 'marla'`), then purges template and `CompositeCache` caches.
 
 ### `deploy_providence_config.sh`
-Deploys `tools/providence_patch/`, global Providence styling (`providence/themes/default/{css/local.css,graphics/logos/logo.svg}`), and the modular `tools/providence_plugin/marlaIntake/` plugin, writes API secrets to `/var/www/marla_secrets.json`, and runs `tools/bootstrap_marla.php --apply`.
+Deploys `tools/providence_patch/`, global Providence styling (`providence/themes/default/{css/local.css,graphics/logos/marla_emblem.png}`), and the modular `tools/providence_plugin/marlaIntake/` plugin, writes API secrets to `/var/www/marla_secrets.json`, and runs `tools/bootstrap_marla.php --apply`.
 
 ---
 
