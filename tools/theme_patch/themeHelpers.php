@@ -2111,3 +2111,50 @@ function marlaGetThumbnailSourceBadgeHtml($qr_res, $vs_table, $vs_thumbnail, $po
 
 	return "<span class='thumb-source-badge {$vs_class}' data-title='{$vs_tooltip_escaped}' aria-label='{$vs_tooltip_escaped}'>{$vs_badge_escaped}</span>";
 }
+
+/**
+ * Returns the external marketing mirror base URL without trailing slash.
+ * Resolves MARLA_MARKETING_URL env var -> theme/app.conf marla_marketing_url -> default.
+ */
+function marlaGetMarketingUrl($po_request = null) {
+	$vs_env = getenv('MARLA_MARKETING_URL');
+	if (is_string($vs_env) && strlen(trim($vs_env))) {
+		return rtrim(trim($vs_env), '/');
+	}
+	if ($po_request && is_object($po_request->config)) {
+		$vs_cfg = $po_request->config->get('marla_marketing_url');
+		if (is_string($vs_cfg) && strlen(trim($vs_cfg))) {
+			return rtrim(trim($vs_cfg), '/');
+		}
+	}
+	return 'https://marla-test.lore-club.org';
+}
+
+/**
+ * Returns a cached map of marla_classifications identifiers/labels -> list item_id.
+ */
+function marlaGetClassificationIdMap() {
+	static $va_cache = null;
+	if ($va_cache !== null) {
+		return $va_cache;
+	}
+	$va_cache = [];
+	$o_db = new Db();
+	$qr = $o_db->query("
+		SELECT li.item_id, li.idno, ll.name_singular, ll.name_plural
+		FROM ca_list_items li
+		JOIN ca_lists l ON l.list_id = li.list_id AND l.list_code = 'marla_classifications'
+		LEFT JOIN ca_list_item_labels ll ON ll.item_id = li.item_id
+		WHERE li.deleted = 0 AND li.parent_id IS NOT NULL
+	");
+	while ($qr->nextRow()) {
+		$vn_id = (int)$qr->get('item_id');
+		foreach (['idno', 'name_singular', 'name_plural'] as $vs_col) {
+			$vs_key = trim((string)$qr->get($vs_col));
+			if ($vs_key !== '') {
+				$va_cache[$vs_key] = $vn_id;
+			}
+		}
+	}
+	return $va_cache;
+}

@@ -142,7 +142,7 @@ Secrets are never committed. Copy `.env.example` to `.env` (gitignored) and fill
 
 ## 5. Staff Workflows
 
-- **Accession an item:** Providence, *New > MARLA Intake*. Type the title; pick the catalog Work (it is linked) or an IGDB game (opens a draft Work pre-filled from IGDB). Every draft field can be changed before saving: title, alternate titles, date, developer, publisher, description, the platforms it was released on (add or remove; a platform MARLA has no term for is created on save), and the cover (IGDB, a SteamGridDB poster, an uploaded file, or none), each with an optional credit for where a change came from. "Not on IGDB" is the same form, blank. Then choose the copy's platform, classification, lot (a new lot can be created in place), shelf and condition, and save. Picking an IGDB game ticks Game / Video Game / Published Release; the record type is derived from the classifications. Lot, shelf and condition carry over to the next item. Add photos and component parts from the editor link shown after saving.
+- **Accession an item:** Providence, *New > Objects > Intake Workflow*. Type the title; pick the catalog Work (it is linked) or an IGDB game (opens a draft Work pre-filled from IGDB). Every draft field can be changed before saving: title, alternate titles, date, developer, publisher, description, the platforms it was released on (add or remove; a platform MARLA has no term for is created on save), and the cover (IGDB, a SteamGridDB poster, an uploaded file, or none), each with an optional credit for where a change came from. "Not on IGDB" is the same form, blank. Then choose the copy's platform, classification, lot (a new lot can be created in place), shelf and condition, and save. Picking an IGDB game ticks Game / Video Game / Published Release; the record type is derived from the classifications. Lot, shelf and condition carry over to the next item. Add photos and component parts from the editor link shown after saving.
 - **Accession a batch from a spreadsheet:** fill `intake/intake_template.csv` (see `intake/intake_example.csv`), run `python3 tools/intake_batch.py batch.csv` until it reports no errors, then `--apply`. The batch appears in Providence as a set.
 - **Access:** two roles. *Administrator* can do everything. *User* (student workers and staff) has full access to every record and its details, donors included, but cannot change how CollectiveAccess is set up (users, roles, lists, metadata elements, relationship types, screens, mappings, access control). An account with no role has no access. To give someone access, add them to the User role; `tools/simplify_roles.php` (dry run by default) defines both roles.
 - **Shelf audit:** Providence or the public catalog, browse by *Shelf / Location*; or filter Works by *Shelf / Location in Lab*.
@@ -181,9 +181,6 @@ podman exec marla-ca-web /var/www/html/support/bin/caUtils rebuild-search-index 
 # Rebuild search index for Artifacts (objects)
 podman exec marla-ca-web /var/www/html/support/bin/caUtils rebuild-search-index --tables=ca_objects
 
-# Run enrichment in dry-run mode
-python3 tools/enrich_catalog.py --limit 10
-
-# Ingest all release platforms from IGDB
-python3 tools/ingest_igdb_platforms.py --apply
+# Validate catalog integrity
+python3 tools/lint_catalog.py --details /tmp/lint
 ```

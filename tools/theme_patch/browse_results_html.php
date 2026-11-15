@@ -80,15 +80,23 @@ if (!$vb_ajax) {	// !ajax
 			}
 		}
 
-		$va_category_pills = [
-			['id' => null, 'label' => 'All Items', 'icon' => 'fa-th-large', 'url' => caNavUrl($this->request, '', 'Browse', 'objects', ['clear' => 1])],
-			['id' => 24, 'label' => 'Video Games', 'icon' => 'fa-gamepad', 'url' => caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => 24])],
-			['id' => 25, 'label' => 'Consoles & Systems', 'icon' => 'fa-desktop', 'url' => caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => 25])],
-			['id' => 26, 'label' => 'Accessories', 'icon' => 'fa-plug', 'url' => caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => 26])],
-			['id' => 27, 'label' => 'Tabletop & Board Games', 'icon' => 'fa-cube', 'url' => caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => 27])],
-			['id' => 28, 'label' => 'Books & Guides', 'icon' => 'fa-book', 'url' => caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => 28])],
-			['id' => 29, 'label' => 'Merch & Ephemera', 'icon' => 'fa-tag', 'url' => caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => 29])],
+		$va_pill_defs = [
+			['idno' => null,                  'label' => 'All Items',             'icon' => 'fa-th-large'],
+			['idno' => 'game_release',        'label' => 'Video Games',           'icon' => 'fa-gamepad'],
+			['idno' => 'hardware_console',    'label' => 'Consoles & Systems',    'icon' => 'fa-desktop'],
+			['idno' => 'hardware_peripheral', 'label' => 'Accessories',           'icon' => 'fa-plug'],
+			['idno' => 'tabletop_game',       'label' => 'Tabletop & Board Games','icon' => 'fa-cube'],
+			['idno' => 'publication_text',    'label' => 'Books & Guides',        'icon' => 'fa-book'],
+			['idno' => 'promotional_merch',   'label' => 'Merch & Ephemera',      'icon' => 'fa-tag'],
 		];
+		$va_category_pills = [];
+		foreach ($va_pill_defs as $va_def) {
+			if ($va_def['idno'] === null) {
+				$va_category_pills[] = ['id' => null, 'label' => $va_def['label'], 'icon' => $va_def['icon'], 'url' => caNavUrl($this->request, '', 'Browse', 'objects', ['clear' => 1])];
+			} elseif ($vn_type_id = (int)caGetListItemID('object_types', $va_def['idno'])) {
+				$va_category_pills[] = ['id' => $vn_type_id, 'label' => $va_def['label'], 'icon' => $va_def['icon'], 'url' => caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => $vn_type_id])];
+			}
+		}
 ?>
 <div class="marla-browse-categories" style="margin-bottom: 1.25rem; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0.25rem 0;">
 	<div style="display: flex; gap: 0.5rem; align-items: center; white-space: nowrap; flex-wrap: wrap;">

@@ -47,12 +47,19 @@ if($this->request->isLoggedIn()){
 	if (!$this->request->config->get(['dontAllowRegistrationAndLogin', 'dont_allow_registration_and_login']) && !$this->request->config->get('dontAllowRegistration')) { $user_links[] = "<li><a href='#' onclick='caMediaPanel.showPanel(\"".caNavUrl($this->request, '', 'LoginReg', 'RegisterForm', array())."\"); return false;' >"._t("Register")."</a></li>"; }
 }
 $has_user_links = (sizeof($user_links) > 0);
+$vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingUrl($this->request) : 'https://marla-test.lore-club.org';
 
 ?><!DOCTYPE html>
 <html lang="en">
 	<head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0"/>
+	<!-- Indiana University Official Favicons -->
+	<link rel="icon" type="image/x-icon" href="/favicon.ico?v=iu"/>
+	<link rel="shortcut icon" href="https://assets.iu.edu/favicon.ico"/>
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=iu"/>
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=iu"/>
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=iu"/>
 	<?= MetaTagManager::getHTML(); ?>
 	<?= AssetLoadManager::getLoadHTML($this->request); ?>
 
@@ -1296,7 +1303,7 @@ footer .rvt-sr-only {
 	<header class="rvt-header" data-site-header="">
 		<div class="rvt-header__inner">
 			<!-- IU Lockup & Trident -->
-			<a class="rvt-lockup" href="https://marla-test.lore-club.org/" target="_self">
+			<a class="rvt-lockup" href="<?= $vs_marketing_url; ?>/" target="_self">
 				<div class="rvt-lockup__tab">
 					<rvt-logo-iu tab="true"/>
 				</div>
@@ -1311,16 +1318,16 @@ footer .rvt-sr-only {
 				<nav class="rvt-header-menu" data-rvt-priority-nav="" aria-label="Main Site Navigation">
 					<ul class="rvt-header-menu__list" data-rvt-priority-nav-links="">
 						<li class="rvt-header-menu__item">
-							<a class="rvt-header-menu__link" href="https://marla-test.lore-club.org/about/" target="_self">About</a>
+							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/about/" target="_self">About</a>
 						</li>
 						<li class="rvt-header-menu__item">
-							<a class="rvt-header-menu__link" href="https://marla-test.lore-club.org/collections/" target="_self">Explore Collections</a>
+							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/collections/" target="_self">Explore Collections</a>
 						</li>
 						<li class="rvt-header-menu__item">
-							<a class="rvt-header-menu__link" href="https://marla-test.lore-club.org/blog/" target="_self">Blog</a>
+							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/blog/" target="_self">Blog</a>
 						</li>
 						<li class="rvt-header-menu__item">
-							<a class="rvt-header-menu__link" href="https://marla-test.lore-club.org/contact/" target="_self">Contact</a>
+							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/contact/" target="_self">Contact</a>
 						</li>
 					</ul>
 				</nav>
@@ -1342,18 +1349,17 @@ footer .rvt-sr-only {
 			<nav aria-label="Global" class="rvt-sidenav" data-rvt-sidenav="">
 				<span class="rvt-sidenav__label [ rvt-p-left-sm ]">Site navigation</span>
 				<ul class="rvt-sidenav__list [ rvt-p-top-xs ]">
-					<li class="rvt-sidenav__item"></li>
 					<li class="rvt-sidenav__item">
-						<a class="rvt-sidenav__link" href="https://marla-test.lore-club.org/about/" target="_self">About</a>
+						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/about/" target="_self">About</a>
 					</li>
 					<li class="rvt-sidenav__item">
-						<a class="rvt-sidenav__link" href="https://marla-test.lore-club.org/collections/" target="_self">Explore Collections</a>
+						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/collections/" target="_self">Explore Collections</a>
 					</li>
 					<li class="rvt-sidenav__item">
-						<a class="rvt-sidenav__link" href="https://marla-test.lore-club.org/blog/" target="_self">Blog</a>
+						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/blog/" target="_self">Blog</a>
 					</li>
 					<li class="rvt-sidenav__item">
-						<a class="rvt-sidenav__link" href="https://marla-test.lore-club.org/contact/" target="_self">Contact</a>
+						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/contact/" target="_self">Contact</a>
 					</li>
 				</ul>
 			</nav>
@@ -1414,8 +1420,8 @@ footer .rvt-sr-only {
 		}
 
 		$va_crumbs = [
-			['label' => 'Home', 'url' => 'https://marla-test.lore-club.org/'],
-			['label' => 'Explore Collections', 'url' => 'https://marla-test.lore-club.org/collections/'],
+			['label' => 'Home', 'url' => $vs_marketing_url . '/'],
+			['label' => 'Explore Collections', 'url' => $vs_marketing_url . '/collections/'],
 		];
 
 		$vs_front_url = caNavUrl($this->request, '', 'Front', 'Index');

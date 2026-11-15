@@ -9,12 +9,15 @@
 
 $va_access_values = $this->getVar("access_values");
 $qr_res = $this->getVar('featured_set_items_as_search_result');
+$vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingUrl($this->request) : 'https://marla-test.lore-club.org';
 $vs_browse_url = caNavUrl($this->request, '', 'Browse', 'occurrences');
 $vs_artifacts_url = caNavUrl($this->request, '', 'Browse', 'objects');
 $vs_search_url = caNavUrl($this->request, '', 'MultiSearch', 'Index');
 $vs_vg_url = caNavUrl($this->request, '', 'Browse', 'occurrences');
-$vs_ttrpg_url = caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => 27]);
-$vs_hardware_url = caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => 25]);
+$vn_ttrpg_type_id = (int)caGetListItemID('object_types', 'tabletop_game');
+$vn_hardware_type_id = (int)caGetListItemID('object_types', 'hardware_console');
+$vs_ttrpg_url = $vn_ttrpg_type_id ? caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => $vn_ttrpg_type_id]) : $vs_artifacts_url;
+$vs_hardware_url = $vn_hardware_type_id ? caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => $vn_hardware_type_id]) : $vs_artifacts_url;
 ?>
 
 <div class="marla-front-container">
@@ -43,8 +46,8 @@ $vs_hardware_url = caNavUrl($this->request, '', 'Browse', 'objects', ['facet' =>
 			<div class="marla-hero__actions rvt-m-top-md rvt-flex rvt-flex-wrap rvt-items-center rvt-gap-sm">
 				<a class="rvt-button rvt-button--secondary" href="<?= $vs_browse_url; ?>" target="_self">Browse Playable Works</a>
 				<a class="rvt-button rvt-button--plain" href="<?= $vs_artifacts_url; ?>" target="_self">Browse Physical Artifacts &rarr;</a>
-				<a class="rvt-button rvt-button--plain" href="https://marla-test.lore-club.org/about/" target="_self">About MARLA &rarr;</a>
-				<a class="rvt-button rvt-button--plain" href="https://marla-test.lore-club.org/contact/" target="_self">Visit the Lab &rarr;</a>
+				<a class="rvt-button rvt-button--plain" href="<?= $vs_marketing_url; ?>/about/" target="_self">About MARLA &rarr;</a>
+				<a class="rvt-button rvt-button--plain" href="<?= $vs_marketing_url; ?>/contact/" target="_self">Visit the Lab &rarr;</a>
 			</div>
 		</div>
 	</section>
@@ -184,7 +187,7 @@ $vs_hardware_url = caNavUrl($this->request, '', 'Browse', 'objects', ['facet' =>
 				<p class="marla-info-card__text">
 					Located in the Luddy School at 535 W. Michigan St. Come sit on our couch, roll dice, explore classic systems, or conduct hands-on game studies.
 				</p>
-				<a class="rvt-button rvt-button--secondary rvt-m-top-sm" href="https://marla-test.lore-club.org/contact/" target="_self">Plan Your Visit</a>
+				<a class="rvt-button rvt-button--secondary rvt-m-top-sm" href="<?= $vs_marketing_url; ?>/contact/" target="_self">Plan Your Visit</a>
 			</div>
 		</div>
 	</section>

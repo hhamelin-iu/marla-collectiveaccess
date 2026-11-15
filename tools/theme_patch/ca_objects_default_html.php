@@ -35,30 +35,8 @@
 		}
 	}
 
-	// Classification tag mapping to list_item_ids for clickable browse links
-	$va_classification_map = [
-		'Game' => 186, 'Games' => 186,
-		'Video Game' => 187, 'Video Games' => 187, 'VG' => 187,
-		'Board Game' => 188, 'Board Games' => 188, 'BG' => 188,
-		'Tabletop RPG' => 189, 'Tabletop RPGs' => 189, 'TTRPG' => 189,
-		'Published Release' => 190, 'Published Releases' => 190, 'Release' => 190,
-		'Hardware' => 191,
-		'System' => 192, 'Systems' => 192, 'Platform' => 192,
-		'Accessory' => 193, 'Accessories' => 193,
-		'Replacement Parts' => 194, 'Parts' => 194,
-		'Supplemental Material' => 195, 'Supplemental Materials' => 195, 'Supplemental' => 195,
-		'Ephemera' => 196,
-		'Merchandise' => 197,
-		'Literature' => 198,
-		'Film' => 199, 'Films' => 199,
-		'Audio' => 200, 'Music' => 200,
-		'Toy' => 201, 'Toys' => 201,
-		'Tool' => 202, 'Tools' => 202,
-		'Unofficial' => 203, 'Bootleg' => 203,
-		'Reproduction' => 204, 'Reproductions' => 204,
-		'Dedicated' => 205, 'Dedicated Mini' => 205,
-		'Student Work' => 206, 'Student Works' => 206
-	];
+	// Resolve marla_classifications item_ids dynamically from list idno/labels
+	$va_classification_map = function_exists('marlaGetClassificationIdMap') ? marlaGetClassificationIdMap() : [];
 
 	// Object category info
 	$vn_type_id = (int)$t_object->get('ca_objects.type_id');
