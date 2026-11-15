@@ -49,7 +49,7 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 		}
 		if (($req = $this->getRequest()) && $req->user && $req->user->canDoAction('can_create_ca_objects') && isset($menu_bar['New']['navigation']['objects'])) {
 			$cached_menu = (string)Session::getVar('ca_nav_menubar_cache');
-			if ($cached_menu !== '' && (strpos($cached_menu, 'MARLA Intake') !== false || strpos($cached_menu, '>Occurrences<') === false)) {
+			if ($cached_menu !== '' && (strpos($cached_menu, 'MARLA Intake') !== false || strpos($cached_menu, '>Occurrences<') === false || strpos($cached_menu, 'Gift / Donation') !== false || strpos($cached_menu, 'Purchase / Lab Acquisition') !== false)) {
 				Session::setVar('ca_nav_menubar_cache', null);
 			}
 			require_once(__CA_APP_DIR__ . '/controllers/editor/objects/ObjectEditorController.php');

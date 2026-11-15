@@ -10,9 +10,25 @@ require_once(file_exists(__DIR__ . '/setup.php') ? __DIR__ . '/setup.php' : '/va
 $locale_id = 1; // en_US
 
 // ---------------------------------------------------------------------------
-// Schema/List Maintenance (Idempotent): ensure object_lot_statuses supports
-// the full donation-batch lifecycle and deed_signed_date enables date picker.
+// Schema/List Maintenance (Idempotent): ensure object_lot_types labels match
+// MARLA terminology ("Donation", "Acquisition"), object_lot_statuses supports
+// the full donation-batch lifecycle, and deed_signed_date enables date picker.
 // ---------------------------------------------------------------------------
+$t_lot_type_list = new ca_lists();
+if ($t_lot_type_list->load(['list_code' => 'object_lot_types'])) {
+    $lot_type_labels = [
+        'gift'     => ['s' => 'Donation',    'p' => 'Donations'],
+        'purchase' => ['s' => 'Acquisition', 'p' => 'Acquisitions'],
+    ];
+    foreach ($lot_type_labels as $idno => $lbl) {
+        $t_item = ca_list_items::find(['list_id' => $t_lot_type_list->getPrimaryKey(), 'idno' => $idno, 'deleted' => 0], ['returnAs' => 'firstModelInstance']);
+        if ($t_item) {
+            $t_item->setMode(ACCESS_WRITE);
+            $t_item->replaceLabel(['name_singular' => $lbl['s'], 'name_plural' => $lbl['p']], $locale_id, null, true);
+        }
+    }
+}
+
 $t_lot_status_list = new ca_lists();
 $had_potential_acquisition = false;
 if ($t_lot_status_list->load(['list_code' => 'object_lot_statuses'])) {

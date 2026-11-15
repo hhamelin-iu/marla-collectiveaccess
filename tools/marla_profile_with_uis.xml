@@ -698,8 +698,8 @@
         <item idno="gift" enabled="1" default="1" access="0" value="gift" rank="70">
           <labels>
             <label locale="en_US" preferred="1">
-              <name_singular>Gift / Donation</name_singular>
-              <name_plural>Gifts / Donations</name_plural>
+              <name_singular>Donation</name_singular>
+              <name_plural>Donations</name_plural>
               <description/>
             </label>
           </labels>
@@ -707,8 +707,8 @@
         <item idno="purchase" enabled="1" default="0" access="0" value="purchase" rank="71">
           <labels>
             <label locale="en_US" preferred="1">
-              <name_singular>Purchase / Lab Acquisition</name_singular>
-              <name_plural>Purchases / Lab Acquisitions</name_plural>
+              <name_singular>Acquisition</name_singular>
+              <name_plural>Acquisitions</name_plural>
               <description/>
             </label>
           </labels>

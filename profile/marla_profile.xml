@@ -121,10 +121,10 @@
       </labels>
       <items>
         <item idno="gift" enabled="1" default="1">
-          <labels><label locale="en_US" preferred="1"><name_singular>Gift / Donation</name_singular><name_plural>Gifts / Donations</name_plural></label></labels>
+          <labels><label locale="en_US" preferred="1"><name_singular>Donation</name_singular><name_plural>Donations</name_plural></label></labels>
         </item>
         <item idno="purchase" enabled="1" default="0">
-          <labels><label locale="en_US" preferred="1"><name_singular>Purchase / Lab Acquisition</name_singular><name_plural>Purchases / Lab Acquisitions</name_plural></label></labels>
+          <labels><label locale="en_US" preferred="1"><name_singular>Acquisition</name_singular><name_plural>Acquisitions</name_plural></label></labels>
         </item>
         <item idno="temporary_deposit" enabled="1" default="0">
           <labels><label locale="en_US" preferred="1"><name_singular>Temporary Deposit</name_singular><name_plural>Temporary Deposits</name_plural></label></labels>
