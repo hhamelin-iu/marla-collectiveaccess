@@ -9,6 +9,14 @@ PAW_DIR="$ROOT/pawtucket"
 
 echo "Deploying MARLA child theme, plugin, and config to marla-ca-pawtucket..."
 
+# Seed fallback conf and font assets from themes/default so Configuration::load() and AssetLoadManager resolve them in themes/marla
+podman exec marla-ca-pawtucket sh -c '
+  mkdir -p /var/www/html/themes/marla/conf /var/www/html/themes/marla/assets/pawtucket/css
+  cp -rn /var/www/html/themes/default/conf/* /var/www/html/themes/marla/conf/ 2>/dev/null || true
+  cp -rn /var/www/html/themes/default/assets/pawtucket/css/fonts.css /var/www/html/themes/marla/assets/pawtucket/css/ 2>/dev/null || true
+  cp -rn /var/www/html/themes/default/assets/pawtucket/css/theme.css /var/www/html/themes/marla/assets/pawtucket/css/ 2>/dev/null || true
+  cp -rn /var/www/html/themes/default/assets/pawtucket/fonts /var/www/html/themes/marla/assets/pawtucket/ 2>/dev/null || true
+'
 podman cp "$PAW_DIR/themes/marla" marla-ca-pawtucket:/var/www/html/themes/
 podman cp "$PAW_DIR/plugins/marlaTheme" marla-ca-pawtucket:/var/www/html/app/plugins/
 podman cp "$PAW_DIR/conf/local/app.conf" marla-ca-pawtucket:/var/www/html/app/conf/local/app.conf
