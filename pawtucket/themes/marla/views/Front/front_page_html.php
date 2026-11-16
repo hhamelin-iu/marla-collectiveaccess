@@ -44,7 +44,7 @@ $vs_hardware_url = $vn_hardware_type_id ? caNavUrl($this->request, '', 'Browse',
 				</div>
 			</form>
 			<div class="marla-hero__actions rvt-m-top-md rvt-flex rvt-flex-wrap rvt-items-center rvt-gap-sm">
-				<a class="rvt-button rvt-button--secondary" href="<?= $vs_browse_url; ?>" target="_self">Browse Playable Works</a>
+				<a class="rvt-button rvt-button--secondary" href="<?= $vs_browse_url; ?>" target="_self">Browse Playable Works &rarr;</a>
 				<a class="rvt-button rvt-button--plain" href="<?= $vs_artifacts_url; ?>" target="_self">Browse Physical Artifacts &rarr;</a>
 				<a class="rvt-button rvt-button--plain" href="<?= $vs_marketing_url; ?>/about/" target="_self">About MARLA &rarr;</a>
 				<a class="rvt-button rvt-button--plain" href="<?= $vs_marketing_url; ?>/contact/" target="_self">Visit the Lab &rarr;</a>
