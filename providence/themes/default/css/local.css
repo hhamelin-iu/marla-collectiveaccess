@@ -940,8 +940,10 @@ textarea[cols="150"] { width: 930px; }
 .marla-lot-add-bar a {
 	margin-right: 16px;
 	color: var(--marla-crimson);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 	font-size: 12.5px;
-	font-weight: 600;
+	font-weight: 500;
+	letter-spacing: 0.01em;
 	line-height: 1.4;
 }
 .bundleContainer div.button a:hover,
