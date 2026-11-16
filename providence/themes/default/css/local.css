@@ -402,8 +402,11 @@ div.control-box {
 	border-radius: var(--marla-radius) !important;
 	padding: 8px 12px;
 	margin-bottom: 10px;
-	box-sizing: border-box;
-	width: 100%;
+	box-sizing: border-box !important;
+	float: none !important;
+	clear: both;
+	overflow: hidden;
+	width: auto !important;
 }
 
 div.control-box-left-content {
