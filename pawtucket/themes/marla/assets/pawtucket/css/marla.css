@@ -1597,3 +1597,24 @@ footer .rvt-sr-only {
 	padding-left: 0 !important;
 	padding-right: 0 !important;
 }
+
+/* Override stock main.css broken Lato/LatoLight rules (unloaded font files) with Rivet sans-serif */
+body,
+h1, h2, h3, h4, h5, h6,
+.detail #detailTools,
+.btn-default,
+.btn-search,
+.searchBuilderSubmit,
+.front h1,
+.front .heroSearch h1,
+.front .heroSearch h2,
+.jcarousel-caption {
+	font-family: var(--rvt-font-family-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif) !important;
+}
+
+b,
+strong,
+label,
+.detail label {
+	font-family: inherit !important;
+}
