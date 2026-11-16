@@ -473,16 +473,15 @@ a.form-button.deleteButton > span.form-button {
 	height: auto;
 	margin: 0;
 	padding: 6px 14px;
-	border-radius: 5px;
+	border-radius: 4px;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 	font-size: 13px !important;
-	font-weight: 600;
+	font-weight: 700;
 	line-height: 1.3;
-	border: 1px solid var(--marla-border);
+	border: 2px solid var(--marla-border);
 	background-color: #ffffff;
 	color: var(--marla-slate);
-	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+	box-shadow: none;
 }
 
 /* Reset upstream `a.form-button span` negative-margin sprite rules on nested label spans */
@@ -509,20 +508,19 @@ div.control-box a.form-button > span.form-button > i.caIcon,
 a.form-button:has(i.fa-check-circle) > span.form-button > i.caIcon,
 a.form-button:has(.cancelIcon) > span.form-button > i.caIcon,
 a.form-button.deleteButton > span.form-button > i.caIcon {
-	font-size: 14px !important;
+	font-size: 13px !important;
 	padding-right: 0 !important;
 	margin-right: 0 !important;
 	line-height: 1;
 	color: inherit !important;
 }
 
-/* 1. Primary Action: Save / Done (solid MARLA crimson button) */
+/* 1. Primary Action: Save / Done (IU Rivet solid crimson button) */
 div.control-box a.form-button:has(i.fa-check-circle) > span.form-button,
 a.form-button:has(i.fa-check-circle) > span.form-button {
 	background-color: var(--marla-crimson) !important;
-	border-color: var(--marla-crimson-dark) !important;
+	border-color: var(--marla-crimson) !important;
 	color: #ffffff !important;
-	box-shadow: 0 1px 2px rgba(153, 0, 0, 0.2);
 }
 
 div.control-box a.form-button:has(i.fa-check-circle):hover > span.form-button,
@@ -530,33 +528,31 @@ div.control-box a.form-button:has(i.fa-check-circle):focus > span.form-button,
 a.form-button:has(i.fa-check-circle):hover > span.form-button,
 a.form-button:has(i.fa-check-circle):focus > span.form-button {
 	background-color: var(--marla-crimson-dark) !important;
-	border-color: #5c0000 !important;
+	border-color: var(--marla-crimson-dark) !important;
 	color: #ffffff !important;
-	box-shadow: 0 2px 4px rgba(153, 0, 0, 0.28);
 }
 
-/* 2. Secondary Positive Action: e.g., Save and keep context (crimson-outlined surface button) */
+/* 2. Secondary Positive Action: e.g., Save and keep context (IU Rivet secondary button) */
 div.control-box a.form-button:not(:has(i.fa-check-circle)):not(:has(.cancelIcon)):not(.deleteButton) > span.form-button {
 	background-color: #ffffff !important;
-	border-color: var(--marla-crimson-border) !important;
+	border-color: var(--marla-crimson) !important;
 	color: var(--marla-crimson) !important;
 }
 
 div.control-box a.form-button:not(:has(i.fa-check-circle)):not(:has(.cancelIcon)):not(.deleteButton):hover > span.form-button,
 div.control-box a.form-button:not(:has(i.fa-check-circle)):not(:has(.cancelIcon)):not(.deleteButton):focus > span.form-button {
-	background-color: var(--marla-crimson-soft) !important;
-	border-color: var(--marla-crimson) !important;
+	background-color: #f7f7f7 !important;
+	border-color: var(--marla-crimson-dark) !important;
 	color: var(--marla-crimson-dark) !important;
 }
 
-/* 3. Secondary Neutral / Dismiss Action: Cancel / Reset (subtle outlined slate button) */
+/* 3. Neutral / Dismiss Action: Cancel / Reset (plain flat button) */
 div.control-box a.form-button:has(.cancelIcon) > span.form-button,
 a.form-button:has(.cancelIcon) > span.form-button {
 	background-color: #ffffff !important;
 	border-color: var(--marla-border) !important;
 	color: var(--marla-slate) !important;
-	font-weight: 500;
-	box-shadow: none;
+	font-weight: 600;
 }
 
 div.control-box a.form-button:has(.cancelIcon):hover > span.form-button,
@@ -568,14 +564,14 @@ a.form-button:has(.cancelIcon):focus > span.form-button {
 	color: var(--marla-ink) !important;
 }
 
-/* 4. Destructive Action: Delete (subtle danger button) */
+/* 4. Destructive Action: Delete (flat crimson-text plain button) */
 div.control-box a.form-button.deleteButton > span.form-button,
 a.form-button.deleteButton > span.form-button,
 div.control-box a.form-button:has(.deleteIcon) > span.form-button {
-	background-color: #fff1f2 !important;
-	border-color: #fecdd3 !important;
-	color: #be123c !important;
-	box-shadow: none;
+	background-color: #ffffff !important;
+	border-color: var(--marla-border) !important;
+	color: var(--marla-crimson) !important;
+	font-weight: 600;
 }
 
 div.control-box a.form-button.deleteButton:hover > span.form-button,
@@ -584,9 +580,9 @@ a.form-button.deleteButton:hover > span.form-button,
 a.form-button.deleteButton:focus > span.form-button,
 div.control-box a.form-button:has(.deleteIcon):hover > span.form-button,
 div.control-box a.form-button:has(.deleteIcon):focus > span.form-button {
-	background-color: #ffe4e6 !important;
-	border-color: #fda4af !important;
-	color: #9f1239 !important;
+	background-color: #f7f7f7 !important;
+	border-color: var(--marla-crimson) !important;
+	color: var(--marla-crimson-dark) !important;
 }
 
 a.form-button:hover,
