@@ -69,6 +69,8 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 	<link rel="stylesheet" href="https://unpkg.com/rivet-core@3.0.0-alpha.9/dist/rivet.css"/>
 	<link rel="stylesheet" href="https://unpkg.com/rivet-core@3.0.0-alpha.9/dist/rivet-stickers.css"/>
 	<link rel="stylesheet" href="https://unpkg.com/rivet-core@3.0.0-alpha.9/dist/rivet-icons.css"/>
+	<?php $vs_marla_css_v = @filemtime(__CA_THEME_DIR__ . '/assets/pawtucket/css/marla.css') ?: '1'; ?>
+	<link rel="stylesheet" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/css/marla.css?v=<?= $vs_marla_css_v; ?>" type="text/css" media="all"/>
 
 	<title><?= (MetaTagManager::getWindowTitle()) ? MetaTagManager::getWindowTitle() : $this->request->config->get("app_display_name"); ?></title>
 	

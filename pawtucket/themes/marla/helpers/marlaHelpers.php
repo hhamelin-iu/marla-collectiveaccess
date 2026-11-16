@@ -131,7 +131,7 @@ function marlaGetPlatformList($ps_platform_string) {
  * @return string
  */
 function marlaGetPlatformIconsHtml($ps_platform_string, $ps_theme_url = "") {
-	if (!$ps_theme_url) { $ps_theme_url = "/themes/default"; }
+	if (!$ps_theme_url) { $ps_theme_url = "/themes/marla"; }
 	$va_platforms = marlaGetPlatformList($ps_platform_string);
 	if (!sizeof($va_platforms)) { return ""; }
 
@@ -191,7 +191,7 @@ function marlaGetOwnedLineHtml($qr_res) {
  * @return string
  */
 function marlaGetPlatformBadgeHtml($ps_platform_string, $ps_theme_url = "", $ps_suffix = "", $pb_owned_style = false, $ps_link_url = "") {
-	if (!$ps_theme_url) { $ps_theme_url = "/themes/default"; }
+	if (!$ps_theme_url) { $ps_theme_url = "/themes/marla"; }
 	$va_platforms = marlaGetPlatformList($ps_platform_string);
 	if (!sizeof($va_platforms)) { return ""; }
 
