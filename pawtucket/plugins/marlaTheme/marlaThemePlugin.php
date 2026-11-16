@@ -24,6 +24,21 @@ class marlaThemePlugin extends BaseApplicationPlugin {
                 break;
             }
         }
+
+        // Redirect legacy/malformed /Detail//<idno> URLs (missing detail type segment)
+        $reqUri = $_SERVER['REQUEST_URI'] ?? '';
+        if (preg_match('~^(.*?/Detail)//([^/?#]+)(.*)$~', $reqUri, $m) && !headers_sent()) {
+            $id = rawurldecode($m[2]);
+            if (preg_match('/^\d{4}\./', $id)) {
+                $type = 'objects';
+            } elseif (preg_match('/^(org_|ind_|fam_)/', $id)) {
+                $type = 'entities';
+            } else {
+                $type = 'occurrences';
+            }
+            header('Location: ' . $m[1] . '/' . $type . '/' . $m[2] . $m[3], true, 302);
+            exit;
+        }
     }
 
     public function checkStatus() {
