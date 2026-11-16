@@ -939,7 +939,7 @@ textarea[cols="150"] { width: 930px; }
 .bundleContainer div.button a,
 .marla-lot-add-bar a {
 	margin-right: 16px;
-	color: var(--marla-crimson);
+	color: #134959;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 	font-size: 12.5px;
 	font-weight: 500;
@@ -948,7 +948,7 @@ textarea[cols="150"] { width: 930px; }
 }
 .bundleContainer div.button a:hover,
 .marla-lot-add-bar a:hover {
-	color: var(--marla-crimson-dark);
+	color: #0d333f;
 	text-decoration: underline;
 }
 @media (max-width: 720px) {
