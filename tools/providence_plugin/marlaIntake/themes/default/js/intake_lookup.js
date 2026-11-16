@@ -73,9 +73,12 @@
 		var n3 = draftShown ? '3' : '2';
 		var n4 = draftShown ? '4' : '3';
 		var n5 = draftShown ? '5' : '4';
-		$('#mi-n3, #mi-nav-n3').text(n3);
-		$('#mi-n4, #mi-nav-n4').text(n4);
-		$('#mi-n-comp, #mi-nav-comp').text(n5);
+		$('#mi-n3').text(n3);
+		$('#mi-n4').text(n4);
+		$('#mi-n-comp').text(n5);
+		$('#mi-nav-copy').text(n3 + '. Physical Copy');
+		$('#mi-nav-lot').text(n4 + '. Accession & Shelf');
+		$('#mi-nav-comp-link').text(n5 + '. Component Parts');
 		$('#mi-nav-work-li').toggle(!!draftShown);
 	};
 

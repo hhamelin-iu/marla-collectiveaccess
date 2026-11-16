@@ -98,24 +98,25 @@
 
 		var $detailRow = $('<tr class="mi-comp-detail-row" style="display:none"><td colspan="6">' +
 			'<div class="mi-grid">' +
-			'<div><label style="margin-top:0;font-size:11px;">Part Condition Notes</label><input type="text" class="mi-comp-notes" placeholder="e.g. Light scratches, torn cover..."></div>' +
-			'<div><label style="margin-top:0;font-size:11px;">ROM MD5</label><input type="text" class="mi-comp-md5" placeholder="Optional 32-char hash"></div>' +
-			'<div><label style="margin-top:0;font-size:11px;">ROM CRC32</label><input type="text" class="mi-comp-crc" placeholder="Optional 8-char hash"></div>' +
+			'<div class="formLabel"><label>Part Condition Notes</label><br><input type="text" class="mi-comp-notes" placeholder="e.g. Light scratches, torn cover..."></div>' +
+			'<div class="formLabel"><label>ROM MD5</label><br><input type="text" class="mi-comp-md5" placeholder="Optional 32-char hash"></div>' +
+			'<div class="formLabel"><label>ROM CRC32</label><br><input type="text" class="mi-comp-crc" placeholder="Optional 8-char hash"></div>' +
 			'</div></td></tr>');
 		if (notesVal) { $detailRow.find('.mi-comp-notes').val(notesVal); }
 		if (md5Val) { $detailRow.find('.mi-comp-md5').val(md5Val); }
 		if (crcVal) { $detailRow.find('.mi-comp-crc').val(crcVal); }
 
-		var $detBtn = $('<button type="button" class="mi-btn2" style="padding:2px 6px;font-size:11px;border-color:#94a3b8;color:#334155;" title="Notes / ROM Hashes">...</button>').on('click', function () {
+		var $detBtn = $('<button type="button" class="mi-btn2" title="Notes / ROM Hashes">...</button>').on('click', function () {
 			$detailRow.toggle();
 		});
-		var $rmBtn = $('<button type="button" class="mi-btn2" style="padding:2px 7px; font-size:11px; color:#991b1b; border-color:#fca5a5;" title="Remove Part">&#10005;</button>').on('click', function () {
+		var $rmBtn = $('<a href="#" class="caDeleteItemButton" title="Remove Part"><i class="caIcon fas fa-times-circle fa-1x"></i></a>').on('click', function (e) {
+			e.preventDefault();
 			$detailRow.remove();
 			$tr.remove();
 			MI.highlightDupComponents();
 			updateCompEmptyHint();
 		});
-		var $actCell = $('<td>').append($('<div class="mi-comp-actions">').append($detBtn, $rmBtn));
+		var $actCell = $('<td>').append($('<div class="mi-comp-actions" style="align-items:center;">').append($detBtn, $rmBtn));
 
 		$tr.append($codeCell, $seqCell, $descCell, $condCell, $locCell, $actCell);
 		$tr.data('detailRow', $detailRow);
@@ -210,7 +211,8 @@
 	};
 
 	MI.initComponents = function () {
-		$('#mi-add-comp').on('click', function () {
+		$('#mi-add-comp').on('click', function (e) {
+			e.preventDefault();
 			var code = $('#mi-comp-tbody tr.mi-comp-row').length === 0 ? 'A' : 'D';
 			var pair = makePartRow(code, nextSeqFor(code), '');
 			$('#mi-comp-tbody').append(pair[0], pair[1]);
