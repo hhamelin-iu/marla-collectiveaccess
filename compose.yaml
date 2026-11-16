@@ -81,6 +81,7 @@ services:
       - ./tools/providence_patch/multipart_id_numbering.conf:/var/www/html/app/conf/local/multipart_id_numbering.conf:ro,z
       - ./providence/themes/default/css/local.css:/var/www/html/themes/default/css/local.css:ro,z
       - ./providence/themes/default/graphics/logos/marla_emblem.png:/var/www/html/themes/default/graphics/logos/marla_emblem.png:ro,z
+      - ./providence/themes/default/graphics/favicons:/var/www/html/themes/default/graphics/favicons:ro,z
       - ./providence/app/widgets/recentlyCreated/recentlyCreatedWidget.php:/var/www/html/app/widgets/recentlyCreated/recentlyCreatedWidget.php:ro,z
     ports:
       - "127.0.0.1:8080:80"
@@ -113,6 +114,7 @@ services:
       - ./pawtucket/themes/marla:/var/www/html/themes/marla:z
       - ./pawtucket/plugins/marlaTheme:/var/www/html/app/plugins/marlaTheme:z
       - ./pawtucket/conf/local/app.conf:/var/www/html/app/conf/local/app.conf:ro,z
+      - ./pawtucket/conf/local/headers.conf:/var/www/html/app/conf/local/headers.conf:ro,z
     ports:
       - "127.0.0.1:8081:80"
     networks: [marla-net]

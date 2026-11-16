@@ -32,6 +32,8 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 		if ($req) {
 			$local_css_v = @filemtime(__CA_THEME_DIR__ . '/css/local.css') ?: 1;
 			MetaTagManager::addLink('stylesheet', __CA_URL_ROOT__ . '/themes/default/css/local.css?v=' . $local_css_v, 'text/css');
+			MetaTagManager::addLink('icon', __CA_URL_ROOT__ . '/themes/default/graphics/favicons/favicon.ico?v=2', 'image/x-icon');
+			MetaTagManager::addLink('apple-touch-icon', __CA_URL_ROOT__ . '/themes/default/graphics/favicons/apple-touch-icon.png?v=2', 'image/png');
 		}
 		if ($req && strpos($mod_path, 'object_lots') !== false) {
 			$lot_urls = json_encode([

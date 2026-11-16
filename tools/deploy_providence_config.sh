@@ -16,13 +16,17 @@ podman cp "$PATCH_DIR/multipart_id_numbering.conf" marla-ca-web:$CONF_LOCAL/mult
 # 2. Local app.conf (component types, unique accession numbers)
 podman cp "$PATCH_DIR/app.conf" marla-ca-web:$CONF_LOCAL/app.conf
 
-# 2b. Global Providence UI theme (local.css + MARLA header emblem) & widgets
+# 2b. Global Providence UI theme (local.css + MARLA header emblem + favicons) & widgets
 PROVIDENCE_DIR="$(cd "$DIR/.." && pwd)/providence"
 PROVIDENCE_THEME_DIR="$PROVIDENCE_DIR/themes/default"
 podman cp "$PROVIDENCE_THEME_DIR/css/local.css" marla-ca-web:/var/www/html/themes/default/css/local.css
 podman cp "$PROVIDENCE_THEME_DIR/graphics/logos/marla_emblem.png" marla-ca-web:/var/www/html/themes/default/graphics/logos/marla_emblem.png
+podman cp "$PROVIDENCE_THEME_DIR/graphics/favicons" marla-ca-web:/var/www/html/themes/default/graphics/
+for fav in favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png; do
+    podman cp "$PROVIDENCE_THEME_DIR/graphics/favicons/$fav" "marla-ca-web:/var/www/html/$fav"
+done
 podman cp "$PROVIDENCE_DIR/app/widgets/recentlyCreated/recentlyCreatedWidget.php" marla-ca-web:/var/www/html/app/widgets/recentlyCreated/recentlyCreatedWidget.php
-podman exec marla-ca-web chown www-data:www-data /var/www/html/themes/default/css/local.css /var/www/html/themes/default/graphics/logos/marla_emblem.png /var/www/html/app/widgets/recentlyCreated/recentlyCreatedWidget.php
+podman exec marla-ca-web chown -R www-data:www-data /var/www/html/themes/default/css/local.css /var/www/html/themes/default/graphics/logos/marla_emblem.png /var/www/html/themes/default/graphics/favicons /var/www/html/app/widgets/recentlyCreated/recentlyCreatedWidget.php /var/www/html/favicon.ico /var/www/html/favicon-16x16.png /var/www/html/favicon-32x32.png /var/www/html/apple-touch-icon.png
 
 # 3. Run idempotent bootstrapper (statuses, entity types, roles, editor UIs)
 podman exec marla-ca-web mkdir -p /tmp/marla-tools
