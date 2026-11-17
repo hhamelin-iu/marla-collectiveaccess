@@ -4,7 +4,6 @@
  */
 print caFormControlBox(
 	caFormJSButton($this->request, __CA_NAV_ICON_SAVE__, "<span class='mi-save-label'>" . _t("Save") . "</span>", 'mi-save', ['href' => '#']) . ' ' .
-	caFormJSButton($this->request, __CA_NAV_ICON_DUPLICATE__, "<span class='mi-dup-label'>" . _t("Save and keep context") . "</span>", 'mi-save-dup', ['href' => '#']) . ' ' .
 	caFormJSButton($this->request, __CA_NAV_ICON_CANCEL__, _t("Cancel"), 'mi-bottom-reset', ['href' => '#']),
 	'',
 	''

@@ -230,10 +230,10 @@
 		$('#mi-q').focus();
 	};
 
-	MI.runSave = function (keepCopyContext) {
+	MI.runSave = function () {
 		var D = MI.D, S = MI.state;
 		if (S.saving) { return; }
-		var $lbl = keepCopyContext ? $('.mi-dup-label') : $('.mi-save-label');
+		var $lbl = $('.mi-save-label');
 		var origText = $lbl.first().text();
 
 		if (MI.highlightDupComponents()) {
@@ -243,7 +243,7 @@
 
 		MI.clearFeedback();
 		S.saving = true;
-		$('#mi-save, #mi-save-dup, #mi-top-save, #mi-top-save-dup').css('pointer-events', 'none').css('opacity', '0.6');
+		$('#mi-save, #mi-top-save').css('pointer-events', 'none').css('opacity', '0.6');
 		$lbl.text('Saving...');
 
 		var fd = new FormData(), add = function (k, v) { fd.append(k, v == null ? '' : v); };
@@ -319,30 +319,14 @@
 			MI.clearCopyPhotos();
 			$('#mi-serial, #mi-upc, #mi-isbn').val('');
 			MI.updateDetailsBadge();
-			if (!keepCopyContext) {
-				MI.resetWholeForm();
-				$('#mi-idno').val(r.next_idno || ''); $('#mi-idno-msg').text('');
-			} else {
-				if (S.W && S.W.mode !== 'existing' && r.work) {
-					S.W = {mode: 'existing', work_id: r.work.id, platformIds: []};
-					S.selectedWorkTitle = r.work.title || $.trim($('#mi-title').val()) || 'Linked Catalog Record';
-					$('#mi-work').hide(); MI.setStepNumbers(false);
-					$('#mi-chosen').show().html('<div class="mi-chosen"><div>' +
-						'<div class="mi-t" style="font-size:15px;font-weight:600">' + MI.esc(S.selectedWorkTitle) + '</div>' +
-						'<div class="mi-meta">Linked to catalog #' + MI.esc(String(r.work.id)) + ' (ready for next copy).</div>' +
-						'<div style="margin-top:6px"><button type="button" class="mi-link" id="mi-change">Change record</button></div></div></div>');
-					$('#mi-change').on('click', MI.resetPick);
-				}
-				$('#mi-cnotes').val($('#mi-sealed').is(':checked') ? 'Factory Sealed' : '');
-				$('#mi-idno').val(r.next_idno || ''); $('#mi-idno-msg').text('');
-				$('#mi-title').focus().select();
-			}
+			MI.resetWholeForm();
+			$('#mi-idno').val(r.next_idno || ''); $('#mi-idno-msg').text('');
 			MI.updateSidebar();
 		}).fail(function () {
 			MI.showFeedback('mi-err', 'No reply from the server. Search Find &gt; Objects for ' + MI.esc($('#mi-idno').val()) + ' before retrying.', true);
 		}).always(function () {
 			S.saving = false;
-			$('#mi-save, #mi-save-dup, #mi-top-save, #mi-top-save-dup').css('pointer-events', '').css('opacity', '');
+			$('#mi-save, #mi-top-save').css('pointer-events', '').css('opacity', '');
 			$lbl.text(origText);
 		});
 	};
@@ -453,8 +437,7 @@
 			});
 		$('#mi-copy-photos').on('change', function () { MI.addCopyPhotoFileList(this.files); });
 
-		$('#mi-save, #mi-top-save').on('click', function (e) { e.preventDefault(); MI.runSave(false); });
-		$('#mi-save-dup, #mi-top-save-dup').on('click', function (e) { e.preventDefault(); MI.runSave(true); });
+		$('#mi-save, #mi-top-save').on('click', function (e) { e.preventDefault(); MI.runSave(); });
 		$('#mi-top-reset, #mi-bottom-reset').on('click', function (e) {
 			e.preventDefault();
 			MI.clearFeedback();

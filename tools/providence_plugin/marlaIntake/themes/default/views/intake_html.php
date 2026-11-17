@@ -8,7 +8,6 @@ $js_v = @filemtime(__DIR__ . '/../js/intake_core.js') ?: 2;
 
 print caFormControlBox(
 	caFormJSButton($this->request, __CA_NAV_ICON_SAVE__, "<span class='mi-save-label'>" . _t("Save") . "</span>", 'mi-top-save', ['href' => '#']) . ' ' .
-	caFormJSButton($this->request, __CA_NAV_ICON_DUPLICATE__, "<span class='mi-dup-label'>" . _t("Save and keep context") . "</span>", 'mi-top-save-dup', ['href' => '#']) . ' ' .
 	caFormJSButton($this->request, __CA_NAV_ICON_CANCEL__, _t("Cancel"), 'mi-top-reset', ['href' => '#']),
 	'',
 	''
