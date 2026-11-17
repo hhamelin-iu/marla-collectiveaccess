@@ -990,6 +990,9 @@ textarea[cols="150"] { width: 930px; }
 .marla-lot-add-bar { padding: 8px 10px !important; }
 .bundleContainer div.button a,
 .marla-lot-add-bar a {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
 	margin-right: 16px;
 	color: #134959;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -997,6 +1000,12 @@ textarea[cols="150"] { width: 930px; }
 	font-weight: 500;
 	letter-spacing: 0.01em;
 	line-height: 1.4;
+}
+.bundleContainer div.button a i.caIcon,
+.marla-lot-add-bar a i.caIcon {
+	vertical-align: middle;
+	line-height: 1;
+	margin: 0;
 }
 .bundleContainer div.button a:hover,
 .marla-lot-add-bar a:hover {
