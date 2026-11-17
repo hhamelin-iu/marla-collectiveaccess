@@ -96,6 +96,24 @@ if ($t_lot_status_list->load(['list_code' => 'object_lot_statuses'])) {
     }
 }
 
+// Sync existing ca_object_lots.status from lot_status_id so standard workflow status stays aligned internally
+$lot_to_workflow_status = [
+    'potential_acquisition' => 0, // New
+    'pending_intake'        => 1, // Editing in Progress
+    'accessioned'           => 2, // Editing Complete
+    'cataloged'             => 4, // Completed
+];
+$db_sync = new Db();
+foreach ($lot_to_workflow_status as $lot_idno => $wf_status) {
+    $lot_status_item_id = (int)caGetListItemID('object_lot_statuses', $lot_idno);
+    if ($lot_status_item_id) {
+        $db_sync->query(
+            "UPDATE ca_object_lots SET status = ? WHERE deleted = 0 AND lot_status_id = ? AND status <> ?",
+            [$wf_status, $lot_status_item_id, $wf_status]
+        );
+    }
+}
+
 $t_deed_el = new ca_metadata_elements();
 if ($t_deed_el->load(['element_code' => 'deed_signed_date'])) {
     $t_deed_el->setMode(ACCESS_WRITE);
@@ -366,7 +384,6 @@ $uis_config = [
                     'ca_object_lots.iu_foundation_sent' => ['label' => 'Deed of Gift Sent to IU Foundation?'],
                     'ca_entities' => ['label' => 'Donors'],
                     'ca_objects' => ['label' => 'Objects in this Lot'],
-                    'status' => ['label' => 'Internal Workflow Status'],
                     'access' => null,
                 ]
             ]

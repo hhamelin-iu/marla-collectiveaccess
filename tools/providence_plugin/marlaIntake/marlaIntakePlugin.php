@@ -108,8 +108,26 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 		return $out;
 	}
 
+	private const LOT_STATUS_TO_WORKFLOW = [
+		'potential_acquisition' => 0, // New
+		'pending_intake'        => 1, // Editing in Progress
+		'accessioned'           => 2, // Editing Complete
+		'cataloged'             => 4, // Completed
+	];
+
 	public function hookBeforeSaveItem($params) {
-		$table_num = self::TABLES[$params['table_name']] ?? null;
+		$table_name = $params['table_name'] ?? '';
+		if ($table_name === 'ca_object_lots' && ($t = $params['instance'] ?? null)) {
+			$lot_status_id = (int)$t->get('lot_status_id');
+			if ($lot_status_id > 0) {
+				$lot_idno = caGetListItemIdno($lot_status_id);
+				if ($lot_idno && isset(self::LOT_STATUS_TO_WORKFLOW[$lot_idno])) {
+					$t->set('status', self::LOT_STATUS_TO_WORKFLOW[$lot_idno]);
+				}
+			}
+			return $params;
+		}
+		$table_num = self::TABLES[$table_name] ?? null;
 		if ($table_num && ($id = (int)($params['id'] ?? 0))) {
 			$this->snapshots["{$table_num}:{$id}"] = self::attributeState($table_num, $id);
 		}
