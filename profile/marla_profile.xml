@@ -248,7 +248,10 @@
         <setting name="datePickerDateFormat">yy-mm-dd</setting>
       </settings>
       <typeRestrictions>
-        <restriction code="r_lot_deed_date"><table>ca_object_lots</table></restriction>
+        <restriction code="r_lot_deed_date">
+          <table>ca_object_lots</table>
+          <settings><setting name="minAttributesPerRow">1</setting><setting name="maxAttributesPerRow">1</setting></settings>
+        </restriction>
       </typeRestrictions>
     </metadataElement>
 

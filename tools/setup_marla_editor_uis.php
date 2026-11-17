@@ -120,6 +120,15 @@ if ($t_deed_el->load(['element_code' => 'deed_signed_date'])) {
     $t_deed_el->setSetting('useDatePicker', 1);
     $t_deed_el->setSetting('datePickerDateFormat', 'yy-mm-dd');
     $t_deed_el->update();
+    foreach ($t_deed_el->getTypeRestrictions() as $r) {
+        $t_r = new ca_metadata_type_restrictions($r['restriction_id']);
+        if ($t_r->getPrimaryKey()) {
+            $t_r->setMode(ACCESS_WRITE);
+            $t_r->setSetting('minAttributesPerRow', 1);
+            $t_r->setSetting('maxAttributesPerRow', 1);
+            $t_r->update();
+        }
+    }
 }
 
 // Normalize raw lowercase CollectiveAccess system list labels to Title Case for frontend display
