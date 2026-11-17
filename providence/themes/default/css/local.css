@@ -20,13 +20,65 @@
 	--marla-surface-soft: #f8fafc;
 	--marla-bg: #eef1f5;
 	--marla-radius: 6px;
+	--marla-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Neutralize stock DIN-Regular webfont globally so no element renders condensed/synthetic-bold DIN */
+@font-face {
+	font-family: "DIN-Regular";
+	font-weight: 400;
+	font-style: normal;
+	src: local("Segoe UI"), local("Helvetica Neue"), local("Roboto"), local("Liberation Sans"), local("Arial");
+}
+
+@font-face {
+	font-family: "DIN-Regular";
+	font-weight: 700;
+	font-style: normal;
+	src: local("Segoe UI Bold"), local("Helvetica Neue Bold"), local("Roboto Bold"), local("Liberation Sans Bold"), local("Arial Bold");
 }
 
 /* --- Page shell & typography --- */
 body {
 	background-color: var(--marla-bg);
 	color: var(--marla-ink);
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+	font-family: var(--marla-font-sans);
+}
+
+h1, h2, h3, h4, h5, h6,
+.subTitle,
+#topNav,
+#topNav a,
+.sf-menu a,
+.sf-menu li,
+#leftNav,
+#leftNav h2,
+#leftNav h2 a,
+#leftNav h2 span,
+#leftNav h3,
+#leftNav h3.nextPrevious,
+#leftNav h4,
+#leftNav strong,
+#leftNav ul.arrow li a,
+#leftNav ul.arrow li span,
+#leftNav .creatingNew,
+#leftNav .inspectorInfo,
+#leftNav .inspectorChangeDateList,
+#leftNav .browseTargetIndicator,
+.bundleLabel,
+.bundleContainer,
+.formLabel,
+.formLabelText,
+div.button,
+div.button a,
+div.control-box,
+div.control-box-right-content,
+.dialogHeader,
+.portlet,
+.portlet-header,
+table.listtable th,
+table.listtable td {
+	font-family: var(--marla-font-sans);
 }
 
 #main {
