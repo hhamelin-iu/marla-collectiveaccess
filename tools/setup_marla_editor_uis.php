@@ -39,6 +39,10 @@ if ($t_lot_type_list->load(['list_code' => 'object_lot_types'])) {
 $t_lot_status_list = new ca_lists();
 $had_potential_acquisition = false;
 if ($t_lot_status_list->load(['list_code' => 'object_lot_statuses'])) {
+    $t_lot_status_list->setMode(ACCESS_WRITE);
+    $t_lot_status_list->set('default_sort', 1); // Sort by rank: Potential Acquisition -> Pending Accession / Intake -> Accessioned -> Fully Cataloged & Tagged
+    $t_lot_status_list->update();
+
     $lot_status_defs = [
         ['idno' => 'potential_acquisition', 'label_s' => 'Potential Acquisition', 'label_p' => 'Potential Acquisitions', 'default' => 0, 'rank' => 1],
         ['idno' => 'pending_intake',        'label_s' => 'Pending Accession / Intake', 'label_p' => 'Pending Accession / Intake', 'default' => 0, 'rank' => 2],
