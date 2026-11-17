@@ -100,6 +100,75 @@ if ($t_deed_el->load(['element_code' => 'deed_signed_date'])) {
     $t_deed_el->update();
 }
 
+// Normalize raw lowercase CollectiveAccess system list labels to Title Case for frontend display
+$normalized_list_labels = [
+    'workflow_statuses' => [
+        'new'                 => ['New', 'New'],
+        'editing_in_progress' => ['Editing in Progress', 'Editing in Progress'],
+        'editing_complete'    => ['Editing Complete', 'Editing Complete'],
+        'review_in_progress'  => ['Review in Progress', 'Review in Progress'],
+        'completed'           => ['Completed', 'Completed'],
+        'needs_reviewed'      => ['Needs Reviewed', 'Needs Reviewed'],
+    ],
+    'access_statuses' => [
+        'internal_only'            => ['Not Accessible to Public', 'Not Accessible to Public'],
+        'public_access'            => ['Accessible to Public', 'Accessible to Public'],
+        'restricted_public_access' => ['Restricted Public Access', 'Restricted Public Access'],
+    ],
+    'object_statuses' => [
+        'accessioned'           => ['Accessioned', 'Accessioned'],
+        'non_accessioned'       => ['Non-Accessioned', 'Non-Accessioned'],
+        'pending_accession'     => ['Pending Accession', 'Pending Accession'],
+        'potential_acquisition' => ['Potential Acquisition', 'Potential Acquisitions'],
+    ],
+    'object_representation_types' => [
+        'front' => ['Front', 'Front'],
+        'back'  => ['Back', 'Back'],
+    ],
+    'loan_types' => [
+        'in'  => ['Loan In', 'Loans In'],
+        'out' => ['Loan Out', 'Loans Out'],
+    ],
+    'place_types' => [
+        'continent'    => ['Continent', 'Continents'],
+        'country'      => ['Country', 'Countries'],
+        'state'        => ['State / Province', 'States / Provinces'],
+        'county'       => ['County', 'Counties'],
+        'city'         => ['City', 'Cities'],
+        'neighborhood' => ['Neighborhood', 'Neighborhoods'],
+        'location'     => ['Location', 'Locations'],
+        'river'        => ['River', 'Rivers'],
+        'socken'       => ['Parish', 'Parishes'],
+        'other'        => ['Other Feature', 'Other Features'],
+    ],
+    'tour_types' => [
+        'full_length' => ['Full Tour', 'Full Tours'],
+        'short'       => ['Short Tour', 'Short Tours'],
+    ],
+    'tour_stop_types' => [
+        'primary'   => ['Primary Stop', 'Primary Stops'],
+        'secondary' => ['Optional Stop', 'Optional Stops'],
+    ],
+    'collection_label_types'       => ['alt' => ['Alternate', 'Alternate'], 'uf' => ['Use For', 'Use For']],
+    'entity_label_types'           => ['alt' => ['Alternate', 'Alternate'], 'uf' => ['Use For', 'Use For']],
+    'occurrence_label_types'       => ['alt' => ['Alternate', 'Alternate'], 'uf' => ['Use For', 'Use For']],
+    'place_label_types'            => ['alt' => ['Alternate', 'Alternate'], 'uf' => ['Use For', 'Use For']],
+    'storage_location_label_types' => ['alt' => ['Alternate', 'Alternate'], 'uf' => ['Use For', 'Use For']],
+];
+foreach ($normalized_list_labels as $list_code => $items) {
+    $t_norm_list = new ca_lists();
+    if (!$t_norm_list->load(['list_code' => $list_code])) {
+        continue;
+    }
+    $list_id = (int)$t_norm_list->getPrimaryKey();
+    foreach ($items as $idno => $pair) {
+        $t_item = ca_list_items::find(['list_id' => $list_id, 'idno' => $idno, 'deleted' => 0], ['returnAs' => 'firstModelInstance']);
+        if ($t_item) {
+            $t_item->replaceLabel(['name_singular' => $pair[0], 'name_plural' => $pair[1]], $locale_id, null, true);
+        }
+    }
+}
+
 $uis_config = [
     [
         'code' => 'marla_object_ui',
