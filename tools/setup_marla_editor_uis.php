@@ -200,6 +200,31 @@ foreach ($normalized_list_labels as $list_code => $items) {
     }
 }
 
+// Enable native per-value Source display/editing (ca_attributes.value_source) on enriched metadata elements
+// so curators can see and change whether Description, Date Issued, Platform, etc. came from igdb, wikidata, openlibrary, or internal.
+$source_tracked_elements = [
+    'description',
+    'release_date',
+    'platform',
+    'edition_variant',
+    'region_code',
+    'source_url',
+    'attribution_note',
+];
+foreach ($source_tracked_elements as $el_code) {
+    $t_el = new ca_metadata_elements();
+    if ($t_el->load(['element_code' => $el_code])) {
+        $t_el->setMode(ACCESS_WRITE);
+        $t_el->setSetting('includeSourceData', 1);
+        $t_el->update();
+    }
+}
+
+$rep_display_template = "<ifdef code='ca_object_representations.preferred_labels.name'><if rule='^ca_object_representations.preferred_labels.name !~ /BLANK/'><div><strong>^ca_object_representations.preferred_labels.name</strong></div></if></ifdef>"
+    . "<div><strong>Source:</strong> <ifdef code='ca_object_representations.source_id'>^ca_object_representations.source_id</ifdef><ifnotdef code='ca_object_representations.source_id'><em>Not set</em></ifnotdef></div>"
+    . "<ifdef code='ca_object_representations.original_filename'><div style='color:#666;font-size:11px;'>File: ^ca_object_representations.original_filename</div></ifdef>"
+    . "<div style='color:#666;font-size:11px;'>^ca_object_representations.access</div>";
+
 $uis_config = [
     [
         'code' => 'marla_object_ui',
@@ -224,7 +249,7 @@ $uis_config = [
                     'ca_objects.condition_notes' => ['label' => 'Condition Notes'],
                     'ca_objects.tag_status' => ['label' => 'Physical Label Status'],
                     'ca_objects.tagged_flag' => ['label' => 'Current Label Affixed'],
-                    'ca_object_representations' => ['label' => 'Photos / Scans of this Copy'],
+                    'ca_object_representations' => ['label' => 'Photos / Scans of this Copy', 'display_template' => $rep_display_template],
                     'ca_objects_components_list' => ['label' => 'Parts (box, manual, disc...)'],
                     'ca_objects.part_code' => ['label' => 'Part Type (components only)'],
                     'ca_objects.part_sequence' => ['label' => 'Part Copy # (components only)'],
@@ -321,13 +346,15 @@ $uis_config = [
                 'placements' => [
                     'preferred_labels' => ['label' => 'Title'],
                     'idno' => ['label' => 'Identifier (ROMIndex ID)'],
-                    'ca_object_representations' => ['label' => 'Cover Art / Media'],
+                    'ca_object_representations' => ['label' => 'Cover Art / Media', 'display_template' => $rep_display_template],
                     'ca_occurrences.platform' => ['label' => 'Platform / System'],
                     'ca_occurrences.release_date' => ['label' => 'Date Issued (Original)'],
                     'ca_entities' => ['label' => 'Creators & Publishers', 'restrict_to_relationship_types' => ['developer', 'publisher']],
                     'ca_occurrences.edition_variant' => ['label' => 'Edition / Version'],
                     'ca_occurrences.region_code' => ['label' => 'Region'],
                     'ca_occurrences.description' => ['label' => 'Description'],
+                    'ca_occurrences.source_url' => ['label' => 'Source URL'],
+                    'ca_occurrences.attribution_note' => ['label' => 'Rights & Attribution'],
                     'nonpreferred_labels' => ['label' => 'Alternative Titles'],
                     'ca_occurrences' => ['label' => 'Related Works / Compilations'],
                     'ca_objects' => ['label' => 'Related Physical Items'],
@@ -355,8 +382,6 @@ $uis_config = [
                     'ca_occurrences.wikidata_id' => ['label' => 'Wikidata ID'],
                     'ca_occurrences.tmdb_id' => ['label' => 'TMDb ID'],
                     'ca_occurrences.musicbrainz_id' => ['label' => 'MusicBrainz ID'],
-                    'ca_occurrences.source_url' => ['label' => 'Source URL'],
-                    'ca_occurrences.attribution_note' => ['label' => 'Rights & Attribution'],
                     'ca_occurrences.developer' => ['label' => 'Creator / Developer (Legacy Summary Text)'],
                     'ca_occurrences.publisher' => ['label' => 'Publisher (Legacy Summary Text)'],
                 ]
@@ -423,6 +448,29 @@ $uis_config = [
                     'status' => null,
                     'access' => null,
                     'ca_objects' => ['label' => 'Objects in Collection'],
+                ]
+            ]
+        ]
+    ],
+    [
+        'code' => 'standard_representation_ui',
+        'name' => 'MARLA Media / Cover Art Editor',
+        'table' => 'ca_object_representations',
+        'replace_screens' => false,
+        'screens' => [
+            [
+                'idno' => 'screen_23_0',
+                'name' => 'Basic Info',
+                'is_default' => 1,
+                'placements' => [
+                    'preferred_labels' => ['label' => 'Caption / Title'],
+                    'source_id' => ['label' => 'Media / Artwork Source'],
+                    'idno' => ['label' => 'Identifier'],
+                    'ca_object_representations_media_display' => null,
+                    'ca_object_representation_captions' => null,
+                    'ca_object_representation_sidecars' => null,
+                    'access' => null,
+                    'status' => null,
                 ]
             ]
         ]

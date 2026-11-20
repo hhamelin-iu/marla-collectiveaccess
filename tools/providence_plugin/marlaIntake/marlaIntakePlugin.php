@@ -160,6 +160,9 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 			}
 			foreach ($after as $attr_id => [$element_id, $sig, $source]) {
 				if (isset($before[$attr_id]) && $before[$attr_id][1] === $sig) { continue; }	// unchanged
+				// If a curator explicitly set or changed the Source field in Providence, respect their choice.
+				$prev_source = $before[$attr_id][2] ?? '';
+				if ($source !== '' && $source !== $prev_source) { continue; }
 				$new_source = isset($before[$attr_id]) ? 'internal' : ($gone["{$element_id}:{$sig}"] ?? 'internal');
 				if ($new_source === '') { $new_source = 'internal'; }
 				if ($new_source !== $source) {
