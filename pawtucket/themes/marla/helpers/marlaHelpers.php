@@ -162,6 +162,55 @@ function marlaFloorStatus($vs_loc_idno) {
 }
 # ---------------------------------------
 /**
+ * Cached map of compilation-contained occurrence_id => ['packages' => [...], 'platforms' => [...]]
+ * for Works whose physical copies live on a parent compilation (package_contains_work).
+ *
+ * @return array
+ */
+function marlaGetCompilationOwnershipMap() {
+	static $va_cache = null;
+	if ($va_cache !== null) { return $va_cache; }
+	$va_cache = [];
+	try {
+		$o_db = new Db();
+		$qr = $o_db->query("
+			SELECT oxo.occurrence_right_id AS child_id,
+			       pkg.occurrence_id AS pkg_id,
+			       pl.name AS pkg_name,
+			       GROUP_CONCAT(DISTINCT ll.name_singular ORDER BY ll.name_singular SEPARATOR ';') AS owned_platforms,
+			       COUNT(DISTINCT po.object_id) AS copy_count
+			FROM ca_occurrences_x_occurrences oxo
+			JOIN ca_relationship_types rt ON rt.type_id = oxo.type_id AND rt.type_code = 'package_contains_work'
+			JOIN ca_occurrences pkg ON pkg.occurrence_id = oxo.occurrence_left_id AND pkg.deleted = 0 AND pkg.access = 1
+			JOIN ca_occurrence_labels pl ON pl.occurrence_id = pkg.occurrence_id AND pl.is_preferred = 1
+			JOIN ca_objects_x_occurrences px ON px.occurrence_id = pkg.occurrence_id
+			JOIN ca_objects po ON po.object_id = px.object_id AND po.deleted = 0 AND po.access = 1
+			LEFT JOIN ca_attributes a ON a.table_num = 57 AND a.row_id = po.object_id
+			LEFT JOIN ca_metadata_elements me ON me.element_id = a.element_id AND me.element_code = 'platform'
+			LEFT JOIN ca_attribute_values v ON v.attribute_id = a.attribute_id AND me.element_id IS NOT NULL
+			LEFT JOIN ca_list_item_labels ll ON ll.item_id = v.item_id AND ll.is_preferred = 1
+			GROUP BY oxo.occurrence_right_id, pkg.occurrence_id, pl.name
+		");
+		while ($qr && $qr->nextRow()) {
+			$vn_cid = (int)$qr->get('child_id');
+			if (!isset($va_cache[$vn_cid])) {
+				$va_cache[$vn_cid] = ['packages' => [], 'platforms' => []];
+			}
+			$va_cache[$vn_cid]['packages'][] = (string)$qr->get('pkg_name');
+			foreach (preg_split('/\s*;\s*/', (string)$qr->get('owned_platforms')) as $vs_p) {
+				$vs_p = trim($vs_p);
+				if ($vs_p !== '' && !in_array(strtolower($vs_p), ['none', 'n/a', 'print', 'multi-platform', 'multi platform'])) {
+					$va_cache[$vn_cid]['platforms'][$vs_p] = true;
+				}
+			}
+		}
+	} catch (Exception $e) {
+		$va_cache = [];
+	}
+	return $va_cache;
+}
+# ---------------------------------------
+/**
  * One-line "In lab" summary for a Work browse card: the platforms of the physical
  * copies MARLA holds, kept visually separate from the historical release icons.
  *
@@ -183,6 +232,15 @@ function marlaGetOwnedLineHtml($qr_res) {
 		if ($vn_copies > 0) {
 			$vs_copy_str = $vn_copies === 1 ? '1 physical copy' : "{$vn_copies} physical copies";
 			return "<div class='bResultItemOwned'><span class='bResultItemOwned__label'>In lab:</span> {$vs_copy_str}</div>";
+		}
+		$vn_occ_id = (int)$qr_res->get('ca_occurrences.occurrence_id');
+		$va_comp_map = marlaGetCompilationOwnershipMap();
+		if ($vn_occ_id && isset($va_comp_map[$vn_occ_id])) {
+			$va_info = $va_comp_map[$vn_occ_id];
+			$va_plats = array_keys($va_info['platforms']);
+			$vs_pkg_title = htmlspecialchars(join(', ', array_unique($va_info['packages'])), ENT_QUOTES, 'UTF-8');
+			$vs_detail = sizeof($va_plats) ? htmlspecialchars(join(', ', $va_plats), ENT_QUOTES, 'UTF-8') . " (compilation)" : "Compilation";
+			return "<div class='bResultItemOwned' title='Included in {$vs_pkg_title}'><span class='bResultItemOwned__label'>In lab:</span> {$vs_detail}</div>";
 		}
 		return "<div class='bResultItemOwned bResultItemOwned--none'>Not in lab collection</div>";
 	}

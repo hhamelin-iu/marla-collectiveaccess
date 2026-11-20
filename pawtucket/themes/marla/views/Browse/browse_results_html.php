@@ -233,6 +233,22 @@ if (!$vb_ajax) {	// !ajax
 			print _t('%1 %2 %3', $vn_result_size, ($va_browse_info["labelSingular"]) ? $va_browse_info["labelSingular"] : $t_instance->getProperty('NAME_SINGULAR'), ($vn_result_size == 1) ? _t("Result") : _t("Results"));	
 ?>		
 		</H1>
+			<div class="marla-browse-controls">
+<?php
+			if(is_array($va_views) && (sizeof($va_views) > 1)){
+				print '<div class="marla-view-toggle" role="group" aria-label="Result view mode">';
+				foreach($va_views as $vs_view => $va_view_info) {
+					$vs_vlabel = ($vs_view === 'images') ? 'Grid' : (($vs_view === 'list') ? 'List' : ucfirst($vs_view));
+					$vs_vicon = ($vs_view === 'images') ? 'fa-th-large' : (($vs_view === 'list') ? 'fa-list' : 'fa-eye');
+					if ($vs_current_view === $vs_view) {
+						print '<span class="marla-view-toggle__btn marla-view-toggle__btn--active" aria-current="true"><i class="fa '.$vs_vicon.'" aria-hidden="true"></i> '.$vs_vlabel.'</span>';
+					} else {
+						print caNavLink($this->request, '<i class="fa '.$vs_vicon.'" aria-hidden="true"></i> '.$vs_vlabel, 'marla-view-toggle__btn', '*', '*', '*', array('view' => $vs_view, 'key' => $vs_browse_key, 'sort' => $vs_current_sort, 'direction' => $vs_sort_dir));
+					}
+				}
+				print '</div>';
+			}
+?>
 			<div class="btn-group marla-sort-dropdown">
 				<button type="button" class="marla-sort-trigger" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 					<i class="fa fa-sort" aria-hidden="true"></i>
@@ -298,6 +314,7 @@ if (!$vb_ajax) {	// !ajax
 				print "<a href='#' class='bSetsSelectMultiple' id='bSetsSelectMultipleButton' onclick='jQuery(\"#setsSelectMultiple\").submit(); return false;'><button type='button' class='btn btn-default btn-sm'>"._t("Add selected results to %1", $va_add_to_set_link_info['name_singular'])."</button></a>";
 			}
 ?>
+			</div><!-- end marla-browse-controls -->
 		</div><!-- end marla-browse-header-bar -->
 		<div class='bCriteria'>
 <?php
@@ -365,19 +382,6 @@ if (!$vb_ajax) {	// !ajax
 		</form>
 	</div><!-- end col-8 -->
 	<div class="<?php print ($vs_refine_col_class) ? $vs_refine_col_class : "col-sm-4 col-md-3 col-md-offset-1 col-lg-3 col-lg-offset-1"; ?>">
-		<div id="bViewButtons">
-<?php
-		if(is_array($va_views) && (sizeof($va_views) > 1)){
-			foreach($va_views as $vs_view => $va_view_info) {
-				if ($vs_current_view === $vs_view) {
-					print '<a href="#" class="active"><span class="glyphicon  '.$va_view_icons[$vs_view]['icon'].'" aria-label="'.$vs_view.'" role="button"></span></a> ';
-				} else {
-					print caNavLink($this->request, '<span class="glyphicon '.$va_view_icons[$vs_view]['icon'].'" aria-label="'.$vs_view.'" role="button"></span>', 'disabled', '*', '*', '*', array('view' => $vs_view, 'key' => $vs_browse_key)).' ';
-				}
-			}
-		}
-?>
-		</div>
 <?php
 		print $this->render("Browse/browse_refine_subview_html.php");
 ?>			

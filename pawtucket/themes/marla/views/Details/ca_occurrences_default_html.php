@@ -121,11 +121,34 @@ $qr_pp = $o_db->query("
 while ($qr_pp->nextRow()) {
 	$vn_pp_id = (int)$qr_pp->get('occurrence_id');
 	$t_pp = new ca_occurrences($vn_pp_id);
+	$va_pp_obj_ids = array_values(array_unique(array_filter($t_pp->get('ca_objects.object_id', ['returnAsArray' => true]) ?: [])));
+	$vb_pp_floor = false;
+	$vb_pp_storage = false;
+	$va_pp_owned_plats = [];
+	foreach ($va_pp_obj_ids as $vn_pp_oid) {
+		$t_po = new ca_objects((int)$vn_pp_oid);
+		if (!$t_po->getPrimaryKey() || (int)$t_po->get('deleted') === 1) { continue; }
+		list($vs_pst) = marlaFloorStatus($t_po->get('ca_storage_locations.idno', ['delimiter' => ', ']));
+		if ($vs_pst === 'floor') { $vb_pp_floor = true; }
+		elseif ($vs_pst === 'storage') { $vb_pp_storage = true; }
+		foreach (preg_split('/[;,]\s*/', (string)$t_po->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ', '])) as $vs_ptok) {
+			$vs_ptok = trim($vs_ptok);
+			if ($vs_ptok && !in_array(strtolower($vs_ptok), ['none', 'n/a', 'print', 'multi-platform', 'multi platform'])) {
+				$va_pp_owned_plats[$vs_ptok] = true;
+			}
+		}
+	}
 	$va_parent_packages[] = [
 		'id' => $vn_pp_id,
 		'idno' => $qr_pp->get('idno'),
 		'name' => $qr_pp->get('name'),
 		'platform' => $t_pp->get('ca_occurrences.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ', ']),
+		'developer' => $t_pp->get('ca_occurrences.developer'),
+		'release_date' => $t_pp->get('ca_occurrences.release_date'),
+		'copy_count' => count($va_pp_obj_ids),
+		'has_floor' => $vb_pp_floor,
+		'has_storage' => $vb_pp_storage,
+		'owned_platforms' => array_keys($va_pp_owned_plats),
 		'url' => caDetailUrl($this->request, 'ca_occurrences', $vn_pp_id),
 	];
 }
@@ -357,7 +380,7 @@ if ($vn_next_id > 0) {
 				<?php } ?>
 			</div>
 			<?php
-				// Single-line availability summary rolled up across all physical copies
+				// Single-line availability summary rolled up across direct physical copies (or parent compilations)
 				$vn_copy_count = count($va_physical_artifacts);
 				$vb_has_floor = false;
 				$vb_has_storage = false;
@@ -367,7 +390,44 @@ if ($vn_next_id > 0) {
 					elseif ($vs_st === 'storage') { $vb_has_storage = true; }
 				}
 
-				if ($vn_copy_count === 0) {
+				$va_owned_packages = array_values(array_filter($va_parent_packages, function ($p) { return ($p['copy_count'] ?? 0) > 0; }));
+				$vb_via_compilation = ($vn_copy_count === 0 && count($va_owned_packages) > 0);
+				$vs_jump_href = '#physical-artifacts';
+				$vs_jump_label = '';
+
+				if ($vb_via_compilation) {
+					$vb_pkg_floor = false;
+					$vb_pkg_storage = false;
+					$va_pkg_plats = [];
+					foreach ($va_owned_packages as $op) {
+						if (!empty($op['has_floor'])) { $vb_pkg_floor = true; }
+						if (!empty($op['has_storage'])) { $vb_pkg_storage = true; }
+						foreach (($op['owned_platforms'] ?? []) as $pl) { $va_pkg_plats[$pl] = true; }
+					}
+					if ($vb_pkg_floor) {
+						$vs_avail_mod = 'floor';
+						$vs_avail_icon = 'fa-check-circle';
+						$vs_avail_text = 'Available in the MARLA Lab (IT 420) via compilation';
+					} elseif ($vb_pkg_storage) {
+						$vs_avail_mod = 'storage';
+						$vs_avail_icon = 'fa-archive';
+						$vs_avail_text = 'In archive storage via compilation: ask lab staff to retrieve';
+					} else {
+						$vs_avail_mod = 'unknown';
+						$vs_avail_icon = 'fa-cubes';
+						$vs_avail_text = 'In MARLA collection via compilation';
+					}
+					if (count($va_owned_packages) === 1) {
+						$vs_jump_href = $va_owned_packages[0]['url'];
+						$vs_jump_label = 'Included in ' . $va_owned_packages[0]['name'];
+					} else {
+						$vs_jump_href = '#related-compilations';
+						$vs_jump_label = 'Included in ' . count($va_owned_packages) . ' compilations';
+					}
+					if (count($va_pkg_plats) > 0) {
+						$vs_jump_label .= ' (' . join(', ', array_keys($va_pkg_plats)) . ')';
+					}
+				} elseif ($vn_copy_count === 0) {
 					$vs_avail_mod = 'none';
 					$vs_avail_icon = 'fa-info-circle';
 					$vs_avail_text = 'No physical copy in the MARLA Lab collection yet';
@@ -385,9 +445,11 @@ if ($vn_next_id > 0) {
 					$vs_avail_text = 'In MARLA collection: location not yet recorded';
 				}
 
-				$vs_copy_label = $vn_copy_count . ($vn_copy_count === 1 ? ' copy' : ' copies');
-				if (count($va_owned_platforms) > 0) {
-					$vs_copy_label .= ' (' . join(', ', array_keys($va_owned_platforms)) . ')';
+				if (!$vb_via_compilation && $vn_copy_count > 0) {
+					$vs_jump_label = $vn_copy_count . ($vn_copy_count === 1 ? ' copy' : ' copies');
+					if (count($va_owned_platforms) > 0) {
+						$vs_jump_label .= ' (' . join(', ', array_keys($va_owned_platforms)) . ')';
+					}
 				}
 			?>
 			<div class="marla-inlab marla-inlab--<?= $vs_avail_mod; ?>" role="region" aria-label="Availability in the MARLA Lab">
@@ -395,9 +457,9 @@ if ($vn_next_id > 0) {
 					<i class="fa <?= $vs_avail_icon; ?>" aria-hidden="true"></i>
 					<span><?= htmlspecialchars($vs_avail_text); ?></span>
 				</span>
-				<?php if ($vn_copy_count > 0) { ?>
-					<a class="marla-inlab__jump" href="#physical-artifacts">
-						<?= htmlspecialchars($vs_copy_label); ?> <i class="fa fa-arrow-down" aria-hidden="true"></i>
+				<?php if ($vs_jump_label !== '') { ?>
+					<a class="marla-inlab__jump" href="<?= htmlspecialchars($vs_jump_href); ?>">
+						<?= htmlspecialchars($vs_jump_label); ?> <i class="fa <?= ($vb_via_compilation && count($va_owned_packages) === 1) ? 'fa-arrow-right' : 'fa-arrow-down'; ?>" aria-hidden="true"></i>
 					</a>
 				<?php } ?>
 			</div>
@@ -608,7 +670,7 @@ if ($vn_next_id > 0) {
 			vertical-align: middle !important;
 		}
 	</style>
-	<div class="row" style="margin-top: 1.5rem;">
+	<div class="row" id="related-compilations" style="margin-top: 1.5rem;">
 		<div class="col-xs-12">
 			<div style="background: #ffffff; border: 1px solid #d4dbe0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
 				<div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
