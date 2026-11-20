@@ -68,6 +68,55 @@
 	$va_add_to_set_link_info = caGetAddToSetInfo($this->request);
 	
 if (!$vb_ajax) {	// !ajax
+	if ($vb_is_search) {
+		$vs_active_search = '';
+		if (is_array($va_criteria)) {
+			foreach ($va_criteria as $va_crit) {
+				if (($va_crit['facet_name'] ?? '') === '_search') {
+					$vs_active_search = trim((string)($va_crit['value'] ?? ''));
+					break;
+				}
+			}
+		}
+		if ($vs_active_search === '') {
+			$vs_active_search = trim((string)$this->request->getParameter('search', pString));
+		}
+		$vs_clean_q = str_replace("/", "", $vs_active_search);
+		$vs_form_action = caNavUrl($this->request, '', 'Search', ($vs_table === 'ca_objects') ? 'objects' : 'occurrences');
+		$vs_multi_url = caNavUrl($this->request, '', 'MultiSearch', 'Index') . ($vs_clean_q !== '' ? '?search=' . urlencode($vs_clean_q) : '');
+		$vs_occ_search_url = $vs_clean_q !== '' ? caNavUrl($this->request, '', 'Search', 'occurrences', ['search' => $vs_clean_q]) : caNavUrl($this->request, '', 'Browse', 'occurrences');
+		$vs_obj_search_url = $vs_clean_q !== '' ? caNavUrl($this->request, '', 'Search', 'objects', ['search' => $vs_clean_q]) : caNavUrl($this->request, '', 'Browse', 'objects');
+?>
+<div class="marla-multisearch-header">
+	<form action="<?= $vs_form_action; ?>" method="get" class="rvt-flex rvt-gap-sm marla-search-form marla-multisearch-form" target="_self">
+		<div class="rvt-input-group" style="flex-grow: 1; margin: 0;">
+			<div class="rvt-input-group__prepend [ rvt-p-all-sm rvt-flex rvt-items-center rvt-justify-center rvt-color-crimson-500 ]">
+				<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor" focusable="false" height="16" viewBox="0 0 16 16" width="16">
+					<path d="M7 2a5 5 0 1 0 0 10A5 5 0 0 0 7 2ZM0 7a7 7 0 1 1 12.606 4.192l3.101 3.1-1.414 1.415-3.1-3.1A7 7 0 0 1 0 7Z"/>
+				</svg>
+			</div>
+			<input class="rvt-text-input rvt-input-group__input" type="text" name="search" value="<?= htmlspecialchars($vs_active_search); ?>" placeholder="Search playable works, physical artifacts, platforms, publishers..." aria-label="Search the ROM Collection" />
+			<div class="rvt-input-group__append">
+				<button class="rvt-button rvt-button--solid" type="submit">Search</button>
+			</div>
+		</div>
+	</form>
+	<nav class="marla-search-tabs" aria-label="Search result views">
+		<a href="<?= $vs_multi_url; ?>" class="marla-search-tab" target="_self">
+			<i class="fa fa-th-large" aria-hidden="true"></i> All Results Overview
+		</a>
+		<a href="<?= $vs_occ_search_url; ?>" class="marla-search-tab<?= ($vs_table === 'ca_occurrences') ? ' marla-search-tab--active' : ''; ?>" <?= ($vs_table === 'ca_occurrences') ? 'aria-current="page"' : ''; ?> target="_self">
+			<i class="fa fa-gamepad" aria-hidden="true"></i> Playable Works
+			<?php if ($vs_table === 'ca_occurrences') { ?><span class="marla-search-tab__count"><?= (int)$vn_result_size; ?></span><?php } ?>
+		</a>
+		<a href="<?= $vs_obj_search_url; ?>" class="marla-search-tab<?= ($vs_table === 'ca_objects') ? ' marla-search-tab--active' : ''; ?>" <?= ($vs_table === 'ca_objects') ? 'aria-current="page"' : ''; ?> target="_self">
+			<i class="fa fa-archive" aria-hidden="true"></i> Physical Artifacts in Lab
+			<?php if ($vs_table === 'ca_objects') { ?><span class="marla-search-tab__count"><?= (int)$vn_result_size; ?></span><?php } ?>
+		</a>
+	</nav>
+</div>
+<?php
+	}
 	if ($vs_table === 'ca_objects') {
 		// Detect currently active category facet
 		$vn_active_type_id = null;
@@ -90,11 +139,16 @@ if (!$vb_ajax) {	// !ajax
 			['idno' => 'promotional_merch',   'label' => 'Merch & Ephemera',      'icon' => 'fa-tag'],
 		];
 		$va_category_pills = [];
+		$vs_pill_ctrl = $vb_is_search ? 'Search' : 'Browse';
 		foreach ($va_pill_defs as $va_def) {
 			if ($va_def['idno'] === null) {
-				$va_category_pills[] = ['id' => null, 'label' => $va_def['label'], 'icon' => $va_def['icon'], 'url' => caNavUrl($this->request, '', 'Browse', 'objects', ['clear' => 1])];
+				$va_params = $vb_is_search ? ['key' => $vs_browse_key, 'clear' => 1] : ['clear' => 1];
+				$va_category_pills[] = ['id' => null, 'label' => $va_def['label'], 'icon' => $va_def['icon'], 'url' => caNavUrl($this->request, '', $vs_pill_ctrl, 'objects', $va_params)];
 			} elseif ($vn_type_id = (int)caGetListItemID('object_types', $va_def['idno'])) {
-				$va_category_pills[] = ['id' => $vn_type_id, 'label' => $va_def['label'], 'icon' => $va_def['icon'], 'url' => caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => $vn_type_id])];
+				$va_params = $vb_is_search
+					? ['facet' => 'type_facet', 'id' => $vn_type_id, 'key' => $vs_browse_key, 'clear' => 1]
+					: ['facet' => 'type_facet', 'id' => $vn_type_id];
+				$va_category_pills[] = ['id' => $vn_type_id, 'label' => $va_def['label'], 'icon' => $va_def['icon'], 'url' => caNavUrl($this->request, '', $vs_pill_ctrl, 'objects', $va_params)];
 			}
 		}
 ?>

@@ -182,6 +182,90 @@ function marlaGetOwnedLineHtml($qr_res) {
 }
 # ---------------------------------------
 /**
+ * Two-line physical holding summary for an Artifact (ca_objects) card:
+ * shows its concrete owned platform (or item type), accession number,
+ * and shelf location / arcade floor availability so Artifact cards are
+ * immediately distinguishable from abstract Playable Work cards.
+ *
+ * @param SearchResult $qr_res Current result row (ca_objects)
+ * @return string
+ */
+function marlaGetArtifactHoldingHtml($qr_res) {
+	$vs_idno = trim((string)$qr_res->get('ca_objects.idno'));
+	$vs_plat_raw = $qr_res->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';']);
+	$va_plats = [];
+	foreach (preg_split('/\s*;\s*/', (string)$vs_plat_raw) as $vs_p) {
+		$vs_p = trim($vs_p);
+		if ($vs_p !== '' && !in_array(strtolower($vs_p), ['none', 'n/a', 'print', 'multi-platform', 'multi platform'])) {
+			$va_plats[$vs_p] = true;
+		}
+	}
+	$vs_primary = sizeof($va_plats) ? join(', ', array_keys($va_plats)) : '';
+
+	$vs_type_raw = trim((string)$qr_res->get('ca_objects.type_id', ['convertCodesToDisplayText' => true]));
+	$vs_type_short = $vs_type_raw;
+	if (stripos($vs_type_raw, 'Video Game') !== false) {
+		$vs_type_short = 'Video Game';
+	} elseif (stripos($vs_type_raw, 'Console') !== false) {
+		$vs_type_short = 'Console / System';
+	} elseif (stripos($vs_type_raw, 'Peripheral') !== false || stripos($vs_type_raw, 'Accessory') !== false) {
+		$vs_type_short = 'Accessory';
+	} elseif (stripos($vs_type_raw, 'Tabletop') !== false) {
+		$vs_type_short = 'Tabletop / Board Game';
+	} elseif (stripos($vs_type_raw, 'Book') !== false || stripos($vs_type_raw, 'Text') !== false) {
+		$vs_type_short = 'Book / Guide';
+	} elseif (stripos($vs_type_raw, 'Promotional') !== false || stripos($vs_type_raw, 'Merch') !== false) {
+		$vs_type_short = 'Merch / Ephemera';
+	}
+
+	if ($vs_primary === '') {
+		$vs_primary = $vs_type_short;
+		$vs_type_short = '';
+	}
+
+	$vs_loc_idno_raw = trim((string)$qr_res->get('ca_storage_locations.idno', ['delimiter' => ', ']));
+	$vs_loc_code = strtoupper(trim(explode(',', $vs_loc_idno_raw)[0] ?? ''));
+	$vs_cond = trim((string)$qr_res->get('ca_objects.condition_grade', ['convertCodesToDisplayText' => true]));
+
+	$vs_html = "<div class='bResultItemArtifactMeta'>";
+	if ($vs_primary !== '' || $vs_idno !== '') {
+		$vs_html .= "<div class='bResultItemArtifactCopy'>";
+		if ($vs_primary !== '') {
+			$vs_html .= "<span class='bResultItemArtifactPlat'>" . htmlspecialchars($vs_primary, ENT_QUOTES, 'UTF-8') . "</span>";
+		}
+		if ($vs_idno !== '') {
+			$vs_html .= "<span class='bResultItemArtifactIdno'>#" . htmlspecialchars($vs_idno, ENT_QUOTES, 'UTF-8') . "</span>";
+		}
+		$vs_html .= "</div>";
+	}
+
+	$va_pills = [];
+	if ($vs_type_short !== '' && $vs_type_short !== 'Video Game') {
+		$va_pills[] = "<span class='bResultItemArtifactLoc bResultItemArtifactLoc--type'>" . htmlspecialchars($vs_type_short, ENT_QUOTES, 'UTF-8') . "</span>";
+	}
+	if ($vs_loc_code !== '') {
+		list($vs_floor_status, $vs_floor_text) = marlaFloorStatus($vs_loc_idno_raw);
+		if ($vs_floor_status === 'floor') {
+			$vs_loc_label = ($vs_loc_code === 'MRL') ? "Arcade Floor (IT 420)" : "Arcade ({$vs_loc_code})";
+			$vs_loc_class = "bResultItemArtifactLoc--floor";
+		} else {
+			$vs_loc_label = "Archive ({$vs_loc_code})";
+			$vs_loc_class = "bResultItemArtifactLoc--storage";
+		}
+		$vs_tooltip = htmlspecialchars($vs_floor_text . " [{$vs_loc_code}]", ENT_QUOTES, 'UTF-8');
+		$va_pills[] = "<span class='bResultItemArtifactLoc {$vs_loc_class}' title='{$vs_tooltip}'>" . htmlspecialchars($vs_loc_label, ENT_QUOTES, 'UTF-8') . "</span>";
+	}
+	if ($vs_cond !== '' && !in_array(strtolower($vs_cond), ['none', 'n/a', 'unknown', 'untested'])) {
+		$va_pills[] = "<span class='bResultItemArtifactLoc bResultItemArtifactLoc--unknown'>Cond: " . htmlspecialchars($vs_cond, ENT_QUOTES, 'UTF-8') . "</span>";
+	}
+	if (sizeof($va_pills)) {
+		$vs_html .= "<div class='bResultItemArtifactPills'>" . join(' ', $va_pills) . "</div>";
+	}
+	$vs_html .= "</div>";
+	return $vs_html;
+}
+# ---------------------------------------
+/**
  * Render platform badge HTML with inline icon and label on a single line
  *
  * @param string $ps_platform_string
