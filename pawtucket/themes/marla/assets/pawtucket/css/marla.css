@@ -686,17 +686,17 @@ span.thumb-source-badge,
 }
 
 .multisearch .objects.blockResults {
-	height: 250px !important;
+	height: 335px !important;
 	margin-bottom: 0.5rem !important;
 }
 
 .multisearch .objects .blockResultsScroller {
-	height: 250px !important;
+	height: 335px !important;
 }
 
 .multisearch .objects .multisearchResult {
-	width: 210px !important;
-	height: 225px !important;
+	width: 185px !important;
+	height: 310px !important;
 	margin: 8px 14px 8px 2px !important;
 	padding: 10px !important;
 	box-sizing: border-box !important;
@@ -740,8 +740,8 @@ span.thumb-source-badge,
 
 .multisearch .multisearchResult img {
 	width: 100% !important;
-	height: 135px !important;
-	aspect-ratio: auto !important;
+	height: 220px !important;
+	aspect-ratio: 3 / 4 !important;
 	object-fit: contain !important;
 	background-color: #f7f7f7 !important;
 	border: 1px solid #eef0f2 !important;
@@ -757,8 +757,8 @@ span.thumb-source-badge,
 	color: #ADB5BD !important;
 	padding: 0 !important;
 	width: 100% !important;
-	height: 135px !important;
-	aspect-ratio: auto !important;
+	height: 220px !important;
+	aspect-ratio: 3 / 4 !important;
 	display: flex !important;
 	flex-direction: column !important;
 	align-items: center !important;
@@ -786,7 +786,7 @@ span.thumb-source-badge,
 
 .multisearch .objects .scrollButtonNext,
 .multisearch .objects .scrollButtonPrevious {
-	height: 225px !important;
+	height: 310px !important;
 	margin: 8px 0 !important;
 	padding: 0 !important;
 	width: 30px !important;
