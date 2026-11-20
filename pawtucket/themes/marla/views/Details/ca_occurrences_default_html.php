@@ -453,7 +453,7 @@ if ($vn_next_id > 0) {
 							<?php
 								$dev_htmls = [];
 								foreach ($va_work_developers as $d) {
-									$dev_htmls[] = $d['id'] ? '<a href="' . caDetailUrl($this->request, 'ca_entities', $d['id']) . '" style="color: #006298; text-decoration: none; font-weight: 500;">' . htmlspecialchars($d['name']) . '</a>' : htmlspecialchars($d['name']);
+									$dev_htmls[] = $d['id'] ? '<a href="' . caNavUrl($this->request, '', 'Browse', 'occurrences', ['facet' => 'developer_facet', 'id' => (int)$d['id']]) . '" style="color: #006298; text-decoration: none; font-weight: 500;">' . htmlspecialchars($d['name']) . '</a>' : htmlspecialchars($d['name']);
 								}
 								echo join(', ', $dev_htmls);
 							?>
@@ -473,7 +473,7 @@ if ($vn_next_id > 0) {
 							<?php
 								$pub_htmls = [];
 								foreach ($va_work_publishers as $p) {
-									$pub_htmls[] = $p['id'] ? '<a href="' . caDetailUrl($this->request, 'ca_entities', $p['id']) . '" style="color: #006298; text-decoration: none; font-weight: 500;">' . htmlspecialchars($p['name']) . '</a>' : htmlspecialchars($p['name']);
+									$pub_htmls[] = $p['id'] ? '<a href="' . caNavUrl($this->request, '', 'Browse', 'occurrences', ['facet' => 'publisher_facet', 'id' => (int)$p['id']]) . '" style="color: #006298; text-decoration: none; font-weight: 500;">' . htmlspecialchars($p['name']) . '</a>' : htmlspecialchars($p['name']);
 								}
 								echo join(', ', $pub_htmls);
 							?>

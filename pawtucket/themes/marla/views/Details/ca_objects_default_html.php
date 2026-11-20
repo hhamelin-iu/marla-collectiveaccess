@@ -35,27 +35,35 @@
 		}
 	}
 
-	// Resolve marla_classifications item_ids dynamically from list idno/labels
-	$va_classification_map = function_exists('marlaGetClassificationIdMap') ? marlaGetClassificationIdMap() : [];
-
 	// Object category info
 	$vn_type_id = (int)$t_object->get('ca_objects.type_id');
 	$vs_type_name = $t_object->getTypeName();
 	$vs_type_browse_url = caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => $vn_type_id]);
 
-	// Classification tags
-	$va_classifications_raw = $t_object->get('ca_objects.marla_classification', ['convertCodesToDisplayText' => true]);
+	// Classification tags (read raw item_ids directly via getAttributesByElement)
 	$va_classifications = [];
-	if (is_array($va_classifications_raw)) {
-		$va_classifications = $va_classifications_raw;
-	} elseif (is_string($va_classifications_raw) && strlen($va_classifications_raw)) {
-		$va_classifications = preg_split('/[;,]+/', $va_classifications_raw);
+	foreach (($t_object->getAttributesByElement('marla_classification') ?: []) as $o_attr) {
+		foreach ($o_attr->getValues() as $o_val) {
+			$vn_item_id = (int)$o_val->getItemID();
+			if (!$vn_item_id) { continue; }
+			$vs_label = trim((string)caGetListItemByIDForDisplay($vn_item_id));
+			if ($vs_label === '') { continue; }
+			$va_classifications[] = [
+				'id' => $vn_item_id,
+				'label' => $vs_label,
+			];
+		}
 	}
-	$va_classifications = array_filter(array_map('trim', $va_classifications));
 
-	// Platform info & icons
+	// Platform info & icons (read raw item_id directly instead of reverse-looking up display text)
+	$vn_platform_id = 0;
+	foreach (($t_object->getAttributesByElement('platform') ?: []) as $o_attr) {
+		foreach ($o_attr->getValues() as $o_val) {
+			$vn_platform_id = (int)$o_val->getItemID();
+			if ($vn_platform_id) { break 2; }
+		}
+	}
 	$vs_platform = $t_object->get('ca_objects.platform', ['convertCodesToDisplayText' => true]);
-	$vn_platform_id = $vs_platform ? caGetListItemID('marla_platforms', $vs_platform) : null;
 	$vs_platform_browse_url = $vn_platform_id ? caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'platform_facet', 'id' => $vn_platform_id]) : null;
 	$vs_platform_icons_html = $vs_platform ? marlaGetPlatformIconsHtml($vs_platform, $this->request->getThemeUrlPath()) : '';
 
@@ -184,9 +192,10 @@
 						<?php } ?>
 
 						<!-- Classification Tags -->
-						<?php foreach ($va_classifications as $vs_tag) { 
-							$vn_class_id = $va_classification_map[$vs_tag] ?? null;
-							if ($vn_class_id) {
+						<?php foreach ($va_classifications as $va_tag) { 
+							$vn_class_id = (int)$va_tag['id'];
+							$vs_tag = $va_tag['label'];
+							if ($vn_class_id > 0) {
 								$vs_class_url = caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'classification_facet', 'id' => $vn_class_id]);
 						?>
 							<a href="<?= $vs_class_url; ?>" class="marla-badge marla-badge--tag" title="Browse classification: <?= htmlspecialchars($vs_tag); ?>">
@@ -340,12 +349,31 @@
 
 					<!-- Related Authorities (Entities, Occurrences/ROMs, Places) -->
 					<div class="row">
-						<div class="col-sm-12">		
-							{{{<ifcount code="ca_entities" min="1"><div class="unit">
-								<ifcount code="ca_entities" min="1" max="1"><label>Creator / Contributor</label></ifcount>
-								<ifcount code="ca_entities" min="2"><label>Creators / Contributors</label></ifcount>
-								<unit relativeTo="ca_entities" delimiter="<br/>"><l>^ca_entities.preferred_labels</l> (^relationship_typename)</unit>
-							</div></ifcount>}}}
+						<div class="col-sm-12">
+							<?php
+							$va_rel_entities = $t_object->get('ca_entities', ['returnWithStructure' => true]);
+							if (is_array($va_rel_entities) && sizeof($va_rel_entities) > 0) {
+							?>
+							<div class="unit">
+								<label><?= (sizeof($va_rel_entities) === 1) ? 'Creator / Contributor' : 'Creators / Contributors'; ?></label>
+								<?php
+								$va_ent_lines = [];
+								foreach ($va_rel_entities as $va_rel) {
+									$vn_ent_id = (int)($va_rel['entity_id'] ?? 0);
+									$vs_ent_name = trim((string)($va_rel['displayname'] ?? $va_rel['label'] ?? ''));
+									$vs_rel_type = trim((string)($va_rel['relationship_typename'] ?? ''));
+									if (!$vn_ent_id || $vs_ent_name === '') { continue; }
+									$vs_ent_url = caNavUrl($this->request, '', 'Browse', 'occurrences', ['facet' => 'entity_facet', 'id' => $vn_ent_id]);
+									$vs_line = '<a href="' . $vs_ent_url . '">' . htmlspecialchars($vs_ent_name) . '</a>';
+									if ($vs_rel_type !== '') {
+										$vs_line .= ' (' . htmlspecialchars($vs_rel_type) . ')';
+									}
+									$va_ent_lines[] = $vs_line;
+								}
+								echo join('<br/>', $va_ent_lines);
+								?>
+							</div>
+							<?php } ?>
 							
 							{{{<ifcount code="ca_occurrences" min="1"><div class="unit">
 								<label>Work Record</label>
