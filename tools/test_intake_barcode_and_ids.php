@@ -170,11 +170,13 @@ try {
     $test_idno = "{$lot_stub}.{$test_item_num}";
 
     // Pre-clean any leftover
-    $qr_del = $db->query("SELECT object_id FROM ca_objects WHERE idno LIKE '{$test_idno}%'");
+    $qr_del = $db->query("SELECT object_id FROM ca_objects WHERE idno LIKE '{$test_idno}%' ORDER BY parent_id DESC");
     while ($qr_del->nextRow()) {
-        $ex = new ca_objects((int)$qr_del->get('object_id'));
+        $did = (int)$qr_del->get('object_id');
+        $db->query("DELETE FROM ca_objects_x_occurrences WHERE object_id = ?", [$did]);
+        $ex = new ca_objects($did);
         $ex->setMode(ACCESS_WRITE);
-        $ex->delete(true);
+        $ex->delete(true, ['hard' => true]);
     }
 
     $c_test = new IntakeController($req, $resp);
@@ -255,10 +257,11 @@ try {
     if (!empty($created_objects)) {
         echo "\nCleaning up test objects...\n";
         foreach (array_reverse($created_objects) as $obj_id) {
+            $db->query("DELETE FROM ca_objects_x_occurrences WHERE object_id = ?", [(int)$obj_id]);
             $t_del = new ca_objects($obj_id);
             if ($t_del->isLoaded()) {
                 $t_del->setMode(ACCESS_WRITE);
-                $t_del->delete(true);
+                $t_del->delete(true, ['hard' => true]);
             }
         }
         echo "Cleaned up " . count($created_objects) . " test objects.\n";

@@ -55,13 +55,14 @@ try {
     // Unique test item idno
     $test_item_num = 988;
     $parent_idno = "{$lot_idno}.{$test_item_num}";
-    // Ensure clean start: delete any existing objects with this idno prefix
-    $qr_pre = $db->query("SELECT object_id FROM ca_objects WHERE idno LIKE '{$parent_idno}%'");
+    // Ensure clean start: hard-delete any existing objects with this idno prefix
+    $qr_pre = $db->query("SELECT object_id FROM ca_objects WHERE idno LIKE '{$parent_idno}%' ORDER BY parent_id DESC");
     while ($qr_pre->nextRow()) {
         $ex_id = (int)$qr_pre->get('object_id');
+        $db->query("DELETE FROM ca_objects_x_occurrences WHERE object_id = ?", [$ex_id]);
         $t_ex = new ca_objects($ex_id);
         $t_ex->setMode(ACCESS_WRITE);
-        $t_ex->delete(true);
+        $t_ex->delete(true, ['hard' => true]);
     }
 
     $components = [
@@ -272,11 +273,13 @@ try {
     // TEST CASE 3: Standalone Book (no Work, Sealed -> Mint, Author link)
     // -------------------------------------------------------------------------
     $book_idno = "{$lot_idno}.990";
-    $qr_bpre = $db->query("SELECT object_id FROM ca_objects WHERE idno LIKE '{$book_idno}%'");
+    $qr_bpre = $db->query("SELECT object_id FROM ca_objects WHERE idno LIKE '{$book_idno}%' ORDER BY parent_id DESC");
     while ($qr_bpre->nextRow()) {
-        $tb = new ca_objects((int)$qr_bpre->get('object_id'));
+        $bid = (int)$qr_bpre->get('object_id');
+        $db->query("DELETE FROM ca_objects_x_occurrences WHERE object_id = ?", [$bid]);
+        $tb = new ca_objects($bid);
         $tb->setMode(ACCESS_WRITE);
-        $tb->delete(true);
+        $tb->delete(true, ['hard' => true]);
     }
     $lit_id = caGetListItemID('marla_classifications', 'Literature');
     $rel_id = caGetListItemID('marla_classifications', 'Release');
@@ -315,11 +318,13 @@ try {
     // TEST CASE 4: Hardware D (Peripheral) + E (Cable) parts
     // -------------------------------------------------------------------------
     $hw_idno = "{$lot_idno}.991";
-    $qr_hpre = $db->query("SELECT object_id FROM ca_objects WHERE idno LIKE '{$hw_idno}%'");
+    $qr_hpre = $db->query("SELECT object_id FROM ca_objects WHERE idno LIKE '{$hw_idno}%' ORDER BY parent_id DESC");
     while ($qr_hpre->nextRow()) {
-        $th = new ca_objects((int)$qr_hpre->get('object_id'));
+        $hid = (int)$qr_hpre->get('object_id');
+        $db->query("DELETE FROM ca_objects_x_occurrences WHERE object_id = ?", [$hid]);
+        $th = new ca_objects($hid);
         $th->setMode(ACCESS_WRITE);
-        $th->delete(true);
+        $th->delete(true, ['hard' => true]);
     }
     $hw_res = invoke_intake_save($req->user, [
         'title' => 'Nintendo Switch Pro Bundle (Intake Test)',
@@ -358,11 +363,13 @@ try {
     $ctrl1_idno = "{$lot_idno}.992";
     $ctrl2_idno = "{$lot_idno}.993";
     foreach ([$ctrl1_idno, $ctrl2_idno] as $ci) {
-        $qr_cpre = $db->query("SELECT object_id FROM ca_objects WHERE idno LIKE '{$ci}%'");
+        $qr_cpre = $db->query("SELECT object_id FROM ca_objects WHERE idno LIKE '{$ci}%' ORDER BY parent_id DESC");
         while ($qr_cpre->nextRow()) {
-            $tc = new ca_objects((int)$qr_cpre->get('object_id'));
+            $cid = (int)$qr_cpre->get('object_id');
+            $db->query("DELETE FROM ca_objects_x_occurrences WHERE object_id = ?", [$cid]);
+            $tc = new ca_objects($cid);
             $tc->setMode(ACCESS_WRITE);
-            $tc->delete(true);
+            $tc->delete(true, ['hard' => true]);
         }
     }
     $hw_cls = array_values(array_filter([
@@ -424,30 +431,33 @@ try {
     echo $e->getTraceAsString() . "\n";
 } finally {
     echo "Cleaning up all test records from database...\n";
-    $qr_post = $db->query("SELECT object_id FROM ca_objects WHERE idno LIKE '%.988%' OR idno LIKE '%.989%' OR idno LIKE '%.990%' OR idno LIKE '%.991%' OR idno LIKE '%.992%' OR idno LIKE '%.993%'");
+    $qr_post = $db->query("SELECT object_id FROM ca_objects WHERE idno LIKE '%.988%' OR idno LIKE '%.989%' OR idno LIKE '%.990%' OR idno LIKE '%.991%' OR idno LIKE '%.992%' OR idno LIKE '%.993%' ORDER BY parent_id DESC");
     while ($qr_post->nextRow()) {
         $ex_id = (int)$qr_post->get('object_id');
+        $db->query("DELETE FROM ca_objects_x_occurrences WHERE object_id = ?", [$ex_id]);
         $t = new ca_objects($ex_id);
         if ($t->getPrimaryKey()) {
             $t->setMode(ACCESS_WRITE);
-            $t->delete(true);
-            echo "  Deleted test object ID {$ex_id}\n";
+            $t->delete(true, ['hard' => true]);
+            echo "  Hard-deleted test object ID {$ex_id}\n";
         }
     }
-    foreach ($created_objects as $oid) {
+    foreach (array_reverse($created_objects) as $oid) {
+        $db->query("DELETE FROM ca_objects_x_occurrences WHERE object_id = ?", [(int)$oid]);
         $t = new ca_objects($oid);
         if ($t->getPrimaryKey()) {
             $t->setMode(ACCESS_WRITE);
-            $t->delete(true);
-            echo "  Deleted test object ID {$oid}\n";
+            $t->delete(true, ['hard' => true]);
+            echo "  Hard-deleted test object ID {$oid}\n";
         }
     }
     foreach ($created_occurrences as $wid) {
+        $db->query("DELETE FROM ca_objects_x_occurrences WHERE occurrence_id = ?", [(int)$wid]);
         $t = new ca_occurrences($wid);
         if ($t->getPrimaryKey()) {
             $t->setMode(ACCESS_WRITE);
-            $t->delete(true);
-            echo "  Deleted test occurrence ID {$wid}\n";
+            $t->delete(true, ['hard' => true]);
+            echo "  Hard-deleted test occurrence ID {$wid}\n";
         }
     }
     echo "Cleanup complete. Database is clean.\n";

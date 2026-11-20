@@ -27,7 +27,7 @@ log() { echo "[$(date '+%F %T')] $*"; }
 
 # 1. Database dump (consistent snapshot, no table locks)
 log "Dumping $DB_NAME"
-podman exec "$DB_CONTAINER" sh -c "mariadb-dump -u '$DB_USER' -p'$DB_PASS' --single-transaction --routines --triggers '$DB_NAME'" | gzip > "$DUMP.part"
+podman exec "$DB_CONTAINER" sh -c "mariadb-dump -u '$DB_USER' -p'$DB_PASS' --single-transaction --triggers '$DB_NAME'" | gzip > "$DUMP.part"
 mv "$DUMP.part" "$DUMP"
 
 # 2. Verify the dump is complete

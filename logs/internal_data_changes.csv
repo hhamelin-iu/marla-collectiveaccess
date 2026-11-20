@@ -161,3 +161,4 @@ timestamp,change_id,table,row_id,field,value_source,before,after,reason
 2026-11-04T07:58:47,REV-06,ca_occurrences,1052,workflow status,internal,0,5 (Needs Reviewed),IGDB gives 2005-09-20 for Ninja Gaiden Black; the lab's 2025-09-20 is a one-digit typo
 2026-11-04T07:58:47,REV-06,ca_occurrences,1054,workflow status,internal,0,5 (Needs Reviewed),Distinguish from the 2003 NBA Jam (Work 154)
 2026-11-04T07:58:47,REV-06,ca_occurrences,1055,workflow status,internal,0,5 (Needs Reviewed),Distinguish from the 2012 Jeopardy! (Work 543)
+2026-11-20T08:17:20,FIX-08,ca_object_labels,1012,preferred_label,internal,[Harvest Moon 3D: A New Beginning]] Game Cart,[Harvest Moon 3D: A New Beginning] Game Cart,Removed duplicate closing bracket typo in artifact title (2024.23.5)

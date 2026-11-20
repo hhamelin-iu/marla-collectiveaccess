@@ -88,14 +88,22 @@ def objects_without_work(conn):
           AND NOT EXISTS (SELECT 1 FROM ca_objects_x_occurrences x WHERE x.object_id = o.object_id)""", GAME_TYPES)
 
 
-@check("REL-06", "WARN", "Ghost Works: no physical artifact linked")
+@check("REL-06", "WARN", "Ghost Works: no physical artifact linked (directly or via compilation)")
 def ghost_works(conn):
     return rows(conn, """
         SELECT w.occurrence_id, w.idno, l.name FROM ca_occurrences w
         LEFT JOIN ca_occurrence_labels l ON l.occurrence_id = w.occurrence_id AND l.is_preferred = 1
-        WHERE w.deleted = 0 AND NOT EXISTS (
-            SELECT 1 FROM ca_objects_x_occurrences x JOIN ca_objects o ON o.object_id = x.object_id AND o.deleted = 0
-            WHERE x.occurrence_id = w.occurrence_id)""")
+        WHERE w.deleted = 0
+          AND NOT EXISTS (
+              SELECT 1 FROM ca_objects_x_occurrences x JOIN ca_objects o ON o.object_id = x.object_id AND o.deleted = 0
+              WHERE x.occurrence_id = w.occurrence_id)
+          AND NOT EXISTS (
+              SELECT 1 FROM ca_occurrences_x_occurrences oxo
+              JOIN ca_relationship_types rt ON rt.type_id = oxo.type_id AND rt.type_code = 'package_contains_work'
+              JOIN ca_occurrences pkg ON pkg.occurrence_id = oxo.occurrence_left_id AND pkg.deleted = 0
+              JOIN ca_objects_x_occurrences px ON px.occurrence_id = pkg.occurrence_id
+              JOIN ca_objects po ON po.object_id = px.object_id AND po.deleted = 0
+              WHERE oxo.occurrence_right_id = w.occurrence_id)""")
 
 
 @check("REL-07", "WARN", "Works linked only to deleted artifacts, or links to deleted Works")

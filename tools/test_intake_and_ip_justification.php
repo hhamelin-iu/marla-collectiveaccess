@@ -316,18 +316,20 @@ try {
 } finally {
     echo "Cleaning up all test records from database...\n";
     foreach ($created_objects as $oid) {
+        $db->query("DELETE FROM ca_objects_x_occurrences WHERE object_id = ?", [(int)$oid]);
         $t = new ca_objects($oid);
         if ($t->getPrimaryKey()) {
             $t->setMode(ACCESS_WRITE);
-            $t->delete(true);
+            $t->delete(true, ['hard' => true]);
             echo "  Deleted test object ID {$oid}\n";
         }
     }
     foreach ($created_occurrences as $wid) {
+        $db->query("DELETE FROM ca_objects_x_occurrences WHERE occurrence_id = ?", [(int)$wid]);
         $t = new ca_occurrences($wid);
         if ($t->getPrimaryKey()) {
             $t->setMode(ACCESS_WRITE);
-            $t->delete(true);
+            $t->delete(true, ['hard' => true]);
             echo "  Deleted test occurrence ID {$wid}\n";
         }
     }
