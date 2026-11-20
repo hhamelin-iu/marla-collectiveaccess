@@ -1,7 +1,62 @@
 {
   "_comment": "Reviewed exceptions for lint_catalog.py. Key: check code -> {column: [values]}. Add an entry only after a curator has confirmed the row is correct.",
   "ENR-02": {
-    "occurrence_id": [603],
+    "occurrence_id": [
+      603
+    ],
     "_why_603": "Tanglewood (2018) is a genuine new Sega Genesis homebrew release"
+  },
+  "TTL-03": {
+    "object_id": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      448,
+      449,
+      450,
+      451,
+      531,
+      719,
+      811,
+      812,
+      998,
+      1004,
+      1005,
+      1006,
+      1008,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1130,
+      1131,
+      1132,
+      1133,
+      1134,
+      1135,
+      1136,
+      1137,
+      1138,
+      1139,
+      1140,
+      1141,
+      1142,
+      1143,
+      1306,
+      1307,
+      1322
+    ],
+    "_why_standalone": "37 standalone loose boxes, cartridges, or discs with no sibling copy of the same Work in MARLA; 11 cross-lot or cross-platform loose holdings that cannot be nested under another donation or platform per MARLA provenance rules. Remaining 3 un-allowlisted items (4, 12, 15) are same-lot/same-platform 0000.1 pairs awaiting physical shelf check."
   }
 }
