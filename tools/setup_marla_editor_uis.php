@@ -599,6 +599,22 @@ foreach ($uis_config as $ui_info) {
     }
 }
 
+// Fix broken stock search form placements on ca_occurrences_adv_search (form_code = 'ca_occurrences_adv_search')
+// where ca_places.access and ca_places.status were erroneously placed instead of ca_occurrences.access / ca_occurrences.status.
+$db_sf = new Db();
+$db_sf->query("
+    UPDATE ca_search_form_placements p
+    JOIN ca_search_forms f ON f.form_id = p.form_id
+    SET p.bundle_name = 'ca_occurrences.access'
+    WHERE f.table_num = 67 AND p.bundle_name = 'ca_places.access'
+");
+$db_sf->query("
+    UPDATE ca_search_form_placements p
+    JOIN ca_search_forms f ON f.form_id = p.form_id
+    SET p.bundle_name = 'ca_occurrences.status'
+    WHERE f.table_num = 67 AND p.bundle_name = 'ca_places.status'
+");
+
 // Clear all CollectiveAccess caches
 echo "Flushing caches...\n";
 CompositeCache::flush();
