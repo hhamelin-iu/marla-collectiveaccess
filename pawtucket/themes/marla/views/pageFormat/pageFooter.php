@@ -108,6 +108,30 @@
 		<script type="module">
 			import Rivet from 'https://unpkg.com/rivet-core@3.0.0-alpha.9/dist/rivet.js';
 			Rivet.init();
+
+			// Align the portaled header search bar flush beneath the header and focus the input when opened
+			const searchDialog = document.getElementById('search-bar');
+			const siteHeader = document.querySelector('header.rvt-header');
+			if (searchDialog && siteHeader) {
+				const syncSearchBar = () => {
+					if (!searchDialog.hidden) {
+						searchDialog.style.top = siteHeader.offsetHeight + 'px';
+						const input = searchDialog.querySelector('input[name="search"]');
+						if (input) {
+							requestAnimationFrame(() => input.focus());
+						}
+					}
+				};
+				new MutationObserver(syncSearchBar).observe(searchDialog, {
+					attributes: true,
+					attributeFilter: ['hidden']
+				});
+				window.addEventListener('resize', () => {
+					if (!searchDialog.hidden) {
+						searchDialog.style.top = siteHeader.offsetHeight + 'px';
+					}
+				});
+			}
 		</script>
 		<!-- Seamless same-tab cross-site navigation -->
 		<script>
