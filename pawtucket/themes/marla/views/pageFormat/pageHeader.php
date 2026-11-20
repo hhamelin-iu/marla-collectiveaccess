@@ -54,9 +54,9 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 	<head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0"/>
-	<!-- Indiana University Official Favicons -->
+	<!-- Indiana University Official Favicons (local assets only; external assets.iu.edu can stall load) -->
 	<link rel="icon" type="image/x-icon" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/graphics/favicons/favicon.ico?v=iu"/>
-	<link rel="shortcut icon" href="https://assets.iu.edu/favicon.ico"/>
+	<link rel="shortcut icon" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/graphics/favicons/favicon.ico?v=iu"/>
 	<link rel="icon" type="image/png" sizes="32x32" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/graphics/favicons/favicon-32x32.png?v=iu"/>
 	<link rel="icon" type="image/png" sizes="16x16" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/graphics/favicons/favicon-16x16.png?v=iu"/>
 	<link rel="apple-touch-icon" sizes="180x180" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/graphics/favicons/apple-touch-icon.png?v=iu"/>
@@ -97,7 +97,8 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 				</div>
 			</a>
 
-			<!-- Global Site Navigation -->
+			<!-- Global Site Navigation (matches marla-mirror 5-item nav with active Digital Catalog link) -->
+			<?php $vs_catalog_home_url = caNavUrl($this->request, '', 'Front', 'Index'); ?>
 			<div class="rvt-header__controls">
 				<nav class="rvt-header-menu" data-rvt-priority-nav="" aria-label="Main Site Navigation">
 					<ul class="rvt-header-menu__list" data-rvt-priority-nav-links="">
@@ -106,6 +107,9 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 						</li>
 						<li class="rvt-header-menu__item">
 							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/collections/" target="_self">Explore Collections</a>
+						</li>
+						<li class="rvt-header-menu__item rvt-header-menu__item--active">
+							<a class="rvt-header-menu__link" href="<?= $vs_catalog_home_url; ?>" aria-current="page" target="_self">Digital Catalog</a>
 						</li>
 						<li class="rvt-header-menu__item">
 							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/blog/" target="_self">Blog</a>
@@ -138,6 +142,9 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 					</li>
 					<li class="rvt-sidenav__item">
 						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/collections/" target="_self">Explore Collections</a>
+					</li>
+					<li class="rvt-sidenav__item">
+						<a class="rvt-sidenav__link" href="<?= $vs_catalog_home_url; ?>" aria-current="page" target="_self">Digital Catalog</a>
 					</li>
 					<li class="rvt-sidenav__item">
 						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/blog/" target="_self">Blog</a>

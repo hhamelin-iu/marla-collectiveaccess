@@ -227,13 +227,19 @@ if (!$vb_ajax) {	// !ajax
 				}
 			}
 ?>
+		<div class="marla-browse-header-bar">
 		<H1>
 <?php
 			print _t('%1 %2 %3', $vn_result_size, ($va_browse_info["labelSingular"]) ? $va_browse_info["labelSingular"] : $t_instance->getProperty('NAME_SINGULAR'), ($vn_result_size == 1) ? _t("Result") : _t("Results"));	
 ?>		
-			<div class="btn-group">
-				<a href="#" data-toggle="dropdown"><i class="fa fa-cog bGear" aria-label="Result options"></i></a>
-				<ul class="dropdown-menu" role="menu">
+		</H1>
+			<div class="btn-group marla-sort-dropdown">
+				<button type="button" class="marla-sort-trigger" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+					<i class="fa fa-sort" aria-hidden="true"></i>
+					<span>Sort: <?= htmlspecialchars($vs_current_sort ?: 'Relevance'); ?></span>
+					<i class="fa fa-caret-down" aria-hidden="true"></i>
+				</button>
+				<ul class="dropdown-menu dropdown-menu-right" role="menu">
 <?php
 					if(($vs_table == "ca_objects") && $vn_result_size && (is_array($va_add_to_set_link_info) && sizeof($va_add_to_set_link_info))){
 						print "<li role='menuitem'><a href='#' onclick='caMediaPanel.showPanel(\"".caNavUrl($this->request, '', $va_add_to_set_link_info['controller'], 'addItemForm', array("saveLastResults" => 1))."\"); return false;'>"._t("Add all results to %1", $va_add_to_set_link_info['name_singular'])."</a></li>";
@@ -292,7 +298,7 @@ if (!$vb_ajax) {	// !ajax
 				print "<a href='#' class='bSetsSelectMultiple' id='bSetsSelectMultipleButton' onclick='jQuery(\"#setsSelectMultiple\").submit(); return false;'><button type='button' class='btn btn-default btn-sm'>"._t("Add selected results to %1", $va_add_to_set_link_info['name_singular'])."</button></a>";
 			}
 ?>
-		</H1>
+		</div><!-- end marla-browse-header-bar -->
 		<div class='bCriteria'>
 <?php
 		if (sizeof($va_criteria) > 0) {

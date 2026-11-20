@@ -382,6 +382,11 @@ span.thumb-source-badge,
 	border-color: rgba(239, 68, 68, 0.35) !important;
 }
 
+.thumb-source-badge.source-openlibrary {
+	background-color: rgba(15, 42, 34, 0.82) !important;
+	border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
 /* Card typography & link alignment */
 .bResultItem .bResultItemText {
 	margin-top: 0 !important;
@@ -1042,7 +1047,8 @@ body {
 }
 
 .rvt-header-menu__item:hover::after,
-.rvt-header-menu__item:focus-within::after {
+.rvt-header-menu__item:focus-within::after,
+.rvt-header-menu__item--active::after {
 	opacity: 1 !important;
 	bottom: -1px !important;
 }
@@ -1186,8 +1192,7 @@ body,
 .rvt-breadcrumbs li[aria-current="page"] {
 	color: var(--rvt-color-theme-accent, #990000) !important;
 	font-weight: 650 !important;
-	text-decoration: underline !important;
-	text-underline-offset: 0.25rem !important;
+	text-decoration: none !important;
 }
 
 .rvt-breadcrumbs li:not(:first-child)::before {
@@ -1692,7 +1697,98 @@ footer .rvt-sr-only {
 }
 
 .marla-hero__search-box {
+	max-width: 56rem;
+}
+
+.marla-hero__search-box .marla-search-form {
 	max-width: 48rem;
+}
+
+.marla-hero__actions {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	align-items: center !important;
+	gap: 0.5rem !important;
+	margin-top: 1rem !important;
+}
+
+.marla-section-header {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	align-items: flex-end !important;
+	justify-content: space-between !important;
+	gap: 0.5rem 1rem !important;
+	margin-bottom: 1rem !important;
+}
+
+.marla-hero__actions .rvt-button {
+	white-space: nowrap !important;
+}
+
+@media (max-width: 540px) {
+	.marla-hero__actions {
+		display: grid !important;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 0.5rem !important;
+	}
+	.marla-hero__actions .rvt-button {
+		width: 100% !important;
+		justify-content: center !important;
+		white-space: normal !important;
+		text-align: center !important;
+		padding-inline: 0.75rem !important;
+		font-size: 0.9rem !important;
+	}
+}
+
+/* Browse header bar & explicit Sort button */
+.marla-browse-header-bar {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: 0.5rem 1rem !important;
+	margin-bottom: 1rem !important;
+}
+
+.marla-browse-header-bar h1,
+.marla-browse-header-bar H1 {
+	margin-bottom: 0 !important;
+}
+
+.marla-sort-dropdown {
+	display: inline-flex !important;
+	align-items: center !important;
+}
+
+.marla-sort-trigger {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 0.4rem !important;
+	padding: 0.35rem 0.75rem !important;
+	border-radius: 6px !important;
+	border: 1px solid #cbd5e1 !important;
+	background: #ffffff !important;
+	color: #334155 !important;
+	font-size: 0.85rem !important;
+	font-weight: 600 !important;
+	line-height: 1.25 !important;
+	cursor: pointer !important;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.marla-sort-trigger:hover,
+.marla-sort-trigger:focus {
+	background: #f8fafc !important;
+	border-color: #990000 !important;
+	color: #990000 !important;
+	outline: none !important;
+}
+
+@media (max-width: 767px) {
+	#pageArea {
+		padding-bottom: 5.5rem !important;
+	}
 }
 
 .marla-search-form .rvt-input-group {
@@ -1838,8 +1934,10 @@ footer .rvt-sr-only {
 .marla-game-card__media-wrapper img {
 	width: 100% !important;
 	height: 100% !important;
-	object-fit: cover !important;
+	object-fit: contain !important;
 	display: block !important;
+	padding: 4px !important;
+	box-sizing: border-box !important;
 }
 
 .marla-game-card__placeholder {

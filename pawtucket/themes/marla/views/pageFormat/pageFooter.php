@@ -64,7 +64,7 @@
 						<li><a href="https://accessibility.iu.edu/assistance/">Accessibility</a></li>
 						<li><a href="https://www.iu.edu/college-scorecard.html">College Scorecard</a></li>
 						<li><a href="https://iu.edu/open-to-all.html">Open to All</a></li>
-						<li><a href="<?= function_exists('marlaGetMarketingUrl') ? marlaGetMarketingUrl($this->request) : 'https://marla-test.lore-club.org'; ?>/privacy" target="_self">Privacy Notice</a></li>
+						<li><a href="<?= function_exists('marlaGetMarketingUrl') ? marlaGetMarketingUrl($this->request) : 'https://marla-test.lore-club.org'; ?>/privacy/" target="_self">Privacy Notice</a></li>
 						<li><a href="https://www.iu.edu/copyright/index.html">Copyright</a> &copy; <?= date("Y"); ?> The Trustees of <a class="rvt-footer-base__link" href="https://www.iu.edu">Indiana University</a></li>
 					</ul>
 				</div>

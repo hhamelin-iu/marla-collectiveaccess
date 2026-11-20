@@ -16,6 +16,11 @@
 	$vn_pdf_enabled 	= $this->getVar("pdfEnabled");
 	$vn_id 				= (int)$t_object->get('ca_objects.object_id');
 	$va_access_values 	= caGetUserAccessValues($this->request);
+	$vs_obj_win_title   = trim((string)$t_object->get('ca_objects.preferred_labels'));
+	$vs_obj_win_idno    = trim((string)$t_object->get('ca_objects.idno'));
+	if ($vs_obj_win_title !== '') {
+		MetaTagManager::setWindowTitle($vs_obj_win_title . ($vs_obj_win_idno !== '' ? " ({$vs_obj_win_idno})" : '') . ' | MARLA ROM Collection');
+	}
 
 	if (!function_exists('marlaCleanPartTitle')) {
 		function marlaCleanPartTitle($title_raw) {

@@ -12,6 +12,9 @@ $vn_occurrence_id = (int)$t_item->get('ca_occurrences.occurrence_id');
 $vs_title = $t_item->get('ca_occurrences.preferred_labels.name');
 $vs_idno = $t_item->get('ca_occurrences.idno');
 $vs_type = $t_item->get('ca_occurrences.type_id', ['convertCodesToDisplayText' => true]);
+if ($vs_title) {
+	MetaTagManager::setWindowTitle($vs_title . ' | MARLA ROM Collection');
+}
 
 $vs_platform = $t_item->get('ca_occurrences.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ', ']);
 $vs_release_date = $t_item->get('ca_occurrences.release_date');
@@ -341,36 +344,7 @@ if ($vn_next_id > 0) {
 			<h1 style="font-size: 2rem; font-weight: 800; color: #111; margin: 0 0 0.25rem 0; line-height: 1.2;">
 				<?= htmlspecialchars($vs_title); ?>
 			</h1>
-			<!-- In the Lab: what MARLA holds and where it is, before anything else -->
-			<div class="marla-inlab" role="region" aria-label="Copies in the MARLA lab">
-				<div class="marla-inlab__title"><i class="fa fa-map-marker" aria-hidden="true"></i> In the MARLA Lab</div>
-				<?php if (count($va_physical_artifacts) === 0) { ?>
-					<div class="marla-inlab__row marla-inlab__row--none">No physical copy in the lab collection yet.</div>
-				<?php } ?>
-				<?php foreach ($va_physical_artifacts as $art) {
-					list($vs_floor_status, $vs_floor_text) = marlaFloorStatus($art['location_idno']);
-					$vs_status_icon = 'fa-question-circle';
-					$vs_status_color = '#64748b';
-					if ($vs_floor_status === 'floor') {
-						$vs_status_icon = 'fa-check-circle';
-						$vs_status_color = '#1e7e34';
-					} elseif ($vs_floor_status === 'storage') {
-						$vs_status_icon = 'fa-archive';
-						$vs_status_color = '#8a5a00';
-					}
-				?>
-					<a class="marla-inlab__row marla-inlab__row--<?= $vs_floor_status; ?>" href="<?= $art['url']; ?>">
-						<span class="marla-inlab__platform"><?= htmlspecialchars($art['platform'] ?: $art['type']); ?></span>
-						<span class="marla-inlab__where">
-							<i class="fa <?= $vs_status_icon; ?>" style="color: <?= $vs_status_color; ?>; margin-right: 6px;" aria-hidden="true"></i>
-							<?php if ($art['storage_location']) { ?><strong><?= htmlspecialchars($art['storage_location']); ?></strong><br><?php } ?>
-							<?= $vs_floor_text; ?>
-						</span>
-						<span class="marla-inlab__id"><?= htmlspecialchars($art['idno']); ?></span>
-					</a>
-				<?php } ?>
-			</div>
-			<div style="font-size: 1rem; color: #555; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px;">
+			<div style="font-size: 1rem; color: #555; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px;">
 				<?php if ($vs_year) { ?>
 					<span><i class="fa fa-calendar" style="color: #666;"></i> <strong>Date Issued:</strong> <?= htmlspecialchars($vs_year); ?></span>
 				<?php } ?>
@@ -380,6 +354,51 @@ if ($vn_next_id > 0) {
 				<?php } elseif ($vs_developer) { ?>
 					<span>&bull;</span>
 					<span><i class="fa fa-code" style="color: #666;"></i> <strong>Creator:</strong> <?= htmlspecialchars($vs_developer); ?></span>
+				<?php } ?>
+			</div>
+			<?php
+				// Single-line availability summary rolled up across all physical copies
+				$vn_copy_count = count($va_physical_artifacts);
+				$vb_has_floor = false;
+				$vb_has_storage = false;
+				foreach ($va_physical_artifacts as $art) {
+					list($vs_st) = marlaFloorStatus($art['location_idno']);
+					if ($vs_st === 'floor') { $vb_has_floor = true; }
+					elseif ($vs_st === 'storage') { $vb_has_storage = true; }
+				}
+
+				if ($vn_copy_count === 0) {
+					$vs_avail_mod = 'none';
+					$vs_avail_icon = 'fa-info-circle';
+					$vs_avail_text = 'No physical copy in the MARLA Lab collection yet';
+				} elseif ($vb_has_floor) {
+					$vs_avail_mod = 'floor';
+					$vs_avail_icon = 'fa-check-circle';
+					$vs_avail_text = 'Available in the MARLA Lab (IT 420)';
+				} elseif ($vb_has_storage) {
+					$vs_avail_mod = 'storage';
+					$vs_avail_icon = 'fa-archive';
+					$vs_avail_text = 'In archive storage: ask lab staff to retrieve';
+				} else {
+					$vs_avail_mod = 'unknown';
+					$vs_avail_icon = 'fa-map-marker';
+					$vs_avail_text = 'In MARLA collection: location not yet recorded';
+				}
+
+				$vs_copy_label = $vn_copy_count . ($vn_copy_count === 1 ? ' copy' : ' copies');
+				if (count($va_owned_platforms) > 0) {
+					$vs_copy_label .= ' (' . join(', ', array_keys($va_owned_platforms)) . ')';
+				}
+			?>
+			<div class="marla-inlab marla-inlab--<?= $vs_avail_mod; ?>" role="region" aria-label="Availability in the MARLA Lab">
+				<span class="marla-inlab__status">
+					<i class="fa <?= $vs_avail_icon; ?>" aria-hidden="true"></i>
+					<span><?= htmlspecialchars($vs_avail_text); ?></span>
+				</span>
+				<?php if ($vn_copy_count > 0) { ?>
+					<a class="marla-inlab__jump" href="#physical-artifacts">
+						<?= htmlspecialchars($vs_copy_label); ?> <i class="fa fa-arrow-down" aria-hidden="true"></i>
+					</a>
 				<?php } ?>
 			</div>
 		</div>
@@ -779,7 +798,7 @@ if ($vn_next_id > 0) {
 	<?php } ?>
 
 	<!-- Full-Width Section: Physical Artifacts & Lab Holdings -->
-	<div class="row" style="margin-top: 1.5rem; margin-bottom: 2.5rem;">
+	<div id="physical-artifacts" class="row" style="margin-top: 1.5rem; margin-bottom: 2.5rem; scroll-margin-top: 80px;">
 		<div class="col-xs-12">
 			<div style="background: #ffffff; border: 1px solid #d4dbe0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
 				<!-- Header -->
@@ -1035,17 +1054,48 @@ if ($vn_next_id > 0) {
 	color: #ffffff !important;
 }
 
-/* In the MARLA Lab strip (Work header) */
-.marla-inlab { margin: 0.75rem 0 0.5rem 0; border: 1px solid #d8dee4; border-left: 4px solid #990000; border-radius: 6px; background: #fff; overflow: hidden; }
-.marla-inlab__title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #990000; padding: 8px 12px 4px; }
-.marla-inlab__row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 48px; border-top: 1px solid #eef1f4; color: #1e293b !important; text-decoration: none !important; }
-.marla-inlab__row:hover, .marla-inlab__row:focus-visible { background: #f7f9fa; }
-.marla-inlab__row:focus-visible { outline: 3px solid #006298; outline-offset: -3px; }
-.marla-inlab__platform { flex: 0 0 auto; font-weight: 800; font-size: 0.95rem; background: #1e293b; color: #fff; padding: 3px 10px; border-radius: 12px; }
-.marla-inlab__where { flex: 1 1 auto; font-size: 0.9rem; line-height: 1.35; }
-.marla-inlab__row--none { color: #555; font-size: 0.9rem; }
-.marla-inlab__id { flex: 0 0 auto; font-family: monospace; font-size: 0.8rem; color: #555; }
-@media (max-width: 480px) { .marla-inlab__id { display: none; } }
+/* Single-line availability summary (Work header) */
+.marla-inlab {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px 14px;
+	margin: 0.75rem 0 0 0;
+	padding: 8px 12px;
+	border: 1px solid #d8dee4;
+	border-left: 4px solid #64748b;
+	border-radius: 6px;
+	background: #f8fafc;
+	font-size: 0.9rem;
+	line-height: 1.35;
+}
+.marla-inlab__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+	color: #1e293b;
+}
+.marla-inlab--floor { border-left-color: #1e7e34; background: #f3faf5; border-color: #cde8d5; }
+.marla-inlab--floor .marla-inlab__status i { color: #1e7e34; }
+.marla-inlab--storage { border-left-color: #9a6700; background: #fefbf2; border-color: #ecd9a8; }
+.marla-inlab--storage .marla-inlab__status i { color: #9a6700; }
+.marla-inlab--unknown .marla-inlab__status i { color: #64748b; }
+.marla-inlab--none .marla-inlab__status { color: #64748b; font-weight: 500; }
+.marla-inlab--none .marla-inlab__status i { color: #94a3b8; }
+.marla-inlab__jump {
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: #006298 !important;
+	text-decoration: none !important;
+	white-space: nowrap;
+}
+.marla-inlab__jump:hover,
+.marla-inlab__jump:focus-visible {
+	text-decoration: underline !important;
+	color: #004d77 !important;
+}
 /* MARLA Badge Component */
 .marla-badge {
 	display: inline-flex !important;

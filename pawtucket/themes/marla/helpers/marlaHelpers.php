@@ -172,9 +172,18 @@ function marlaGetOwnedLineHtml($qr_res) {
 	$vs_raw = $qr_res->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';']);
 	$va_owned = [];
 	foreach (preg_split('/\s*;\s*/', (string)$vs_raw) as $vs_p) {
-		if ($vs_p && !in_array(strtolower($vs_p), ['print', 'multi-platform'])) { $va_owned[$vs_p] = true; }
+		$vs_p = trim($vs_p);
+		if ($vs_p && !in_array(strtolower($vs_p), ['none', 'n/a', 'print', 'multi-platform', 'multi platform'])) {
+			$va_owned[$vs_p] = true;
+		}
 	}
 	if (!sizeof($va_owned)) {
+		$va_obj_ids = $qr_res->get('ca_objects.object_id', ['returnAsArray' => true]);
+		$vn_copies = is_array($va_obj_ids) ? count(array_filter($va_obj_ids)) : 0;
+		if ($vn_copies > 0) {
+			$vs_copy_str = $vn_copies === 1 ? '1 physical copy' : "{$vn_copies} physical copies";
+			return "<div class='bResultItemOwned'><span class='bResultItemOwned__label'>In lab:</span> {$vs_copy_str}</div>";
+		}
 		return "<div class='bResultItemOwned bResultItemOwned--none'>Not in lab collection</div>";
 	}
 	$vs_list = htmlspecialchars(join(', ', array_keys($va_owned)), ENT_QUOTES, 'UTF-8');
@@ -255,7 +264,7 @@ function marlaGetArtifactHoldingHtml($qr_res) {
 		$vs_tooltip = htmlspecialchars($vs_floor_text . " [{$vs_loc_code}]", ENT_QUOTES, 'UTF-8');
 		$va_pills[] = "<span class='bResultItemArtifactLoc {$vs_loc_class}' title='{$vs_tooltip}'>" . htmlspecialchars($vs_loc_label, ENT_QUOTES, 'UTF-8') . "</span>";
 	}
-	if ($vs_cond !== '' && !in_array(strtolower($vs_cond), ['none', 'n/a', 'unknown', 'untested'])) {
+	if ($vs_cond !== '' && !in_array(strtolower($vs_cond), ['none', 'n/a', 'unknown', 'untested', 'untested / needs inspection']) && stripos($vs_cond, 'untested') === false) {
 		$va_pills[] = "<span class='bResultItemArtifactLoc bResultItemArtifactLoc--unknown'>Cond: " . htmlspecialchars($vs_cond, ENT_QUOTES, 'UTF-8') . "</span>";
 	}
 	if (sizeof($va_pills)) {
@@ -404,12 +413,16 @@ function marlaGetThumbnailSourceBadgeHtml($qr_res, $vs_table, $vs_thumbnail, $po
 		$vs_badge_text = 'MARLA';
 		$vs_tooltip = 'MARLA curatorial lab photo';
 		$vs_class = 'source-marla';
+	} elseif (strpos($vs_source_lower, 'open library') !== false || strpos($vs_source_lower, 'openlibrary') !== false) {
+		$vs_badge_text = 'Open Library';
+		$vs_tooltip = 'Cover art via Open Library';
+		$vs_class = 'source-openlibrary';
 	} elseif (strpos($vs_source_lower, 'wiki') !== false) {
 		$vs_badge_text = 'Wikipedia';
 		$vs_tooltip = 'Cover art via Wikipedia / Wikimedia';
 		$vs_class = 'source-wikipedia';
 	} else {
-		$vs_badge_text = htmlspecialchars($vs_source_text, ENT_QUOTES, 'UTF-8');
+		$vs_badge_text = trim($vs_source_text);
 		$vs_tooltip = "Cover art via {$vs_badge_text}";
 		$vs_class = 'source-other';
 	}

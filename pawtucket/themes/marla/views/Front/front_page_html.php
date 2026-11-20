@@ -18,6 +18,73 @@ $vn_ttrpg_type_id = (int)caGetListItemID('object_types', 'tabletop_game');
 $vn_hardware_type_id = (int)caGetListItemID('object_types', 'hardware_console');
 $vs_ttrpg_url = $vn_ttrpg_type_id ? caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => $vn_ttrpg_type_id]) : $vs_artifacts_url;
 $vs_hardware_url = $vn_hardware_type_id ? caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => $vn_hardware_type_id]) : $vs_artifacts_url;
+
+// Live published counts for accurate hero and category copy
+$o_front_db = new Db();
+$vn_works_total = 0;
+$vn_artifacts_total = 0;
+$qr_wc = $o_front_db->query("SELECT COUNT(*) c FROM ca_occurrences WHERE deleted = 0 AND access = 1");
+if ($qr_wc && $qr_wc->nextRow()) { $vn_works_total = (int)$qr_wc->get('c'); }
+$qr_ac = $o_front_db->query("SELECT COUNT(*) c FROM ca_objects WHERE deleted = 0 AND access = 1 AND parent_id IS NULL");
+if ($qr_ac && $qr_ac->nextRow()) { $vn_artifacts_total = (int)$qr_ac->get('c'); }
+$vs_works_count_fmt = $vn_works_total > 0 ? number_format($vn_works_total) : '1,000+';
+$vs_artifacts_count_fmt = $vn_artifacts_total > 0 ? number_format($vn_artifacts_total) : '1,300+';
+
+// Build Featured Highlights: prefer curated frontPage set if present; otherwise showcase
+// Playable Works (ca_occurrences) with cover art that MARLA physically holds in the lab.
+$vb_has_curated_set = false;
+$qr_set_chk = $o_front_db->query("SELECT s.set_id FROM ca_sets s JOIN ca_set_items si ON si.set_id = s.set_id WHERE s.deleted = 0 AND s.set_code = 'frontPage' LIMIT 1");
+if ($qr_set_chk && $qr_set_chk->nextRow()) { $vb_has_curated_set = true; }
+
+$va_featured_cards = [];
+if (!$vb_has_curated_set) {
+	// Deterministic daily rotation of 8 Playable Works with cover art and owned physical copies
+	$vn_seed = (int)date('Ymd');
+	$qr_fw = $o_front_db->query("
+		SELECT o.occurrence_id, l.name
+		FROM ca_occurrences o
+		JOIN ca_occurrence_labels l ON l.occurrence_id = o.occurrence_id AND l.is_preferred = 1
+		JOIN ca_object_representations_x_occurrences oxr ON oxr.occurrence_id = o.occurrence_id
+		JOIN ca_object_representations r ON r.representation_id = oxr.representation_id AND r.deleted = 0 AND r.access = 1
+		JOIN ca_objects_x_occurrences oxo ON oxo.occurrence_id = o.occurrence_id
+		JOIN ca_objects obj ON obj.object_id = oxo.object_id AND obj.deleted = 0 AND obj.access = 1
+		WHERE o.deleted = 0 AND o.access = 1
+		GROUP BY o.occurrence_id, l.name
+		ORDER BY CRC32(CONCAT(o.occurrence_id, '-', ?))
+		LIMIT 8
+	", [$vn_seed]);
+	$va_fw_ids = [];
+	$va_fw_titles = [];
+	while ($qr_fw && $qr_fw->nextRow()) {
+		$vn_oid = (int)$qr_fw->get('occurrence_id');
+		$va_fw_ids[] = $vn_oid;
+		$va_fw_titles[$vn_oid] = $qr_fw->get('name');
+	}
+	if (!empty($va_fw_ids)) {
+		$va_fw_imgs = caGetDisplayImagesForAuthorityItems('ca_occurrences', $va_fw_ids, [
+			'version' => 'mediumlarge',
+			'checkAccess' => $va_access_values
+		]);
+		foreach ($va_fw_ids as $vn_oid) {
+			$t_w = new ca_occurrences($vn_oid);
+			$vs_owned_plat = '';
+			$vs_raw_plats = $t_w->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';']);
+			foreach (preg_split('/\s*;\s*/', (string)$vs_raw_plats) as $vs_p) {
+				$vs_p = trim($vs_p);
+				if ($vs_p !== '' && !in_array(strtolower($vs_p), ['none', 'n/a', 'print', 'multi-platform'])) {
+					$vs_owned_plat = $vs_p;
+					break;
+				}
+			}
+			$va_featured_cards[] = [
+				'title' => $va_fw_titles[$vn_oid] ?: 'Untitled Work',
+				'pill' => $vs_owned_plat ?: 'Playable Work',
+				'media' => $va_fw_imgs[$vn_oid] ?? '',
+				'url' => caDetailUrl($this->request, 'ca_occurrences', $vn_oid),
+			];
+		}
+	}
+}
 ?>
 
 <div class="marla-front-container">
@@ -25,7 +92,7 @@ $vs_hardware_url = $vn_hardware_type_id ? caNavUrl($this->request, '', 'Browse',
 	<section class="marla-hero rvt-m-bottom-xxl">
 		<h1 class="marla-hero__title">Replayable Object Menagerie (ROM) Collection</h1>
 		<p class="marla-hero__lead">
-			The digital catalog of the Media Arts Research and Learning Arcade (MARLA) at Indiana University Indianapolis. Explore over 1,000 cataloged playable works and 1,400 physical artifacts spanning video games, consoles, tabletop role-playing games (TTRPGs), board games, and play hardware preserved for hands-on research, learning, and play.
+			The digital catalog of the Media Arts Research and Learning Arcade (MARLA) at Indiana University Indianapolis. Explore <?= $vs_works_count_fmt; ?> cataloged playable works and <?= $vs_artifacts_count_fmt; ?> physical artifacts spanning video games, consoles, tabletop role-playing games (TTRPGs), board games, and play hardware preserved for hands-on research, learning, and play.
 		</p>
 		
 		<!-- Prominent Search & Browse Bar -->
@@ -43,7 +110,7 @@ $vs_hardware_url = $vn_hardware_type_id ? caNavUrl($this->request, '', 'Browse',
 					</div>
 				</div>
 			</form>
-			<div class="marla-hero__actions rvt-m-top-md rvt-flex rvt-flex-wrap rvt-items-center rvt-gap-sm">
+			<div class="marla-hero__actions rvt-m-top-md">
 				<a class="rvt-button rvt-button--secondary" href="<?= $vs_browse_url; ?>" target="_self">Browse Playable Works &rarr;</a>
 				<a class="rvt-button rvt-button--plain" href="<?= $vs_artifacts_url; ?>" target="_self">Browse Physical Artifacts &rarr;</a>
 				<a class="rvt-button rvt-button--plain" href="<?= $vs_marketing_url; ?>/about/" target="_self">About MARLA &rarr;</a>
@@ -53,45 +120,58 @@ $vs_hardware_url = $vn_hardware_type_id ? caNavUrl($this->request, '', 'Browse',
 	</section>
 
 	<!-- Featured Highlights Showcase -->
-	<?php if ($qr_res && $qr_res->numHits()) { ?>
+	<?php
+	if (empty($va_featured_cards) && $qr_res && $qr_res->numHits()) {
+		$vn_count = 0;
+		while ($qr_res->nextHit()) {
+			$vn_object_id = (int)$qr_res->get("ca_objects.object_id");
+			$vs_title = $qr_res->get("ca_objects.preferred_labels.name") ?: "Untitled Object";
+			if (strpos($vs_title, ';') !== false) {
+				$va_parts = explode(';', $vs_title);
+				$vs_title = trim(end($va_parts));
+			}
+			$vs_title = preg_replace('/^\[(.*?)\]\s*(Game Box|Game Disc.*|Cartridge.*)?$/i', '$1', $vs_title);
+
+			$vs_platform = trim((string)$qr_res->get("ca_objects.platform", ['convertCodesToDisplayText' => true]));
+			if ($vs_platform === '' || in_array(strtolower($vs_platform), ['none', 'n/a'])) {
+				$vs_type_raw = trim((string)$qr_res->get("ca_objects.type_id", ['convertCodesToDisplayText' => true]));
+				if (stripos($vs_type_raw, 'Book') !== false || stripos($vs_type_raw, 'Text') !== false) { $vs_platform = 'Book / Guide'; }
+				elseif (stripos($vs_type_raw, 'Console') !== false) { $vs_platform = 'Console / System'; }
+				elseif (stripos($vs_type_raw, 'Peripheral') !== false) { $vs_platform = 'Accessory'; }
+				elseif (stripos($vs_type_raw, 'Tabletop') !== false) { $vs_platform = 'Tabletop / Board Game'; }
+				else { $vs_platform = $vs_type_raw ?: 'Archive Item'; }
+			}
+			$vs_media_tag = $qr_res->get("ca_object_representations.media.mediumlarge", array("checkAccess" => $va_access_values));
+			if (!$vs_media_tag) {
+				$vs_media_tag = $qr_res->get("ca_object_representations.media.large", array("checkAccess" => $va_access_values));
+			}
+			$va_featured_cards[] = [
+				'title' => $vs_title,
+				'pill' => $vs_platform,
+				'media' => $vs_media_tag,
+				'url' => caDetailUrl($this->request, 'ca_objects', $vn_object_id),
+			];
+			$vn_count++;
+			if ($vn_count >= 8) { break; }
+		}
+	}
+	if (!empty($va_featured_cards)) { ?>
 	<section class="marla-featured-section rvt-m-bottom-xxl">
 		<div class="marla-section-header rvt-m-bottom-md rvt-flex rvt-justify-between rvt-items-end rvt-flex-wrap rvt-gap-sm">
 			<div>
 				<h2 class="marla-section-title">Featured Highlights</h2>
-				<p class="marla-section-subtitle">Rotating selections from our video game, tabletop, and hardware archive.</p>
+				<p class="marla-section-subtitle">Daily rotating selections from playable works held in the MARLA lab.</p>
 			</div>
 			<a class="rvt-link rvt-text-bold" href="<?= $vs_browse_url; ?>" target="_self">Explore all playable works &rarr;</a>
 		</div>
 
 		<div class="marla-featured-grid">
-			<?php
-			$vn_count = 0;
-			while ($qr_res->nextHit()) {
-				$vn_object_id = (int)$qr_res->get("ca_objects.object_id");
-				$vs_title = $qr_res->get("ca_objects.preferred_labels.name");
-				if (!$vs_title) {
-					$vs_title = "Untitled Object";
-				}
-				// Clean multi-value or bracketed titles
-				if (strpos($vs_title, ';') !== false) {
-					$va_parts = explode(';', $vs_title);
-					$vs_title = trim(end($va_parts));
-				}
-				$vs_title = preg_replace('/^\[(.*?)\]\s*(Game Box|Game Disc.*|Cartridge.*)?$/i', '$1', $vs_title);
-
-				$vs_platform = $qr_res->get("ca_objects.platform");
-				$vs_media_tag = $qr_res->get("ca_object_representations.media.mediumlarge", array("checkAccess" => $va_access_values));
-				$vs_detail_url = caDetailUrl($this->request, 'ca_objects', $vn_object_id);
-
-				if (!$vs_media_tag) {
-					$vs_media_tag = $qr_res->get("ca_object_representations.media.large", array("checkAccess" => $va_access_values));
-				}
-			?>
+			<?php foreach ($va_featured_cards as $va_card) { ?>
 			<article class="marla-game-card">
-				<a href="<?= $vs_detail_url; ?>" class="marla-game-card__media-link" target="_self">
+				<a href="<?= $va_card['url']; ?>" class="marla-game-card__media-link" target="_self">
 					<div class="marla-game-card__media-wrapper">
-						<?php if ($vs_media_tag) { ?>
-							<?= $vs_media_tag; ?>
+						<?php if ($va_card['media']) { ?>
+							<?= $va_card['media']; ?>
 						<?php } else { ?>
 							<div class="marla-game-card__placeholder">
 								<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#990000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -103,21 +183,15 @@ $vs_hardware_url = $vn_hardware_type_id ? caNavUrl($this->request, '', 'Browse',
 					</div>
 				</a>
 				<div class="marla-game-card__body">
-					<?php if ($vs_platform) { ?>
-						<span class="marla-platform-pill"><?= htmlspecialchars($vs_platform); ?></span>
+					<?php if ($va_card['pill']) { ?>
+						<span class="marla-platform-pill"><?= htmlspecialchars($va_card['pill']); ?></span>
 					<?php } ?>
 					<h3 class="marla-game-card__title">
-						<a href="<?= $vs_detail_url; ?>" target="_self"><?= htmlspecialchars($vs_title); ?></a>
+						<a href="<?= $va_card['url']; ?>" target="_self"><?= htmlspecialchars($va_card['title']); ?></a>
 					</h3>
 				</div>
 			</article>
-			<?php
-				$vn_count++;
-				if ($vn_count >= 8) {
-					break;
-				}
-			}
-			?>
+			<?php } ?>
 		</div>
 	</section>
 	<?php } ?>
@@ -135,7 +209,7 @@ $vs_hardware_url = $vn_hardware_type_id ? caNavUrl($this->request, '', 'Browse',
 				</div>
 				<h3 class="marla-info-card__title">Video Games</h3>
 				<p class="marla-info-card__text">
-					Browse over 1,100 cataloged game releases across cartridges, optical discs, packaging, and digital media spanning five decades of interactive entertainment.
+					Browse <?= $vs_works_count_fmt; ?> cataloged playable works across cartridges, optical discs, packaging, and digital media spanning five decades of interactive entertainment.
 				</p>
 				<a class="rvt-button rvt-button--secondary rvt-m-top-sm" href="<?= $vs_vg_url; ?>" target="_self">Browse Playable Works</a>
 			</div>

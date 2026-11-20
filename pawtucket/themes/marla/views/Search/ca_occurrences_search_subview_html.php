@@ -49,7 +49,7 @@
 					</a>
 				</h2>
 				<p class="marla-search-section-subtitle">
-					Canonical game titles &amp; intellectual properties — showing platforms held in the MARLA lab and all historical releases.
+					Canonical game titles &amp; intellectual properties, showing platforms held in the MARLA lab and all historical releases.
 				</p>
 			</div>
 			<a class="rvt-button rvt-button--secondary marla-search-section-cta" href="<?= $vs_full_url; ?>" target="_self">
