@@ -3,4 +3,5 @@ Description=MARLA CollectiveAccess backup (MariaDB dump + media)
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/bash %h/Documents/antigravity/noble-bell/collectiveaccess/tools/backup_marla.sh
+EnvironmentFile=-%h/.config/marla-backup.env
+ExecStart=/usr/bin/env bash @CA_ROOT@/tools/backup_marla.sh
