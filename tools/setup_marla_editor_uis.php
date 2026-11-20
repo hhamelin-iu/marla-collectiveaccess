@@ -229,8 +229,6 @@ $uis_config = [
                     'ca_objects.part_code' => ['label' => 'Part Type (components only)'],
                     'ca_objects.part_sequence' => ['label' => 'Part Copy # (components only)'],
                     'ca_objects.media_role' => ['label' => 'Media Role / Disc Identifier (e.g. Disc 1, Claire Disc, Cartridge)'],
-                    'ca_objects.rom_md5' => ['label' => 'Dumped ROM MD5 Checksum (Sanni OSCR V5)'],
-                    'ca_objects.rom_crc32' => ['label' => 'Dumped ROM CRC32 Checksum (Sanni OSCR V5)'],
                     'ca_objects.marla_classification' => ['label' => 'Type / Classification'],
                     'status' => null,
                     'access' => null,
@@ -275,8 +273,9 @@ $uis_config = [
                     'ca_objects' => ['label' => 'Related Items'],
                     'ca_entities' => ['label' => 'Related Creators & Contributors (Donors, Creators)'],
                     'ca_objects.provenance_notes' => ['label' => 'Provenance'],
-                    'ca_objects.rom_md5' => ['label' => 'ROM MD5 Hash'],
-                    'ca_objects.rom_sha1' => ['label' => 'ROM SHA-1 Hash'],
+                    'ca_objects.rom_crc32' => ['label' => 'Dumped ROM CRC32 Checksum (Sanni OSCR V5)'],
+                    'ca_objects.rom_md5' => ['label' => 'Dumped ROM MD5 Checksum (Sanni OSCR V5)'],
+                    'ca_objects.rom_sha1' => ['label' => 'Dumped ROM SHA-1 Checksum'],
                     'ca_places' => ['label' => 'Related Places'],
                     'ca_collections' => ['label' => 'Related Collections'],
                 ]
@@ -313,26 +312,34 @@ $uis_config = [
         'code' => 'marla_occurrence_ui',
         'name' => 'MARLA Playable Work / ROMIndex Editor',
         'table' => 'ca_occurrences',
-        'replace_screens' => false,
+        'replace_screens' => true,
         'screens' => [
             [
                 'idno' => 'basic',
-                'name' => 'Basic Info',
+                'name' => 'Basic Info & Cover Art',
                 'is_default' => 1,
                 'placements' => [
                     'preferred_labels' => ['label' => 'Title'],
                     'idno' => ['label' => 'Identifier (ROMIndex ID)'],
-                    'status' => null,
-                    'access' => null,
+                    'ca_object_representations' => ['label' => 'Cover Art / Media'],
                     'ca_occurrences.platform' => ['label' => 'Platform / System'],
                     'ca_occurrences.release_date' => ['label' => 'Date Issued (Original)'],
                     'ca_entities' => ['label' => 'Creators & Publishers', 'restrict_to_relationship_types' => ['developer', 'publisher']],
-                    'ca_occurrences.publisher' => ['label' => 'Publisher (Legacy Summary Text)'],
-                    'ca_occurrences.developer' => ['label' => 'Creator / Developer (Legacy Summary Text)'],
                     'ca_occurrences.edition_variant' => ['label' => 'Edition / Version'],
                     'ca_occurrences.region_code' => ['label' => 'Region'],
                     'ca_occurrences.description' => ['label' => 'Description'],
-                    'ca_occurrences.ip_full_descriptor' => ['label' => 'IP Full Descriptor'],
+                    'nonpreferred_labels' => ['label' => 'Alternative Titles'],
+                    'ca_occurrences' => ['label' => 'Related Works / Compilations'],
+                    'ca_objects' => ['label' => 'Related Physical Items'],
+                    'status' => null,
+                    'access' => null,
+                ]
+            ],
+            [
+                'idno' => 'preservation',
+                'name' => 'ROM Preservation & Authority IDs',
+                'is_default' => 0,
+                'placements' => [
                     'ca_occurrences.rom_installed_flag' => ['label' => 'ROM Installed on Arcade Station'],
                     'ca_occurrences.flashcart_path' => ['label' => 'Flashcart / Kiosk File Path (SD Card)'],
                     'ca_occurrences.media_part_count' => ['label' => 'Extent (Required Media Parts Count)'],
@@ -340,17 +347,18 @@ $uis_config = [
                     'ca_occurrences.rom_crc32' => ['label' => 'ROM CRC32 Checksum (No-Intro / Redump)'],
                     'ca_occurrences.rom_md5' => ['label' => 'ROM MD5 Checksum'],
                     'ca_occurrences.rom_sha1' => ['label' => 'ROM SHA-1 Checksum'],
-                    'ca_occurrences' => ['label' => 'Related Works / Compilations'],
-                    'ca_occurrences.mobygames_id' => ['label' => 'MobyGames ID'],
+                    'ca_occurrences.ip_full_descriptor' => ['label' => 'IP Full Descriptor'],
                     'ca_occurrences.igdb_id' => ['label' => 'IGDB ID'],
+                    'ca_occurrences.steamgriddb_id' => ['label' => 'SteamGridDB ID'],
+                    'ca_occurrences.mobygames_id' => ['label' => 'MobyGames ID'],
                     'ca_occurrences.bgg_id' => ['label' => 'BGG ID'],
                     'ca_occurrences.wikidata_id' => ['label' => 'Wikidata ID'],
                     'ca_occurrences.tmdb_id' => ['label' => 'TMDb ID'],
                     'ca_occurrences.musicbrainz_id' => ['label' => 'MusicBrainz ID'],
                     'ca_occurrences.source_url' => ['label' => 'Source URL'],
                     'ca_occurrences.attribution_note' => ['label' => 'Rights & Attribution'],
-                    'nonpreferred_labels' => ['label' => 'Alternative Titles'],
-                    'ca_objects' => ['label' => 'Related Physical Items'],
+                    'ca_occurrences.developer' => ['label' => 'Creator / Developer (Legacy Summary Text)'],
+                    'ca_occurrences.publisher' => ['label' => 'Publisher (Legacy Summary Text)'],
                 ]
             ]
         ]
@@ -367,7 +375,8 @@ $uis_config = [
                 'is_default' => 1,
                 'placements' => [
                     'preferred_labels' => ['label' => 'Location Name'],
-                    'idno' => ['label' => 'Location Code (e.g. Loc MRL, BKR, ETL)'],
+                    'idno' => ['label' => 'Location Code (e.g. MRL-4A, BKR-5A, BOX-4)'],
+                    'hierarchy_location' => ['label' => 'Parent Room / Shelf Hierarchy', 'open_hierarchy' => 1],
                     'status' => null,
                     'access' => null,
                     'ca_objects' => ['label' => 'Items Stored in this Location'],
@@ -508,7 +517,7 @@ foreach ($uis_config as $ui_info) {
             $t_screen->set('is_default', $is_default ? 1 : 0);
             $t_screen->set('rank', $screen_rank);
             $t_screen->update();
-            $t_screen->addLabel(['name' => $screen_name], $locale_id, null, true);
+            $t_screen->replaceLabel(['name' => $screen_name], $locale_id, null, true);
             echo "    Found existing screen '{$screen_name}' ({$screen_idno}) with ID: " . $t_screen->getPrimaryKey() . "\n";
         }
         $screen_rank++;
