@@ -30,11 +30,12 @@
 <?php
 		$vn_count = 0;
 		while ($qr_results->nextHit()) {
+			$vn_entity_id = (int)$qr_results->get('ca_entities.entity_id');
 			$vs_name = trim((string)$qr_results->get('ca_entities.preferred_labels.displayname'));
-			if ($vs_name === '') { continue; }
-			$vs_work_search_url = caNavUrl($this->request, '', 'Search', 'occurrences', ['search' => str_replace("/", " ", $vs_name)]);
+			if (!$vn_entity_id || $vs_name === '') { continue; }
+			$vs_work_browse_url = caNavUrl($this->request, '', 'Browse', 'occurrences', ['facet' => 'entity_facet', 'id' => $vn_entity_id]);
 ?>
-			<a href="<?= $vs_work_search_url; ?>" class="marla-badge marla-badge--tag marla-entity-chip" target="_self" title="Search playable works associated with <?= htmlspecialchars($vs_name); ?>">
+			<a href="<?= $vs_work_browse_url; ?>" class="marla-badge marla-badge--tag marla-entity-chip" target="_self" title="Browse playable works linked to <?= htmlspecialchars($vs_name); ?>">
 				<i class="fa fa-code" aria-hidden="true"></i>
 				<span><?= htmlspecialchars($vs_name); ?></span>
 			</a>
