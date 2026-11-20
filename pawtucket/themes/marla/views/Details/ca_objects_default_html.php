@@ -114,17 +114,62 @@
 	$vs_mpn = $t_object->get('ca_objects.model_part_number');
 	$vs_source_url = $t_object->get('ca_objects.source_url');
 	$vs_attribution = $t_object->get('ca_objects.attribution_note');
+
+	// Next / Previous navigation
+	$vs_prev_url = $this->getVar('previousURL');
+	$vn_prev_id = (int)$this->getVar('previousID');
+	$vs_next_url = $this->getVar('nextURL');
+	$vn_next_id = (int)$this->getVar('nextID');
+
+	$vs_prev_title = '';
+	if ($vn_prev_id > 0) {
+		$t_prev = new ca_objects($vn_prev_id);
+		if ($t_prev && $t_prev->getPrimaryKey()) {
+			$vs_prev_title = $t_prev->get('ca_objects.preferred_labels');
+			if (!$vs_prev_title) {
+				$vs_prev_title = $t_prev->get('ca_objects.preferred_labels.name');
+			}
+		}
+	}
+	$vs_next_title = '';
+	if ($vn_next_id > 0) {
+		$t_next = new ca_objects($vn_next_id);
+		if ($t_next && $t_next->getPrimaryKey()) {
+			$vs_next_title = $t_next->get('ca_objects.preferred_labels');
+			if (!$vs_next_title) {
+				$vs_next_title = $t_next->get('ca_objects.preferred_labels.name');
+			}
+		}
+	}
 ?>
 
-<div class="row">
-	<div class='col-xs-12 navTop'>
-		{{{previousLink}}}{{{resultsLink}}}{{{nextLink}}}
+<div class="row marla-detail-row">
+	<?php if (($vn_prev_id > 0 && $vs_prev_url) || ($vn_next_id > 0 && $vs_next_url)) { ?>
+	<div class='col-xs-12 marla-nav-round-mobile'>
+		<?php if ($vn_prev_id > 0 && $vs_prev_url) { ?>
+			<a href="<?= $vs_prev_url; ?>" class="marla-nav-round-btn marla-nav-round-btn--sm" title="Previous<?= $vs_prev_title ? ': ' . htmlspecialchars($vs_prev_title) : ''; ?>" aria-label="Previous<?= $vs_prev_title ? ': ' . htmlspecialchars($vs_prev_title) : ''; ?>">
+				<i class="fa fa-chevron-left" aria-hidden="true"></i>
+			</a>
+		<?php } else { ?>
+			<span></span>
+		<?php } ?>
+		<?php if ($vn_next_id > 0 && $vs_next_url) { ?>
+			<a href="<?= $vs_next_url; ?>" class="marla-nav-round-btn marla-nav-round-btn--sm" title="Next<?= $vs_next_title ? ': ' . htmlspecialchars($vs_next_title) : ''; ?>" aria-label="Next<?= $vs_next_title ? ': ' . htmlspecialchars($vs_next_title) : ''; ?>">
+				<i class="fa fa-chevron-right" aria-hidden="true"></i>
+			</a>
+		<?php } ?>
 	</div>
+	<?php } ?>
+
 	<div class='navLeftRight col-xs-1 col-sm-1 col-md-1 col-lg-1'>
-		<div class="detailNavBgLeft">
-			{{{previousLink}}}{{{resultsLink}}}
+		<?php if ($vn_prev_id > 0 && $vs_prev_url) { ?>
+		<div class="marla-nav-round-wrap marla-nav-round-wrap--left">
+			<a href="<?= $vs_prev_url; ?>" class="marla-nav-round-btn" title="Previous<?= $vs_prev_title ? ': ' . htmlspecialchars($vs_prev_title) : ''; ?>" aria-label="Previous<?= $vs_prev_title ? ': ' . htmlspecialchars($vs_prev_title) : ''; ?>">
+				<i class="fa fa-chevron-left" aria-hidden="true"></i>
+			</a>
 		</div>
-	</div>
+		<?php } ?>
+	</div><!-- end col -->
 
 	<div class='col-xs-12 col-sm-10 col-md-10 col-lg-10'>
 		<div class="container marla-detail-container">
@@ -470,11 +515,111 @@
 	</div><!-- end col -->
 
 	<div class='navLeftRight col-xs-1 col-sm-1 col-md-1 col-lg-1'>
-		<div class="detailNavBgRight">
-			{{{nextLink}}}
+		<?php if ($vn_next_id > 0 && $vs_next_url) { ?>
+		<div class="marla-nav-round-wrap marla-nav-round-wrap--right">
+			<a href="<?= $vs_next_url; ?>" class="marla-nav-round-btn" title="Next<?= $vs_next_title ? ': ' . htmlspecialchars($vs_next_title) : ''; ?>" aria-label="Next<?= $vs_next_title ? ': ' . htmlspecialchars($vs_next_title) : ''; ?>">
+				<i class="fa fa-chevron-right" aria-hidden="true"></i>
+			</a>
 		</div>
-	</div>
+		<?php } ?>
+	</div><!-- end col -->
 </div><!-- end row -->
+
+<style>
+/* Flanking Round Arrow Navigation */
+@media (min-width: 768px) {
+	.marla-detail-row {
+		display: flex !important;
+		align-items: stretch !important;
+	}
+	.marla-nav-round-mobile {
+		display: none !important;
+	}
+	.navLeftRight {
+		position: relative !important;
+		padding: 0 !important;
+	}
+	.marla-nav-round-wrap {
+		display: flex !important;
+		justify-content: center !important;
+		align-items: center !important;
+		padding-top: 15px !important;
+		position: sticky !important;
+		top: 90px !important;
+		z-index: 50 !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.marla-nav-round-mobile {
+		display: flex !important;
+		justify-content: space-between !important;
+		align-items: center !important;
+		margin-bottom: 0.75rem !important;
+		padding: 0 4px !important;
+	}
+	.navLeftRight {
+		display: none !important;
+	}
+}
+
+.marla-nav-round-btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 48px !important;
+	height: 48px !important;
+	border-radius: 50% !important;
+	background: #ffffff !important;
+	border: 1px solid #d0d7de !important;
+	color: #334155 !important;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+	text-decoration: none !important;
+	transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+	cursor: pointer !important;
+}
+
+.marla-nav-round-btn--sm {
+	width: 40px !important;
+	height: 40px !important;
+}
+
+.marla-nav-round-btn i {
+	font-size: 1.15rem !important;
+	line-height: 1 !important;
+	color: #334155 !important;
+	transition: color 0.2s ease !important;
+}
+
+.marla-nav-round-wrap--left .marla-nav-round-btn i {
+	margin-right: 2px !important;
+}
+
+.marla-nav-round-wrap--right .marla-nav-round-btn i {
+	margin-left: 2px !important;
+}
+
+.marla-nav-round-btn:hover,
+.marla-nav-round-btn:focus {
+	background: #990000 !important;
+	border-color: #990000 !important;
+	color: #ffffff !important;
+	box-shadow: 0 6px 16px rgba(153, 0, 0, 0.28), 0 2px 4px rgba(153, 0, 0, 0.12) !important;
+	text-decoration: none !important;
+}
+
+.marla-nav-round-wrap--left .marla-nav-round-btn:hover {
+	transform: translateX(-3px) scale(1.05) !important;
+}
+
+.marla-nav-round-wrap--right .marla-nav-round-btn:hover {
+	transform: translateX(3px) scale(1.05) !important;
+}
+
+.marla-nav-round-btn:hover i,
+.marla-nav-round-btn:focus i {
+	color: #ffffff !important;
+}
 
 <style>
 /* MARLA Object Detail Styles */

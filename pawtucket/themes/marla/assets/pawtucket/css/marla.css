@@ -1551,13 +1551,108 @@ footer .rvt-sr-only {
 	text-decoration: underline !important;
 }
 
-/* Detail page navigation overlap fix */
+/* Detail page navigation */
 #pageArea {
 	padding-bottom: 2rem !important;
 }
 
 .navLeftRight {
 	min-height: 120px !important;
+}
+
+/* Flanking Round Arrow Navigation */
+@media (min-width: 768px) {
+	.marla-detail-row {
+		display: flex !important;
+		align-items: stretch !important;
+	}
+	.marla-nav-round-mobile {
+		display: none !important;
+	}
+	.navLeftRight {
+		position: relative !important;
+		padding: 0 !important;
+	}
+	.marla-nav-round-wrap {
+		display: flex !important;
+		justify-content: center !important;
+		align-items: center !important;
+		padding-top: 15px !important;
+		position: sticky !important;
+		top: 90px !important;
+		z-index: 50 !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.marla-nav-round-mobile {
+		display: flex !important;
+		justify-content: space-between !important;
+		align-items: center !important;
+		margin-bottom: 0.75rem !important;
+		padding: 0 4px !important;
+	}
+	.navLeftRight {
+		display: none !important;
+	}
+}
+
+.marla-nav-round-btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 48px !important;
+	height: 48px !important;
+	border-radius: 50% !important;
+	background: #ffffff !important;
+	border: 1px solid #d0d7de !important;
+	color: #334155 !important;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+	text-decoration: none !important;
+	transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+	cursor: pointer !important;
+}
+
+.marla-nav-round-btn--sm {
+	width: 40px !important;
+	height: 40px !important;
+}
+
+.marla-nav-round-btn i {
+	font-size: 1.15rem !important;
+	line-height: 1 !important;
+	color: #334155 !important;
+	transition: color 0.2s ease !important;
+}
+
+.marla-nav-round-wrap--left .marla-nav-round-btn i {
+	margin-right: 2px !important;
+}
+
+.marla-nav-round-wrap--right .marla-nav-round-btn i {
+	margin-left: 2px !important;
+}
+
+.marla-nav-round-btn:hover,
+.marla-nav-round-btn:focus {
+	background: #990000 !important;
+	border-color: #990000 !important;
+	color: #ffffff !important;
+	box-shadow: 0 6px 16px rgba(153, 0, 0, 0.28), 0 2px 4px rgba(153, 0, 0, 0.12) !important;
+	text-decoration: none !important;
+}
+
+.marla-nav-round-wrap--left .marla-nav-round-btn:hover {
+	transform: translateX(-3px) scale(1.05) !important;
+}
+
+.marla-nav-round-wrap--right .marla-nav-round-btn:hover {
+	transform: translateX(3px) scale(1.05) !important;
+}
+
+.marla-nav-round-btn:hover i,
+.marla-nav-round-btn:focus i {
+	color: #ffffff !important;
 }
 
 /* Front Page Hero & Featured Cards */
