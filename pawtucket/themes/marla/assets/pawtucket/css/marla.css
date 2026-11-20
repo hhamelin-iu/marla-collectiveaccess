@@ -1948,6 +1948,64 @@ footer .rvt-sr-only {
 	text-decoration: none !important;
 }
 
+/* Detail page empty/fallback media states */
+.marla-media-fallback {
+	text-align: center !important;
+}
+
+.marla-media-fallback img {
+	max-width: 100% !important;
+	height: auto !important;
+	border-radius: 4px !important;
+	display: block !important;
+	margin: 0 auto !important;
+}
+
+.marla-media-fallback__caption {
+	margin-top: 0.65rem !important;
+	padding-top: 0.55rem !important;
+	border-top: 1px solid #f1f5f9 !important;
+	font-size: 0.8rem !important;
+	color: #64748b !important;
+	line-height: 1.4 !important;
+}
+
+.marla-media-fallback__caption a {
+	color: #4f46e5 !important;
+	font-weight: 600 !important;
+	text-decoration: none !important;
+}
+
+.marla-media-fallback__caption a:hover {
+	text-decoration: underline !important;
+}
+
+.marla-media-placeholder {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0.65rem !important;
+	min-height: 280px !important;
+	padding: 2rem 1rem !important;
+	background: #f8fafc !important;
+	border: 1px dashed #cbd5e1 !important;
+	border-radius: 6px !important;
+	color: #94a3b8 !important;
+	text-align: center !important;
+}
+
+.marla-media-placeholder i {
+	font-size: 2.75rem !important;
+	opacity: 0.6 !important;
+}
+
+.marla-media-placeholder span {
+	font-size: 0.875rem !important;
+	font-weight: 600 !important;
+	color: #64748b !important;
+}
+
 @media (max-width: 767px) {
 	#pageArea {
 		padding-bottom: 5.5rem !important;

@@ -201,7 +201,14 @@
 			<div class="row">
 				<!-- Left Column: Media Viewer & Tools -->
 				<div class='col-sm-6 col-md-6 col-lg-5 col-lg-offset-1'>
-					{{{representationViewer}}}
+					<?php
+						$vs_obj_rep_viewer = trim((string)$this->getVar('representationViewer'));
+						if ($vs_obj_rep_viewer !== '') {
+							print $vs_obj_rep_viewer;
+						} else {
+							print "<div class='marla-media-placeholder' aria-label='No photo available'><i class='fa fa-archive' aria-hidden='true'></i><span>No item photo recorded</span></div>";
+						}
+					?>
 					<div id="detailAnnotations"></div>
 					<?= caObjectRepresentationThumbnails($this->request, $this->getVar("representation_id"), $t_object, array("returnAs" => "bsCols", "linkTo" => "basic", "bsColClasses" => "smallpadding col-sm-3 col-md-3 col-xs-4", "primaryOnly" => $this->getVar('representationViewerPrimaryOnly') ? 1 : 0)); ?>
 

@@ -470,11 +470,50 @@ if ($vn_next_id > 0) {
 	<div class="row">
 		<!-- Left Column: Representation Viewer / Artwork -->
 		<div class="col-xs-12 col-md-5 col-lg-5" style="margin-bottom: 1.5rem;">
+			<?php
+				$vs_rep_viewer = trim((string)$this->getVar('representationViewer'));
+				$vs_rep_thumbs = trim((string)caObjectRepresentationThumbnails($this->request, $this->getVar("representation_id"), $t_item, array("returnAs" => "bsCols", "linkTo" => "basic", "bsColClasses" => "smallpadding col-sm-3 col-md-3 col-xs-4")));
+				$va_fallback_cover = null;
+				if ($vs_rep_viewer === '' && count($va_parent_packages) > 0) {
+					$va_access_vals = caGetUserAccessValues($this->request);
+					foreach ($va_parent_packages as $pkg) {
+						$t_pkg_media = new ca_occurrences((int)$pkg['id']);
+						$vs_pkg_img = $t_pkg_media->getPrimaryRepresentation(['large'], null, ['checkAccess' => $va_access_vals]);
+						if (is_array($vs_pkg_img) && !empty($vs_pkg_img['tags']['large'])) {
+							$va_fallback_cover = [
+								'tag' => $vs_pkg_img['tags']['large'],
+								'name' => $pkg['name'],
+								'url' => $pkg['url'],
+							];
+							break;
+						}
+					}
+				}
+			?>
 			<div class="marla-media-box" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 6px; padding: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);">
-				{{{representationViewer}}}
-				<div style="margin-top: 10px;">
-					<?= caObjectRepresentationThumbnails($this->request, $this->getVar("representation_id"), $t_item, array("returnAs" => "bsCols", "linkTo" => "basic", "bsColClasses" => "smallpadding col-sm-3 col-md-3 col-xs-4")); ?>
-				</div>
+				<?php if ($vs_rep_viewer !== '') { ?>
+					<?= $vs_rep_viewer; ?>
+					<?php if ($vs_rep_thumbs !== '') { ?>
+						<div style="margin-top: 10px;">
+							<?= $vs_rep_thumbs; ?>
+						</div>
+					<?php } ?>
+				<?php } elseif ($va_fallback_cover) { ?>
+					<div class="marla-media-fallback">
+						<a href="<?= htmlspecialchars($va_fallback_cover['url']); ?>" title="View compilation: <?= htmlspecialchars($va_fallback_cover['name']); ?>">
+							<?= $va_fallback_cover['tag']; ?>
+						</a>
+						<div class="marla-media-fallback__caption">
+							<i class="fa fa-cubes" aria-hidden="true"></i>
+							Cover art from <a href="<?= htmlspecialchars($va_fallback_cover['url']); ?>"><?= htmlspecialchars($va_fallback_cover['name']); ?></a>
+						</div>
+					</div>
+				<?php } else { ?>
+					<div class="marla-media-placeholder" aria-label="No cover artwork available">
+						<i class="fa fa-gamepad" aria-hidden="true"></i>
+						<span>No cover artwork recorded</span>
+					</div>
+				<?php } ?>
 			</div>
 		</div>
 
@@ -507,8 +546,8 @@ if ($vn_next_id > 0) {
 						<div style="flex-grow: 1; color: #111;">
 							<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
 								<?php foreach ($va_parent_packages as $pkg) { ?>
-									<a href="<?= $pkg['url']; ?>" class="rvt-badge" style="background: #fdf4ff; color: #7c3aed; font-weight: 600; text-decoration: none; border: 1px solid #d8b4fe; font-size: 0.775rem;">
-										<i class="fa fa-cubes"></i> <?= htmlspecialchars($pkg['name']); ?>
+									<a href="<?= $pkg['url']; ?>" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #fdf4ff; color: #7c3aed; font-weight: 600; text-decoration: none; border: 1px solid #d8b4fe; font-size: 0.8rem; line-height: 1.3;">
+										<i class="fa fa-cubes" aria-hidden="true"></i> <?= htmlspecialchars($pkg['name']); ?>
 									</a>
 								<?php } ?>
 							</div>
