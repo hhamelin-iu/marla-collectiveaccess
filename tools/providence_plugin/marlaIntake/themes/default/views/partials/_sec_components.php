@@ -4,7 +4,7 @@
  */
 ?>
 <div class="bundleLabel" id="mi-comp-sec">
-	<span class="formLabelText"><span id="mi-n-comp">4</span>. Component Parts (A&ndash;F)</span>
+	<span class="formLabelText"><span id="mi-n-comp">4</span>. Component Parts (A-F)</span>
 	<div class="bundleContainer">
 		<div class="caItemList">
 			<div class="labelInfo">
@@ -38,7 +38,7 @@
 			</div>
 
 			<div class="button labelInfo marla-lot-add-bar" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-				<a href="#" id="mi-add-comp"><i class="caIcon fas fa-plus-circle" style="font-size: 15px;"></i> Add Part (A&ndash;F)</a>
+				<a href="#" id="mi-add-comp"><i class="caIcon fas fa-plus-circle" style="font-size: 15px;"></i> Add Part (A-F)</a>
 				<span class="mi-meta" id="mi-comp-hint" style="margin:0;">Empty creates a single flat record.</span>
 			</div>
 		</div>

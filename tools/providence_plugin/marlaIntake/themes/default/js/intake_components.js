@@ -213,6 +213,7 @@
 	MI.initComponents = function () {
 		$('#mi-add-comp').on('click', function (e) {
 			e.preventDefault();
+			if ($('#mi-sealed').is(':checked')) { return; }
 			var code = $('#mi-comp-tbody tr.mi-comp-row').length === 0 ? 'A' : 'D';
 			var pair = makePartRow(code, nextSeqFor(code), '');
 			$('#mi-comp-tbody').append(pair[0], pair[1]);

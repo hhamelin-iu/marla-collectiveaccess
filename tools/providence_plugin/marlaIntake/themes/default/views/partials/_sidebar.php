@@ -19,7 +19,7 @@
 			</div>
 			<div class="marla-inspector-card" style="margin-bottom:0;">
 				<div class="marla-inspector-row"><strong>Catalog Record:</strong><br><span id="mi-sw-work">Not selected yet</span></div>
-				<div class="marla-inspector-row"><strong>Accession ID:</strong> <span id="mi-sw-idno">&mdash;</span></div>
+				<div class="marla-inspector-row"><strong>Accession ID:</strong> <span id="mi-sw-idno">-</span></div>
 				<div class="marla-inspector-row"><strong>Lot / Batch:</strong><br><span id="mi-sw-lot">None selected</span></div>
 				<div class="marla-inspector-row" style="margin-bottom:0;"><strong>Shelf &amp; Condition:</strong><br><span id="mi-sw-shelf">Not shelved</span></div>
 			</div>

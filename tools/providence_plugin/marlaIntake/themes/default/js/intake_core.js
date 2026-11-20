@@ -189,7 +189,7 @@
 		$('#mi-nav-work-li').toggle($('#mi-work').is(':visible'));
 
 		var idno = $.trim($('#mi-idno').val());
-		$('#mi-sw-idno').text(idno || '\u2014');
+		$('#mi-sw-idno').text(idno || '-');
 
 		if (S.newLotMode) {
 			var stub = $('#mi-newlot-no').text() || 'New batch';
@@ -409,10 +409,12 @@
 			$(this).contents().first()[0].textContent = (open ? '- ' : '+ ') + 'Physical Details, Identifiers & Provenance ';
 		});
 
+		var preSealedCondition = null;
 		$('#mi-sealed').on('change', function () {
 			var sealed = this.checked;
 			$('#mi-sealed-note').toggle(sealed);
 			if (sealed) {
+				preSealedCondition = $('#mi-condition').val();
 				var mint = ((D.conditions || []).filter(function (c) { return c.idno === 'mint'; })[0] || {}).item_id;
 				if (mint) { $('#mi-condition').val(mint); }
 				var notes = $.trim($('#mi-cnotes').val());
@@ -421,9 +423,14 @@
 				}
 				MI.clearComponents();
 			} else {
+				if (preSealedCondition !== null && $('#mi-condition option[value="' + preSealedCondition + '"]').length) {
+					$('#mi-condition').val(preSealedCondition);
+				}
+				preSealedCondition = null;
 				if ($.trim($('#mi-cnotes').val()) === 'Factory Sealed') { $('#mi-cnotes').val(''); }
 			}
 			$('#mi-comp-sec button, #mi-comp-sec input, #mi-comp-sec select').prop('disabled', sealed);
+			$('#mi-add-comp').css({pointerEvents: sealed ? 'none' : '', opacity: sealed ? '0.45' : ''}).attr('aria-disabled', sealed ? 'true' : 'false');
 			MI.updateSidebar();
 		});
 
