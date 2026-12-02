@@ -73,19 +73,17 @@ While spreadsheets allow quick text entry, they failed completely for:
 ## 5. Key Automation Scripts (`tools/`)
 
 - `providence_plugin/marlaIntake/`: **the intake path for new items** (Providence: *New > Objects > Intake Workflow*). The Work field searches catalog Works and IGDB at once; picking an IGDB result opens a draft Work pre-filled from IGDB in which every field is editable before saving (cover: IGDB, SteamGridDB, local upload or none; platforms: chips, with unlisted ones created as new `marla_platforms` terms; a credit per field, composed into `attribution_note`). The server re-fetches the IGDB record and tags each field `igdb` if left as IGDB gave it, `internal` if changed. Records are created through the CA API in one transaction. Its save hooks run in every Providence editor: values a person adds or changes are stamped `value_source = 'internal'`, and a Work saved without an identifier gets one. API keys are copied by `deploy_providence_config.sh` to `/var/www/marla_secrets.json` in the container (outside the web root). IGDB platforms map to list 52 by IGDB platform ID in `conf/igdb_platform_map.json`; platforms MARLA's list lacks stay unmapped.
-- `enrich_catalog.py`, `ingest_igdb_platforms.py`: **legacy** post-hoc enrichment used for the spreadsheet import. Not part of the routine workflow. `ingest_igdb_platforms.py` maps by platform name with a keyword fallback that folds PlayStation 5 into PlayStation and Xbox Series into Xbox; do not rerun it.
+- `enrich_catalog.py` (and `archive/ingest_igdb_platforms.py`): **legacy** post-hoc enrichment used for the spreadsheet import. Not part of the routine workflow. `ingest_igdb_platforms.py` maps by platform name with a keyword fallback that folds PlayStation 5 into PlayStation and Xbox Series into Xbox; do not rerun it.
 - `simplify_roles.php`: defines the two roles (admin, user; no role = no access). `user` gets every permission except system setup. Dry run by default, idempotent. `simplify_entity_types.php`: entity types are just Individual and Organization.
-- `align_work_english_titles.php`: Promotes English canonical titles on Works while preserving regional titles on physical Artifacts.
-- `update_classification_names.php`: Migrates list 48 classifications to human-readable names.
-- `clean_multi_platform.php`: Purges legacy `Multi-Platform` placeholder attributes from `ca_occurrences`.
 - `manage_provenance.py`: Audit logging and rollback tool for catalog metadata and media attachments.
-- `deploy_pawtucket_theme.sh`: Hot-deploys theme files to `marla-ca-pawtucket` and flushes cache.
-- `deploy_providence_config.sh`: Deploys `providence_patch/` (accession numbering, unique IDs) and the editor screens to `marla-ca-web`.
+- `deploy_pawtucket_theme.sh` / `deploy_providence_config.sh`: the containers bind-mount the theme, plugins and config from a checkout, so these only check the container serves *this* checkout, catch stale single-file mounts (`--restart`), make `setup.php` read DB settings from the environment, write the API-key file and favicons (Providence), and clear caches. `--bootstrap` runs `bootstrap_marla.php --apply`. They never copy into mounted paths. `PAWTUCKET_CONTAINER` / `PROVIDENCE_CONTAINER` select staging containers.
 - `intake_batch.py` / `intake_apply.php`: Validated batch accessioning from `intake/*.csv`; never overwrites existing records.
-- `lint_catalog.py`: Read-only integrity linter; run it after any data change. Reviewed exceptions live in `lint_allowlist.json`.
-- `backup_marla.sh`: DB dump + media mirror with retention; `--verify-restore` for a restore test.
-- Records a script changed, or that need a curator decision, are set to workflow status 5 "Needs Reviewed" (`add_review_status.php`, `apply_review_items_2026_11.py`); `lint_catalog.py` INV-08 counts them.
-- Any script change to internal data must append before/after rows to `logs/internal_data_changes.csv` (see `sweep_fixes_2026_11.py` `Changer`).
+- `lint_catalog.py`: Read-only integrity linter; run it after any data change. Reviewed exceptions live in `lint_allowlist.json`. Python deps: `pip install -r tools/requirements.txt`.
+- `backup_marla.sh`: DB dump + media mirror with retention (owner-only files); `--verify-restore` for a restore test. Last result in `$BACKUP_ROOT/LAST_RUN`.
+- `marla_db.py`: `get_connection()` and `Changer` for any new data-fix script. Records a script changed, or that need a curator decision, are set to workflow status 5 "Needs Reviewed" (`add_review_status.php`); `lint_catalog.py` INV-08 counts them.
+- Any script change to internal data must append before/after rows to `logs/internal_data_changes.csv` (use `marla_db.Changer`).
+- `tools/archive/`: one-off migrations that already ran (schema upgrades, title alignment, classification renames, the November sweep). Kept for provenance; do not run them.
+- Schema: `profile/marla_profile.xml` is exported from the live system (`caUtils export-profile`, see `profile/README.md`). Re-export after any schema change.
 
 ---
 
@@ -134,8 +132,10 @@ Things learned the hard way while building the MARLA Intake screen. Read before 
 
 - Tests write to the **live** database. List what a test created, then delete by **explicit ID**. The permission system blocks deletes chosen by a range (`object_id > N`) and blocks creating test user accounts. Take a backup before any data or permission change: `podman exec -e MYSQL_PWD=... marla-ca-db mariadb-dump -u ca_user --single-transaction collectiveaccess | gzip > ~/marla-backups/pre-<what>-<date>.sql.gz`.
 - Run PHP inside the container as the web user: `podman cp x.php marla-ca-web:/tmp/x.php && podman exec -u www-data marla-ca-web php /tmp/x.php`. If anything ran as root, `chown -R www-data:www-data /var/www/html/app/tmp` and clear `app/tmp/collectiveaccessCache/*`.
-- Deploy the public Pawtucket child theme (`pawtucket/themes/marla/` + `pawtucket/plugins/marlaTheme/`) with `bash tools/deploy_pawtucket_theme.sh`.
-- Deploy the staff-side Providence config, global theme (`providence/themes/default/{css/local.css,graphics/logos/marla_emblem.png}`), `marlaIntake` plugin, and `bootstrap_marla.php --apply` with `bash tools/deploy_providence_config.sh` (writes API keys from the gitignored `tools/enrichment_config.json` to `/var/www/marla_secrets.json` and flushes caches). For a fresh CollectiveAccess 2.0 environment, `docker/providence.Dockerfile`, `docker/pawtucket.Dockerfile`, and `compose.yaml` build and mount these modular directories without modifying upstream core files.
+- **Edits to the live checkout are live immediately** (bind mounts). Work in the `collectiveaccess-dev` worktree and look at it on the staging containers (`marla-ca-pawtucket-staging` :8083, `marla-ca-web-staging` :8084; same database, so look but don't save), then merge.
+- **Single-file mounts pin the inode.** `sed -i`, Python rewrites and many editors save by replacing the file; the container keeps reading the old one. The deploy scripts detect this; `--restart` fixes it.
+- After a change, run `bash tools/deploy_pawtucket_theme.sh` / `bash tools/deploy_providence_config.sh` (cache clear + checks) and `tests/a11y/audit.js` (see `docs/ACCESSIBILITY.md`).
+- Don't run `podman compose build` on the live host: it would replace the running images. To test the Dockerfiles, `podman build -t ...:rebuild-test`.
 
 ### Gotchas in CollectiveAccess
 
@@ -145,6 +145,10 @@ Things learned the hard way while building the MARLA Intake screen. Read before 
 - PHP method names are case-insensitive: a private `nextIdno()` collided with the controller action `NextIdno()`.
 - The new-lot identifier (`span#idno_stub_lot`, text `<N on save>`) is written by CollectiveAccess's own JavaScript; the plugin replaces it with an editable number box on the Lot editor only.
 - `ca_objects` need a type; the intake derives it from the ticked classifications (`IntakeController::TYPE_RULES`), so students never choose one.
+
+### Public visibility
+
+The public catalog shows titles, dates, credits, platforms, accession numbers and shelf locations. It never shows condition grades or notes, serial numbers, label/tag status, ROM checksums, flashcart paths or donor details. The rule lives in one place: `pawtucket/themes/marla/helpers/marlaRecords.php` loads only public fields, through the CA API with `checkAccess`. Templates in `views/Details/` are markup only. Don't query the database from the theme.
 
 ### Access model
 

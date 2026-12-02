@@ -1,192 +1,124 @@
-# MARLA CollectiveAccess Archival Engine & Catalog
+# MARLA catalog (CollectiveAccess)
 
-This repository houses the core digital archive, metadata enrichment pipelines, staff cataloging configurations, and custom Pawtucket public interface for the **Media Arts Research and Learning Arcade (MARLA)** at Indiana University Indianapolis (Luddy School of Informatics, Computing, and Engineering).
+The collection catalog of the **Media Arts Research and Learning Arcade (MARLA)**,
+Indiana University Indianapolis (Luddy School). It replaced the lab's spreadsheets
+(`Catalog.xlsx`, `Accessions.xlsx`, `Equipment.xlsx`, the ROM index).
 
----
+- Public catalog: <https://marla.lore-club.org/> (Pawtucket)
+- Staff CMS: <https://marla-cms.lore-club.org/> (Providence)
+- Lab website: <https://marla.iu.edu/>
 
-## 1. Archival Architecture & Data Philosophy
+## How it is built
 
-MARLA adheres to the **FRBR (Functional Requirements for Bibliographic Records)** and museum archival standards by enforcing a clean, dual-entity hierarchy:
+It is **stock CollectiveAccess 2.0**, configured, plus three small modules. There is no
+separate engine: records live in CollectiveAccess's own tables and every custom piece
+reads and writes them through the CollectiveAccess API. Remove the modules and you have
+a normal CollectiveAccess install with the same data.
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                        PLAYABLE WORK (ca_occurrences)                  │
-│                                                                        │
-│ • Abstract Intellectual Property / Game title (e.g. Final Fantasy VII) │
-│ • Canonical English / Latin alphabet title                             │
-│ • All historical released platforms (IGDB full cross-platform list)    │
-│ • Vertical poster / box cover art (SteamGridDB / IGDB)                 │
-│ • Canonical release year, developers, publishers, storyline            │
-│ • External authority identifiers (IGDB, MobyGames, Wikidata, Steam)    │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │ 1-to-Many
-                                    │ (ca_objects_x_occurrences)
-                                    ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                      PHYSICAL ARTIFACT (ca_objects)                    │
-│                                                                        │
-│ • Concrete accessioned holding in the arcade lab (e.g. #2024.1.1)      │
-│ • Authentic regional title (e.g. 学ばう！囲碁小次郎, Super Donkey Kong)│
-│ • Single authentic hardware platform (e.g. Nintendo Switch cartridge)  │
-│ • Physical storage location (e.g. MARLA Unit 4, Shelf B)               │
-│ • Physical condition grade (Mint, Fine, Good, Fair, Poor)              │
-│ • Physical tag status and accession barcode                            │
-│ • Component parts hierarchy (box, manual, disc 1, map insert)          │
-└────────────────────────────────────────────────────────────────────────┘
-```
+| Layer | What | Where |
+| --- | --- | --- |
+| Schema | Types, fields, lists, editor screens, roles: one install profile exported from the live system | `profile/marla_profile.xml` ([how to re-export](profile/README.md)) |
+| Configuration | Accession numbering (YEAR.LOT.ITEM), parts list, image viewer | `tools/providence_patch/*.conf`, `pawtucket/conf/local/*.conf` |
+| Module 1: public theme | Rivet 3 (IU) child theme for Pawtucket: templates, CSS, view helpers | `pawtucket/themes/marla/`, loader plugin `pawtucket/plugins/marlaTheme/` |
+| Module 2: intake plugin | Staff intake screen with IGDB lookup; save hooks that keep provenance | `tools/providence_plugin/marlaIntake/` ([README](tools/providence_plugin/marlaIntake/README.md)) |
+| Module 3: CMS styling | IU colours and a few layout fixes for Providence | `providence/themes/default/css/local.css`, `providence/app/widgets/recentlyCreated/` |
+| Maintenance tools | Linter, batch intake, backups, deploy checks | `tools/` (finished one-off scripts in `tools/archive/`) |
 
-### Why this separation matters:
-1. **Curatorial Integrity:** Physical copies (`ca_objects`) retain their authentic Japanese, European, or North American packaging titles, Sears tele-games branding, and exact condition grades.
-2. **Searchability & Discovery:** Playable Works (`ca_occurrences`) provide standardized canonical Latin/English titles so students and researchers can reliably find games.
-3. **Hardware vs Platform Accuracy:** The Work reflects every system the game was ever released on historically (e.g. PC, Switch, PS4, Xbox), while the Artifact reflects only the concrete medium owned by MARLA.
-
----
-
-## 2. Directory Structure
+### Data model
 
 ```
-collectiveaccess/
-├── docker/                            # Reproducible CollectiveAccess 2.0 Dockerfiles, Apache/PHP config, env-var setup
-├── pawtucket/                         # Standalone Pawtucket child theme & plugin (zero core-file edits)
-│   ├── conf/local/app.conf            # Marketing URL override
-│   ├── plugins/marlaTheme/            # BrowseController redirect hook to marla theme Browse/Index
-│   └── themes/marla/                  # Rivet 3 child theme (assets/pawtucket/css/marla.css, helpers/marlaHelpers.php, views/)
-├── providence/                        # Global Providence UI branding (CSS + logo) & widget overrides
-│   ├── app/widgets/recentlyCreated/   # Adds whole-artifacts vs components toggle in Recently Created widget
-│   └── themes/default/
-│       ├── css/local.css              # Global IU Crimson/slate theme, editor & inspector cards, Firefox field sizing
-│       └── graphics/logos/marla_emblem.png # MARLA favicon emblem paired beside CollectiveAccess wordmark
-├── data/                              # Legacy and raw input spreadsheets
-├── import_ready/                      # Normalized CSV imports (Works, Objects, Parts)
-├── mappings/                          # CollectiveAccess data importer mappings (XLSX)
-├── profile/                           # Core XML installation profiles (marla_profile.xml)
-├── tools/                             # Automation, enrichment, and administration scripts
-│   ├── bootstrap_marla.php            # Unified idempotent schema/role/entity/UI bootstrapper (dry run or --apply)
-│   ├── platform-icons/                # Curated SVG icons for gaming consoles & platforms
-│   ├── providence_plugin/marlaIntake/ # MARLA Intake screen & global save/inspector hooks
-│   │   ├── controllers/IntakeController.php # Intake endpoints & atomic save transaction
-│   │   ├── lib/                       # MarlaGameSources, MarlaDonorHelper, MarlaCatalogLookup, MarlaIpJustification
-│   │   └── themes/default/            # Modular CSS, JS (lot_editor, intake_*), and partials/
-│   ├── enrich_catalog.py              # Legacy: post-hoc enrichment of the imported catalog
-│   ├── ingest_igdb_platforms.py       # Ingests all historical release platforms from IGDB (legacy, do not rerun)
-│   ├── align_work_english_titles.php  # Promotes English/Latin canonical titles on Works
-│   ├── update_classification_names.php# Updates list 48 classifications to human-readable names
-│   ├── clean_multi_platform.php       # Purges placeholder Multi-Platform attributes
-│   ├── setup_marla_editor_uis.php     # Configures Providence CMS editorial screens
-│   ├── upgrade_marla_schema_and_data.php # Schema definitions, custom elements, lists
-│   ├── manage_provenance.py           # Audit logging and rollback tool for metadata
-│   ├── authority_crosswalk.py         # Crosswalk generator linking MobyGames to Wikidata/IGDB
-│   ├── authority_crosswalk.json       # Generated crosswalk dictionary (700+ game mappings)
-│   ├── enrichment_config.json         # API keys and threshold settings (private)
-│   ├── enrichment_config.example.json # Template for enrichment API keys
-│   ├── deploy_pawtucket_theme.sh      # Deploys pawtucket/ (marla theme + marlaTheme plugin + local app.conf) & flushes cache
-│   ├── deploy_providence_config.sh    # Deploys providence/, providence_patch/, marlaIntake plugin & runs bootstrap_marla.php
-│   ├── providence_patch/              # Providence config overrides (local app.conf, ID numbering)
-│   ├── intake_batch.py                # Batch accessioning from intake/*.csv (validate, then --apply)
-│   ├── lint_catalog.py                # Read-only data integrity linter (lint_allowlist.json for exceptions)
-│   ├── backup_marla.sh                # Nightly DB dump + media mirror, retention, --verify-restore
-│   ├── systemd/                       # User timers for nightly backup and monthly restore test
-│   ├── merge_duplicate_works.py       # Conservative merge of duplicate Works (logged)
-│   └── split_work.php                 # Move an artifact off a Work that groups two different games
-├── intake/                            # intake_template.csv (blank) and intake_example.csv
-├── logs/                              # internal_data_changes.csv audit trail, enrichment run logs
-├── docs/                              # Sweep records (SWEEP_2026-11-03.md)
-├── compose.yaml                       # Declarative container stack (builds from docker/ & mounts pawtucket/ + providence/)
-└── volumes/                           # Persistent container volumes (MariaDB & media; gitignored)
+Work  (ca_occurrences)                 Artifact  (ca_objects)
+the game or publication       1 ── n   one physical item the lab holds
+canonical English title                its own regional title
+every platform it came out on          the one platform of this copy
+cover art, credits, IGDB/Wikidata IDs  accession no., shelf, condition, tag status
+                                       └─ parts (box, manual, disc 2) as child objects
+Compilations: a Work "package_contains_work" other Works.
 ```
 
----
+Rules that must hold:
 
-## 3. Automation & Tooling Breakdown
+- Works and Artifacts are never merged.
+- Works show an English or Latin title. Original titles are kept as alternates.
+- A value with `value_source = 'internal'` was entered by lab staff, and no script
+  overwrites it.
 
-### `enrich_catalog.py` (legacy)
-Used to enrich the imported spreadsheet data after the fact. New items get their IGDB data at entry time through MARLA Intake instead.
+### What the public sees
 
-The primary metadata enrichment engine. Connects to the MariaDB database and reconciles catalog records against four external authorities:
-1. **Wikidata:** Authority reconciliation via MobyGames/Wikidata entity mappings.
-2. **IGDB (Twitch Interactive API):** Rich metadata (developers, publishers, exact release dates, storylines, and vertical box art).
-3. **SteamGridDB v2:** 600x900 vertical poster artwork optimized for modern grid browsing.
-4. **MobyGames API:** Historical catalog provenance and crosswalk validation.
+The public catalog shows titles, dates, credits, platforms, accession numbers and
+shelf locations. It hides condition grades and notes, serial numbers, label/tag status,
+ROM checksums and flashcart paths, and donor details. The theme's data layer
+(`pawtucket/themes/marla/helpers/marlaRecords.php`) only loads public fields, and only
+for records whose access setting is public. Staff see everything in Providence.
 
-**Key Features:**
-- Non-destructive execution: Preserves all curatorial values authored by lab staff (`value_source = 'internal'`).
-- Strict confidence threshold (default 0.85) to prevent false-positive title matches.
-- Bootleg and unlisted demo protection: Filters multicarts and unlicensed games to preserve internal cataloging.
+## Running it
 
-### `ingest_igdb_platforms.py` (legacy, do not rerun)
-Its name-based platform mapping folds newer consoles into older ones (PlayStation 5 into PlayStation). MARLA Intake maps by IGDB platform ID.
+Four rootless Podman containers (`compose.yaml`):
 
-Queries IGDB for all matched games to retrieve their complete historical platform releases (e.g., *Civilization VI* on Switch, PC, PS4, Xbox One, iOS, Android). Maps external platform names to MARLA list 52 (`marla_platforms`) and inserts attributes without duplicating owned platforms.
+| Container | Port (127.0.0.1 only) | |
+| --- | --- | --- |
+| `marla-ca-web` | 8080 | Providence (staff) |
+| `marla-ca-pawtucket` | 8081 | Pawtucket (public) |
+| `marla-ca-db` | 3306 | MariaDB 10.11 |
+| `marla-ca-tunnel` | | Cloudflare tunnel: the only way in from outside |
 
-### `align_work_english_titles.php`
-Ensures all playable Works present canonical English titles in the Latin alphabet (`is_preferred = 1`) while archiving original Japanese/CJK titles as alternative labels (`is_preferred = 0`) to maintain full searchability.
-
-### `update_classification_names.php`
-Converts MARLA's internal cataloging shorthand (e.g., `VG`, `BG`, `TTRPG`, `Release`, `Platform`, `Supplemental`) into clear, human-readable labels:
-- `VG` -> **Video Game**
-- `BG` -> **Board Game**
-- `TTRPG` -> **Tabletop RPG**
-- `Release` -> **Published Release**
-- `Platform` -> **System**
-- `Accessory` -> **Accessory**
-- `Supplemental` -> **Supplemental Material**
-- `Bootleg` -> **Unofficial**
-- `Music` -> **Audio**
-- `Parts` -> **Replacement Parts**
-
-### `deploy_pawtucket_theme.sh`
-Deploys the standalone Pawtucket child theme (`pawtucket/themes/marla/`), `marlaTheme` plugin (`pawtucket/plugins/marlaTheme/`), and `pawtucket/conf/local/app.conf` into `marla-ca-pawtucket` (and configures `setup.php` for `__CA_THEME__ = 'marla'`), then purges template and `CompositeCache` caches.
-
-### `deploy_providence_config.sh`
-Deploys `tools/providence_patch/`, global Providence styling (`providence/themes/default/{css/local.css,graphics/logos/marla_emblem.png}`), and the modular `tools/providence_plugin/marlaIntake/` plugin, writes API secrets to `/var/www/marla_secrets.json`, and runs `tools/bootstrap_marla.php --apply`.
-
----
-
-## 4. Local Setup and Secrets
-
-Secrets are never committed. Copy `.env.example` to `.env` (gitignored) and fill in `CA_DB_PASSWORD`; the Python tools and `backup_marla.sh` read it from there. API keys (IGDB, SteamGridDB, MobyGames) go in `tools/enrichment_config.json` (gitignored; template in `tools/enrichment_config.example.json`).
-
-## 5. Staff Workflows
-
-- **Accession an item:** Providence, *New > Objects > Intake Workflow*. Type the title; pick the catalog Work (it is linked) or an IGDB game (opens a draft Work pre-filled from IGDB). Every draft field can be changed before saving: title, alternate titles, date, developer, publisher, description, the platforms it was released on (add or remove; a platform MARLA has no term for is created on save), and the cover (IGDB, a SteamGridDB poster, an uploaded file, or none), each with an optional credit for where a change came from. "Not on IGDB" is the same form, blank. Then choose the copy's platform, classification, lot (a new lot can be created in place), shelf and condition, and save. Picking an IGDB game ticks Game / Video Game / Published Release; the record type is derived from the classifications. Lot, shelf and condition carry over to the next item. Add photos and component parts from the editor link shown after saving.
-- **Accession a batch from a spreadsheet:** fill `intake/intake_template.csv` (see `intake/intake_example.csv`), run `python3 tools/intake_batch.py batch.csv` until it reports no errors, then `--apply`. The batch appears in Providence as a set.
-- **Access:** two roles. *Administrator* can do everything. *User* (student workers and staff) has full access to every record and its details, donors included, but cannot change how CollectiveAccess is set up (users, roles, lists, metadata elements, relationship types, screens, mappings, access control). An account with no role has no access. To give someone access, add them to the User role; `tools/simplify_roles.php` (dry run by default) defines both roles.
-- **Shelf audit:** Providence or the public catalog, browse by *Shelf / Location*; or filter Works by *Shelf / Location in Lab*.
-- **Check data health:** `python3 tools/lint_catalog.py --details /tmp/lint`.
-- **Backups:** `bash tools/backup_marla.sh` (nightly via `tools/systemd/`), `--verify-restore` monthly.
-
-Every change to internal data made by a script is logged in `logs/internal_data_changes.csv`. See `docs/SWEEP_2026-11-03.md` for the 2026-11-03 sweep.
-
-## 6. UI/UX Design System (Indiana University Rivet 3)
-
-The public catalog interface is styled using Indiana University's **Rivet 3** design system:
-- **Color Palette:** IU Crimson (`#990000`), Midnight (`#006298`), Slate (`#1e293b`), and Light Neutral (`#f7f9fa`).
-- **Responsive Layout:** Mobile-friendly header with collapsed drawer navigation on screens narrower than `46.25rem` (740px).
-- **Inline Badges Component (`.marla-badge`):** Single-element inline-flex pills ensuring platform SVG icons and labels stay vertically centered on a single row without line wraps or block-level div conflicts.
-- **Browse Cards:** Clean 3-4 column grid layout with cover thumbnails, provider provenance badges (IGDB / SteamGridDB / Lab), release metadata, and platform icon rows.
-
----
-
-## 7. Operations & Container Environment
-
-MARLA runs via Podman containers:
-- **`marla-ca-pawtucket`:** Public catalog interface (port 8081).
-- **`marla-ca-web`:** Providence staff CMS interface (port 8080).
-- **`marla-ca-db`:** MariaDB 10.11 database (port 3306).
-- **`marla-ca-tunnel`:** Cloudflare tunnel publishing endpoints to `https://marla.lore-club.org/` and `https://marla-cms.lore-club.org/`.
-
-### Common Maintenance Commands
+The theme, plugins and config are **bind-mounted** from this checkout, so a saved edit
+is live on the next page load. Deploying is therefore just a check and a cache clear:
 
 ```bash
-# Deploy theme updates and clear cache
-bash tools/deploy_pawtucket_theme.sh
-
-# Rebuild search index for Works (occurrences)
-podman exec marla-ca-web /var/www/html/support/bin/caUtils rebuild-search-index --tables=ca_occurrences
-
-# Rebuild search index for Artifacts (objects)
-podman exec marla-ca-web /var/www/html/support/bin/caUtils rebuild-search-index --tables=ca_objects
-
-# Validate catalog integrity
-python3 tools/lint_catalog.py --details /tmp/lint
+bash tools/deploy_pawtucket_theme.sh          # public site
+bash tools/deploy_providence_config.sh        # staff CMS (+ --bootstrap after schema/role changes)
 ```
+
+Both scripts refuse to run against a container that serves a different checkout, and
+report single-file mounts that went stale (some editors save by replacing the file; add
+`--restart` to pick those up).
+
+Secrets live only in `.env` (gitignored; copy `.env.example`) and the gitignored
+`tools/enrichment_config.json`. Never commit them.
+
+### Trying a change first (staging)
+
+Make changes in a second checkout (`git worktree add ../collectiveaccess-dev`) and serve
+it from staging containers on ports 8083 (public) and 8084 (CMS). These are copies of
+the live containers with the mounts pointed at the worktree, on the same database, so
+look but don't save. Check with `tests/a11y/audit.js` and a look on a phone, then merge
+into the live checkout.
+
+### Rebuilding from scratch
+
+1. Build the images from `docker/` (`podman compose build`) on a machine that has no
+   working images to lose, then `podman compose up -d`.
+2. Install CollectiveAccess with the `marla_profile` profile (Providence's installer).
+3. `bash tools/deploy_providence_config.sh --bootstrap`.
+4. Restore data and media from a backup (`tools/backup_marla.sh` makes them).
+
+## Everyday work
+
+- **Accession an item:** Providence → *New → Objects → Intake Workflow*. Search the
+  title. Pick an existing Work, or an IGDB match, which opens a pre-filled draft Work
+  you can edit before saving. Then set the copy's platform, lot, shelf and condition.
+  Lot, shelf and condition carry over to the next item.
+- **Accession a batch:** fill `intake/intake_template.csv` (see `intake_example.csv`),
+  then run `python3 tools/intake_batch.py batch.csv` until it reports no errors, then
+  `--apply`.
+- **Shelf audit:** browse by *Shelf / Location* in Providence or the public catalog.
+- **Data health:** `python3 tools/lint_catalog.py` (read-only). Install the Python
+  tools' dependencies with `pip install -r tools/requirements.txt`.
+- **Backups:** nightly via the systemd user timers (`tools/systemd/install_backup_timers.sh`),
+  with a monthly restore test. Status of the last run: `~/marla-backups/LAST_RUN`.
+- **Fixing data with a script:** use `tools/marla_db.py` (`Changer`). It dry-runs by
+  default and logs every change to `logs/internal_data_changes.csv`. Back up first.
+
+## Access
+
+Two roles. **Administrator** can do everything. **User**, for student workers and
+staff, can do everything except change how the system is set up. An account with no
+role has no access. To put a second gate in front of the CMS, see
+[docs/CLOUDFLARE_ACCESS.md](docs/CLOUDFLARE_ACCESS.md).
+
+## More
+
+- [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md): WCAG 2.2 AA target, how to test, rules for new templates
+- [docs/SWEEP_2026-11-03.md](docs/SWEEP_2026-11-03.md): the November 2026 data sweep
+- `pawtucket/themes/marla/assets/vendor/rivet-core-*/README.md`: updating Rivet

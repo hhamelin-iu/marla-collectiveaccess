@@ -35,3 +35,4 @@ import_ready/2_accession_lots_and_donors.xlsx
 
 # Run logs are ignored, except the committed audit trail
 !logs/*.log
+tests/a11y/node_modules/

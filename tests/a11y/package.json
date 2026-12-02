@@ -1,0 +1,10 @@
+{
+  "name": "marla-a11y-audit",
+  "private": true,
+  "description": "WCAG 2.2 AA checks for the MARLA public catalog (see docs/ACCESSIBILITY.md)",
+  "scripts": { "audit": "node audit.js" },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.65.2"
+  }
+}
