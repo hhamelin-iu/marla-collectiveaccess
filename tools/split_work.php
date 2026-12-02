@@ -10,6 +10,8 @@
  */
 define('__CA_APP_MODE__', 'CLI');
 require_once(file_exists(__DIR__ . '/setup.php') ? __DIR__ . '/setup.php' : '/var/www/html/setup.php');
+// Work idnos come from the intake plugin so every path mints them the same way.
+require_once(__CA_APP_DIR__ . '/plugins/marlaIntake/marlaIntakePlugin.php');
 
 $opts = getopt('', ['object-id:', 'from-work:', 'title:', 'dry-run']);
 $object_id = (int)($opts['object-id'] ?? 0);
@@ -39,10 +41,7 @@ if ($dry_run) {
 	exit(0);
 }
 
-// Same idno style as imported Works: 8 random lowercase alphanumerics.
-do {
-	$idno = substr(str_shuffle(str_repeat('abcdefghjkmnpqrstuvwxyz23456789', 3)), 0, 8);
-} while (ca_occurrences::find(['idno' => $idno], ['returnAs' => 'count']));
+$idno = marlaIntakePlugin::newWorkIdno();
 
 $t_new = new ca_occurrences();
 $t_new->set([

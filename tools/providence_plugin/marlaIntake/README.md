@@ -1,0 +1,40 @@
+# marlaIntake: the one custom Providence module
+
+A standard CollectiveAccess application plugin. It adds no tables and changes no
+upstream file. Everything it writes goes through the CA model API, so removing the
+plugin directory leaves a normal CollectiveAccess install with normal records.
+
+Mounted into the Providence container at `/var/www/html/app/plugins/marlaIntake`
+(see `compose.yaml`). Edits here go live on the next request.
+
+## What it does
+
+| Piece | File | Purpose |
+| --- | --- | --- |
+| Intake screen | `controllers/IntakeController.php`, `themes/default/views/`, `themes/default/js/intake_*.js` | *New > Objects > Intake Workflow*: pick or create a Lot, find the Work (catalog + IGDB in one search), describe the copy and its parts, save everything in one transaction. |
+| Lot editor helpers | `themes/default/js/lot_editor.js`, `lib/MarlaDonorHelper.php` | Editable lot number and donor contact fields on Providence's own Lot editor. |
+| Save hooks | `marlaIntakePlugin.php` `hookBeforeSaveItem` / `hookSaveItem` | In every Providence editor: values a person adds or changes are stamped `value_source = 'internal'`; a Work saved without an idno gets one (`newWorkIdno()`, also used by `tools/intake_apply.php` and `tools/split_work.php`); lot status is mirrored to workflow status. |
+| Menu | `hookRenderMenuBar` | Puts *Intake Workflow* first under *New > Objects* and loads the MARLA `local.css` and favicons. |
+| Inspector box (optional) | `hookAppendToEditorInspector`, `lib/MarlaIpJustification.php` | "IP Justification" box in the editor sidebar: how many complete, data-bearing copies the lab holds for a Work, and which artifact backs which ROM. Self-contained; delete the hook and the library to drop it. |
+| External lookups | `lib/MarlaGameSources.php`, `conf/igdb_platform_map.json` | IGDB and SteamGridDB search and cover download (allow-listed hosts only). IGDB platform IDs map to `marla_platforms` items through the JSON file. |
+| Catalog lookups | `lib/MarlaCatalogLookup.php` | Read-only queries behind the intake search box (title, barcode, external ID). |
+
+## Configuration and secrets
+
+- API keys: `/var/www/marla_secrets.json` in the container (outside the web root),
+  written by `tools/deploy_providence_config.sh` from the gitignored
+  `tools/enrichment_config.json`. Without it, IGDB/SteamGridDB search is simply off.
+- No plugin `.conf` is needed; CollectiveAccess enables any plugin directory it finds.
+
+## Rebuilding from scratch
+
+1. Install CollectiveAccess Providence 2.0 with the MARLA profile (`tools/marla_profile_with_uis.xml`).
+2. Mount or copy this directory to `app/plugins/marlaIntake`.
+3. `bash tools/deploy_providence_config.sh --bootstrap`: runs `bootstrap_marla.php --apply`
+   (statuses, entity types, roles, editor screens) and writes the secrets file.
+
+## Tests
+
+`tools/test_intake_controller_save.php`, `tools/test_intake_and_ip_justification.php`
+and `tools/test_intake_barcode_and_ids.php` create records in the database they run
+against. Run them on staging, or back up first and delete what they made by explicit ID.
