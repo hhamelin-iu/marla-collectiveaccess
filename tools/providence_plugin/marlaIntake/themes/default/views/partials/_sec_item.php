@@ -95,9 +95,9 @@
 
 			<div class="labelInfo">
 				<div class="formLabel">Copy Photos <span class="mi-hint">(optional; first image is primary)</span></div>
-				<div class="mi-dropzone" id="mi-copy-dropzone" tabindex="0">
+				<div class="mi-dropzone" id="mi-copy-dropzone" tabindex="0" role="button" aria-label="Add photos of this copy: drop files here or press Enter to choose">
 					Drop photos here or click to select (JPEG, PNG, GIF, WebP)
-					<input type="file" id="mi-copy-photos" accept="image/jpeg,image/png,image/gif,image/webp" multiple style="display:none">
+					<input type="file" id="mi-copy-photos" aria-label="Photos of this copy" accept="image/jpeg,image/png,image/gif,image/webp" multiple style="display:none">
 				</div>
 				<div class="mi-photo-grid" id="mi-copy-photo-grid"></div>
 			</div>

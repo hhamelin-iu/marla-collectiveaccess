@@ -13,7 +13,7 @@
 	--marla-crimson-border: #e5b8b8;
 	--marla-ink: #1e293b;
 	--marla-slate: #334155;
-	--marla-muted: #64748b;
+	--marla-muted: #475569; /* slate-600: 4.5:1+ on every MARLA surface, incl. --marla-border-soft */
 	--marla-border: #cbd5e1;
 	--marla-border-soft: #e2e8f0;
 	--marla-surface: #ffffff;
@@ -237,7 +237,7 @@ a:focus {
 }
 
 .marla-inspector-badge {
-	font-size: 9px;
+	font-size: 11px;
 	font-weight: 600;
 	color: var(--marla-muted);
 	background: var(--marla-border-soft);

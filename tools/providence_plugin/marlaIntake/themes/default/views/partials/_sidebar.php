@@ -29,7 +29,7 @@
 	<div id="mi-nav-tpl">
 		<div id="mi-step-nav">
 			<h2><a href="#sec-lookup" class="sf-menu-selected mi-step-link" data-step="lookup" id="mi-nav-lookup">1. Work / Item</a></h2>
-			<h2 id="mi-nav-work-li" style="display:none"><a href="#mi-work" class="mi-step-link" data-step="work" id="mi-nav-work">2. Catalog Record</a></h2>
+			<h2 id="mi-nav-work-li" style="display:none"><a href="#mi-work" class="mi-step-link" data-step="work" id="mi-nav-work">1b. New Catalog Record</a></h2>
 			<h2><a href="#sec-copy" class="mi-step-link" data-step="copy" id="mi-nav-copy">2. Physical Copy</a></h2>
 			<h2><a href="#sec-lot" class="mi-step-link" data-step="lot" id="mi-nav-lot">3. Accession &amp; Shelf</a></h2>
 			<h2><a href="#mi-comp-sec" class="mi-step-link" data-step="comp" id="mi-nav-comp-link">4. Component Parts</a></h2>
