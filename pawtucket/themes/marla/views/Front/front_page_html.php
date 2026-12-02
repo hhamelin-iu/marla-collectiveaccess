@@ -168,7 +168,7 @@ if (!$vb_has_curated_set) {
 		<div class="marla-featured-grid">
 			<?php foreach ($va_featured_cards as $va_card) { ?>
 			<article class="marla-game-card">
-				<a href="<?= $va_card['url']; ?>" class="marla-game-card__media-link" target="_self">
+				<a href="<?= $va_card['url']; ?>" class="marla-game-card__media-link" target="_self" tabindex="-1" aria-hidden="true">
 					<div class="marla-game-card__media-wrapper">
 						<?php if ($va_card['media']) { ?>
 							<?= $va_card['media']; ?>

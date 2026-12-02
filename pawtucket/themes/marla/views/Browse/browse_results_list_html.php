@@ -80,7 +80,7 @@
 			} else {
 				$vs_thumbnail = !empty($va_images[$vn_id]) ? $va_images[$vn_id] : $vs_default_placeholder_tag;
 			}
-			$vs_rep_detail_link = caDetailLink($this->request, $vs_thumbnail, '', $vs_table, $vn_id);
+			$vs_rep_detail_link = caDetailLink($this->request, $vs_thumbnail, '', $vs_table, $vn_id, null, ['tabindex' => '-1', 'aria-hidden' => 'true']);
 
 			$vs_meta_html = marlaGetGameMetaHtml($qr_res, $vs_table);
 			$vs_plat_raw = $qr_res->get("{$vs_table}.platform");

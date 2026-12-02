@@ -1,0 +1,96 @@
+/* ==========================================================================
+   MARLA site-wide accessibility rules and colour tokens.
+
+   Loaded after marla.css on every public page. Colours are tokens so the
+   palette lives in one place; every text/background pair meets WCAG 2.2 AA.
+   Checked with axe-core and keyboard testing (see docs/ACCESSIBILITY.md).
+   ========================================================================== */
+
+:root {
+	--marla-crimson: #990000;      /* IU crimson: 8.6:1 on white */
+	--marla-ink: #1e293b;          /* body text: 14.6:1 */
+	--marla-muted: #475569;        /* secondary text: 7.5:1 */
+	--marla-link: #00598a;         /* links: 7.0:1 */
+	--marla-line: #e2e8f0;
+	--marla-surface: #ffffff;
+	--marla-subtle: #f8fafc;
+	--marla-floor: #1b6b2e;        /* "playable now": 6.6:1 */
+	--marla-storage: #7a5200;      /* "in storage": 6.9:1 */
+	--marla-focus: #990000;
+	--marla-radius: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Site-wide accessibility
+   -------------------------------------------------------------------------- */
+
+/* A visible focus ring on everything that takes keyboard focus (WCAG 2.4.7 / 2.4.11). */
+#main-content a:focus-visible,
+#main-content button:focus-visible,
+#main-content input:focus-visible,
+#main-content select:focus-visible,
+#main-content summary:focus-visible,
+.rvt-header a:focus-visible,
+.rvt-header button:focus-visible,
+.rvt-footer a:focus-visible {
+	outline: 3px solid var(--marla-focus) !important;
+	outline-offset: 2px !important;
+	box-shadow: 0 0 0 5px #fff !important;
+	border-radius: 2px;
+}
+.rvt-footer a:focus-visible { outline-color: #fff !important; box-shadow: 0 0 0 5px var(--marla-crimson) !important; }
+
+/* Links inside running text must not rely on colour alone (WCAG 1.4.1). */
+.marla-prose a,
+.marla-facts dd a,
+.marla-empty a,
+.marla-media-fallback figcaption a,
+.marla-notice a {
+	text-decoration: underline !important;
+	text-underline-offset: 2px;
+}
+
+/* Respect "reduce motion" (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+.sr-only {
+	position: absolute !important; width: 1px !important; height: 1px !important;
+	padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+
+/* Breadcrumbs: on phones drop the two marla.iu.edu crumbs so the trail fits on one line. */
+@media (max-width: 600px) {
+	.rvt-breadcrumbs li:nth-child(-n+2) { display: none; }
+	.rvt-breadcrumbs li:nth-child(3)::before { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Browse / search: filter targets big enough to tap (WCAG 2.5.8)
+   -------------------------------------------------------------------------- */
+#bRefine .facetItem a, #bRefine div > a, #bRefine .facetItem {
+	display: inline-block; min-height: 24px; line-height: 24px;
+}
+#bRefine a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Small grey card text: at least 12px and AA contrast. */
+.bResultItemMeta, .bResultItemYear, .bResultItemDev { font-size: 0.8125rem !important; color: var(--marla-muted) !important; }
+.bResultItemSep { color: var(--marla-muted) !important; }
+
+/* Phones: the "Filter" button sits in the results toolbar instead of floating over the
+   results (it used to cover the heading and card text). */
+@media (max-width: 767px) {
+	#bRefineButton {
+		position: static !important; transform: none !important; box-shadow: none !important;
+		min-height: 44px !important; padding: 0 16px !important; border-radius: 4px !important;
+	}
+	#bRefine #bRefineClose { min-width: 44px; min-height: 44px; }
+	#pageArea { padding-bottom: 2rem !important; }
+}

@@ -61,16 +61,25 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 	<link rel="icon" type="image/png" sizes="16x16" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/graphics/favicons/favicon-16x16.png?v=iu"/>
 	<link rel="apple-touch-icon" sizes="180x180" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/graphics/favicons/apple-touch-icon.png?v=iu"/>
 	<?= MetaTagManager::getHTML(); ?>
-	<?= AssetLoadManager::getLoadHTML($this->request); ?>
+	<?php
+		// Stock Pawtucket's Detail controller always queues the Google Maps bundle, even with no
+		// API key and no map on the page. MARLA has no maps, so drop those tags: they are dead
+		// weight, throw "google is not defined", and send every visitor's request to Google.
+		print preg_replace('~<script[^>]+(maps\.googleapis\.com|ca\.googlemaps\.js|/assets/google/)[^>]*></script>\s*~i', '', AssetLoadManager::getLoadHTML($this->request));
+	?>
 
 	<!-- Indiana University Rivet 3 Design System -->
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-	<link rel="stylesheet" href="https://unpkg.com/rivet-core@3.0.0-alpha.9/dist/rivet.css"/>
-	<link rel="stylesheet" href="https://unpkg.com/rivet-core@3.0.0-alpha.9/dist/rivet-stickers.css"/>
-	<link rel="stylesheet" href="https://unpkg.com/rivet-core@3.0.0-alpha.9/dist/rivet-icons.css"/>
+	<link rel="stylesheet" href="<?= $this->request->getThemeUrlPath(); ?>/assets/vendor/rivet-core-3.0.0-alpha.9/rivet.css"/>
+	<link rel="stylesheet" href="<?= $this->request->getThemeUrlPath(); ?>/assets/vendor/rivet-core-3.0.0-alpha.9/rivet-stickers.css"/>
+	<link rel="stylesheet" href="<?= $this->request->getThemeUrlPath(); ?>/assets/vendor/rivet-core-3.0.0-alpha.9/rivet-icons.css"/>
 	<?php $vs_marla_css_v = @filemtime(__CA_THEME_DIR__ . '/assets/pawtucket/css/marla.css') ?: '1'; ?>
 	<link rel="stylesheet" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/css/marla.css?v=<?= $vs_marla_css_v; ?>" type="text/css" media="all"/>
+	<?php $vs_marla_a11y_css_v = @filemtime(__CA_THEME_DIR__ . '/assets/pawtucket/css/marla-a11y.css') ?: '1'; ?>
+	<link rel="stylesheet" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/css/marla-a11y.css?v=<?= $vs_marla_a11y_css_v; ?>" type="text/css" media="all"/>
+	<?php $vs_marla_detail_css_v = @filemtime(__CA_THEME_DIR__ . '/assets/pawtucket/css/marla-detail.css') ?: '1'; ?>
+	<link rel="stylesheet" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/css/marla-detail.css?v=<?= $vs_marla_detail_css_v; ?>" type="text/css" media="all"/>
 
 	<title><?= (MetaTagManager::getWindowTitle()) ? MetaTagManager::getWindowTitle() : $this->request->config->get("app_display_name"); ?></title>
 	
@@ -238,39 +247,22 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 				$vs_title = ($t_occ && $t_occ->getPrimaryKey()) ? $t_occ->getLabelForDisplay() : 'Work Detail';
 				$va_crumbs[] = ['label' => $vs_title, 'url' => null];
 			} elseif ($vs_action === 'objects') {
+				// Artifacts: Browse Artifacts > [whole item, for parts] > this item.
+				// The Work is linked on the page itself, so it is not repeated here.
+				$va_crumbs[] = ['label' => 'Browse Artifacts', 'url' => $vs_artifacts_browse_url];
 				$t_obj = ($vn_item_id > 0) ? new ca_objects($vn_item_id) : null;
 				if ($t_obj && $t_obj->getPrimaryKey()) {
-					$vn_parent_id = (int)$t_obj->get('ca_objects.parent_id');
-					if ($vn_parent_id > 0) {
+					$vs_obj_label = $t_obj->getLabelForDisplay();
+					if ($vn_parent_id = (int)$t_obj->get('ca_objects.parent_id')) {
 						$t_parent = new ca_objects($vn_parent_id);
-						$va_parent_occs = $t_parent->get('ca_occurrences.occurrence_id', ['returnAsArray' => true]);
-						if (!empty($va_parent_occs)) {
-							$vn_occ_id = reset($va_parent_occs);
-							$t_occ = new ca_occurrences($vn_occ_id);
-							$va_crumbs[] = ['label' => 'Browse Works', 'url' => $vs_works_browse_url];
-							$va_crumbs[] = ['label' => $t_occ->getLabelForDisplay(), 'url' => caDetailUrl($this->request, 'ca_occurrences', $vn_occ_id)];
-						} else {
-							$va_crumbs[] = ['label' => 'Browse Artifacts', 'url' => $vs_artifacts_browse_url];
+						if (in_array((int)$t_parent->get('access'), caGetUserAccessValues($this->request) ?: [(int)$t_parent->get('access')])) {
+							$va_crumbs[] = ['label' => $t_parent->getLabelForDisplay(), 'url' => caDetailUrl($this->request, 'ca_objects', $vn_parent_id)];
 						}
-						$va_crumbs[] = ['label' => $t_parent->getLabelForDisplay(), 'url' => caDetailUrl($this->request, 'ca_objects', $vn_parent_id)];
-						$va_crumbs[] = ['label' => $t_obj->getLabelForDisplay(), 'url' => null];
-					} else {
-						// Top-level artifact
-						$va_occs = $t_obj->get('ca_occurrences.occurrence_id', ['returnAsArray' => true]);
-						if (!empty($va_occs)) {
-							$vn_occ_id = reset($va_occs);
-							$t_occ = new ca_occurrences($vn_occ_id);
-							$va_crumbs[] = ['label' => 'Browse Works', 'url' => $vs_works_browse_url];
-							$va_crumbs[] = ['label' => $t_occ->getLabelForDisplay(), 'url' => caDetailUrl($this->request, 'ca_occurrences', $vn_occ_id)];
-							$va_crumbs[] = ['label' => $t_obj->getLabelForDisplay(), 'url' => null];
-						} else {
-							$va_crumbs[] = ['label' => 'Browse Artifacts', 'url' => $vs_artifacts_browse_url];
-							$va_crumbs[] = ['label' => $t_obj->getLabelForDisplay(), 'url' => null];
-						}
+						$vs_obj_label = marlaPartTitle($vs_obj_label);
 					}
+					$va_crumbs[] = ['label' => $vs_obj_label, 'url' => null];
 				} else {
-					$va_crumbs[] = ['label' => 'Browse Artifacts', 'url' => $vs_artifacts_browse_url];
-					$va_crumbs[] = ['label' => 'Artifact Detail', 'url' => null];
+					$va_crumbs[] = ['label' => 'Artifact', 'url' => null];
 				}
 			} else {
 				$va_crumbs[] = ['label' => 'Detail', 'url' => null];
@@ -301,4 +293,4 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 		</div>
 
 		<div class="rvt-container [ rvt-m-top-md rvt-m-bottom-xxl ]">
-			<div role="main" id="main"><div id="pageArea" <?= caGetPageCSSClasses(); ?>>
+			<div id="main"><div id="pageArea" <?= caGetPageCSSClasses(); ?>>

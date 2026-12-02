@@ -66,7 +66,7 @@
 			$vs_label_detail_link = caDetailLink($this->request, $vs_title, '', 'ca_occurrences', $vn_id);
 
 			$vs_thumbnail = !empty($va_images[$vn_id]) ? $va_images[$vn_id] : $vs_default_placeholder_tag;
-			$vs_rep_detail_link = caDetailLink($this->request, $vs_thumbnail, '', 'ca_occurrences', $vn_id);
+			$vs_rep_detail_link = caDetailLink($this->request, $vs_thumbnail, '', 'ca_occurrences', $vn_id, null, ['tabindex' => '-1', 'aria-hidden' => 'true']);
 
 			$vs_meta_html = marlaGetGameMetaHtml($qr_results, 'ca_occurrences');
 			$vs_owned_html = marlaGetOwnedLineHtml($qr_results);
