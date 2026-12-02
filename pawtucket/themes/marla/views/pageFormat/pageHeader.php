@@ -67,6 +67,9 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 		// weight, throw "google is not defined", and send every visitor's request to Google.
 		print preg_replace('~<script[^>]+(maps\.googleapis\.com|ca\.googlemaps\.js|/assets/google/)[^>]*></script>\s*~i', '', AssetLoadManager::getLoadHTML($this->request));
 	?>
+	<?php $vs_marla_base_css_v = @filemtime(__CA_THEME_DIR__ . '/assets/pawtucket/css/marla-base.css') ?: '1'; ?>
+	<!-- Must follow stock main.css (above) and precede Rivet: see the header of marla-base.css -->
+	<link rel="stylesheet" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/css/marla-base.css?v=<?= $vs_marla_base_css_v; ?>" type="text/css" media="all"/>
 
 	<!-- Indiana University Rivet 3 Design System -->
 	<link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -87,11 +87,22 @@ into the live checkout.
 
 ### Rebuilding from scratch
 
-1. Build the images from `docker/` (`podman compose build`) on a machine that has no
-   working images to lose, then `podman compose up -d`.
-2. Install CollectiveAccess with the `marla_profile` profile (Providence's installer).
-3. `bash tools/deploy_providence_config.sh --bootstrap`.
-4. Restore data and media from a backup (`tools/backup_marla.sh` makes them).
+Everything needed is in this repository plus a backup; nothing lives only inside a
+container image. This was tested on 2026-12-02: images built from `docker/`, the repo's
+mounts, and the nightly dump rendered pixel-identical pages to the running site.
+
+1. Build the images: `podman compose build` on a new machine. On the current host, build
+   under another tag (`podman build -t localhost/marla/collectiveaccess-pawtucket:rebuild-test
+   -f docker/pawtucket.Dockerfile .`) so the running images are not replaced.
+2. Restore the database from a dump (`~/marla-backups/daily/*.sql.gz`) into the
+   `marla-ca-db` volume, and the media mirror into `volumes/media/`.
+   (For an empty catalog instead, run Providence's installer with the `marla_profile` profile.)
+3. Fill in `.env`, then `podman compose up -d`.
+4. `bash tools/deploy_providence_config.sh --bootstrap` and `bash tools/deploy_pawtucket_theme.sh`.
+
+The images pin PHP 8.4, because CollectiveAccess 2.0.11's dependencies need 8.2–8.4.
+Pawtucket's automatic bot banning is off (`pawtucket/conf/local/ban_hammer.conf`):
+behind the tunnel all visitors share one address.
 
 ## Everyday work
 

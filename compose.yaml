@@ -118,6 +118,7 @@ services:
       - ./pawtucket/plugins/marlaTheme:/var/www/html/app/plugins/marlaTheme:z
       - ./pawtucket/conf/local/app.conf:/var/www/html/app/conf/local/app.conf:ro,z
       - ./pawtucket/conf/local/headers.conf:/var/www/html/app/conf/local/headers.conf:ro,z
+      - ./pawtucket/conf/local/ban_hammer.conf:/var/www/html/app/conf/local/ban_hammer.conf:ro,z
       - ./shared/media_viewer/MarlaGallery.php:/var/www/html/app/lib/Media/MediaViewers/MarlaGallery.php:ro,z
       - ./shared/media_viewer/MarlaGalleryView.php:/var/www/html/themes/marla/views/mediaViewers/MarlaGallery.php:ro,z
     ports:
