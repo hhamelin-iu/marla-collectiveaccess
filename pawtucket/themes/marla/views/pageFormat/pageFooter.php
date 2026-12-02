@@ -64,7 +64,7 @@
 						<li><a href="https://accessibility.iu.edu/assistance/">Accessibility</a></li>
 						<li><a href="https://www.iu.edu/college-scorecard.html">College Scorecard</a></li>
 						<li><a href="https://iu.edu/open-to-all.html">Open to All</a></li>
-						<li><a href="<?= function_exists('marlaGetMarketingUrl') ? marlaGetMarketingUrl($this->request) : 'https://marla-test.lore-club.org'; ?>/privacy/" target="_self">Privacy Notice</a></li>
+						<li><a href="<?= function_exists('marlaGetMarketingUrl') ? marlaGetMarketingUrl($this->request) : 'https://marla.iu.edu'; ?>/privacy/" target="_self">Privacy Notice</a></li>
 						<li><a href="https://www.iu.edu/copyright/index.html">Copyright</a> &copy; <?= date("Y"); ?> The Trustees of <a class="rvt-footer-base__link" href="https://www.iu.edu">Indiana University</a></li>
 					</ul>
 				</div>
@@ -141,9 +141,10 @@
 				if (e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
 					var href = a.getAttribute('href');
 					if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
-					if (a.hostname.endsWith('lore-club.org') || a.hostname === window.location.hostname || href.startsWith('/')) {
+					var isMarlaHost = a.hostname === 'marla.iu.edu' || a.hostname.endsWith('lore-club.org');
+					if (isMarlaHost || a.hostname === window.location.hostname || href.startsWith('/')) {
 						a.target = '_self';
-						if (a.hostname.endsWith('lore-club.org') && a.hostname !== window.location.hostname) {
+						if (isMarlaHost && a.hostname !== window.location.hostname) {
 							e.preventDefault();
 							window.location.assign(a.href);
 						}

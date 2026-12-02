@@ -42,7 +42,7 @@ RUN rm -rf /var/www/html \
     && tar -xzf /tmp/providence.tar.gz -C /var/www \
     && mv "/var/www/providence-${CA_VERSION}" /var/www/html \
     && rm -f /tmp/providence.tar.gz \
-    && if [ ! -d /var/www/html/vendor ]; then COMPOSER_ALLOW_SUPERUSER=1 composer install --working-dir=/var/www/html --no-dev --optimize-autoloader --no-interaction; fi
+    && if [ ! -f /var/www/html/vendor/autoload.php ]; then COMPOSER_ALLOW_SUPERUSER=1 composer install --working-dir=/var/www/html --no-dev --optimize-autoloader --no-interaction; fi
 
 COPY docker/apache-ca.conf /etc/apache2/sites-available/000-default.conf
 COPY docker/99-marla-collectiveaccess.ini /etc/php/8.1/apache2/conf.d/99-marla-collectiveaccess.ini

@@ -1,12 +1,5 @@
 # CLAUDE.md - MARLA CollectiveAccess Archival Engine
 
-> **Rule for browser testing (read this first).** Test in the user's own Chromium through the `chromium` MCP server
-> (`mcp__chromium__*`; load the tools with ToolSearch first). If it times out or "isn't connecting", **STOP and ask the
-> user** to click **Allow** on the remote-debugging prompt in Chromium, then retry. Do **not** switch to Playwright,
-> headless Firefox, curl or anything else on your own: those are only for when the user tells you to. Their Chromium is
-> normally already logged in to Providence, so look at the page first and only ask for a login if you land on the
-> login screen. Details in section 7.
-
 This file serves as the definitive reference guide and operating manual for Claude Code when inspecting, auditing, or developing within the MARLA CollectiveAccess codebase.
 
 ---
@@ -130,18 +123,12 @@ While spreadsheets allow quick text entry, they failed completely for:
 
 Things learned the hard way while building the MARLA Intake screen. Read before testing or deploying.
 
-### Driving the browser (the `chromium` MCP server on the user's Ungoogled Chromium)
+### Testing in a browser
 
-- **What it is.** A user-level MCP server named `chromium` (see `claude mcp list`). It runs `chrome-devtools-mcp` and attaches to the user's *own, already-running* Ungoogled Chromium. The address is built from `~/.config/chromium/DevToolsActivePort` (line 1 is the port, line 2 the websocket path) **when the MCP server starts**.
-- **Load the tools first.** They appear as `mcp__chromium__*` but are deferred: load them with ToolSearch before calling, e.g. `select:mcp__chromium__new_page,mcp__chromium__navigate_page,mcp__chromium__evaluate_script,mcp__chromium__take_screenshot,mcp__chromium__take_snapshot,mcp__chromium__list_pages`.
-- **Connecting needs the user, so ask.** Every new session makes its own connection, and Chromium shows an approval prompt for each. Until the user clicks Allow, calls fail with "timed out waiting for the browser connection". When that happens, **stop and tell the user**, in plain words: "The browser connection is waiting for you to click Allow on the remote-debugging prompt in Chromium (it may be behind other windows or on the chrome://inspect/#remote-debugging tab). Tell me when you have, and I'll retry." Then wait for their reply and retry the same tool. You cannot open the prompt yourself. Do not go off and try other tools meanwhile. If no prompt ever appears, ask them to switch remote debugging off and on at `chrome://inspect/#remote-debugging`; if Chromium was restarted, ask them to restart the Claude session. Port 9222 listening and `/json/version` returning 404 is normal for this mode, not a fault.
-- **Stale address.** If Chromium was restarted, `DevToolsActivePort` has changed but the MCP server still holds the old address. The user must restart the Claude session (or reconnect with `/mcp`).
-- **It is the user's real browser**, with their tabs and logins. Call `list_pages` first (page ids change), open your own tab with `new_page`, and do not navigate or close theirs.
-- **Prefer `evaluate_script` with selectors over snapshot uids.** Uids go stale after any DOM change, and one click on a stale uid pressed Save by mistake. Poll for results inside the script (`await new Promise(r => setTimeout(r, 500))`). Use its `filePath` option to write large output to a file instead of the chat.
-- **Providence login.** The Submit button is hidden, so `click` on it fails. Fill the username and password, then press Enter in the password field (`press_key Enter`). The user's Chromium is usually already logged in, so open the page and look before asking; if you land on the login screen, check the gitignored `collectiveaccess/.env` for `CA_PROVIDENCE_USER` and `CA_PROVIDENCE_PASSWORD` first, and only ask the user if they are missing (never write passwords into tracked files or commits).
+- **Providence login.** The Submit button is hidden, so clicking it fails. Fill the username and password, then press Enter in the password field. Credentials are in the gitignored `collectiveaccess/.env` as `CA_PROVIDENCE_USER` and `CA_PROVIDENCE_PASSWORD` (never write passwords into tracked files or commits).
 - **Two addresses, same server.** `http://localhost:8080` (Providence) and `https://marla-cms.lore-club.org` (through the Cloudflare tunnel); likewise `:8081` and `https://marla.lore-club.org` for the public catalog. Browser sessions are separate per address.
 - **Menus are cached per session.** After changing roles or entity types, an already-open tab keeps the old New menu until the user logs out and in.
-- **Fallbacks are only for when the user says so.** If the user tells you to skip the browser connection, or asks for a headless or Firefox check, these work. Playwright is not installed globally: `npm i playwright && npx playwright install chromium` in a scratch directory works. For Firefox, `firefox --headless --screenshot out.png file:///...` renders a local file with no login; copy the page's real stylesheets from `localhost:8080` to reproduce a layout bug. Always check Firefox as well as Chromium: it sizes form fields differently.
+- **Check Firefox as well as Chromium.** Firefox sizes form fields differently. `firefox --headless --screenshot out.png file:///...` renders a local file with no login; copy the page's real stylesheets from `localhost:8080` to reproduce a layout bug.
 
 ### Test data and the shell
 

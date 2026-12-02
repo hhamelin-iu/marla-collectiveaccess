@@ -47,7 +47,7 @@ if($this->request->isLoggedIn()){
 	if (!$this->request->config->get(['dontAllowRegistrationAndLogin', 'dont_allow_registration_and_login']) && !$this->request->config->get('dontAllowRegistration')) { $user_links[] = "<li><a href='#' onclick='caMediaPanel.showPanel(\"".caNavUrl($this->request, '', 'LoginReg', 'RegisterForm', array())."\"); return false;' >"._t("Register")."</a></li>"; }
 }
 $has_user_links = (sizeof($user_links) > 0);
-$vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingUrl($this->request) : 'https://marla-test.lore-club.org';
+$vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingUrl($this->request) : 'https://marla.iu.edu';
 
 ?><!DOCTYPE html>
 <html lang="en">
@@ -83,7 +83,7 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 <body class="rvt-page">
 	<a class="rvt-skip-link" href="#main-content">Skip to main content</a>
 
-	<!-- Indiana University Rivet Header exactly matching marlalab site -->
+	<!-- Indiana University Rivet Header matching marla.iu.edu -->
 	<header class="rvt-header" data-site-header="">
 		<div class="rvt-header__inner">
 			<!-- IU Lockup & Trident -->
@@ -97,7 +97,7 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 				</div>
 			</a>
 
-			<!-- Global Site Navigation (matches marla-mirror 5-item nav with active Digital Catalog link) -->
+			<!-- Global Site Navigation (matches marla.iu.edu 5-item nav with active Digital Catalog link) -->
 			<?php $vs_catalog_home_url = caNavUrl($this->request, '', 'Front', 'Index'); ?>
 			<div class="rvt-header__controls">
 				<nav class="rvt-header-menu" data-rvt-priority-nav="" aria-label="Main Site Navigation">

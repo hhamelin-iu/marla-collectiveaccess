@@ -333,7 +333,7 @@ $db->query("UPDATE ca_metadata_element_labels SET name = 'Part Copy # (Prt #)' W
 
 echo "=== STEP 3: Loading CSV Reference Data & Existing Attributes ===\n";
 
-$csv_dir = '/home/soko/Documents/antigravity/noble-bell/collectiveaccess/import_ready';
+$csv_dir = '/home/etherlucid/Documents/antigravity/noble-bell/collectiveaccess/import_ready';
 if (!is_dir($csv_dir)) {
     $csv_dir = is_dir('/tmp/import_ready') ? '/tmp/import_ready' : __DIR__ . '/../import_ready';
 }

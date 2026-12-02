@@ -13,8 +13,13 @@ echo "=== Deploying Providence config overrides ==="
 # 1. Accession numbering (YEAR.LOT.ITEM)
 podman cp "$PATCH_DIR/multipart_id_numbering.conf" marla-ca-web:$CONF_LOCAL/multipart_id_numbering.conf
 
-# 2. Local app.conf (component types, unique accession numbers)
+# 2. Local app.conf (component types, unique accession numbers) & media_display.conf (MARLA Gallery image viewer)
 podman cp "$PATCH_DIR/app.conf" marla-ca-web:$CONF_LOCAL/app.conf
+podman cp "$PATCH_DIR/media_display.conf" marla-ca-web:$CONF_LOCAL/media_display.conf
+SHARED_VIEWER_DIR="$(cd "$DIR/.." && pwd)/shared/media_viewer"
+podman cp "$SHARED_VIEWER_DIR/MarlaGallery.php" marla-ca-web:/var/www/html/app/lib/Media/MediaViewers/MarlaGallery.php
+podman cp "$SHARED_VIEWER_DIR/MarlaGalleryView.php" marla-ca-web:/var/www/html/themes/default/views/mediaViewers/MarlaGallery.php
+podman exec marla-ca-web chown www-data:www-data /var/www/html/app/lib/Media/MediaViewers/MarlaGallery.php /var/www/html/themes/default/views/mediaViewers/MarlaGallery.php
 
 # 2b. Global Providence UI theme (local.css + MARLA header emblem + favicons) & widgets
 PROVIDENCE_DIR="$(cd "$DIR/.." && pwd)/providence"

@@ -9,7 +9,7 @@
 
 $va_access_values = $this->getVar("access_values");
 $qr_res = $this->getVar('featured_set_items_as_search_result');
-$vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingUrl($this->request) : 'https://marla-test.lore-club.org';
+$vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingUrl($this->request) : 'https://marla.iu.edu';
 $vs_browse_url = caNavUrl($this->request, '', 'Browse', 'occurrences');
 $vs_artifacts_url = caNavUrl($this->request, '', 'Browse', 'objects');
 $vs_search_url = caNavUrl($this->request, '', 'MultiSearch', 'Index');

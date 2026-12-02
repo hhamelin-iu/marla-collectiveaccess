@@ -8,7 +8,7 @@
 #
 # Cutover from the hand-started containers (one-time):
 #   1. bash tools/backup_marla.sh --verify-restore
-#   2. podman stop marla-ca-tunnel marla-ca-pawtucket marla-ca-web marla-mirror-web marla-ca-db
+#   2. podman stop marla-ca-tunnel marla-ca-pawtucket marla-ca-web marla-ca-db
 #   3. podman rename each old container (e.g. marla-ca-web -> marla-ca-web-old)
 #   4. podman-compose up -d
 #   5. bash tools/deploy_providence_config.sh && bash tools/deploy_pawtucket_theme.sh
@@ -78,7 +78,10 @@ services:
       - ./profile/marla_profile.xml:/var/www/html/install/profiles/xml/marla_profile.xml:z
       - ./tools/providence_plugin/marlaIntake:/var/www/html/app/plugins/marlaIntake:z
       - ./tools/providence_patch/app.conf:/var/www/html/app/conf/local/app.conf:ro,z
+      - ./tools/providence_patch/media_display.conf:/var/www/html/app/conf/local/media_display.conf:ro,z
       - ./tools/providence_patch/multipart_id_numbering.conf:/var/www/html/app/conf/local/multipart_id_numbering.conf:ro,z
+      - ./shared/media_viewer/MarlaGallery.php:/var/www/html/app/lib/Media/MediaViewers/MarlaGallery.php:ro,z
+      - ./shared/media_viewer/MarlaGalleryView.php:/var/www/html/themes/default/views/mediaViewers/MarlaGallery.php:ro,z
       - ./providence/themes/default/css/local.css:/var/www/html/themes/default/css/local.css:ro,z
       - ./providence/themes/default/graphics/logos/marla_emblem.png:/var/www/html/themes/default/graphics/logos/marla_emblem.png:ro,z
       - ./providence/themes/default/graphics/favicons:/var/www/html/themes/default/graphics/favicons:ro,z
@@ -108,13 +111,15 @@ services:
       <<: *ca_env
       CA_DISPLAY_NAME: "MARLA - The ROM Collection"
       CA_THEME: marla
-      MARLA_MARKETING_URL: https://marla-test.lore-club.org
+      MARLA_MARKETING_URL: https://marla.iu.edu
     volumes:
       - ./volumes/media:/var/www/html/media:z
       - ./pawtucket/themes/marla:/var/www/html/themes/marla:z
       - ./pawtucket/plugins/marlaTheme:/var/www/html/app/plugins/marlaTheme:z
       - ./pawtucket/conf/local/app.conf:/var/www/html/app/conf/local/app.conf:ro,z
       - ./pawtucket/conf/local/headers.conf:/var/www/html/app/conf/local/headers.conf:ro,z
+      - ./shared/media_viewer/MarlaGallery.php:/var/www/html/app/lib/Media/MediaViewers/MarlaGallery.php:ro,z
+      - ./shared/media_viewer/MarlaGalleryView.php:/var/www/html/themes/marla/views/mediaViewers/MarlaGallery.php:ro,z
     ports:
       - "127.0.0.1:8081:80"
     networks: [marla-net]
@@ -124,16 +129,6 @@ services:
     restart: unless-stopped
     healthcheck: *http_health
 
-  mirror:
-    image: docker.io/library/nginx:alpine
-    container_name: marla-mirror-web
-    volumes:
-      - ../marlalab_mirror/marlalab.sites-test.iu.edu:/usr/share/nginx/html:ro,z
-      - ../marlalab_mirror/nginx.conf:/etc/nginx/conf.d/default.conf:ro,z
-    ports:
-      - "127.0.0.1:8082:80"
-    restart: unless-stopped
-
   tunnel:
     image: docker.io/cloudflare/cloudflared:latest
     container_name: marla-ca-tunnel
@@ -141,5 +136,5 @@ services:
     environment:
       NO_AUTOUPDATE: "true"
     network_mode: host
-    depends_on: [pawtucket, providence, mirror]
+    depends_on: [pawtucket, providence]
     restart: unless-stopped

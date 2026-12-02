@@ -497,7 +497,7 @@ function marlaGetThumbnailSourceBadgeHtml($qr_res, $vs_table, $vs_thumbnail, $po
 }
 
 /**
- * Returns the external marketing mirror base URL without trailing slash.
+ * Returns the official MARLA site base URL without trailing slash.
  * Resolves MARLA_MARKETING_URL env var -> theme/app.conf marla_marketing_url -> default.
  */
 function marlaGetMarketingUrl($po_request = null) {
@@ -511,7 +511,7 @@ function marlaGetMarketingUrl($po_request = null) {
 			return rtrim(trim($vs_cfg), '/');
 		}
 	}
-	return 'https://marla-test.lore-club.org';
+	return 'https://marla.iu.edu';
 }
 
 /**

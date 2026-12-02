@@ -21,7 +21,10 @@ podman cp "$PAW_DIR/themes/marla" marla-ca-pawtucket:/var/www/html/themes/
 podman cp "$PAW_DIR/plugins/marlaTheme" marla-ca-pawtucket:/var/www/html/app/plugins/
 podman cp "$PAW_DIR/conf/local/app.conf" marla-ca-pawtucket:/var/www/html/app/conf/local/app.conf
 podman cp "$PAW_DIR/conf/local/headers.conf" marla-ca-pawtucket:/var/www/html/app/conf/local/headers.conf
-podman exec marla-ca-pawtucket chown -R www-data:www-data /var/www/html/themes/marla /var/www/html/app/plugins/marlaTheme /var/www/html/app/conf/local/app.conf /var/www/html/app/conf/local/headers.conf
+podman exec marla-ca-pawtucket mkdir -p /var/www/html/themes/marla/views/mediaViewers
+podman cp "$ROOT/shared/media_viewer/MarlaGallery.php" marla-ca-pawtucket:/var/www/html/app/lib/Media/MediaViewers/MarlaGallery.php
+podman cp "$ROOT/shared/media_viewer/MarlaGalleryView.php" marla-ca-pawtucket:/var/www/html/themes/marla/views/mediaViewers/MarlaGallery.php
+podman exec marla-ca-pawtucket chown -R www-data:www-data /var/www/html/themes/marla /var/www/html/app/plugins/marlaTheme /var/www/html/app/conf/local/app.conf /var/www/html/app/conf/local/headers.conf /var/www/html/app/lib/Media/MediaViewers/MarlaGallery.php
 
 # Ensure active theme in setup.php selects 'marla' and remove any legacy injected MARLA helpers from core themeHelpers.php
 podman exec -i marla-ca-pawtucket php <<'EOF'
