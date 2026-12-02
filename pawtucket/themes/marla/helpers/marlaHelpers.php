@@ -1,7 +1,9 @@
 <?php
 /**
  * MARLA custom Pawtucket view helpers (platform badges, lab availability, dynamic classification/URLs).
+ * Data loading for the detail pages lives in marlaRecords.php; this file renders small pieces of HTML.
  */
+require_once(__DIR__ . '/marlaRecords.php');
 
 if (!function_exists('marlaGetPlatformList')) {
 function marlaGetPlatformList($ps_platform_string) {
@@ -130,17 +132,20 @@ function marlaGetPlatformList($ps_platform_string) {
  * @param string $ps_theme_url
  * @return string
  */
-function marlaGetPlatformIconsHtml($ps_platform_string, $ps_theme_url = "") {
+function marlaGetPlatformIconsHtml($ps_platform_string, $ps_theme_url = "", $pb_decorative = false) {
 	if (!$ps_theme_url) { $ps_theme_url = "/themes/marla"; }
 	$va_platforms = marlaGetPlatformList($ps_platform_string);
 	if (!sizeof($va_platforms)) { return ""; }
 
-	$vs_html = "<div class='bResultItemPlatforms'>";
+	// Icons are images, not controls: no tabindex. When the platform names are printed
+	// beside the icons, pass $pb_decorative so screen readers don't hear them twice.
+	$vs_html = $pb_decorative ? "<div class='bResultItemPlatforms' aria-hidden='true'>" : "<div class='bResultItemPlatforms'>";
 	foreach ($va_platforms as $va_plat) {
 		$vs_icon_url = $ps_theme_url . "/assets/pawtucket/graphics/platform-icons/" . $va_plat["icon"] . ".svg";
 		$vs_label_escaped = htmlspecialchars($va_plat["label"], ENT_QUOTES, "UTF-8");
-		$vs_html .= "<span class='platform-icon-wrapper' data-title='{$vs_label_escaped}' tabindex='0'>";
-		$vs_html .= "<img class='platform-icon' src='{$vs_icon_url}' alt='{$vs_label_escaped}' title='{$vs_label_escaped}' />";
+		$vs_alt = $pb_decorative ? "" : $vs_label_escaped;
+		$vs_html .= "<span class='platform-icon-wrapper' title='{$vs_label_escaped}'>";
+		$vs_html .= "<img class='platform-icon' src='{$vs_icon_url}' alt='{$vs_alt}' />";
 		$vs_html .= "</span>";
 	}
 	$vs_html .= "</div>";
@@ -218,16 +223,10 @@ function marlaGetCompilationOwnershipMap() {
  * @return string
  */
 function marlaGetOwnedLineHtml($qr_res) {
-	$vs_raw = $qr_res->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';']);
-	$va_owned = [];
-	foreach (preg_split('/\s*;\s*/', (string)$vs_raw) as $vs_p) {
-		$vs_p = trim($vs_p);
-		if ($vs_p && !in_array(strtolower($vs_p), ['none', 'n/a', 'print', 'multi-platform', 'multi platform'])) {
-			$va_owned[$vs_p] = true;
-		}
-	}
+	$va_access = marlaAccessValues(null);
+	$va_owned = array_flip(marlaPlatformNames($qr_res->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';', 'checkAccess' => $va_access])));
 	if (!sizeof($va_owned)) {
-		$va_obj_ids = $qr_res->get('ca_objects.object_id', ['returnAsArray' => true]);
+		$va_obj_ids = $qr_res->get('ca_objects.object_id', ['returnAsArray' => true, 'checkAccess' => $va_access]);
 		$vn_copies = is_array($va_obj_ids) ? count(array_filter($va_obj_ids)) : 0;
 		if ($vn_copies > 0) {
 			$vs_copy_str = $vn_copies === 1 ? '1 physical copy' : "{$vn_copies} physical copies";
@@ -259,15 +258,7 @@ function marlaGetOwnedLineHtml($qr_res) {
  */
 function marlaGetArtifactHoldingHtml($qr_res) {
 	$vs_idno = trim((string)$qr_res->get('ca_objects.idno'));
-	$vs_plat_raw = $qr_res->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';']);
-	$va_plats = [];
-	foreach (preg_split('/\s*;\s*/', (string)$vs_plat_raw) as $vs_p) {
-		$vs_p = trim($vs_p);
-		if ($vs_p !== '' && !in_array(strtolower($vs_p), ['none', 'n/a', 'print', 'multi-platform', 'multi platform'])) {
-			$va_plats[$vs_p] = true;
-		}
-	}
-	$vs_primary = sizeof($va_plats) ? join(', ', array_keys($va_plats)) : '';
+	$vs_primary = join(', ', marlaPlatformNames($qr_res->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';'])));
 
 	$vs_type_raw = trim((string)$qr_res->get('ca_objects.type_id', ['convertCodesToDisplayText' => true]));
 	$vs_type_short = $vs_type_raw;
@@ -292,7 +283,6 @@ function marlaGetArtifactHoldingHtml($qr_res) {
 
 	$vs_loc_idno_raw = trim((string)$qr_res->get('ca_storage_locations.idno', ['delimiter' => ', ']));
 	$vs_loc_code = strtoupper(trim(explode(',', $vs_loc_idno_raw)[0] ?? ''));
-	$vs_cond = trim((string)$qr_res->get('ca_objects.condition_grade', ['convertCodesToDisplayText' => true]));
 
 	$vs_html = "<div class='bResultItemArtifactMeta'>";
 	if ($vs_primary !== '' || $vs_idno !== '') {
@@ -321,9 +311,6 @@ function marlaGetArtifactHoldingHtml($qr_res) {
 		}
 		$vs_tooltip = htmlspecialchars($vs_floor_text . " [{$vs_loc_code}]", ENT_QUOTES, 'UTF-8');
 		$va_pills[] = "<span class='bResultItemArtifactLoc {$vs_loc_class}' title='{$vs_tooltip}'>" . htmlspecialchars($vs_loc_label, ENT_QUOTES, 'UTF-8') . "</span>";
-	}
-	if ($vs_cond !== '' && !in_array(strtolower($vs_cond), ['none', 'n/a', 'unknown', 'untested', 'untested / needs inspection']) && stripos($vs_cond, 'untested') === false) {
-		$va_pills[] = "<span class='bResultItemArtifactLoc bResultItemArtifactLoc--unknown'>Cond: " . htmlspecialchars($vs_cond, ENT_QUOTES, 'UTF-8') . "</span>";
 	}
 	if (sizeof($va_pills)) {
 		$vs_html .= "<div class='bResultItemArtifactPills'>" . join(' ', $va_pills) . "</div>";
@@ -354,12 +341,12 @@ function marlaGetPlatformBadgeHtml($ps_platform_string, $ps_theme_url = "", $ps_
 		$vs_suffix_html = "";
 		if ($ps_suffix) {
 			$vs_suffix_escaped = htmlspecialchars($ps_suffix, ENT_QUOTES, "UTF-8");
-			$vs_suffix_html = " <span style='background:#006298; color:#fff; font-size:0.7rem; font-weight:700; padding:1px 6px; border-radius:10px; margin-left:4px; vertical-align:middle;'>{$vs_suffix_escaped}</span>";
+			$vs_suffix_html = " <span class='marla-badge__count'>{$vs_suffix_escaped}</span>";
 		}
 		$vs_tag = $ps_link_url ? "a" : "span";
 		$vs_href = $ps_link_url ? " href='" . htmlspecialchars($ps_link_url, ENT_QUOTES, "UTF-8") . "'" : "";
 		$vs_html .= "<{$vs_tag}{$vs_href} class='marla-badge marla-badge--platform{$vs_extra_class}'>";
-		$vs_html .= "<img class='marla-platform-badge-icon' src='{$vs_icon_url}' alt='{$vs_label_escaped}' />";
+		$vs_html .= "<img class='marla-platform-badge-icon' src='{$vs_icon_url}' alt='' />";
 		$vs_html .= "<span>{$vs_label_escaped}</span>{$vs_suffix_html}";
 		$vs_html .= "</{$vs_tag}>";
 	}
@@ -541,4 +528,37 @@ function marlaGetClassificationIdMap() {
 		}
 	}
 	return $va_cache;
+}
+# ---------------------------------------
+/**
+ * Previous / next result links for detail pages.
+ * Returns HTML for the small mobile row and the two desktop side buttons.
+ *
+ * @return array{mobile:string, prev:string, next:string}
+ */
+function marlaDetailNav($po_view, string $ps_table) : array {
+	$va_links = [];
+	foreach (['prev' => ['previousURL', 'previousID', 'Previous', 'left'], 'next' => ['nextURL', 'nextID', 'Next', 'right']] as $vs_key => list($vs_url_var, $vs_id_var, $vs_word, $vs_dir)) {
+		$vs_url = (string)$po_view->getVar($vs_url_var);
+		$vn_id = (int)$po_view->getVar($vs_id_var);
+		if (!$vs_url || $vn_id <= 0) { $va_links[$vs_key] = null; continue; }
+		$t = Datamodel::getInstance($ps_table, true);
+		$vs_title = ($t && $t->load($vn_id)) ? (string)$t->getLabelForDisplay() : '';
+		$va_links[$vs_key] = [
+			'url' => $vs_url,
+			'label' => htmlspecialchars($vs_word . ($vs_title !== '' ? ": {$vs_title}" : ''), ENT_QUOTES, 'UTF-8'),
+			'icon' => "<i class='fa fa-chevron-{$vs_dir}' aria-hidden='true'></i>",
+		];
+	}
+	$fn_btn = function ($va_l, $vs_extra = '') {
+		return $va_l ? "<a href='{$va_l['url']}' class='marla-nav-round-btn{$vs_extra}' title='{$va_l['label']}' aria-label='{$va_l['label']}'>{$va_l['icon']}</a>" : '';
+	};
+	$vs_mobile = ($va_links['prev'] || $va_links['next'])
+		? "<nav class='col-xs-12 marla-nav-round-mobile' aria-label='Previous and next result'>" . ($fn_btn($va_links['prev'], ' marla-nav-round-btn--sm') ?: '<span></span>') . $fn_btn($va_links['next'], ' marla-nav-round-btn--sm') . "</nav>"
+		: '';
+	return [
+		'mobile' => $vs_mobile,
+		'prev' => $va_links['prev'] ? "<div class='marla-nav-round-wrap marla-nav-round-wrap--left'>" . $fn_btn($va_links['prev']) . "</div>" : '',
+		'next' => $va_links['next'] ? "<div class='marla-nav-round-wrap marla-nav-round-wrap--right'>" . $fn_btn($va_links['next']) . "</div>" : '',
+	];
 }

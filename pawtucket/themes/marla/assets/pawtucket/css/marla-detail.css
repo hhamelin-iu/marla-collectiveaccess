@@ -1,0 +1,157 @@
+/* ==========================================================================
+   MARLA detail pages (Work + Artifact).
+
+   Loaded after marla-a11y.css (which defines the colour tokens). Markup:
+   views/Details/ca_occurrences_default_html.php and ca_objects_default_html.php.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Detail page frame
+   -------------------------------------------------------------------------- */
+
+.marla-detail, .marla-detail * { box-sizing: border-box; }
+.marla-detail { color: var(--marla-ink); max-width: 1240px; margin: 0 auto; }
+
+.marla-detail__header { border-bottom: 2px solid var(--marla-crimson); padding-bottom: 1rem; margin-bottom: 1.75rem; }
+.marla-kind {
+	display: inline-block; margin: 0 0 0.4rem; padding: 2px 10px; border-radius: 999px;
+	font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+	background: #2b547e; color: #fff;
+}
+.marla-kind--compilation { background: #5b21b6; }
+.marla-kind--work { background: var(--marla-muted); }
+.marla-kind--part { background: var(--marla-link); }
+.marla-detail__title { font-size: 2rem; font-weight: 800; line-height: 1.2; margin: 0 0 0.25rem; color: #111; }
+.marla-detail__byline { font-size: 1rem; color: var(--marla-muted); margin: 0.25rem 0 0; }
+
+.marla-avail {
+	display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px;
+	margin-top: 0.75rem; padding: 8px 12px; border: 1px solid #d8dee4; border-left: 4px solid var(--marla-muted);
+	border-radius: var(--marla-radius); background: var(--marla-subtle);
+}
+.marla-avail__status { margin: 0; font-weight: 600; }
+.marla-avail__status .fa { margin-right: 4px; }
+.marla-avail--floor { border-left-color: var(--marla-floor); background: #f3faf5; }
+.marla-avail--floor .fa { color: var(--marla-floor); }
+.marla-avail--storage { border-left-color: var(--marla-storage); background: #fefbf2; }
+.marla-avail--storage .fa { color: var(--marla-storage); }
+.marla-avail--none .marla-avail__status { font-weight: 500; color: var(--marla-muted); }
+.marla-avail__jump { font-weight: 600; color: var(--marla-link) !important; text-decoration: underline !important; }
+
+.marla-detail__body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem; align-items: start; }
+@media (max-width: 991px) { .marla-detail__body { grid-template-columns: 1fr; } }
+/* Artifact pages put the details first in the HTML (title before photo for screen readers
+   and phones); on wide screens the photo still sits on the left. */
+@media (min-width: 992px) { .marla-detail__body--info-first .marla-detail__media { order: -1; } }
+
+
+.marla-detail__media {
+	background: var(--marla-surface); border: 1px solid var(--marla-line); border-radius: var(--marla-radius);
+	padding: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+.marla-detail__info {
+	background: var(--marla-surface); border: 1px solid var(--marla-line); border-radius: var(--marla-radius);
+	padding: 1.5rem; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+.marla-detail__section { margin-bottom: 1.25rem; }
+.marla-label {
+	display: block; margin: 0 0 0.4rem; font-size: 0.8125rem; font-weight: 700;
+	letter-spacing: 0.05em; text-transform: uppercase; color: var(--marla-muted);
+}
+.marla-prose { line-height: 1.6; font-size: 0.95rem; }
+.marla-readmore { display: inline-block; margin-top: 4px; font-weight: 600; color: var(--marla-crimson) !important; text-decoration: underline !important; }
+
+/* Placeholder when there's no photo: compact on phones so the title stays near the top. */
+@media (max-width: 767px) {
+	.marla-detail .marla-media-placeholder { min-height: 0 !important; aspect-ratio: auto !important; padding: 1rem !important; flex-direction: row !important; gap: 0.6rem; }
+	.marla-detail .marla-media-placeholder i { font-size: 1.4rem !important; margin: 0 !important; }
+}
+.marla-media-fallback { margin: 0; }
+.marla-media-fallback img { max-width: 100%; height: auto; }
+.marla-media-fallback figcaption { margin-top: 0.5rem; font-size: 0.875rem; color: var(--marla-muted); }
+
+/* Key/value facts */
+.marla-facts { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); margin: 0; font-size: 0.95rem; }
+.marla-facts dt, .marla-facts dd { padding: 0.5rem 0; border-bottom: 1px solid #f0f0f0; margin: 0; }
+.marla-facts dt { font-weight: 600; color: var(--marla-muted); padding-right: 0.75rem; }
+.marla-facts dd { color: #111; overflow-wrap: anywhere; }
+.marla-facts dd a { color: var(--marla-link); }
+.marla-facts__platforms { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.marla-facts__small { font-size: 0.875rem; color: var(--marla-muted) !important; }
+.marla-facts code { font-size: 0.9em; color: var(--marla-ink); background: #eef2f5; padding: 1px 6px; border-radius: 3px; }
+@media (max-width: 480px) {
+	.marla-facts { grid-template-columns: 1fr; }
+	.marla-facts dt { border-bottom: 0; padding-bottom: 0; }
+}
+.marla-inline-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+
+/* Platform icon rows inside detail pages: inline, no top rule */
+.marla-detail .bResultItemPlatforms { display: inline-flex !important; gap: 5px !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
+.marla-detail .platform-icon { height: 15px !important; width: auto !important; max-width: 22px !important; }
+
+/* Copy-count pill on platform badges */
+.marla-badge__count { margin-left: 4px; padding: 1px 6px; border-radius: 10px; background: var(--marla-link); color: #fff; font-size: 0.7rem; font-weight: 700; }
+
+/* --------------------------------------------------------------------------
+   Panels and cards (related works, copies, parts)
+   -------------------------------------------------------------------------- */
+
+.marla-panel {
+	margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: var(--marla-surface);
+	border: 1px solid #d4dbe0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	scroll-margin-top: 80px;
+}
+.marla-panel__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+.marla-panel__title { font-size: 1.25rem; font-weight: 800; margin: 0 0 0.75rem; color: #111; }
+.marla-panel__more { font-weight: 600; color: var(--marla-link) !important; text-decoration: underline !important; }
+.marla-panel__owned { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 1rem; }
+.marla-panel__owned .marla-label { margin: 0; }
+.marla-count {
+	display: inline-block; min-width: 1.6em; padding: 0 8px; margin-left: 6px; border-radius: 999px;
+	background: var(--marla-crimson); color: #fff; font-size: 0.8rem; text-align: center; vertical-align: middle;
+}
+.marla-empty { margin: 0; padding: 1.25rem; border: 1px dashed #cbd5e1; border-radius: var(--marla-radius); background: var(--marla-subtle); color: var(--marla-muted); text-align: center; }
+
+.marla-card-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.marla-card-grid--wide { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.marla-card {
+	position: relative; padding: 14px 16px; background: var(--marla-subtle);
+	border: 1px solid var(--marla-line); border-radius: var(--marla-radius);
+}
+.marla-card--current { border-color: var(--marla-crimson); box-shadow: inset 4px 0 0 var(--marla-crimson); }
+.marla-card__kicker { margin: 0 0 4px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--marla-muted); }
+.marla-card__title { font-size: 1.05rem; font-weight: 700; line-height: 1.3; margin: 0 0 6px; }
+.marla-card__title a { color: var(--marla-link); text-decoration: none; }
+.marla-card__title a:hover { text-decoration: underline; }
+.marla-card__line { margin: 0 0 4px; font-size: 0.875rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.marla-card__muted { color: var(--marla-muted); }
+.marla-card__owned { color: var(--marla-floor); font-weight: 600; }
+.marla-idno {
+	display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 3px; background: #e2e8f0;
+	font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8rem; font-weight: 700; color: var(--marla-ink);
+}
+.marla-loc { color: var(--marla-muted); }
+.marla-loc .fa { color: var(--marla-crimson); }
+.marla-loc--floor { color: var(--marla-floor); font-weight: 600; }
+
+.marla-parts-mini { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e0; font-size: 0.875rem; }
+.marla-parts-mini summary { cursor: pointer; font-weight: 600; color: var(--marla-link); min-height: 24px; }
+.marla-parts-mini ul { margin: 6px 0 0; padding-left: 1.1rem; }
+.marla-parts-mini li { margin: 2px 0; }
+.marla-parts-mini a { color: var(--marla-link); }
+
+/* --------------------------------------------------------------------------
+   Artifact page specifics
+   -------------------------------------------------------------------------- */
+
+.marla-notice {
+	display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1.5rem; padding: 0.9rem 1.1rem;
+	border-left: 4px solid var(--marla-link); background: #f0f7fb; border-radius: 4px;
+}
+.marla-notice .fa { color: var(--marla-link); font-size: 1.2rem; }
+.marla-badges-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.75rem 0 1rem; padding: 0; list-style: none; }
+.marla-detail .marla-badge { min-height: 28px; }
+.marla-idno--lg { font-size: 1.05rem; color: var(--marla-crimson); background: none; padding: 0; margin: 0; }
+.marla-tools { margin-top: 1rem; font-size: 0.875rem; }
+.marla-tools a { color: var(--marla-link); text-decoration: underline; }
+
