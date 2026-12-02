@@ -50,6 +50,32 @@ function marlaLocationInfo(array $pa_codes, array $pa_labels) : array {
 	];
 }
 
+/**
+ * Compilations (package_contains_work) that hold a copy of a Work. Used on browse
+ * cards for Works with no copies of their own; access-checked like everything here.
+ *
+ * @return array{packages:string[], platforms:string[]}
+ */
+function marlaCompilationHoldings(int $pn_occurrence_id, array $pa_access) : array {
+	$va_out = ['packages' => [], 'platforms' => []];
+	$t_work = new ca_occurrences($pn_occurrence_id);
+	if (!$t_work->getPrimaryKey()) { return $va_out; }
+	$va_ids = [];
+	foreach ($t_work->getRelatedItems('ca_occurrences', ['restrict_to_relationship_types' => ['package_contains_work'], 'checkAccess' => $pa_access]) ?: [] as $va_r) {
+		if ($va_r['direction'] === 'rtol') { $va_ids[] = (int)$va_r['occurrence_id']; }	// this Work is inside that package
+	}
+	if (!$va_ids) { return $va_out; }
+	$va_plats = [];
+	$qr = caMakeSearchResult('ca_occurrences', $va_ids);
+	while ($qr->nextHit()) {
+		if (!array_filter($qr->get('ca_objects.object_id', ['returnAsArray' => true, 'checkAccess' => $pa_access]) ?: [])) { continue; }
+		$va_out['packages'][] = (string)$qr->get('ca_occurrences.preferred_labels');
+		foreach (marlaPlatformNames($qr->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';', 'checkAccess' => $pa_access])) as $vs_p) { $va_plats[$vs_p] = true; }
+	}
+	$va_out['platforms'] = array_keys($va_plats);
+	return $va_out;
+}
+
 /** Remove the "[Parent Title] " prefix component parts carry in their titles. */
 function marlaPartTitle($ps_title) : string {
 	return preg_match('/^\[.*?\]\s*(.*)$/', (string)$ps_title, $va_m) ? trim($va_m[1]) : (string)$ps_title;

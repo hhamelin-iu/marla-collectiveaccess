@@ -153,69 +153,6 @@ function marlaGetPlatformIconsHtml($ps_platform_string, $ps_theme_url = "", $pb_
 }
 # ---------------------------------------
 /**
- * Floor guidance for a storage location code. MRL-* is the playable arcade room
- * (IT 420); BKR / BOX / ETL are storage that needs staff retrieval.
- *
- * @param string $vs_loc_idno Storage location idno(s), comma-delimited
- * @return array [status code, visitor-facing text]
- */
-function marlaFloorStatus($vs_loc_idno) {
-	$vs_code = strtoupper(trim(explode(',', (string)$vs_loc_idno)[0]));
-	if ($vs_code === '') { return ['unknown', 'Location not yet recorded: ask lab staff']; }
-	if (strpos($vs_code, 'MRL') === 0) { return ['floor', 'In the arcade room (IT 420)']; }
-	return ['storage', 'In archive storage: ask staff to retrieve'];
-}
-# ---------------------------------------
-/**
- * Cached map of compilation-contained occurrence_id => ['packages' => [...], 'platforms' => [...]]
- * for Works whose physical copies live on a parent compilation (package_contains_work).
- *
- * @return array
- */
-function marlaGetCompilationOwnershipMap() {
-	static $va_cache = null;
-	if ($va_cache !== null) { return $va_cache; }
-	$va_cache = [];
-	try {
-		$o_db = new Db();
-		$qr = $o_db->query("
-			SELECT oxo.occurrence_right_id AS child_id,
-			       pkg.occurrence_id AS pkg_id,
-			       pl.name AS pkg_name,
-			       GROUP_CONCAT(DISTINCT ll.name_singular ORDER BY ll.name_singular SEPARATOR ';') AS owned_platforms,
-			       COUNT(DISTINCT po.object_id) AS copy_count
-			FROM ca_occurrences_x_occurrences oxo
-			JOIN ca_relationship_types rt ON rt.type_id = oxo.type_id AND rt.type_code = 'package_contains_work'
-			JOIN ca_occurrences pkg ON pkg.occurrence_id = oxo.occurrence_left_id AND pkg.deleted = 0 AND pkg.access = 1
-			JOIN ca_occurrence_labels pl ON pl.occurrence_id = pkg.occurrence_id AND pl.is_preferred = 1
-			JOIN ca_objects_x_occurrences px ON px.occurrence_id = pkg.occurrence_id
-			JOIN ca_objects po ON po.object_id = px.object_id AND po.deleted = 0 AND po.access = 1
-			LEFT JOIN ca_attributes a ON a.table_num = 57 AND a.row_id = po.object_id
-			LEFT JOIN ca_metadata_elements me ON me.element_id = a.element_id AND me.element_code = 'platform'
-			LEFT JOIN ca_attribute_values v ON v.attribute_id = a.attribute_id AND me.element_id IS NOT NULL
-			LEFT JOIN ca_list_item_labels ll ON ll.item_id = v.item_id AND ll.is_preferred = 1
-			GROUP BY oxo.occurrence_right_id, pkg.occurrence_id, pl.name
-		");
-		while ($qr && $qr->nextRow()) {
-			$vn_cid = (int)$qr->get('child_id');
-			if (!isset($va_cache[$vn_cid])) {
-				$va_cache[$vn_cid] = ['packages' => [], 'platforms' => []];
-			}
-			$va_cache[$vn_cid]['packages'][] = (string)$qr->get('pkg_name');
-			foreach (preg_split('/\s*;\s*/', (string)$qr->get('owned_platforms')) as $vs_p) {
-				$vs_p = trim($vs_p);
-				if ($vs_p !== '' && !in_array(strtolower($vs_p), ['none', 'n/a', 'print', 'multi-platform', 'multi platform'])) {
-					$va_cache[$vn_cid]['platforms'][$vs_p] = true;
-				}
-			}
-		}
-	} catch (Exception $e) {
-		$va_cache = [];
-	}
-	return $va_cache;
-}
-# ---------------------------------------
-/**
  * One-line "In lab" summary for a Work browse card: the platforms of the physical
  * copies MARLA holds, kept visually separate from the historical release icons.
  *
@@ -233,10 +170,9 @@ function marlaGetOwnedLineHtml($qr_res) {
 			return "<div class='bResultItemOwned'><span class='bResultItemOwned__label'>In lab:</span> {$vs_copy_str}</div>";
 		}
 		$vn_occ_id = (int)$qr_res->get('ca_occurrences.occurrence_id');
-		$va_comp_map = marlaGetCompilationOwnershipMap();
-		if ($vn_occ_id && isset($va_comp_map[$vn_occ_id])) {
-			$va_info = $va_comp_map[$vn_occ_id];
-			$va_plats = array_keys($va_info['platforms']);
+		$va_info = $vn_occ_id ? marlaCompilationHoldings($vn_occ_id, $va_access) : ['packages' => []];
+		if ($va_info['packages']) {
+			$va_plats = $va_info['platforms'];
 			$vs_pkg_title = htmlspecialchars(join(', ', array_unique($va_info['packages'])), ENT_QUOTES, 'UTF-8');
 			$vs_detail = sizeof($va_plats) ? htmlspecialchars(join(', ', $va_plats), ENT_QUOTES, 'UTF-8') . " (compilation)" : "Compilation";
 			return "<div class='bResultItemOwned' title='Included in {$vs_pkg_title}'><span class='bResultItemOwned__label'>In lab:</span> {$vs_detail}</div>";
@@ -301,7 +237,8 @@ function marlaGetArtifactHoldingHtml($qr_res) {
 		$va_pills[] = "<span class='bResultItemArtifactLoc bResultItemArtifactLoc--type'>" . htmlspecialchars($vs_type_short, ENT_QUOTES, 'UTF-8') . "</span>";
 	}
 	if ($vs_loc_code !== '') {
-		list($vs_floor_status, $vs_floor_text) = marlaFloorStatus($vs_loc_idno_raw);
+		$vs_floor_status = marlaLocationInfo([$vs_loc_code], [])['status'];
+		$vs_floor_text = $vs_floor_status === 'floor' ? 'In the arcade room (IT 420)' : 'In archive storage: ask staff to retrieve';
 		if ($vs_floor_status === 'floor') {
 			$vs_loc_label = ($vs_loc_code === 'MRL') ? "Arcade Floor (IT 420)" : "Arcade ({$vs_loc_code})";
 			$vs_loc_class = "bResultItemArtifactLoc--floor";
@@ -501,35 +438,6 @@ function marlaGetMarketingUrl($po_request = null) {
 	return 'https://marla.iu.edu';
 }
 
-/**
- * Returns a cached map of marla_classifications identifiers/labels -> list item_id.
- */
-function marlaGetClassificationIdMap() {
-	static $va_cache = null;
-	if ($va_cache !== null) {
-		return $va_cache;
-	}
-	$va_cache = [];
-	$o_db = new Db();
-	$qr = $o_db->query("
-		SELECT li.item_id, li.idno, ll.name_singular, ll.name_plural
-		FROM ca_list_items li
-		JOIN ca_lists l ON l.list_id = li.list_id AND l.list_code = 'marla_classifications'
-		LEFT JOIN ca_list_item_labels ll ON ll.item_id = li.item_id
-		WHERE li.deleted = 0 AND li.parent_id IS NOT NULL
-	");
-	while ($qr->nextRow()) {
-		$vn_id = (int)$qr->get('item_id');
-		foreach (['idno', 'name_singular', 'name_plural'] as $vs_col) {
-			$vs_key = trim((string)$qr->get($vs_col));
-			if ($vs_key !== '') {
-				$va_cache[$vs_key] = $vn_id;
-			}
-		}
-	}
-	return $va_cache;
-}
-# ---------------------------------------
 /**
  * Previous / next result links for detail pages.
  * Returns HTML for the small mobile row and the two desktop side buttons.
