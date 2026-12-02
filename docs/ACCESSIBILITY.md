@@ -55,8 +55,10 @@ axe finds about a third of real problems. After any change to a page layout, als
 
 ## Known gaps
 
-- Providence's header quick-search box (`#caQuickSearchFormText`) has no label. It is
-  upstream CollectiveAccess markup, so report it there rather than patch core files.
+- Providence's header quick-search box (`#caQuickSearchFormText`) has no label in upstream
+  `menuBar.php`. The intake plugin names it "Quick search" at page load
+  (`hookRenderMenuBar`). It skips the box if a label already exists, so it can be
+  deleted once upstream fixes the template.
 - The Google Maps scripts Pawtucket loads for the "maps" asset group are stripped in
   `pageHeader.php`, because MARLA shows no maps. If maps are ever wanted, remove that
   filter and audit the map widget.

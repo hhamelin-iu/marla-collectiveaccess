@@ -34,6 +34,11 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 			MetaTagManager::addLink('stylesheet', __CA_URL_ROOT__ . '/themes/default/css/local.css?v=' . $local_css_v, 'text/css');
 			MetaTagManager::addLink('icon', __CA_URL_ROOT__ . '/themes/default/graphics/favicons/favicon.ico?v=2', 'image/x-icon');
 			MetaTagManager::addLink('apple-touch-icon', __CA_URL_ROOT__ . '/themes/default/graphics/favicons/apple-touch-icon.png?v=2', 'image/png');
+
+			// Upstream menuBar.php renders the header quick-search box with no label (WCAG 1.3.1 / 4.1.2).
+			// Name it here instead of editing the core template; skipped if upstream ever adds one.
+			$quick_search_label = json_encode(_t('Quick search'));
+			AssetLoadManager::addComplementaryScript("jQuery(function () { var b = document.getElementById('caQuickSearchFormText'); if (b && !b.hasAttribute('aria-label') && !(b.labels && b.labels.length)) { b.setAttribute('aria-label', {$quick_search_label}); } });");
 		}
 		if ($req && strpos($mod_path, 'object_lots') !== false) {
 			$lot_urls = json_encode([
