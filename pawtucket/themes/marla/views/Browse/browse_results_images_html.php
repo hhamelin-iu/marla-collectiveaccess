@@ -109,7 +109,7 @@
 				
 				# --- check if this result has been cached
 				# --- key is MD5 of table, id, list, refine(vb_refine)
-				$vs_cache_key = md5("v2".$vs_table.$vn_id."images".$vb_refine);
+				$vs_cache_key = md5("v3".$vs_table.$vn_id."images".$vb_refine);
 				if(($o_config->get("cache_timeout") > 0) && ExternalCache::contains($vs_cache_key,'browse_result')){
 					print ExternalCache::fetch($vs_cache_key, 'browse_result');
 				}else{			
@@ -155,7 +155,7 @@
 					if (!$vs_plat_raw && $vs_table === 'ca_objects') {
 						$vs_plat_raw = $qr_res->get('ca_occurrences.platform');
 					}
-					$vs_platforms_html = marlaGetPlatformIconsHtml($vs_plat_raw, $this->request->getThemeUrlPath());
+					$vs_platforms_html = marlaGetPlatformIconsHtml($vs_plat_raw, $this->request->getThemeUrlPath(), false, $vs_table === 'ca_occurrences' ? 'Released on' : '');
 					// Works: show what the lab owns first; Artifacts: show physical platform/type, #idno, and shelf location.
 					if ($vs_table === 'ca_occurrences') {
 						$vs_owned_html = marlaGetOwnedLineHtml($qr_res);
@@ -163,9 +163,6 @@
 						$vs_owned_html = marlaGetArtifactHoldingHtml($qr_res);
 					} else {
 						$vs_owned_html = '';
-					}
-					if ($vs_table === 'ca_occurrences' && $vs_owned_html && $vs_platforms_html) {
-						$vs_platforms_html = str_replace("<div class='bResultItemPlatforms'>", "<div class='bResultItemPlatforms' aria-label='Released on' title='Released on (all platforms)'>", $vs_platforms_html);
 					}
 					$vs_source_badge_html = marlaGetThumbnailSourceBadgeHtml($qr_res, $vs_table, $vs_thumbnail, $this->request, $vn_id);
 

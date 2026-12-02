@@ -230,7 +230,11 @@ if (!$vb_ajax) {	// !ajax
 		<div class="marla-browse-header-bar">
 		<H1>
 <?php
-			print _t('%1 %2 %3', $vn_result_size, ($va_browse_info["labelSingular"]) ? $va_browse_info["labelSingular"] : $t_instance->getProperty('NAME_SINGULAR'), ($vn_result_size == 1) ? _t("Result") : _t("Results"));	
+			// "1,048 works" / "1 artifact"
+			$vs_noun = ($vn_result_size == 1)
+				? ($va_browse_info["labelSingular"] ?: $t_instance->getProperty('NAME_SINGULAR'))
+				: ($va_browse_info["labelPlural"] ?: $t_instance->getProperty('NAME_PLURAL'));
+			print number_format((int)$vn_result_size).' '.$vs_noun;
 ?>		
 		</H1>
 			<div class="marla-browse-controls">

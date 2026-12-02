@@ -89,6 +89,7 @@
 @media (max-width: 767px) {
 	#bRefineButton {
 		position: static !important; transform: none !important; box-shadow: none !important;
+		z-index: auto !important; /* a flex item keeps its z-index even when static: it showed through the open panel */
 		min-height: 44px !important; padding: 0 16px !important; border-radius: 4px !important;
 	}
 	#bRefine #bRefineClose { min-width: 44px; min-height: 44px; }

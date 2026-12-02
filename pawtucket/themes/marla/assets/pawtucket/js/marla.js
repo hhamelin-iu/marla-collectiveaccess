@@ -55,7 +55,31 @@
 		});
 	}
 
+	/* Facet links read "PC (122)". Move the count into its own element so it can sit
+	   right-aligned as a quiet number; the brackets stay for screen readers. */
+	function splitFacetCounts(root) {
+		if (!root) { return; }
+		var links = root.querySelectorAll('a:not(.more):not([data-marla-count])');
+		Array.prototype.forEach.call(links, function (a) {
+			var last = a.lastChild;
+			if (!last || last.nodeType !== 3) { return; }
+			var m = last.nodeValue.match(/^(.*?)\s*\((\d[\d,]*)\)\s*$/);
+			if (!m) { return; }
+			last.nodeValue = m[1];
+			var count = document.createElement('span');
+			count.className = 'marla-facet-count';
+			count.innerHTML = '<span class="sr-only">(</span>' + m[2] + '<span class="sr-only">)</span>';
+			a.appendChild(count);
+			a.setAttribute('data-marla-count', '');
+		});
+	}
+
 	document.addEventListener('DOMContentLoaded', function () {
 		setUpFilterPanel();
+		splitFacetCounts(document.getElementById('bRefine'));
+		var more = document.getElementById('bMorePanel');
+		if (more && window.MutationObserver) {
+			new MutationObserver(function () { splitFacetCounts(more); }).observe(more, { childList: true, subtree: true });
+		}
 	});
 })();

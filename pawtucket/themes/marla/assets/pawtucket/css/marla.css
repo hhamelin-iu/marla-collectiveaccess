@@ -74,28 +74,44 @@
  * release icon row. Fixed two-line box keeps card rows even.
  * --------------------------------------------------------------- */
 .bResultItemOwned {
-	font-size: 0.8rem;
+	margin: 8px 0 0;
+	padding: 6px 8px;
+	border-radius: 4px;
+	background: #eef7f1;
+	border: 1px solid #cde5d4;
+	color: var(--marla-ink, #1e293b);
 	line-height: 1.3;
+}
+.bResultItemOwned__label {
+	display: block;
+	font-size: 0.6875rem;
 	font-weight: 700;
-	color: #1e293b;
-	margin: 6px 0 4px;
-	min-height: 2.6em;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--marla-floor, #1b6b2e);
+}
+.bResultItemOwned__label .fa { margin-right: 2px; }
+.bResultItemOwned__list {
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
 	-webkit-box-orient: vertical;
 	overflow: hidden;
-}
-.bResultItemOwned__label {
-	color: #990000;
-	text-transform: uppercase;
-	font-size: 0.7rem;
-	letter-spacing: 0.4px;
-	margin-right: 2px;
+	font-size: 0.8125rem;
+	font-weight: 600;
 }
 .bResultItemOwned--none {
-	color: #595959;
-	font-weight: 400;
-	font-style: italic;
+	background: var(--marla-subtle, #f8fafc);
+	border-color: var(--marla-line, #e2e8f0);
+	color: var(--marla-muted, #475569);
+}
+.bResultItemOwned--none .bResultItemOwned__list { font-weight: 400; }
+/* List rows and search rows have room for one line: label and platforms side by side. */
+.marla-list-item__body .bResultItemOwned {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 2px 8px;
+	max-width: 100%;
 }
 
 /* Layout, Rivet Header & Footer */
@@ -400,17 +416,21 @@ span.thumb-source-badge,
 
 .bResultItemTitle,
 .bResultItem .bResultItemTitle {
-	font-size: 13px !important;
+	font-size: 0.9375rem !important;
 	font-weight: 700 !important;
-	line-height: 1.3em !important;
-	margin-bottom: 3px !important;
-	word-break: break-word !important;
+	line-height: 1.3 !important;
+	margin-bottom: 4px !important;
+	overflow-wrap: anywhere !important;
+	display: -webkit-box !important;
+	-webkit-line-clamp: 3 !important;
+	-webkit-box-orient: vertical !important;
+	overflow: hidden !important;
 }
 
 .bResultItemTitle a,
 .bResultItem .bResultItemTitle a,
 .bResultItem .bResultItemText a {
-	color: #1a1a1a !important;
+	color: var(--marla-ink, #1e293b) !important;
 	font-weight: 700 !important;
 	line-height: 1.3em !important;
 	text-decoration: none !important;
@@ -420,7 +440,7 @@ span.thumb-source-badge,
 .bResultItemTitle a:hover,
 .bResultItem .bResultItemTitle a:hover,
 .bResultItem .bResultItemText a:hover {
-	color: #0066cc !important;
+	color: var(--marla-crimson, #990000) !important;
 	text-decoration: underline !important;
 }
 
@@ -429,16 +449,16 @@ span.thumb-source-badge,
 	display: flex !important;
 	align-items: center !important;
 	gap: 6px !important;
-	font-size: 11px !important;
-	color: #6c757d !important;
-	margin-bottom: 6px !important;
-	line-height: 1.2em !important;
+	font-size: 0.8125rem !important;
+	color: var(--marla-muted, #475569) !important;
+	line-height: 1.3 !important;
+	min-width: 0 !important;
 }
 
 .bResultItemYear {
-	font-weight: 700 !important;
-	color: #495057 !important;
-	letter-spacing: 0.02em !important;
+	font-weight: 600 !important;
+	color: var(--marla-ink, #1e293b) !important;
+	font-variant-numeric: tabular-nums !important;
 	flex-shrink: 0 !important;
 }
 
@@ -450,23 +470,30 @@ span.thumb-source-badge,
 }
 
 .bResultItemDev {
-	color: #6c757d !important;
-	font-weight: 500 !important;
+	color: var(--marla-muted, #475569) !important;
+	font-weight: 400 !important;
 	white-space: nowrap !important;
 	overflow: hidden !important;
 	text-overflow: ellipsis !important;
-	max-width: 160px !important;
+	min-width: 0 !important;
 }
 
-/* Platform Icons Row - Styled like Portfolio Software Used */
+/* Platform icon row, pinned to the bottom of the card so rows line up */
 .bResultItemPlatforms {
 	display: flex !important;
 	align-items: center !important;
 	flex-wrap: wrap !important;
-	gap: 8px !important;
+	gap: 6px !important;
 	margin-top: auto !important;
 	padding-top: 8px !important;
-	border-top: 1px solid #edf0f2 !important;
+}
+.bResultItemPlatforms__label {
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--marla-muted, #475569);
+	margin-right: 2px;
 }
 
 .platform-icon-wrapper {
@@ -474,7 +501,7 @@ span.thumb-source-badge,
 	display: inline-flex !important;
 	align-items: center !important;
 	justify-content: center !important;
-	cursor: pointer !important;
+	cursor: default !important;
 	line-height: 1 !important;
 	padding: 2px !important;
 }
@@ -485,7 +512,7 @@ span.thumb-source-badge,
 	width: auto !important;
 	max-height: 15px !important;
 	max-width: 20px !important;
-	opacity: 0.65 !important;
+	opacity: 0.8 !important;
 	transition: opacity 0.2s ease, transform 0.2s ease !important;
 	vertical-align: middle !important;
 	object-fit: contain !important;
@@ -495,34 +522,6 @@ span.thumb-source-badge,
 .platform-icon-wrapper:focus .platform-icon {
 	opacity: 1 !important;
 	transform: scale(1.2) !important;
-}
-
-/* Tooltip matching Portfolio Site */
-.platform-icon-wrapper::after {
-	content: attr(data-title) !important;
-	position: absolute !important;
-	bottom: 135% !important;
-	left: 50% !important;
-	transform: translateX(-50%) !important;
-	background-color: rgba(33, 37, 41, 0.92) !important;
-	color: #ffffff !important;
-	padding: 3px 7px !important;
-	border-radius: 4px !important;
-	font-size: 10px !important;
-	font-weight: 600 !important;
-	letter-spacing: 0.02em !important;
-	white-space: nowrap !important;
-	opacity: 0 !important;
-	pointer-events: none !important;
-	transition: opacity 0.2s ease, transform 0.2s ease !important;
-	z-index: 100 !important;
-	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
-}
-
-.platform-icon-wrapper:hover::after,
-.platform-icon-wrapper:focus::after {
-	opacity: 1 !important;
-	transform: translateX(-50%) translateY(-2px) !important;
 }
 
 /* Multi-select checkbox positioning */
@@ -1160,9 +1159,9 @@ body,
 
 /* Breadcrumbs: Native Rivet 3 styling (parent links grey, home icon grey, hover red with underline, active page red with underline) */
 .rvt-breadcrumbs {
-	font-family: var(--rvt-font-family-mono, "Azeret Mono", Consolas, Monaco, monospace) !important;
-	font-size: 0.75rem !important;
-	line-height: 1rem !important;
+	font-family: var(--rvt-font-family-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+	font-size: 0.875rem !important;
+	line-height: 1.25rem !important;
 }
 
 .rvt-breadcrumbs li {
@@ -1212,14 +1211,14 @@ main#main-content {
 #main h1,
 #main H1 {
 	font-family: var(--rvt-font-family-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif) !important;
-	font-weight: 700 !important;
+	font-weight: 800 !important;
 	color: #14181a !important;
 	font-size: 1.75rem !important;
 	line-height: 1.2 !important;
 	margin-top: 0 !important;
 	margin-bottom: 1.25rem !important;
-	text-transform: uppercase !important;
-	letter-spacing: 0.02em !important;
+	text-transform: none !important;
+	letter-spacing: -0.015em !important;
 }
 
 /* Catalog content links */
@@ -1282,18 +1281,67 @@ button.btn-search:hover,
 	border-color: #7a0000 !important;
 }
 
-/* Facet sidebar */
+/* Facet sidebar: quiet section labels, one row per value, count right-aligned */
 #bRefine {
-	border-radius: 6px !important;
-	border: 1px solid #e5e7eb !important;
+	border-radius: 8px !important;
+	border: 1px solid var(--marla-line, #e2e8f0) !important;
 	background-color: #ffffff !important;
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+	padding: 1.25rem 1.25rem 1rem !important;
 }
-
-#bRefine h2, #bRefine h3 {
-	color: #111827 !important;
+#bRefine > h2 {
+	font-size: 1.125rem !important;
+	font-weight: 800 !important;
+	text-transform: none !important;
+	letter-spacing: -0.01em !important;
+	color: var(--marla-ink, #1e293b) !important;
+	margin: 0 0 0.75rem !important;
+}
+#bRefine > h3 {
+	font-size: 0.75rem !important;
 	font-weight: 700 !important;
+	letter-spacing: 0.06em !important;
+	text-transform: uppercase !important;
+	color: var(--marla-muted, #475569) !important;
+	margin: 1rem 0 0.25rem !important;
+	padding-top: 1rem !important;
+	border-top: 1px solid var(--marla-line, #e2e8f0) !important;
 }
+#bRefine > h2 + h3 { border-top: 0 !important; padding-top: 0 !important; margin-top: 0 !important; }
+#bRefine div > a[data-marla-count],
+#bRefine div > a:not(.more) {
+	display: flex !important;
+	justify-content: space-between !important;
+	align-items: baseline !important;
+	gap: 0.75rem !important;
+	margin: 0 -0.5rem !important;
+	padding: 0.3rem 0.5rem !important;
+	min-height: 32px !important;
+	line-height: 1.35 !important;
+	border-radius: 4px !important;
+	font-size: 0.9375rem !important;
+	color: var(--marla-ink, #1e293b) !important;
+	text-decoration: none !important;
+}
+#bRefine div > a:not(.more):hover,
+#bRefine div > a:not(.more):focus-visible {
+	background: #fbf1f1 !important;
+	color: var(--marla-crimson, #990000) !important;
+}
+.marla-facet-count {
+	flex-shrink: 0;
+	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--marla-muted, #475569);
+}
+#bRefine a.more {
+	display: inline-block !important;
+	margin-top: 0.25rem !important;
+	font-size: 0.875rem !important;
+	color: var(--marla-link, #00598a) !important;
+	text-decoration: underline !important;
+}
+#bRefine a.more em { font-style: normal; }
 
 /* Pagination */
 .pagination > .active > a,
@@ -1669,47 +1717,118 @@ footer .rvt-sr-only {
 	padding-bottom: 3rem;
 }
 
-/* Hero Section */
+/* Hero: a dark "cabinet" panel with a faint pixel grid and a crimson glow.
+   Text on it: #fff (17:1) and #d5dbe1 (12:1) on #15191c. Crimson is decoration only. */
 .marla-hero {
-	border-bottom: 1px solid #e0e0e0;
-	padding-bottom: 2.5rem;
+	position: relative;
+	overflow: hidden;
+	margin-bottom: 3rem;
+	padding: 2.75rem 3rem 2.5rem;
+	border-radius: 12px;
+	color: #ffffff;
+	background-color: #15191c;
+	background-image:
+		radial-gradient(ellipse 60% 90% at 100% 0%, rgba(153, 0, 0, 0.55), transparent 70%),
+		linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+	background-size: auto, 22px 22px, 22px 22px;
+	box-shadow: 0 10px 30px rgba(20, 24, 26, 0.18);
 }
-
-.marla-hero__title {
+.marla-hero::after {
+	/* crimson "marquee" bar along the bottom edge */
+	content: "";
+	position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+	background: linear-gradient(90deg, #990000, #d23a3a 50%, #990000);
+}
+.marla-hero__eyebrow {
+	margin: 0 0 0.75rem;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #d5dbe1;
+}
+#main .marla-hero__title, .marla-hero__title {
 	font-family: var(--rvt-font-family-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
-	font-weight: 700 !important;
-	color: #14181a !important;
-	font-size: 2.25rem !important;
-	line-height: 1.2 !important;
+	font-weight: 800 !important;
+	color: #ffffff !important;
+	font-size: clamp(1.75rem, 4vw, 2.75rem) !important;
+	line-height: 1.1 !important;
 	margin-top: 0 !important;
-	margin-bottom: 0.75rem !important;
-	text-transform: uppercase !important;
-	letter-spacing: 0.02em !important;
+	margin-bottom: 1rem !important;
+	text-transform: none !important;
+	letter-spacing: -0.02em !important;
+	max-width: 26ch;
 }
-
 .marla-hero__lead {
 	font-size: 1.125rem !important;
 	line-height: 1.6 !important;
-	color: #343c42 !important;
-	max-width: 52rem;
+	color: #d5dbe1 !important;
+	max-width: 44rem;
 	margin: 0 !important;
-	font-weight: 350 !important;
+	font-weight: 400 !important;
 }
-
-.marla-hero__search-box {
-	max-width: 56rem;
+.marla-hero__stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 2.5rem;
+	list-style: none;
+	margin: 1.75rem 0;
+	padding: 0;
 }
-
-.marla-hero__search-box .marla-search-form {
-	max-width: 48rem;
+.marla-hero__stats li { display: flex; flex-direction: column; }
+.marla-hero__stats strong {
+	font-size: 1.75rem;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+	font-variant-numeric: tabular-nums;
+	color: #ffffff;
 }
-
+.marla-hero__stats span {
+	font-size: 0.8125rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #d5dbe1;
+}
+.marla-hero__search-box { max-width: 48rem; }
+.marla-hero .marla-search-form .rvt-input-group { border-color: transparent; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
 .marla-hero__actions {
 	display: flex !important;
 	flex-wrap: wrap !important;
 	align-items: center !important;
-	gap: 0.5rem !important;
-	margin-top: 1rem !important;
+	gap: 0.75rem 1.25rem !important;
+	margin-top: 1.25rem !important;
+}
+.marla-hero__btn, #main .marla-hero__btn {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 1.1rem;
+	border-radius: 6px;
+	border: 1px solid rgba(255, 255, 255, 0.55);
+	color: #ffffff !important;
+	font-weight: 650;
+	text-decoration: none !important;
+}
+.marla-hero__btn--primary, #main .marla-hero__btn--primary { background: #ffffff; border-color: #ffffff; color: #15191c !important; }
+.marla-hero__btn:hover, .marla-hero__btn:focus-visible { background: rgba(255, 255, 255, 0.12); }
+.marla-hero__btn--primary:hover, .marla-hero__btn--primary:focus-visible { background: #f1d6d6; }
+.marla-hero__link, #main .marla-hero__link {
+	color: #ffffff !important;
+	font-weight: 600;
+	text-decoration: underline !important;
+	text-underline-offset: 3px;
+	text-decoration-color: rgba(255, 255, 255, 0.5) !important;
+}
+.marla-hero a:focus-visible { outline: 3px solid #ffffff !important; outline-offset: 3px; }
+@media (max-width: 767px) {
+	.marla-hero { padding: 1.75rem 1.25rem 2rem; border-radius: 10px; }
+	.marla-hero__lead { font-size: 1rem !important; }
+	.marla-hero__eyebrow { display: none; }
+	.marla-hero__stats { gap: 0.75rem 1.5rem; margin: 1.25rem 0; }
+	.marla-hero__stats strong { font-size: 1.375rem; }
+	.marla-hero__btn { flex: 1 1 100%; justify-content: center; }
 }
 
 .marla-section-header {
@@ -1719,26 +1838,6 @@ footer .rvt-sr-only {
 	justify-content: space-between !important;
 	gap: 0.5rem 1rem !important;
 	margin-bottom: 1rem !important;
-}
-
-.marla-hero__actions .rvt-button {
-	white-space: nowrap !important;
-}
-
-@media (max-width: 540px) {
-	.marla-hero__actions {
-		display: grid !important;
-		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-		gap: 0.5rem !important;
-	}
-	.marla-hero__actions .rvt-button {
-		width: 100% !important;
-		justify-content: center !important;
-		white-space: normal !important;
-		text-align: center !important;
-		padding-inline: 0.75rem !important;
-		font-size: 0.9rem !important;
-	}
 }
 
 /* Browse header bar & explicit Sort button */
@@ -2128,13 +2227,13 @@ footer .rvt-sr-only {
 /* Section Headers */
 .marla-section-title {
 	font-family: var(--rvt-font-family-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
-	font-weight: 700 !important;
+	font-weight: 800 !important;
 	color: #14181a !important;
 	font-size: 1.5rem !important;
 	line-height: 1.25 !important;
 	margin: 0 0 0.25rem 0 !important;
-	text-transform: uppercase !important;
-	letter-spacing: 0.02em !important;
+	text-transform: none !important;
+	letter-spacing: -0.015em !important;
 }
 
 .marla-section-subtitle {
@@ -2224,6 +2323,8 @@ footer .rvt-sr-only {
 }
 
 .marla-game-card__title {
+	text-transform: none !important;
+	letter-spacing: 0 !important;
 	font-size: 1rem !important;
 	font-weight: 650 !important;
 	line-height: 1.35 !important;

@@ -71,10 +71,7 @@
 			$vs_meta_html = marlaGetGameMetaHtml($qr_results, 'ca_occurrences');
 			$vs_owned_html = marlaGetOwnedLineHtml($qr_results);
 			$vs_plat_raw = $qr_results->get('ca_occurrences.platform');
-			$vs_platforms_html = marlaGetPlatformIconsHtml($vs_plat_raw, $this->request->getThemeUrlPath());
-			if ($vs_owned_html && $vs_platforms_html) {
-				$vs_platforms_html = str_replace("<div class='bResultItemPlatforms'>", "<div class='bResultItemPlatforms' aria-label='Released on' title='Released on (all platforms)'>", $vs_platforms_html);
-			}
+			$vs_platforms_html = marlaGetPlatformIconsHtml($vs_plat_raw, $this->request->getThemeUrlPath(), false, 'Released on');
 			$vs_source_badge_html = marlaGetThumbnailSourceBadgeHtml($qr_results, 'ca_occurrences', $vs_thumbnail, $this->request, $vn_id);
 ?>
 			<div class="marla-multisearch-card-col">

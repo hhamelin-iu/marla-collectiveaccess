@@ -88,33 +88,38 @@ if (!$vb_has_curated_set) {
 ?>
 
 <div class="marla-front-container">
-	<!-- Hero Section -->
-	<section class="marla-hero rvt-m-bottom-xxl">
-		<h1 class="marla-hero__title">Replayable Object Menagerie (ROM) Collection</h1>
+	<!-- Hero: what this is, how big it is, and a search box -->
+	<section class="marla-hero" aria-labelledby="marla-hero-title">
+		<p class="marla-hero__eyebrow">Media Arts Research and Learning Arcade &middot; IU Indianapolis</p>
+		<h1 id="marla-hero-title" class="marla-hero__title">Replayable Object Menagerie (ROM) Collection</h1>
 		<p class="marla-hero__lead">
-			The digital catalog of the Media Arts Research and Learning Arcade (MARLA) at Indiana University Indianapolis. Explore <?= $vs_works_count_fmt; ?> cataloged playable works and <?= $vs_artifacts_count_fmt; ?> physical artifacts spanning video games, consoles, tabletop role-playing games (TTRPGs), board games, and play hardware preserved for hands-on research, learning, and play.
+			Every game, console, tabletop game and piece of play hardware the arcade keeps, catalogued for research, teaching and play. Look up a title to see which platform the lab has it on and which shelf it is on.
 		</p>
-		
-		<!-- Prominent Search & Browse Bar -->
-		<div class="marla-hero__search-box rvt-m-top-lg">
-			<form action="<?= $vs_search_url; ?>" method="get" class="rvt-flex rvt-gap-sm marla-search-form" target="_self">
+		<ul class="marla-hero__stats">
+			<li><strong><?= $vs_works_count_fmt; ?></strong> <span>playable works</span></li>
+			<li><strong><?= $vs_artifacts_count_fmt; ?></strong> <span>physical artifacts</span></li>
+			<li><strong>IT&nbsp;420</strong> <span>the arcade room</span></li>
+		</ul>
+
+		<div class="marla-hero__search-box">
+			<form action="<?= $vs_search_url; ?>" method="get" class="rvt-flex rvt-gap-sm marla-search-form" target="_self" role="search" aria-label="Search the collection">
 				<div class="rvt-input-group" style="flex-grow: 1; margin: 0;">
 					<div class="rvt-input-group__prepend [ rvt-p-all-sm rvt-flex rvt-items-center rvt-justify-center rvt-color-crimson-500 ]">
 						<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor" focusable="false" height="18" viewBox="0 0 16 16" width="18">
 							<path d="M7 2a5 5 0 1 0 0 10A5 5 0 0 0 7 2ZM0 7a7 7 0 1 1 12.606 4.192l3.101 3.1-1.414 1.415-3.1-3.1A7 7 0 0 1 0 7Z"/>
 						</svg>
 					</div>
-					<input class="rvt-text-input rvt-input-group__input" type="text" name="search" placeholder="Search playable works, video games, TTRPGs, board games, consoles, publishers..." aria-label="Search the ROM Collection" />
+					<input class="rvt-text-input rvt-input-group__input" type="text" name="search" placeholder="Try a title, a console or a publisher" aria-label="Search the ROM Collection" />
 					<div class="rvt-input-group__append">
 						<button class="rvt-button rvt-button--solid" type="submit">Search</button>
 					</div>
 				</div>
 			</form>
-			<div class="marla-hero__actions rvt-m-top-md">
-				<a class="rvt-button rvt-button--secondary" href="<?= $vs_browse_url; ?>" target="_self">Browse Playable Works &rarr;</a>
-				<a class="rvt-button rvt-button--plain" href="<?= $vs_artifacts_url; ?>" target="_self">Browse Physical Artifacts &rarr;</a>
-				<a class="rvt-button rvt-button--plain" href="<?= $vs_marketing_url; ?>/about/" target="_self">About MARLA &rarr;</a>
-				<a class="rvt-button rvt-button--plain" href="<?= $vs_marketing_url; ?>/contact/" target="_self">Visit the Lab &rarr;</a>
+			<div class="marla-hero__actions">
+				<a class="marla-hero__btn marla-hero__btn--primary" href="<?= $vs_browse_url; ?>" target="_self">Browse playable works</a>
+				<a class="marla-hero__btn" href="<?= $vs_artifacts_url; ?>" target="_self">Browse physical artifacts</a>
+				<a class="marla-hero__link" href="<?= $vs_marketing_url; ?>/about/" target="_self">About MARLA</a>
+				<a class="marla-hero__link" href="<?= $vs_marketing_url; ?>/contact/" target="_self">Visit the lab</a>
 			</div>
 		</div>
 	</section>

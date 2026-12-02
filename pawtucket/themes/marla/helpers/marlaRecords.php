@@ -349,7 +349,7 @@ function marlaArtifactRecord(ca_objects $t_object, $po_request) : array {
 
 	$va_works = [];
 	foreach (($t_object->getRelatedItems('ca_occurrences', ['checkAccess' => $va_access]) ?: []) as $va_r) {
-		$va_works[] = ['name' => (string)$va_r['label'], 'url' => caDetailUrl($po_request, 'ca_occurrences', (int)$va_r['occurrence_id'])];
+		$va_works[] = ['id' => (int)$va_r['occurrence_id'], 'name' => (string)$va_r['label'], 'url' => caDetailUrl($po_request, 'ca_occurrences', (int)$va_r['occurrence_id'])];
 	}
 	$va_places = [];
 	foreach (($t_object->getRelatedItems('ca_places', ['checkAccess' => $va_access]) ?: []) as $va_r) {

@@ -87,7 +87,7 @@
 			if (!$vs_plat_raw && $vs_table === 'ca_objects') {
 				$vs_plat_raw = $qr_res->get('ca_occurrences.platform');
 			}
-			$vs_platforms_html = marlaGetPlatformIconsHtml($vs_plat_raw, $this->request->getThemeUrlPath());
+			$vs_platforms_html = marlaGetPlatformIconsHtml($vs_plat_raw, $this->request->getThemeUrlPath(), false, $vs_table === 'ca_occurrences' ? 'Released on' : '');
 
 			if ($vs_table === 'ca_occurrences') {
 				$vs_owned_html = marlaGetOwnedLineHtml($qr_res);

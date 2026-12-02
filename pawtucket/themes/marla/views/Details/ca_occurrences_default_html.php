@@ -16,9 +16,9 @@ $nav = marlaDetailNav($this, 'ca_occurrences');
 MetaTagManager::setWindowTitle($w['title'] . ' | MARLA ROM Collection');
 
 $avail_text = [
-	'floor' => 'Playable in the MARLA arcade (IT 420)',
+	'floor' => 'Playable here in the arcade (IT 420)',
 	'storage' => 'In archive storage: ask lab staff to bring it out',
-	'unknown' => 'In the MARLA collection (shelf not yet recorded)',
+	'unknown' => 'In the MARLA collection',
 	'none' => 'The lab does not hold a copy yet',
 ][$w['availability']['status']];
 $avail_icon = ['floor' => 'fa-check-circle', 'storage' => 'fa-archive', 'unknown' => 'fa-map-marker', 'none' => 'fa-info-circle'][$w['availability']['status']];
@@ -35,6 +35,20 @@ if ($w['via_package']) {
 	$jump_text = $copy_count . ($copy_count === 1 ? ' copy' : ' copies') . ($owned ? ' (' . join(', ', array_keys($owned)) . ')' : '');
 } else {
 	$jump_href = $jump_text = '';
+}
+
+// Where the copies are, for the visitor box: shelf label => floor|storage.
+$shelves = [];
+foreach ($w['copies'] as $c) {
+	if ($c['location']['label'] !== '') { $shelves[$c['location']['label']] = $c['location']['status']; }
+}
+$unshelved = count(array_filter($w['copies'], function ($c) { return $c['location']['label'] === ''; }));
+
+// Copies a visitor can't tell apart (same title, platform, shelf and publisher) share one card.
+$copy_groups = [];
+foreach ($w['copies'] as $c) {
+	$key = mb_strtolower($c['title']) . '|' . join(',', $c['platforms']) . '|' . $c['location']['label'] . '|' . join(',', $c['publishers']);
+	$copy_groups[$key][] = $c;
 }
 
 $browse_entity = function (array $list, string $facet) use ($e) {
@@ -72,12 +86,30 @@ $related_card = function (array $r, string $kind) use ($e, $theme) { ?>
 					<?= $e(join(' · ', array_filter([$w['year'], join(', ', array_column($w['developers'], 'name'))]))); ?>
 				</p>
 			<?php } ?>
-			<div class="marla-avail marla-avail--<?= $w['availability']['status']; ?>">
-				<p class="marla-avail__status"><i class="fa <?= $avail_icon; ?>" aria-hidden="true"></i> <?= $e($avail_text); ?></p>
-				<?php if ($jump_text) { ?>
-					<a class="marla-avail__jump" href="<?= $e($jump_href); ?>"><?= $e($jump_text); ?></a>
+			<section class="marla-avail marla-avail--<?= $w['availability']['status']; ?>" aria-labelledby="marla-avail-status">
+				<h2 id="marla-avail-status" class="marla-avail__status"><i class="fa <?= $avail_icon; ?>" aria-hidden="true"></i> <?= $e($avail_text); ?></h2>
+				<?php if ($owned || $shelves || ($copy_count && $unshelved)) { ?>
+					<dl class="marla-avail__facts">
+						<?php if ($owned) { ?>
+							<dt>Lab's copy is on</dt>
+							<dd><?php foreach ($owned as $plat => $n) { ?><?= marlaGetPlatformBadgeHtml($plat, $theme, $n > 1 ? "×{$n}" : '', true); ?> <?php } ?></dd>
+						<?php } ?>
+						<?php if ($shelves || $unshelved) { ?>
+							<dt><?= count($shelves) > 1 ? 'Shelves' : 'Shelf'; ?></dt>
+							<dd><ul class="marla-avail__shelves">
+								<?php foreach ($shelves as $label => $status) { ?>
+									<li class="marla-loc marla-loc--<?= $status; ?>"><i class="fa fa-map-marker" aria-hidden="true"></i> <?= $e($label); ?></li>
+								<?php } ?>
+								<?php if ($unshelved && $shelves) { ?><li class="marla-loc"><?= $unshelved; ?> more not yet shelved</li><?php } ?>
+								<?php if (!$shelves) { ?><li class="marla-loc">Not yet recorded: ask lab staff</li><?php } ?>
+							</ul></dd>
+						<?php } ?>
+					</dl>
 				<?php } ?>
-			</div>
+				<?php if ($jump_text) { ?>
+					<a class="marla-avail__jump" href="<?= $e($jump_href); ?>"><?= $e($jump_text); ?> <i class="fa fa-arrow-down" aria-hidden="true"></i></a>
+				<?php } ?>
+			</section>
 		</header>
 
 		<div class="marla-detail__body">
@@ -172,17 +204,15 @@ $related_card = function (array $r, string $kind) use ($e, $theme) { ?>
 				<h2 id="marla-copies" class="marla-panel__title">The lab's copies <span class="marla-count"><?= $copy_count; ?></span></h2>
 				<a class="marla-panel__more" href="<?= caNavUrl($this->request, '', 'Browse', 'objects'); ?>">Browse all artifacts</a>
 			</div>
-			<?php if ($owned) { ?>
-				<p class="marla-panel__owned"><span class="marla-label">Held on</span>
-					<?php foreach ($owned as $plat => $n) { ?><?= marlaGetPlatformBadgeHtml($plat, $theme, $n . ($n === 1 ? ' copy' : ' copies'), true); ?> <?php } ?>
-				</p>
-			<?php } ?>
-
 			<?php if ($copy_count) { ?>
 				<ul class="marla-card-grid marla-card-grid--wide">
-					<?php foreach ($w['copies'] as $c) { ?>
+					<?php foreach ($copy_groups as $group) { $c = $group[0]; $n = count($group); ?>
 						<li class="marla-card marla-copy">
-							<h3 class="marla-card__title"><a href="<?= $e($c['url']); ?>"><?= $e($c['title']); ?> <span class="marla-idno"><?= $e($c['idno']); ?></span></a></h3>
+							<?php if ($n === 1) { ?>
+								<h3 class="marla-card__title"><a href="<?= $e($c['url']); ?>"><?= $e($c['title']); ?> <span class="marla-idno"><?= $e($c['idno']); ?></span></a></h3>
+							<?php } else { ?>
+								<h3 class="marla-card__title"><?= $e($c['title']); ?> <span class="marla-copy__n"><?= $n; ?> copies</span></h3>
+							<?php } ?>
 							<?php if ($c['platforms']) { ?><p class="marla-card__line"><?= marlaGetPlatformBadgeHtml(join(';', $c['platforms']), $theme); ?></p><?php } ?>
 							<p class="marla-card__line marla-loc marla-loc--<?= $c['location']['status']; ?>">
 								<i class="fa fa-map-marker" aria-hidden="true"></i>
@@ -190,11 +220,18 @@ $related_card = function (array $r, string $kind) use ($e, $theme) { ?>
 							</p>
 							<?php if ($c['publishers']) { ?><p class="marla-card__line marla-card__muted">Publisher: <?= $e(join(', ', $c['publishers'])); ?></p><?php } ?>
 							<?php if ($c['developers'] && !$w['developers']) { ?><p class="marla-card__line marla-card__muted">Developer: <?= $e(join(', ', $c['developers'])); ?></p><?php } ?>
-							<?php if ($c['parts']) { ?>
+							<?php if ($n === 1 && $c['parts']) { ?>
 								<details class="marla-parts-mini">
 									<summary><?= count($c['parts']); ?> <?= count($c['parts']) === 1 ? 'part' : 'parts'; ?></summary>
 									<ul><?php foreach ($c['parts'] as $part) { ?><li><a href="<?= $e($part['url']); ?>"><?= $e($part['name']); ?></a></li><?php } ?></ul>
 								</details>
+							<?php } elseif ($n > 1) { ?>
+								<p class="marla-copy__label">Accession numbers</p>
+								<ul class="marla-copy__idnos">
+									<?php foreach ($group as $g) { ?>
+										<li><a href="<?= $e($g['url']); ?>" class="marla-idno"><?= $e($g['idno']); ?></a><?php if ($g['parts']) { ?> <span class="marla-card__muted"><?= count($g['parts']); ?> <?= count($g['parts']) === 1 ? 'part' : 'parts'; ?></span><?php } ?></li>
+									<?php } ?>
+								</ul>
 							<?php } ?>
 						</li>
 					<?php } ?>

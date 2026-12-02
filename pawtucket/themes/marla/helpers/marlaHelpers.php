@@ -132,14 +132,19 @@ function marlaGetPlatformList($ps_platform_string) {
  * @param string $ps_theme_url
  * @return string
  */
-function marlaGetPlatformIconsHtml($ps_platform_string, $ps_theme_url = "", $pb_decorative = false) {
+function marlaGetPlatformIconsHtml($ps_platform_string, $ps_theme_url = "", $pb_decorative = false, $ps_caption = "") {
 	if (!$ps_theme_url) { $ps_theme_url = "/themes/marla"; }
 	$va_platforms = marlaGetPlatformList($ps_platform_string);
 	if (!sizeof($va_platforms)) { return ""; }
 
 	// Icons are images, not controls: no tabindex. When the platform names are printed
 	// beside the icons, pass $pb_decorative so screen readers don't hear them twice.
+	// $ps_caption prints a small visible label first (e.g. "Released on" on Work cards,
+	// so the row is not mistaken for what the lab owns).
 	$vs_html = $pb_decorative ? "<div class='bResultItemPlatforms' aria-hidden='true'>" : "<div class='bResultItemPlatforms'>";
+	if ($ps_caption !== "") {
+		$vs_html .= "<span class='bResultItemPlatforms__label'>" . htmlspecialchars($ps_caption, ENT_QUOTES, "UTF-8") . "</span>";
+	}
 	foreach ($va_platforms as $va_plat) {
 		$vs_icon_url = $ps_theme_url . "/assets/pawtucket/graphics/platform-icons/" . $va_plat["icon"] . ".svg";
 		$vs_label_escaped = htmlspecialchars($va_plat["label"], ENT_QUOTES, "UTF-8");
@@ -167,20 +172,27 @@ function marlaGetOwnedLineHtml($qr_res) {
 		$vn_copies = is_array($va_obj_ids) ? count(array_filter($va_obj_ids)) : 0;
 		if ($vn_copies > 0) {
 			$vs_copy_str = $vn_copies === 1 ? '1 physical copy' : "{$vn_copies} physical copies";
-			return "<div class='bResultItemOwned'><span class='bResultItemOwned__label'>In lab:</span> {$vs_copy_str}</div>";
+			return marlaOwnedBox($vs_copy_str);
 		}
 		$vn_occ_id = (int)$qr_res->get('ca_occurrences.occurrence_id');
 		$va_info = $vn_occ_id ? marlaCompilationHoldings($vn_occ_id, $va_access) : ['packages' => []];
 		if ($va_info['packages']) {
 			$va_plats = $va_info['platforms'];
-			$vs_pkg_title = htmlspecialchars(join(', ', array_unique($va_info['packages'])), ENT_QUOTES, 'UTF-8');
+			$vs_pkg_title = join(', ', array_unique($va_info['packages']));
 			$vs_detail = sizeof($va_plats) ? htmlspecialchars(join(', ', $va_plats), ENT_QUOTES, 'UTF-8') . " (compilation)" : "Compilation";
-			return "<div class='bResultItemOwned' title='Included in {$vs_pkg_title}'><span class='bResultItemOwned__label'>In lab:</span> {$vs_detail}</div>";
+			return marlaOwnedBox($vs_detail, "Included in {$vs_pkg_title}");
 		}
-		return "<div class='bResultItemOwned bResultItemOwned--none'>Not in lab collection</div>";
+		return "<div class='bResultItemOwned bResultItemOwned--none'><span class='bResultItemOwned__list'>Not in the lab yet</span></div>";
 	}
-	$vs_list = htmlspecialchars(join(', ', array_keys($va_owned)), ENT_QUOTES, 'UTF-8');
-	return "<div class='bResultItemOwned'><span class='bResultItemOwned__label'>In lab:</span> {$vs_list}</div>";
+	return marlaOwnedBox(htmlspecialchars(join(', ', array_keys($va_owned)), ENT_QUOTES, 'UTF-8'));
+}
+
+/**
+ * The "In the lab" box on a Work card. $ps_html is already escaped.
+ */
+function marlaOwnedBox(string $ps_html, string $ps_title = '') : string {
+	$vs_title = $ps_title !== '' ? " title='" . htmlspecialchars($ps_title, ENT_QUOTES, 'UTF-8') . "'" : '';
+	return "<div class='bResultItemOwned'{$vs_title}><span class='bResultItemOwned__label'><i class='fa fa-check' aria-hidden='true'></i> In the lab</span><span class='bResultItemOwned__list'>{$ps_html}</span></div>";
 }
 # ---------------------------------------
 /**

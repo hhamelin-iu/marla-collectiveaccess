@@ -18,7 +18,11 @@ $browse = function (string $facet, int $id) { return caNavUrl($this->request, ''
 MetaTagManager::setWindowTitle($a['title'] . ($a['idno'] !== '' ? " ({$a['idno']})" : '') . ' | MARLA ROM Collection');
 
 $loc = $a['location'];
-$loc_text = ['floor' => 'In the arcade room', 'storage' => 'In archive storage: ask lab staff', 'unknown' => 'Shelf not yet recorded'][$loc['status']];
+$avail = [
+	'floor' => ['fa-check-circle', 'Here in the arcade (IT 420)'],
+	'storage' => ['fa-archive', 'In archive storage: ask lab staff to bring it out'],
+	'unknown' => ['fa-map-marker', 'In the MARLA collection'],
+][$loc['status']];
 $is_part = (bool)$a['parent'];
 ?>
 <div class="row marla-detail-row">
@@ -39,29 +43,36 @@ $is_part = (bool)$a['parent'];
 					<h1 id="marla-title" class="marla-detail__title"><?= $e($is_part ? marlaPartTitle($a['title']) : $a['title']); ?></h1>
 				</header>
 
-				<ul class="marla-badges-row" aria-label="Categories">
+				<ul class="marla-badges-row" aria-label="Type and platform">
 					<?php if ($a['type']['label'] !== '') { ?>
 						<li><a href="<?= $browse('type_facet', $a['type']['id']); ?>" class="marla-badge marla-badge--category"><?= $e($a['type']['label']); ?></a></li>
 					<?php } ?>
 					<?php if ($a['platform']) { ?>
 						<li><?= marlaGetPlatformBadgeHtml($a['platform']['label'], $theme, '', false, $browse('platform_facet', $a['platform']['id'])); ?></li>
 					<?php } ?>
-					<?php foreach ($a['classifications'] as $c) { ?>
-						<li><a href="<?= $browse('classification_facet', $c['id']); ?>" class="marla-badge marla-badge--tag"><?= $e($c['label']); ?></a></li>
-					<?php } ?>
 				</ul>
+
+				<section class="marla-avail marla-avail--<?= $loc['status']; ?>" aria-labelledby="marla-avail-status">
+					<h2 id="marla-avail-status" class="marla-avail__status"><i class="fa <?= $avail[0]; ?>" aria-hidden="true"></i> <?= $e($avail[1]); ?></h2>
+					<dl class="marla-avail__facts">
+						<dt>Shelf</dt>
+						<dd class="marla-loc marla-loc--<?= $loc['status']; ?>"><?= $loc['label'] !== '' ? '<span><i class="fa fa-map-marker" aria-hidden="true"></i> ' . $e($loc['label']) . '</span>' : 'Not yet recorded: ask lab staff'; ?></dd>
+						<dt>Accession no.</dt>
+						<dd><span class="marla-idno"><?= $e($a['idno']); ?></span></dd>
+					</dl>
+				</section>
 
 				<h2 class="sr-only">Details</h2>
 				<dl class="marla-facts">
-					<dt>Accession number</dt><dd><span class="marla-idno marla-idno--lg"><?= $e($a['idno']); ?></span></dd>
-					<dt>Where it is</dt>
-					<dd class="marla-loc marla-loc--<?= $loc['status']; ?>"><i class="fa fa-map-marker" aria-hidden="true"></i>
-						<?= $loc['label'] !== '' ? $e($loc['label']) : $e($loc_text); ?>
-						<?php if ($loc['status'] === 'storage') { ?><span class="marla-facts__small">(ask lab staff)</span><?php } ?>
-					</dd>
 					<?php if ($a['works']) { ?>
 						<dt><?= count($a['works']) === 1 ? 'Game / work' : 'Games / works'; ?></dt>
 						<dd><?= join(', ', array_map(function ($w) use ($e) { return '<a href="' . $e($w['url']) . '">' . $e($w['name']) . '</a>'; }, $a['works'])); ?></dd>
+					<?php } ?>
+					<?php if ($a['classifications']) { ?>
+						<dt>Tags</dt>
+						<dd><ul class="marla-inline-list">
+							<?php foreach ($a['classifications'] as $c) { ?><li><a href="<?= $browse('classification_facet', $c['id']); ?>"><?= $e($c['label']); ?></a></li><?php } ?>
+						</ul></dd>
 					<?php } ?>
 					<?php if ($a['part_type']) { ?><dt>Part type</dt><dd><?= $e(marlaPartTypeLabel($a['part_type'])); ?></dd><?php } ?>
 					<?php if ($a['release_date']) { ?><dt>Released</dt><dd><?= $e($a['release_date']); ?></dd><?php } ?>
@@ -100,8 +111,22 @@ $is_part = (bool)$a['parent'];
 					<?= $viewer; ?>
 					<div id="detailAnnotations"></div>
 					<?= caObjectRepresentationThumbnails($this->request, $this->getVar('representation_id'), $t_object, ['returnAs' => 'bsCols', 'linkTo' => 'basic', 'bsColClasses' => 'smallpadding col-sm-3 col-md-3 col-xs-4']); ?>
-				<?php } else { ?>
-					<div class="marla-media-placeholder"><i class="fa fa-archive" aria-hidden="true"></i><span>No photo of this item yet</span></div>
+				<?php } else {
+					// No photo of this copy: show the game's cover, clearly labelled as such.
+					$fallback = null;
+					foreach ($a['works'] as $wk) {
+						$rep = (new ca_occurrences($wk['id']))->getPrimaryRepresentation(['large'], null, ['checkAccess' => marlaAccessValues($this->request)]);
+						if (!empty($rep['tags']['large'])) { $fallback = ['tag' => $rep['tags']['large'], 'work' => $wk]; break; }
+					}
+				?>
+					<?php if ($fallback) { ?>
+						<figure class="marla-media-fallback">
+							<?= $fallback['tag']; ?>
+							<figcaption>Cover art for <a href="<?= $e($fallback['work']['url']); ?>"><?= $e($fallback['work']['name']); ?></a>. There is no photo of this copy yet.</figcaption>
+						</figure>
+					<?php } else { ?>
+						<div class="marla-media-placeholder"><i class="fa fa-archive" aria-hidden="true"></i><span>No photo of this item yet</span></div>
+					<?php } ?>
 				<?php } ?>
 				<?php if ($this->getVar('pdfEnabled')) { ?>
 					<p class="marla-tools"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> <?= caDetailLink($this->request, 'Download this record as PDF', '', 'ca_objects', $a['id'], ['view' => 'pdf', 'export_format' => '_pdf_ca_objects_summary']); ?></p>
