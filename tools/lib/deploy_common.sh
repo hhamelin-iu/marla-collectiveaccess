@@ -45,3 +45,36 @@ check_mounts() {
 clear_cache() {
 	podman exec "$1" sh -c 'rm -rf /var/www/html/app/tmp/collectiveaccessCache/* && chown -R www-data:www-data /var/www/html/app/tmp'
 }
+
+# ensure_env_setup CONTAINER ROOT
+#   Older images baked the database password into setup.php. Rewrite it with
+#   docker/patch_setup.php (the same step the Dockerfiles run) so its settings come
+#   from the container environment (compose.yaml, from .env). Applied only when the
+#   database settings come out identical, so it cannot break the connection; any
+#   other setting that changes (e.g. the admin email placeholder) is listed.
+ensure_env_setup() {
+	local c="$1" root="$2"
+	podman exec "$c" grep -q "getenv('CA_DB_PASSWORD')" /var/www/html/setup.php && return 0
+	podman cp "$root/docker/patch_setup.php" "$c:/tmp/patch_setup.php"
+	podman exec -i "$c" bash -s <<'SH'
+set -e
+cd /var/www/html
+php /tmp/patch_setup.php setup.php setup.php.envtmp >/dev/null && rm -f /tmp/patch_setup.php
+php -l setup.php.envtmp >/dev/null
+consts() {
+	php -r 'define("__CA_APP_MODE__", "CLI"); require $argv[1];
+		foreach (get_defined_constants(true)["user"] as $k => $v) {
+			if (strpos($k, "__CA_") === 0) { echo $k, "=", md5(serialize($v)), "\n"; }
+		}' "$1" 2>/dev/null | sort
+}
+consts setup.php > /tmp/c.before; consts setup.php.envtmp > /tmp/c.after
+if [ ! -s /tmp/c.before ] || ! diff -q <(grep '^__CA_DB_' /tmp/c.before) <(grep '^__CA_DB_' /tmp/c.after) >/dev/null; then
+	echo "setup.php: database settings would change; left as is." >&2
+	rm -f setup.php.envtmp /tmp/c.before /tmp/c.after; exit 1
+fi
+changed=$(diff /tmp/c.before /tmp/c.after | sed -n 's/^> \([^=]*\)=.*/\1/p' | tr '\n' ' ')
+cp -p setup.php /tmp/setup.php.bak && cat setup.php.envtmp > setup.php && rm -f setup.php.envtmp /tmp/c.before /tmp/c.after
+echo "setup.php now reads its settings from the environment (backup: /tmp/setup.php.bak)."
+[ -z "$changed" ] || echo "  also taken from the environment now: $changed"
+SH
+}

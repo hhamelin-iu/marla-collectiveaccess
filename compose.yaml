@@ -132,8 +132,10 @@ services:
   tunnel:
     image: docker.io/cloudflare/cloudflared:latest
     container_name: marla-ca-tunnel
-    command: ["tunnel", "run", "--token", "${CLOUDFLARE_TUNNEL_TOKEN}"]
+    # The token goes in the environment, not the command line, so it does not show in `ps`.
+    command: ["tunnel", "run"]
     environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
       NO_AUTOUPDATE: "true"
     network_mode: host
     depends_on: [pawtucket, providence]

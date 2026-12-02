@@ -6,7 +6,8 @@
 # bind-mounted from this checkout (compose.yaml), so the files are already live.
 # This script only does what a mount cannot:
 #   1. checks the container serves this checkout (and restarts it on --restart if
-#      a single-file mount went stale),
+#      a single-file mount went stale) and that setup.php reads its database
+#      settings from the environment (older images had them baked in),
 #   2. copies the favicons to the web root (not mounted),
 #   3. writes the IGDB / SteamGridDB keys from the gitignored
 #      tools/enrichment_config.json to /var/www/marla_secrets.json (outside the web root),
@@ -33,6 +34,7 @@ for arg in "$@"; do
 done
 
 check_mounts "$C" "$ROOT" "$RESTART"
+ensure_env_setup "$C" "$ROOT"
 
 # 2. Favicons at the web root
 FAV="$ROOT/providence/themes/default/graphics/favicons"

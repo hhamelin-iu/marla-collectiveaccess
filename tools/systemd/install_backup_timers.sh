@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Install and enable MARLA systemd user backup timers on any host (workstation or Raspberry Pi).
+# Install and enable the MARLA systemd user backup timers.
 #
 # Resolves this repo's absolute path automatically instead of hardcoding a home layout:
 #   bash tools/systemd/install_backup_timers.sh
 #
 # Optional: create ~/.config/marla-backup.env before or after installing to override
-# BACKUP_ROOT (e.g. an external USB drive or IU share on the Raspberry Pi), CONTAINER_ENGINE,
+# BACKUP_ROOT (ideally a second disk), CONTAINER_ENGINE,
 # or DB_CONTAINER.
 set -euo pipefail
 
@@ -37,6 +37,6 @@ if command -v loginctl >/dev/null 2>&1; then
 	if [ "$LINGER" != "yes" ]; then
 		echo ""
 		echo "Note: linger is currently '$LINGER' for $USER."
-		echo "For headless hosts (e.g. Raspberry Pi), run: loginctl enable-linger $USER"
+		echo "For headless hosts, run: loginctl enable-linger $USER"
 	fi
 fi
