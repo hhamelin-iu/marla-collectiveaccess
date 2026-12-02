@@ -21,7 +21,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from enrich_catalog import get_connection, PLATFORM_ERAS  # noqa: E402
+from marla_db import get_connection  # noqa: E402
+from enrich_catalog import PLATFORM_ERAS  # noqa: E402
 
 ALLOWLIST_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lint_allowlist.json")
 GAME_TYPES = ("game_release", "tabletop_game")

@@ -32,7 +32,8 @@ import re
 import requests
 import pymysql
 
-from marla_env import db_password
+from marla_env import db_password  # noqa: F401  (kept for callers)
+from marla_db import get_connection  # noqa: F401  (re-exported for older scripts)
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(SCRIPT_DIR, "enrichment_config.json")
@@ -301,16 +302,6 @@ def load_authority_crosswalk():
             print(f"Warning: Could not load {CROSSWALK_PATH}: {e}", file=sys.stderr)
     return {}
 
-def get_connection():
-    return pymysql.connect(
-        host=os.environ.get("CA_DB_HOST", "127.0.0.1"),
-        port=int(os.environ.get("CA_DB_PORT", "3306")),
-        user=os.environ.get("CA_DB_USER", "ca_user"),
-        password=db_password(),
-        database=os.environ.get("CA_DB_NAME", "collectiveaccess"),
-        charset="utf8mb4",
-        cursorclass=pymysql.cursors.DictCursor
-    )
 
 # -------------------------------------------------------------------------
 # API Clients

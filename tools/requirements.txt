@@ -1,0 +1,4 @@
+# Python tools in this directory (lint_catalog.py, intake_batch.py, merge_duplicate_works.py, ...).
+#   python3 -m venv ~/.venvs/marla && ~/.venvs/marla/bin/pip install -r tools/requirements.txt
+PyMySQL>=1.1
+requests>=2.31

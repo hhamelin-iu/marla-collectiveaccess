@@ -23,8 +23,7 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from enrich_catalog import get_connection  # noqa: E402
-from sweep_fixes_2026_11 import Changer  # noqa: E402
+from marla_db import get_connection, Changer  # noqa: E402
 
 CID = "FIX-07"
 

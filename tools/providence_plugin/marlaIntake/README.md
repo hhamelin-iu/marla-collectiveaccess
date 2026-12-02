@@ -28,7 +28,7 @@ Mounted into the Providence container at `/var/www/html/app/plugins/marlaIntake`
 
 ## Rebuilding from scratch
 
-1. Install CollectiveAccess Providence 2.0 with the MARLA profile (`tools/marla_profile_with_uis.xml`).
+1. Install CollectiveAccess Providence 2.0 with the MARLA profile (`profile/marla_profile.xml`).
 2. Mount or copy this directory to `app/plugins/marlaIntake`.
 3. `bash tools/deploy_providence_config.sh --bootstrap`: runs `bootstrap_marla.php --apply`
    (statuses, entity types, roles, editor screens) and writes the secrets file.

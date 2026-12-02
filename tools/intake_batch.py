@@ -30,7 +30,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from enrich_catalog import get_connection  # noqa: E402
+from marla_db import get_connection  # noqa: E402
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 LOG_DIR = os.path.join(os.path.dirname(TOOLS_DIR), "logs")
