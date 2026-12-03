@@ -1793,6 +1793,8 @@ footer .rvt-sr-only {
 }
 .marla-hero__search-box { max-width: 48rem; }
 .marla-hero .marla-search-form .rvt-input-group { border-color: transparent; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+/* The hero sets white text; the search field is white, so give it dark text back. */
+.marla-hero .marla-search-form .rvt-text-input { color: var(--marla-ink, #1e293b) !important; background-color: #ffffff !important; caret-color: var(--marla-ink, #1e293b); }
 .marla-hero__actions {
 	display: flex !important;
 	flex-wrap: wrap !important;
