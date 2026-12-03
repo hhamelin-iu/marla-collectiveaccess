@@ -321,7 +321,7 @@ if (!$vb_ajax) {	// !ajax
 			</div><!-- end marla-browse-controls -->
 		</div><!-- end marla-browse-header-bar -->
 <?php if ($vs_table === 'ca_occurrences') { ?>
-		<p class="marla-legend"><span class="marla-plat-owned" aria-hidden="true"><i class="fa fa-check"></i>Platform</span><span class="sr-only">Green chips show</span> the platforms the lab has a copy on <span class="marla-legend__sep" aria-hidden="true">&middot;</span> grey icons: other platforms it was released on</p>
+		<p class="marla-legend"><span class="platform-icon-wrapper is-owned" aria-hidden="true"><img class="platform-icon" src="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/graphics/platform-icons/gamepad.svg" alt="" /><span class="platform-icon-check"><i class="fa fa-check"></i></span></span> <span class="sr-only">A ticked platform icon: </span>The lab has a copy on this platform. Plain icons: other platforms the game came out on.</p>
 <?php } ?>
 		<div class='bCriteria'>
 <?php
