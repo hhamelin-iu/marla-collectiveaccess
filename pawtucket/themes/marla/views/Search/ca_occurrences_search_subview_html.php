@@ -69,9 +69,7 @@
 			$vs_rep_detail_link = caDetailLink($this->request, $vs_thumbnail, '', 'ca_occurrences', $vn_id, null, ['tabindex' => '-1', 'aria-hidden' => 'true']);
 
 			$vs_meta_html = marlaGetGameMetaHtml($qr_results, 'ca_occurrences');
-			$vs_owned_html = marlaGetOwnedLineHtml($qr_results);
-			$vs_plat_raw = $qr_results->get('ca_occurrences.platform');
-			$vs_platforms_html = marlaGetPlatformIconsHtml($vs_plat_raw, $this->request->getThemeUrlPath(), false, 'Released on');
+			$vs_platforms_html = marlaGetWorkPlatformsHtml($qr_results, $this->request->getThemeUrlPath());
 			$vs_source_badge_html = marlaGetThumbnailSourceBadgeHtml($qr_results, 'ca_occurrences', $vs_thumbnail, $this->request, $vn_id);
 ?>
 			<div class="marla-multisearch-card-col">
@@ -81,7 +79,6 @@
 						<div class="bResultItemText">
 							<div class="bResultItemTitle"><?= $vs_label_detail_link; ?></div>
 							<?= $vs_meta_html; ?>
-							<?= $vs_owned_html; ?>
 							<?= $vs_platforms_html; ?>
 						</div>
 					</div>

@@ -69,49 +69,38 @@
 }
 
 
-/* ---------------------------------------------------------------
- * Work card: "In lab" line (what MARLA holds) above the historical
- * release icon row. Fixed two-line box keeps card rows even.
- * --------------------------------------------------------------- */
-.bResultItemOwned {
-	margin: 8px 0 0;
-	padding: 6px 8px;
-	border-radius: 4px;
-	background: #eef7f1;
-	border: 1px solid #cde5d4;
-	color: var(--marla-ink, #1e293b);
-	line-height: 1.3;
-}
-.bResultItemOwned__label {
-	display: block;
-	font-size: 0.6875rem;
-	font-weight: 700;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	color: var(--marla-floor, #1b6b2e);
-}
-.bResultItemOwned__label .fa { margin-right: 2px; }
-.bResultItemOwned__list {
-	display: -webkit-box;
-	-webkit-line-clamp: 2;
-	-webkit-box-orient: vertical;
-	overflow: hidden;
-	font-size: 0.8125rem;
-	font-weight: 600;
-}
-.bResultItemOwned--none {
-	background: var(--marla-subtle, #f8fafc);
-	border-color: var(--marla-line, #e2e8f0);
-	color: var(--marla-muted, #475569);
-}
-.bResultItemOwned--none .bResultItemOwned__list { font-weight: 400; }
-/* List rows and search rows have room for one line: label and platforms side by side. */
-.marla-list-item__body .bResultItemOwned {
+/* Work cards: platforms the lab holds (green chip with a check and the name) and the
+   other platforms the game came out on (plain icons). marlaGetWorkPlatformsHtml(). */
+.marla-plat-owned {
 	display: inline-flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 2px 8px;
+	align-items: center;
+	gap: 4px;
 	max-width: 100%;
+	padding: 2px 7px 2px 5px;
+	border: 1px solid #a9d3b5;
+	border-radius: 4px;
+	background: #eaf6ee;
+	color: var(--marla-floor, #1b6b2e);
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1.3;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.marla-plat-owned .fa { font-size: 0.7rem; }
+.marla-plat-owned .platform-icon { height: 13px; width: auto; max-width: 18px; flex-shrink: 0; }
+/* Icons use the native title tooltip. The running image's edited stock main.css still
+   draws an old CSS tooltip from a data-title attribute that no longer exists (an empty
+   dark box); switch it off. A rebuilt image (stock main.css) doesn't have it. */
+.platform-icon-wrapper::after { content: none !important; display: none !important; }
+.marla-legend { margin: 0.25rem 0 0; font-size: 0.8125rem; color: var(--marla-muted, #475569); }
+.marla-legend .marla-plat-owned { margin-right: 2px; vertical-align: 1px; }
+.marla-legend__sep { margin: 0 6px; }
+.marla-plat-none {
+	font-size: 0.75rem;
+	color: var(--marla-muted, #475569);
+	margin-right: 2px;
 }
 
 /* Layout, Rivet Header & Footer */
@@ -487,15 +476,6 @@ span.thumb-source-badge,
 	margin-top: auto !important;
 	padding-top: 8px !important;
 }
-.bResultItemPlatforms__label {
-	font-size: 0.6875rem;
-	font-weight: 600;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	color: var(--marla-muted, #475569);
-	margin-right: 2px;
-}
-
 .platform-icon-wrapper {
 	position: relative !important;
 	display: inline-flex !important;
@@ -516,12 +496,6 @@ span.thumb-source-badge,
 	transition: opacity 0.2s ease, transform 0.2s ease !important;
 	vertical-align: middle !important;
 	object-fit: contain !important;
-}
-
-.platform-icon-wrapper:hover .platform-icon,
-.platform-icon-wrapper:focus .platform-icon {
-	opacity: 1 !important;
-	transform: scale(1.2) !important;
 }
 
 /* Multi-select checkbox positioning */

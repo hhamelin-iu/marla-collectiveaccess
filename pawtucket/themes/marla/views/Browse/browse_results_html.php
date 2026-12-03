@@ -320,6 +320,9 @@ if (!$vb_ajax) {	// !ajax
 ?>
 			</div><!-- end marla-browse-controls -->
 		</div><!-- end marla-browse-header-bar -->
+<?php if ($vs_table === 'ca_occurrences') { ?>
+		<p class="marla-legend"><span class="marla-plat-owned" aria-hidden="true"><i class="fa fa-check"></i>Platform</span><span class="sr-only">Green chips show</span> the platforms the lab has a copy on <span class="marla-legend__sep" aria-hidden="true">&middot;</span> grey icons: other platforms it was released on</p>
+<?php } ?>
 		<div class='bCriteria'>
 <?php
 		if (sizeof($va_criteria) > 0) {

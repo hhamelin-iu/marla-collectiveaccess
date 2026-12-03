@@ -47,7 +47,7 @@ function marlaGetPlatformList($ps_platform_string) {
 		} elseif (strpos($vs_lower, "snes") !== false || strpos($vs_lower, "super nintendo") !== false) {
 			$vs_icon = "nintendo";
 			$vs_label = "Super Nintendo";
-		} elseif (strpos($vs_lower, "nes") !== false || strpos($vs_lower, "famicom") !== false) {
+		} elseif (preg_match('/\bnes\b/', $vs_lower) || strpos($vs_lower, "famicom") !== false) {  // not "Genesis"
 			$vs_icon = "nintendo";
 			$vs_label = "NES / Famicom";
 		} elseif (strpos($vs_lower, "virtual boy") !== false) {
@@ -132,19 +132,14 @@ function marlaGetPlatformList($ps_platform_string) {
  * @param string $ps_theme_url
  * @return string
  */
-function marlaGetPlatformIconsHtml($ps_platform_string, $ps_theme_url = "", $pb_decorative = false, $ps_caption = "") {
+function marlaGetPlatformIconsHtml($ps_platform_string, $ps_theme_url = "", $pb_decorative = false) {
 	if (!$ps_theme_url) { $ps_theme_url = "/themes/marla"; }
 	$va_platforms = marlaGetPlatformList($ps_platform_string);
 	if (!sizeof($va_platforms)) { return ""; }
 
 	// Icons are images, not controls: no tabindex. When the platform names are printed
 	// beside the icons, pass $pb_decorative so screen readers don't hear them twice.
-	// $ps_caption prints a small visible label first (e.g. "Released on" on Work cards,
-	// so the row is not mistaken for what the lab owns).
 	$vs_html = $pb_decorative ? "<div class='bResultItemPlatforms' aria-hidden='true'>" : "<div class='bResultItemPlatforms'>";
-	if ($ps_caption !== "") {
-		$vs_html .= "<span class='bResultItemPlatforms__label'>" . htmlspecialchars($ps_caption, ENT_QUOTES, "UTF-8") . "</span>";
-	}
 	foreach ($va_platforms as $va_plat) {
 		$vs_icon_url = $ps_theme_url . "/assets/pawtucket/graphics/platform-icons/" . $va_plat["icon"] . ".svg";
 		$vs_label_escaped = htmlspecialchars($va_plat["label"], ENT_QUOTES, "UTF-8");
@@ -158,41 +153,59 @@ function marlaGetPlatformIconsHtml($ps_platform_string, $ps_theme_url = "", $pb_
 }
 # ---------------------------------------
 /**
- * One-line "In lab" summary for a Work browse card: the platforms of the physical
- * copies MARLA holds, kept visually separate from the historical release icons.
+ * Platform row for a Work card. One row instead of an "in the lab" box plus a
+ * "released on" row:
+ *   - platforms the lab holds: a green chip with a check, icon and name
+ *     (name visible, so it works on touch screens and without colour);
+ *   - other platforms it came out on: plain icons, labelled "Also released on ...".
+ * Icons for the same platform family as an owned chip are not repeated.
  *
  * @param SearchResult $qr_res Current result row (ca_occurrences)
  * @return string
  */
-function marlaGetOwnedLineHtml($qr_res) {
+function marlaGetWorkPlatformsHtml($qr_res, string $ps_theme_url) : string {
 	$va_access = marlaAccessValues(null);
-	$va_owned = array_flip(marlaPlatformNames($qr_res->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';', 'checkAccess' => $va_access])));
-	if (!sizeof($va_owned)) {
-		$va_obj_ids = $qr_res->get('ca_objects.object_id', ['returnAsArray' => true, 'checkAccess' => $va_access]);
-		$vn_copies = is_array($va_obj_ids) ? count(array_filter($va_obj_ids)) : 0;
-		if ($vn_copies > 0) {
-			$vs_copy_str = $vn_copies === 1 ? '1 physical copy' : "{$vn_copies} physical copies";
-			return marlaOwnedBox($vs_copy_str);
-		}
-		$vn_occ_id = (int)$qr_res->get('ca_occurrences.occurrence_id');
-		$va_info = $vn_occ_id ? marlaCompilationHoldings($vn_occ_id, $va_access) : ['packages' => []];
-		if ($va_info['packages']) {
-			$va_plats = $va_info['platforms'];
-			$vs_pkg_title = join(', ', array_unique($va_info['packages']));
-			$vs_detail = sizeof($va_plats) ? htmlspecialchars(join(', ', $va_plats), ENT_QUOTES, 'UTF-8') . " (compilation)" : "Compilation";
-			return marlaOwnedBox($vs_detail, "Included in {$vs_pkg_title}");
-		}
-		return "<div class='bResultItemOwned bResultItemOwned--none'><span class='bResultItemOwned__list'>Not in the lab yet</span></div>";
-	}
-	return marlaOwnedBox(htmlspecialchars(join(', ', array_keys($va_owned)), ENT_QUOTES, 'UTF-8'));
-}
+	$fn_h = function ($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); };
+	$fn_icon = function (string $ps_icon) use ($ps_theme_url) { return $ps_theme_url . '/assets/pawtucket/graphics/platform-icons/' . $ps_icon . '.svg'; };
 
-/**
- * The "In the lab" box on a Work card. $ps_html is already escaped.
- */
-function marlaOwnedBox(string $ps_html, string $ps_title = '') : string {
-	$vs_title = $ps_title !== '' ? " title='" . htmlspecialchars($ps_title, ENT_QUOTES, 'UTF-8') . "'" : '';
-	return "<div class='bResultItemOwned'{$vs_title}><span class='bResultItemOwned__label'><i class='fa fa-check' aria-hidden='true'></i> In the lab</span><span class='bResultItemOwned__list'>{$ps_html}</span></div>";
+	// What the lab holds: [label, icon|null, tooltip]
+	$va_owned = [];
+	foreach (marlaPlatformNames($qr_res->get('ca_objects.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';', 'checkAccess' => $va_access])) as $vs_name) {
+		$va_owned[] = [$vs_name, marlaGetPlatformList($vs_name)[0]['icon'] ?? null, "In the lab: {$vs_name}"];
+	}
+	if (!$va_owned) {
+		$va_obj_ids = array_filter((array)$qr_res->get('ca_objects.object_id', ['returnAsArray' => true, 'checkAccess' => $va_access]));
+		if ($va_obj_ids) {
+			$vs_n = count($va_obj_ids) === 1 ? '1 copy' : count($va_obj_ids) . ' copies';
+			$va_owned[] = [$vs_n, null, "In the lab: {$vs_n}"];
+		} elseif ($vn_occ_id = (int)$qr_res->get('ca_occurrences.occurrence_id')) {
+			$va_info = marlaCompilationHoldings($vn_occ_id, $va_access);
+			if ($va_info['packages']) {
+				$vs_in = 'In the lab as part of ' . join(', ', array_unique($va_info['packages']));
+				foreach (($va_info['platforms'] ?: ['Compilation']) as $vs_name) {
+					$va_owned[] = [$vs_name, marlaGetPlatformList($vs_name)[0]['icon'] ?? null, $vs_in];
+				}
+			}
+		}
+	}
+
+	$vs_html = "<div class='bResultItemPlatforms'>";
+	$va_owned_icons = [];
+	foreach ($va_owned as list($vs_label, $vs_icon, $vs_tip)) {
+		if ($vs_icon) { $va_owned_icons[$vs_icon] = true; }
+		$vs_img = $vs_icon ? "<img class='platform-icon' src='" . $fn_icon($vs_icon) . "' alt='' />" : '';
+		$vs_html .= "<span class='marla-plat-owned' title='" . $fn_h($vs_tip) . "'><i class='fa fa-check' aria-hidden='true'></i>{$vs_img}<span class='sr-only'>In the lab: </span>" . $fn_h($vs_label) . "</span>";
+	}
+	if (!$va_owned) {
+		$vs_html .= "<span class='marla-plat-none'>Not in the lab</span>";
+	}
+	$vs_prefix = $va_owned ? 'Also released on' : 'Released on';
+	foreach (marlaGetPlatformList($qr_res->get('ca_occurrences.platform')) as $va_plat) {
+		if (isset($va_owned_icons[$va_plat['icon']])) { continue; }
+		$vs_tip = $fn_h("{$vs_prefix} {$va_plat['label']}");
+		$vs_html .= "<span class='platform-icon-wrapper' title='{$vs_tip}'><img class='platform-icon' src='" . $fn_icon($va_plat['icon']) . "' alt='{$vs_tip}' /></span>";
+	}
+	return $vs_html . "</div>";
 }
 # ---------------------------------------
 /**
