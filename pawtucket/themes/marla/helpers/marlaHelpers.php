@@ -337,13 +337,25 @@ function marlaGetGameMetaHtml($qr_res, $vs_table) {
 		$vs_year = $va_m[1];
 	}
 
-	$vs_dev = $qr_res->get("{$vs_table}.developer");
-	if (!$vs_dev && $vs_table === "ca_objects") {
-		$vs_dev = $qr_res->get("ca_occurrences.developer");
-	}
-	$vs_pub = $qr_res->get("{$vs_table}.publisher");
-	if (!$vs_pub && $vs_table === "ca_objects") {
-		$vs_pub = $qr_res->get("ca_occurrences.publisher");
+	// Credits: the linked developer/publisher records first (what staff edit, and what the detail
+	// page shows), then the text carried over from the spreadsheet import. An artifact falls back to
+	// its Work's credits.
+	$va_access = marlaAccessValues(null);
+	$fn_names = function ($qr, array $pa_types) use ($va_access) : string {
+		$va = $qr->get("ca_entities.preferred_labels.displayname", ['restrictToRelationshipTypes' => $pa_types, 'checkAccess' => $va_access, 'returnAsArray' => true]) ?: [];
+		return join('; ', array_values(array_unique(array_filter(array_map('trim', $va)))));
+	};
+	$vs_dev = $fn_names($qr_res, ['developer', 'creator']) ?: (string)$qr_res->get("{$vs_table}.developer");
+	$vs_pub = $fn_names($qr_res, ['publisher']) ?: (string)$qr_res->get("{$vs_table}.publisher");
+	if ($vs_table === "ca_objects" && !$vs_dev) {
+		$vn_work = (int)$qr_res->get('ca_occurrences.occurrence_id', ['checkAccess' => $va_access]);
+		if ($vn_work) {
+			$qr_w = caMakeSearchResult('ca_occurrences', [$vn_work]);
+			if ($qr_w && $qr_w->nextHit()) {
+				$vs_dev = $fn_names($qr_w, ['developer', 'creator']) ?: (string)$qr_w->get('ca_occurrences.developer');
+				$vs_pub = $vs_pub ?: ($fn_names($qr_w, ['publisher']) ?: (string)$qr_w->get('ca_occurrences.publisher'));
+			}
+		}
 	}
 
 	$vs_credit = $vs_dev ? $vs_dev : $vs_pub;

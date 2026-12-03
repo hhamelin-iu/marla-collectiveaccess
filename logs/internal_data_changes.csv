@@ -209,3 +209,6 @@ timestamp,change_id,table,row_id,field,value_source,before,after,reason
 2026-11-20T08:35:39,REV-07,ca_objects,1143,workflow status,internal,5 (Needs Reviewed),0,Confirmed standalone/cross-lot loose holding (2024.43.15); allowlisted in TTL-03
 2026-11-20T08:35:39,REV-07,ca_objects,1306,workflow status,internal,5 (Needs Reviewed),0,Confirmed standalone/cross-lot loose holding (2025.15.1); allowlisted in TTL-03
 2026-11-20T08:35:39,REV-07,ca_objects,1307,workflow status,internal,5 (Needs Reviewed),0,Confirmed standalone/cross-lot loose holding (2025.15.2); allowlisted in TTL-03
+2026-12-03T13:53:20,UI-12,ca_list_item_labels,114,occurrence_types.software_ip label,internal,Software / Game Intellectual Property (ROMIndex),Work,Plain type names in the staff editor (setup_marla_editor_uis.php)
+2026-12-03T13:53:20,UI-12,ca_list_item_labels,286,occurrence_types.software_build label,internal,Software Build / ROM Expression,Build or version,Plain type names in the staff editor (setup_marla_editor_uis.php)
+2026-12-03T13:53:20,UI-12,ca_list_item_labels,287,occurrence_types.software_package label,internal,Published Package / Compilation / Bundle,Compilation or bundle,Plain type names in the staff editor (setup_marla_editor_uis.php)

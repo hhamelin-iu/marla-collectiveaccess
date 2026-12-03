@@ -7,7 +7,8 @@
  *   1. Workflow review status ("Needs Reviewed", add_review_status.php)
  *   2. Simplified entity types (Individual / Organization, simplify_entity_types.php)
  *   3. Simplified 2-role RBAC (Administrator / User, simplify_roles.php)
- *   4. Accession lot statuses, datepicker settings, & editor UIs (setup_marla_editor_uis.php)
+ *   4. Arcade stations: games installed per station, disc counts on releases (setup_arcade_stations.php)
+ *   5. Accession lot statuses, datepicker settings, & editor UIs (setup_marla_editor_uis.php)
  *
  * Usage:
  *   php tools/bootstrap_marla.php           # Dry run (shows planned commands)
@@ -29,6 +30,10 @@ $stages = [
     [
         'name' => 'Configure Administrator / User RBAC roles',
         'cmd'  => 'php ' . escapeshellarg($toolsDir . '/simplify_roles.php') . ' --apply',
+    ],
+    [
+        'name' => 'Arcade stations: games installed per station, disc counts on releases',
+        'cmd'  => 'php ' . escapeshellarg($toolsDir . '/setup_arcade_stations.php') . ' --apply',
     ],
     [
         'name' => 'Configure lot statuses, date picker, and MARLA editor UIs',

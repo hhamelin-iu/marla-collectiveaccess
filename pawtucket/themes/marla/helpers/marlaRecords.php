@@ -210,7 +210,7 @@ function marlaWorkRecord(ca_occurrences $t_item, $po_request) : array {
 				'id' => $vn_oid,
 				'name' => (string)$qr->get('ca_occurrences.preferred_labels'),
 				'platforms' => marlaPlatformNames($qr->get('ca_occurrences.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';'])),
-				'developer' => (string)$qr->get('ca_occurrences.developer'),
+				'developer' => join('; ', array_values(array_unique($qr->get('ca_entities.preferred_labels.displayname', ['restrictToRelationshipTypes' => ['developer', 'creator'], 'checkAccess' => $va_access, 'returnAsArray' => true]) ?: []))) ?: (string)$qr->get('ca_occurrences.developer'),
 				'year' => marlaYear($qr->get('ca_occurrences.release_date')),
 				'copies' => count($va_copies),
 				'availability' => marlaAvailability($va_copies),

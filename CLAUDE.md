@@ -77,13 +77,15 @@ While spreadsheets allow quick text entry, they failed completely for:
 - `simplify_roles.php`: defines the two roles (admin, user; no role = no access). `user` gets every permission except system setup. Dry run by default, idempotent. `simplify_entity_types.php`: entity types are just Individual and Organization.
 - `manage_provenance.py`: Audit logging and rollback tool for catalog metadata and media attachments.
 - `deploy_pawtucket_theme.sh` / `deploy_providence_config.sh`: the containers bind-mount the theme, plugins and config from a checkout, so these only check the container serves *this* checkout, catch stale single-file mounts (`--restart`), make `setup.php` read DB settings from the environment, write the API-key file and favicons (Providence), and clear caches. `--bootstrap` runs `bootstrap_marla.php --apply`. They never copy into mounted paths. `PAWTUCKET_CONTAINER` / `PROVIDENCE_CONTAINER` select staging containers.
+- `setup_arcade_stations.php`: schema for the arcade (bootstrap stage). A station (flash cart, kiosk, console or headset: an Artifact of type Lab Equipment, Console or Peripheral) lists its installed games in `arcade_installs` (Game, Platform, File, CRC32). A release's disc count (`media_part_count`) and named discs (`media_roles`) are on the Game Release artifact. The Work-level `rom_installed_flag`, `flashcart_path`, `media_part_count`, `media_roles` and `rom_*` fields are retired (not in the editor, not read by IP Justification): a Work covers every platform, so they could not say which version was meant.
+- `export_profile.php`: re-exports `profile/marla_profile.xml` (see `profile/README.md`); `caUtils export-profile` cannot read the DB password in these containers.
 - `intake_batch.py` / `intake_apply.php`: Validated batch accessioning from `intake/*.csv`; never overwrites existing records.
 - `lint_catalog.py`: Read-only integrity linter; run it after any data change. Reviewed exceptions live in `lint_allowlist.json`. Python deps: `pip install -r tools/requirements.txt`.
 - `backup_marla.sh`: DB dump + media mirror with retention (owner-only files); `--verify-restore` for a restore test. Last result in `$BACKUP_ROOT/LAST_RUN`.
 - `marla_db.py`: `get_connection()` and `Changer` for any new data-fix script. Records a script changed, or that need a curator decision, are set to workflow status 5 "Needs Reviewed" (`add_review_status.php`); `lint_catalog.py` INV-08 counts them.
 - Any script change to internal data must append before/after rows to `logs/internal_data_changes.csv` (use `marla_db.Changer`).
 - `tools/archive/`: one-off migrations that already ran (schema upgrades, title alignment, classification renames, the November sweep). Kept for provenance; do not run them.
-- Schema: `profile/marla_profile.xml` is exported from the live system (`caUtils export-profile`, see `profile/README.md`). Re-export after any schema change.
+- Schema: `profile/marla_profile.xml` is exported from the live system (`tools/export_profile.php`, see `profile/README.md`). Re-export after any schema change.
 
 ---
 

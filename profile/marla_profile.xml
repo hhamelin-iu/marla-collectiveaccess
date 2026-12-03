@@ -1075,8 +1075,8 @@
         <item idno="software_ip" enabled="1" default="1" access="0" value="software_ip" rank="114">
           <labels>
             <label locale="en_US" preferred="1">
-              <name_singular>Software / Game Intellectual Property (ROMIndex)</name_singular>
-              <name_plural>Software / Game Intellectual Properties (ROMIndex)</name_plural>
+              <name_singular>Work</name_singular>
+              <name_plural>Works</name_plural>
               <description/>
             </label>
           </labels>
@@ -1093,8 +1093,8 @@
         <item idno="software_build" enabled="1" default="0" access="0" rank="286">
           <labels>
             <label locale="en_US" preferred="1">
-              <name_singular>Software Build / ROM Expression</name_singular>
-              <name_plural>Software Builds / ROM Expressions</name_plural>
+              <name_singular>Build or version</name_singular>
+              <name_plural>Builds or versions</name_plural>
               <description/>
             </label>
           </labels>
@@ -1102,8 +1102,8 @@
         <item idno="software_package" enabled="1" default="0" access="0" rank="287">
           <labels>
             <label locale="en_US" preferred="1">
-              <name_singular>Published Package / Compilation / Bundle</name_singular>
-              <name_plural>Published Packages / Compilations / Bundles</name_plural>
+              <name_singular>Compilation or bundle</name_singular>
+              <name_plural>Compilations or bundles</name_plural>
               <description/>
             </label>
           </labels>
@@ -3576,6 +3576,9 @@
           <name>ROM MD5 Checksum (Sanni OSCR V5 / No-Intro)</name>
         </label>
       </labels>
+      <settings>
+        <setting name="regex">^([0-9A-Fa-f]{32})?$</setting>
+      </settings>
       <typeRestrictions>
         <restriction>
           <table>ca_objects</table>
@@ -3592,6 +3595,9 @@
           <name>ROM SHA-1 Checksum</name>
         </label>
       </labels>
+      <settings>
+        <setting name="regex">^([0-9A-Fa-f]{40})?$</setting>
+      </settings>
       <typeRestrictions>
         <restriction>
           <table>ca_objects</table>
@@ -3803,6 +3809,9 @@
           <name>ROM CRC32 Checksum (Sanni OSCR V5 / No-Intro)</name>
         </label>
       </labels>
+      <settings>
+        <setting name="regex">^([0-9A-Fa-f]{8})?$</setting>
+      </settings>
       <typeRestrictions>
         <restriction>
           <table>ca_objects</table>
@@ -3860,9 +3869,14 @@
     <metadataElement code="media_part_count" datatype="Text">
       <labels>
         <label locale="en_US">
-          <name>Required Media Parts Count (Discs/Carts, Default 1)</name>
+          <name>Discs or cartridges in this release</name>
         </label>
       </labels>
+      <settings>
+        <setting name="maxChars">2</setting>
+        <setting name="regex">^([1-9][0-9]?)?$</setting>
+        <setting name="fieldWidth">4</setting>
+      </settings>
       <typeRestrictions>
         <restriction>
           <table>ca_occurrences</table>
@@ -3882,15 +3896,26 @@
           <table>ca_occurrences</table>
           <type>software_package</type>
           <includeSubtypes>1</includeSubtypes>
+        </restriction>
+        <restriction>
+          <table>ca_objects</table>
+          <type>game_release</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">1</setting>
+          </settings>
         </restriction>
       </typeRestrictions>
     </metadataElement>
     <metadataElement code="media_roles" datatype="Text">
       <labels>
         <label locale="en_US">
-          <name>Required Media Roles (e.g. Leon Disc, Claire Disc)</name>
+          <name>Named discs, if they have names (e.g. Leon, Claire)</name>
         </label>
       </labels>
+      <settings>
+        <setting name="fieldWidth">45</setting>
+      </settings>
       <typeRestrictions>
         <restriction>
           <table>ca_occurrences</table>
@@ -3910,6 +3935,14 @@
           <table>ca_occurrences</table>
           <type>software_package</type>
           <includeSubtypes>1</includeSubtypes>
+        </restriction>
+        <restriction>
+          <table>ca_objects</table>
+          <type>game_release</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">1</setting>
+          </settings>
         </restriction>
       </typeRestrictions>
     </metadataElement>
@@ -3923,6 +3956,182 @@
         <restriction>
           <table>ca_objects</table>
           <includeSubtypes>1</includeSubtypes>
+        </restriction>
+      </typeRestrictions>
+    </metadataElement>
+    <metadataElement code="arcade_installs" datatype="Container">
+      <labels>
+        <label locale="en_US">
+          <name>Games installed on this station</name>
+        </label>
+      </labels>
+      <settings>
+        <setting name="doesNotTakeLocale">1</setting>
+        <setting name="lineBreakAfterNumberOfElements">2</setting>
+        <setting name="displayTemplate">^install_work ^install_platform ^install_path</setting>
+      </settings>
+      <elements>
+        <metadataElement code="install_work" datatype="Occurrences">
+          <labels>
+            <label locale="en_US">
+              <name>Game</name>
+            </label>
+          </labels>
+          <settings>
+            <setting name="doesNotTakeLocale">1</setting>
+            <setting name="canBeUsedInSort">0</setting>
+            <setting name="canBeUsedInSearchForm">1</setting>
+            <setting name="canBeUsedInDisplay">1</setting>
+            <setting name="canMakePDF">0</setting>
+            <setting name="canMakePDFForValue">0</setting>
+            <setting name="requireValue">0</setting>
+            <setting name="allowDuplicateValues">1</setting>
+            <setting name="raiseErrorOnDuplicateValue">0</setting>
+            <setting name="fieldWidth">45</setting>
+            <setting name="displayTemplate">^ca_occurrences.preferred_labels.name (^ca_occurrences.idno)</setting>
+            <setting name="displayDelimiter">; </setting>
+            <setting name="singleValuePerLocale">0</setting>
+            <setting name="restrictToTypes"/>
+            <setting name="includeSourceData">0</setting>
+          </settings>
+        </metadataElement>
+        <metadataElement code="install_platform" datatype="List" list="marla_platforms">
+          <labels>
+            <label locale="en_US">
+              <name>Platform (leave blank to use the station's)</name>
+            </label>
+          </labels>
+          <settings>
+            <setting name="doesNotTakeLocale">1</setting>
+            <setting name="canBeUsedInSort">0</setting>
+            <setting name="canBeUsedInSearchForm">1</setting>
+            <setting name="canBeUsedInDisplay">1</setting>
+            <setting name="canMakePDF">0</setting>
+            <setting name="canMakePDFForValue">0</setting>
+            <setting name="requireValue">0</setting>
+            <setting name="allowDuplicateValues">1</setting>
+            <setting name="raiseErrorOnDuplicateValue">0</setting>
+            <setting name="render">select</setting>
+            <setting name="implicitNullOption">1</setting>
+            <setting name="nullOptionText">Same as the station</setting>
+            <setting name="listWidth">30</setting>
+            <setting name="useDefaultWhenNull">0</setting>
+            <setting name="maxColumns">1</setting>
+            <setting name="displayDelimiter">, </setting>
+            <setting name="listHeight">200px</setting>
+            <setting name="singleValuePerLocale">0</setting>
+            <setting name="renderInSearchBuilder">1</setting>
+            <setting name="useSingular">0</setting>
+            <setting name="useTextEntryInSearchBuilderWhenListLongerThan">500</setting>
+            <setting name="auto_shrink">0</setting>
+            <setting name="displayTemplate"/>
+            <setting name="restrictToTypes"/>
+            <setting name="currentSelectionDisplayFormat"/>
+            <setting name="minimizeExistingValues">0</setting>
+            <setting name="deferHierarchyLoad">0</setting>
+            <setting name="separateDisabledValues">0</setting>
+            <setting name="hideDisabledValues">0</setting>
+            <setting name="includeSourceData">0</setting>
+          </settings>
+        </metadataElement>
+        <metadataElement code="install_path" datatype="Text">
+          <labels>
+            <label locale="en_US">
+              <name>File or folder on the station</name>
+            </label>
+          </labels>
+          <settings>
+            <setting name="doesNotTakeLocale">1</setting>
+            <setting name="canBeUsedInSort">0</setting>
+            <setting name="canBeUsedInSearchForm">1</setting>
+            <setting name="canBeUsedInDisplay">1</setting>
+            <setting name="canMakePDF">0</setting>
+            <setting name="canMakePDFForValue">0</setting>
+            <setting name="allowDuplicateValues">1</setting>
+            <setting name="raiseErrorOnDuplicateValue">0</setting>
+            <setting name="fieldWidth">45</setting>
+            <setting name="fieldHeight">1</setting>
+            <setting name="minChars">0</setting>
+            <setting name="maxChars">1024</setting>
+            <setting name="regex"/>
+            <setting name="usewysiwygeditor">0</setting>
+            <setting name="singleValuePerLocale">0</setting>
+            <setting name="suggestExistingValues">0</setting>
+            <setting name="suggestExistingValueSort">value</setting>
+            <setting name="default_text"/>
+            <setting name="displayTemplate"/>
+            <setting name="displayDelimiter">; </setting>
+            <setting name="isDependentValue">0</setting>
+            <setting name="dependentValueTemplate"/>
+            <setting name="mustBeUnique">0</setting>
+            <setting name="referenceMediaIn"/>
+            <setting name="moveArticles">1</setting>
+            <setting name="includeSourceData">0</setting>
+          </settings>
+        </metadataElement>
+        <metadataElement code="install_crc32" datatype="Text">
+          <labels>
+            <label locale="en_US">
+              <name>CRC32 of the installed file (optional)</name>
+            </label>
+          </labels>
+          <settings>
+            <setting name="doesNotTakeLocale">1</setting>
+            <setting name="canBeUsedInSort">0</setting>
+            <setting name="canBeUsedInSearchForm">1</setting>
+            <setting name="canBeUsedInDisplay">1</setting>
+            <setting name="canMakePDF">0</setting>
+            <setting name="canMakePDFForValue">0</setting>
+            <setting name="allowDuplicateValues">1</setting>
+            <setting name="raiseErrorOnDuplicateValue">0</setting>
+            <setting name="fieldWidth">12</setting>
+            <setting name="fieldHeight">1</setting>
+            <setting name="minChars">0</setting>
+            <setting name="maxChars">8</setting>
+            <setting name="regex">^([0-9A-Fa-f]{8})?$</setting>
+            <setting name="usewysiwygeditor">0</setting>
+            <setting name="singleValuePerLocale">0</setting>
+            <setting name="suggestExistingValues">0</setting>
+            <setting name="suggestExistingValueSort">value</setting>
+            <setting name="default_text"/>
+            <setting name="displayTemplate"/>
+            <setting name="displayDelimiter">; </setting>
+            <setting name="isDependentValue">0</setting>
+            <setting name="dependentValueTemplate"/>
+            <setting name="mustBeUnique">0</setting>
+            <setting name="referenceMediaIn"/>
+            <setting name="moveArticles">1</setting>
+            <setting name="includeSourceData">0</setting>
+          </settings>
+        </metadataElement>
+      </elements>
+      <typeRestrictions>
+        <restriction>
+          <table>ca_objects</table>
+          <type>lab_equipment</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">1000</setting>
+            <setting name="minimumAttributeBundlesToDisplay">0</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_objects</table>
+          <type>hardware_console</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">1000</setting>
+            <setting name="minimumAttributeBundlesToDisplay">0</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_objects</table>
+          <type>hardware_peripheral</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">1000</setting>
+            <setting name="minimumAttributeBundlesToDisplay">0</setting>
+          </settings>
         </restriction>
       </typeRestrictions>
     </metadataElement>
@@ -6040,6 +6249,22 @@
                 <setting name="expand_collapse_no_value">bubbles</setting>
               </settings>
             </placement>
+            <placement code="ca_objects_media_part_count">
+              <bundle>ca_objects.media_part_count</bundle>
+              <settings>
+                <setting name="readonly">0</setting>
+                <setting name="expand_collapse_value">bubbles</setting>
+                <setting name="expand_collapse_no_value">bubbles</setting>
+              </settings>
+            </placement>
+            <placement code="ca_objects_arcade_installs">
+              <bundle>ca_objects.arcade_installs</bundle>
+              <settings>
+                <setting name="readonly">0</setting>
+                <setting name="expand_collapse_value">bubbles</setting>
+                <setting name="expand_collapse_no_value">bubbles</setting>
+              </settings>
+            </placement>
             <placement code="ca_objects_marla_classification">
               <bundle>ca_objects.marla_classification</bundle>
               <settings>
@@ -6369,6 +6594,14 @@
           <bundlePlacements>
             <placement code="ca_objects_edition_variant">
               <bundle>ca_objects.edition_variant</bundle>
+              <settings>
+                <setting name="readonly">0</setting>
+                <setting name="expand_collapse_value">bubbles</setting>
+                <setting name="expand_collapse_no_value">bubbles</setting>
+              </settings>
+            </placement>
+            <placement code="ca_objects_media_roles">
+              <bundle>ca_objects.media_roles</bundle>
               <settings>
                 <setting name="readonly">0</setting>
                 <setting name="expand_collapse_value">bubbles</setting>
@@ -7761,74 +7994,10 @@
         <screen idno="preservation" default="0" color="000000">
           <labels>
             <label locale="en_US">
-              <name>ROM Preservation &amp; Authority IDs</name>
+              <name>IDs &amp; Links</name>
             </label>
           </labels>
           <bundlePlacements>
-            <placement code="ca_occurrences_rom_installed_flag">
-              <bundle>ca_occurrences.rom_installed_flag</bundle>
-              <settings>
-                <setting name="readonly">0</setting>
-                <setting name="expand_collapse_value">bubbles</setting>
-                <setting name="expand_collapse_no_value">bubbles</setting>
-              </settings>
-            </placement>
-            <placement code="ca_occurrences_flashcart_path">
-              <bundle>ca_occurrences.flashcart_path</bundle>
-              <settings>
-                <setting name="readonly">0</setting>
-                <setting name="expand_collapse_value">bubbles</setting>
-                <setting name="expand_collapse_no_value">bubbles</setting>
-              </settings>
-            </placement>
-            <placement code="ca_occurrences_media_part_count">
-              <bundle>ca_occurrences.media_part_count</bundle>
-              <settings>
-                <setting name="readonly">0</setting>
-                <setting name="expand_collapse_value">bubbles</setting>
-                <setting name="expand_collapse_no_value">bubbles</setting>
-              </settings>
-            </placement>
-            <placement code="ca_occurrences_media_roles">
-              <bundle>ca_occurrences.media_roles</bundle>
-              <settings>
-                <setting name="readonly">0</setting>
-                <setting name="expand_collapse_value">bubbles</setting>
-                <setting name="expand_collapse_no_value">bubbles</setting>
-              </settings>
-            </placement>
-            <placement code="ca_occurrences_rom_crc32">
-              <bundle>ca_occurrences.rom_crc32</bundle>
-              <settings>
-                <setting name="readonly">0</setting>
-                <setting name="expand_collapse_value">bubbles</setting>
-                <setting name="expand_collapse_no_value">bubbles</setting>
-              </settings>
-            </placement>
-            <placement code="ca_occurrences_rom_md5">
-              <bundle>ca_occurrences.rom_md5</bundle>
-              <settings>
-                <setting name="readonly">0</setting>
-                <setting name="expand_collapse_value">bubbles</setting>
-                <setting name="expand_collapse_no_value">bubbles</setting>
-              </settings>
-            </placement>
-            <placement code="ca_occurrences_rom_sha1">
-              <bundle>ca_occurrences.rom_sha1</bundle>
-              <settings>
-                <setting name="readonly">0</setting>
-                <setting name="expand_collapse_value">bubbles</setting>
-                <setting name="expand_collapse_no_value">bubbles</setting>
-              </settings>
-            </placement>
-            <placement code="ca_occurrences_ip_full_descriptor">
-              <bundle>ca_occurrences.ip_full_descriptor</bundle>
-              <settings>
-                <setting name="readonly">0</setting>
-                <setting name="expand_collapse_value">bubbles</setting>
-                <setting name="expand_collapse_no_value">bubbles</setting>
-              </settings>
-            </placement>
             <placement code="ca_occurrences_igdb_id">
               <bundle>ca_occurrences.igdb_id</bundle>
               <settings>
@@ -7837,8 +8006,8 @@
                 <setting name="expand_collapse_no_value">bubbles</setting>
               </settings>
             </placement>
-            <placement code="ca_occurrences_steamgriddb_id">
-              <bundle>ca_occurrences.steamgriddb_id</bundle>
+            <placement code="ca_occurrences_wikidata_id">
+              <bundle>ca_occurrences.wikidata_id</bundle>
               <settings>
                 <setting name="readonly">0</setting>
                 <setting name="expand_collapse_value">bubbles</setting>
@@ -7853,16 +8022,16 @@
                 <setting name="expand_collapse_no_value">bubbles</setting>
               </settings>
             </placement>
-            <placement code="ca_occurrences_bgg_id">
-              <bundle>ca_occurrences.bgg_id</bundle>
+            <placement code="ca_occurrences_steamgriddb_id">
+              <bundle>ca_occurrences.steamgriddb_id</bundle>
               <settings>
                 <setting name="readonly">0</setting>
                 <setting name="expand_collapse_value">bubbles</setting>
                 <setting name="expand_collapse_no_value">bubbles</setting>
               </settings>
             </placement>
-            <placement code="ca_occurrences_wikidata_id">
-              <bundle>ca_occurrences.wikidata_id</bundle>
+            <placement code="ca_occurrences_bgg_id">
+              <bundle>ca_occurrences.bgg_id</bundle>
               <settings>
                 <setting name="readonly">0</setting>
                 <setting name="expand_collapse_value">bubbles</setting>
@@ -7888,7 +8057,7 @@
             <placement code="ca_occurrences_developer">
               <bundle>ca_occurrences.developer</bundle>
               <settings>
-                <setting name="readonly">0</setting>
+                <setting name="readonly">1</setting>
                 <setting name="expand_collapse_value">bubbles</setting>
                 <setting name="expand_collapse_no_value">bubbles</setting>
               </settings>
@@ -7896,7 +8065,15 @@
             <placement code="ca_occurrences_publisher">
               <bundle>ca_occurrences.publisher</bundle>
               <settings>
-                <setting name="readonly">0</setting>
+                <setting name="readonly">1</setting>
+                <setting name="expand_collapse_value">bubbles</setting>
+                <setting name="expand_collapse_no_value">bubbles</setting>
+              </settings>
+            </placement>
+            <placement code="ca_occurrences_ip_full_descriptor">
+              <bundle>ca_occurrences.ip_full_descriptor</bundle>
+              <settings>
+                <setting name="readonly">1</setting>
                 <setting name="expand_collapse_value">bubbles</setting>
                 <setting name="expand_collapse_no_value">bubbles</setting>
               </settings>

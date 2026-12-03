@@ -58,7 +58,7 @@ fi
 if [ "$BOOTSTRAP" -eq 1 ]; then
 	TMP=/tmp/marla-tools
 	podman exec "$C" mkdir -p "$TMP"
-	for f in bootstrap_marla.php add_review_status.php simplify_entity_types.php simplify_roles.php setup_marla_editor_uis.php; do
+	for f in bootstrap_marla.php add_review_status.php simplify_entity_types.php simplify_roles.php setup_arcade_stations.php setup_marla_editor_uis.php; do
 		podman cp "$DIR/$f" "$C:$TMP/$f"
 	done
 	podman exec -u www-data "$C" php "$TMP/bootstrap_marla.php" --apply

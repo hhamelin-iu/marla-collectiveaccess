@@ -180,6 +180,12 @@ $normalized_list_labels = [
         'primary'   => ['Primary Stop', 'Primary Stops'],
         'secondary' => ['Optional Stop', 'Optional Stops'],
     ],
+    // Work types: plain names in the New menu and the editor header (were "Software / Game Intellectual Property (ROMIndex)" etc.)
+    'occurrence_types' => [
+        'software_ip'      => ['Work', 'Works'],
+        'software_build'   => ['Build or version', 'Builds or versions'],
+        'software_package' => ['Compilation or bundle', 'Compilations or bundles'],
+    ],
     'collection_label_types'       => ['alt' => ['Alternate', 'Alternate'], 'uf' => ['Use For', 'Use For']],
     'entity_label_types'           => ['alt' => ['Alternate', 'Alternate'], 'uf' => ['Use For', 'Use For']],
     'occurrence_label_types'       => ['alt' => ['Alternate', 'Alternate'], 'uf' => ['Use For', 'Use For']],
@@ -254,6 +260,10 @@ $uis_config = [
                     'ca_objects.part_code' => ['label' => 'Part Type (components only)'],
                     'ca_objects.part_sequence' => ['label' => 'Part Copy # (components only)'],
                     'ca_objects.media_role' => ['label' => 'Media Role / Disc Identifier (e.g. Disc 1, Claire Disc, Cartridge)'],
+                    // Game Releases only: how many discs make a full set, so IP Justification can tell a complete copy.
+                    'ca_objects.media_part_count' => ['label' => 'Discs or cartridges in this release', 'description' => 'Only if the game came on more than one disc or cartridge. Leave blank for one.'],
+                    // Lab Equipment, Consoles and Peripherals only: what the arcade has installed on this station.
+                    'ca_objects.arcade_installs' => ['label' => 'Games installed on this station', 'description' => 'For flash carts, kiosks, consoles and headsets: one entry per game. Leave Platform blank if it is the station\'s own platform. The file path and checksum are staff-only. IP Justification checks each game against the copies the lab owns.'],
                     'ca_objects.marla_classification' => ['label' => 'Type / Classification'],
                     'status' => null,
                     'access' => null,
@@ -267,6 +277,7 @@ $uis_config = [
                 'is_default' => 0,
                 'placements' => [
                     'ca_objects.edition_variant' => ['label' => 'Edition / Variant (e.g. Greatest Hits)'],
+                    'ca_objects.media_roles' => ['label' => 'Named discs, if they have names', 'description' => 'Only for sets whose discs have names rather than numbers, e.g. "Leon, Claire". Separate names with commas.'],
                     'ca_objects.region_code' => ['label' => 'Region'],
                     'ca_objects.language' => ['label' => 'Language'],
                     'ca_objects.release_date' => ['label' => 'Date Issued (this Edition)'],
@@ -298,9 +309,9 @@ $uis_config = [
                     'ca_objects' => ['label' => 'Related Items'],
                     'ca_entities' => ['label' => 'Related Creators & Contributors (Donors, Creators)'],
                     'ca_objects.provenance_notes' => ['label' => 'Provenance'],
-                    'ca_objects.rom_crc32' => ['label' => 'Dumped ROM CRC32 Checksum (Sanni OSCR V5)'],
-                    'ca_objects.rom_md5' => ['label' => 'Dumped ROM MD5 Checksum (Sanni OSCR V5)'],
-                    'ca_objects.rom_sha1' => ['label' => 'Dumped ROM SHA-1 Checksum'],
+                    'ca_objects.rom_crc32' => ['label' => "Lab's dump: CRC32", 'description' => 'From the cartridge reader (Sanni OSCR) when this cartridge or disc is dumped: 8 characters, 0-9 and A-F. Staff-only.'],
+                    'ca_objects.rom_md5' => ['label' => "Lab's dump: MD5", 'description' => '32 characters, 0-9 and A-F. Staff-only.'],
+                    'ca_objects.rom_sha1' => ['label' => "Lab's dump: SHA-1", 'description' => '40 characters, 0-9 and A-F. Staff-only.'],
                     'ca_places' => ['label' => 'Related Places'],
                     'ca_collections' => ['label' => 'Related Collections'],
                 ]
@@ -335,7 +346,7 @@ $uis_config = [
     ],
     [
         'code' => 'marla_occurrence_ui',
-        'name' => 'MARLA Playable Work / ROMIndex Editor',
+        'name' => 'MARLA Work Editor',
         'table' => 'ca_occurrences',
         'replace_screens' => true,
         'screens' => [
@@ -345,7 +356,7 @@ $uis_config = [
                 'is_default' => 1,
                 'placements' => [
                     'preferred_labels' => ['label' => 'Title'],
-                    'idno' => ['label' => 'Identifier (ROMIndex ID)'],
+                    'idno' => ['label' => 'Identifier'],
                     'ca_object_representations' => ['label' => 'Cover Art / Media', 'display_template' => $rep_display_template],
                     'ca_occurrences.platform' => ['label' => 'Platform / System'],
                     'ca_occurrences.release_date' => ['label' => 'Date Issued (Original)'],
@@ -363,27 +374,23 @@ $uis_config = [
                 ]
             ],
             [
+                // Kept as idno 'preservation' so the screen keeps its id and existing links still work.
+                // Arcade installs, disc counts and checksums moved off the Work (setup_arcade_stations.php):
+                // they describe a copy or a station, and a Work covers every platform the game came out on.
                 'idno' => 'preservation',
-                'name' => 'ROM Preservation & Authority IDs',
+                'name' => 'IDs & Links',
                 'is_default' => 0,
                 'placements' => [
-                    'ca_occurrences.rom_installed_flag' => ['label' => 'ROM Installed on Arcade Station'],
-                    'ca_occurrences.flashcart_path' => ['label' => 'Flashcart / Kiosk File Path (SD Card)'],
-                    'ca_occurrences.media_part_count' => ['label' => 'Extent (Required Media Parts Count)'],
-                    'ca_occurrences.media_roles' => ['label' => 'Required Media Roles (e.g. Leon Disc, Claire Disc)'],
-                    'ca_occurrences.rom_crc32' => ['label' => 'ROM CRC32 Checksum (No-Intro / Redump)'],
-                    'ca_occurrences.rom_md5' => ['label' => 'ROM MD5 Checksum'],
-                    'ca_occurrences.rom_sha1' => ['label' => 'ROM SHA-1 Checksum'],
-                    'ca_occurrences.ip_full_descriptor' => ['label' => 'IP Full Descriptor'],
-                    'ca_occurrences.igdb_id' => ['label' => 'IGDB ID'],
-                    'ca_occurrences.steamgriddb_id' => ['label' => 'SteamGridDB ID'],
+                    'ca_occurrences.igdb_id' => ['label' => 'IGDB ID', 'description' => 'The number in the game\'s IGDB record. Cover art, platforms and credits come from here.'],
+                    'ca_occurrences.wikidata_id' => ['label' => 'Wikidata ID', 'description' => 'Starts with Q, e.g. Q1050286.'],
                     'ca_occurrences.mobygames_id' => ['label' => 'MobyGames ID'],
-                    'ca_occurrences.bgg_id' => ['label' => 'BGG ID'],
-                    'ca_occurrences.wikidata_id' => ['label' => 'Wikidata ID'],
-                    'ca_occurrences.tmdb_id' => ['label' => 'TMDb ID'],
-                    'ca_occurrences.musicbrainz_id' => ['label' => 'MusicBrainz ID'],
-                    'ca_occurrences.developer' => ['label' => 'Creator / Developer (Legacy Summary Text)'],
-                    'ca_occurrences.publisher' => ['label' => 'Publisher (Legacy Summary Text)'],
+                    'ca_occurrences.steamgriddb_id' => ['label' => 'SteamGridDB ID', 'description' => 'Source of the vertical cover art, when IGDB has none.'],
+                    'ca_occurrences.bgg_id' => ['label' => 'BoardGameGeek ID (board and tabletop games)'],
+                    'ca_occurrences.tmdb_id' => ['label' => 'TMDb ID (films and TV)'],
+                    'ca_occurrences.musicbrainz_id' => ['label' => 'MusicBrainz ID (music)'],
+                    'ca_occurrences.developer' => ['label' => 'Developer, as text from the spreadsheet import', 'readonly' => 1, 'description' => 'Read only. Edit credits under Creators & Publishers on the first tab; the catalog uses those first and falls back to this text.'],
+                    'ca_occurrences.publisher' => ['label' => 'Publisher, as text from the spreadsheet import', 'readonly' => 1, 'description' => 'Read only. Edit credits under Creators & Publishers on the first tab.'],
+                    'ca_occurrences.ip_full_descriptor' => ['label' => 'Description from the old ROM index spreadsheet', 'readonly' => 1, 'description' => 'Read only. Kept as a record of the original spreadsheet row.'],
                 ]
             ]
         ]
@@ -580,8 +587,8 @@ foreach ($uis_config as $ui_info) {
             $settings_arr = [];
             if (is_array($settings)) {
                 foreach ($settings as $sk => $sv) {
-                    if ($sk === 'label') {
-                        $settings_arr['label'] = [$locale_id => $sv];
+                    if (in_array($sk, ['label', 'description', 'add_label'], true)) {
+                        $settings_arr[$sk] = [$locale_id => $sv];
                     } else {
                         $settings_arr[$sk] = $sv;
                     }

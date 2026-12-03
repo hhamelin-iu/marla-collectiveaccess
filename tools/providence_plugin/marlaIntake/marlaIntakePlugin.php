@@ -288,207 +288,189 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 		return $params;
 	}
 
+	/** Escape for HTML. */
+	protected static function h($s) : string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+
+	protected function editUrl(string $table, int $id) : string {
+		$req = $this->getRequest();
+		if (!$req) { return '#'; }
+		return $table === 'ca_objects'
+			? caNavUrl($req, 'editor/objects', 'ObjectEditor', 'Edit', ['object_id' => $id])
+			: caNavUrl($req, 'editor/occurrences', 'OccurrenceEditor', 'Edit', ['occurrence_id' => $id]);
+	}
+
+	protected static function plural(int $n, string $one, string $many) : string { return $n . ' ' . ($n === 1 ? $one : $many); }
+
 	/**
-	 * Render IP justification audit widget for Playable Works in Providence inspector
+	 * Work: how many complete copies back this game, per platform, and what is installed where.
 	 */
 	protected function renderOccurrenceAuditInspector(ca_occurrences $t_work) : string {
-		$req = $this->getRequest();
-		$audit = MarlaIpJustification::auditWork($t_work);
-		if (!$audit || empty($audit['ok'])) { return ''; }
+		$a = MarlaIpJustification::auditWork($t_work);
+		if (!$a || empty($a['ok'])) { return ''; }
+		$h = [self::class, 'h'];
+		$copies = (int)$a['total_playable_copies'];
+		$installs = $a['installs'] ?? [];
+		$unbacked = count(array_filter($installs, function ($i) { return empty($i['backed']); }));
+		$problems = array_merge($a['warnings'] ?? [], $a['issues'] ?? []);
 
-		$playable = (int)$audit['total_playable_copies'];
-		$required = (int)$audit['required_media_count'];
-		$required_roles = $audit['required_media_roles'] ?? [];
-		$exact = (int)$audit['exact_binary_copies'];
-		$title_lvl = (int)$audit['title_level_copies'];
-		$is_installed = !empty($audit['rom_installed_on_flashcart']);
-		$flashcart_path = $audit['flashcart_path'] ?? '';
-		$holdings = $audit['physical_holdings'] ?? [];
-		$surplus = $audit['surplus_or_orphaned'] ?? [];
-		$warnings = $audit['warnings'] ?? [];
+		$html = '<section class="marla-inspector-box" aria-labelledby="marla-ipj-title">';
+		$html .= '<h3 class="marla-inspector-title" id="marla-ipj-title"><i class="fa fa-balance-scale" aria-hidden="true"></i>IP Justification</h3>';
 
-		$html = '<div class="marla-inspector-box">';
-		$html .= '<div class="marla-inspector-header">';
-		$html .= '<span class="marla-inspector-title"><i class="fa fa-balance-scale"></i> IP Justification</span>';
-		$html .= '<span class="marla-inspector-badge">MARLA Engine</span>';
-		$html .= '</div>';
-
-		if ($playable > 0) {
-			$html .= '<div class="marla-inspector-status ok">';
-			$html .= '<div class="marla-inspector-status-head"><i class="fa fa-check-circle"></i> ' . $playable . ' Playable ' . ($playable === 1 ? 'Copy' : 'Copies') . ' Authorized</div>';
-			$html .= '<div class="marla-inspector-status-sub">Strict 1:1 physical backing in arcade collection</div>';
-			$html .= '</div>';
+		if ($copies > 0 && $unbacked === 0) {
+			$html .= '<div class="marla-inspector-status ok"><i class="fa fa-check-circle" aria-hidden="true"></i><div>'
+				. '<strong>Backed by ' . self::plural($copies, 'complete copy', 'complete copies') . '</strong>'
+				. '<span>' . ($installs ? 'Every install on an arcade station has its own copy.' : 'The lab owns an original copy of this game.') . '</span></div></div>';
+		} elseif ($copies > 0) {
+			$html .= '<div class="marla-inspector-status alert"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><div>'
+				. '<strong>' . self::plural($unbacked, 'install isn\'t', 'installs aren\'t') . ' backed</strong>'
+				. '<span>More stations have this game than the lab has copies for. See problems below.</span></div></div>';
+		} elseif ($installs) {
+			$html .= '<div class="marla-inspector-status alert"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><div>'
+				. '<strong>Installed, but no complete copy held</strong>'
+				. '<span>Back it with a copy, or take it off the station.</span></div></div>';
 		} else {
-			$html .= '<div class="marla-inspector-status alert">';
-			$html .= '<div class="marla-inspector-status-head"><i class="fa fa-exclamation-triangle"></i> 0 Playable Copies Authorized</div>';
-			$html .= '<div class="marla-inspector-status-sub">No complete data-bearing media set found</div>';
-			$html .= '</div>';
+			$html .= '<div class="marla-inspector-status neutral"><i class="fa fa-info-circle" aria-hidden="true"></i><div>'
+				. '<strong>No complete copy held</strong>'
+				. '<span>Don\'t install this game on an arcade station.</span></div></div>';
 		}
 
-		if ($required > 1 || count($required_roles) > 0) {
-			$html .= '<div class="marla-inspector-card">';
-			$html .= '<strong>Set Requirement:</strong> ' . $required . ' media parts per unit';
-			if (count($required_roles) > 0) {
-				$html .= '<br/><span class="marla-inspector-meta">Roles: ' . htmlspecialchars(join(', ', $required_roles)) . '</span>';
-			}
-			$html .= '</div>';
-		}
-
-		$html .= '<div class="marla-inspector-pills">';
-		$html .= '<div class="marla-inspector-pill ok"><strong>' . $exact . '</strong> Binary</div>';
-		$html .= '<div class="marla-inspector-pill"><strong>' . $title_lvl . '</strong> Fair Use</div>';
-		$html .= '</div>';
-
-		if ($is_installed) {
-			if ($playable > 0) {
-				$html .= '<div class="marla-inspector-status teal">';
-				$html .= '<i class="fa fa-microchip"></i> <strong>Flashcart:</strong> Installed &amp; Justified';
-				if ($flashcart_path) {
-					$html .= '<div class="marla-inspector-mono">' . htmlspecialchars($flashcart_path) . '</div>';
+		// Copies by platform
+		if (!empty($a['platforms'])) {
+			$html .= '<div class="marla-inspector-section">Copies by platform</div><div role="list" class="marla-inspector-list">';
+			foreach ($a['platforms'] as $p) {
+				$html .= '<div role="listitem" class="marla-inspector-li"><div class="marla-inspector-line"><span>' . $h($p['platform']) . '</span>'
+					. '<span class="marla-tag ' . ($p['copies'] > 0 ? 'ok' : 'alert') . '">' . self::plural((int)$p['copies'], 'copy', 'copies') . '</span></div>';
+				if ($p['required_parts'] > 1) {
+					$html .= '<span class="marla-inspector-note">A full set is ' . (int)$p['required_parts'] . ' discs'
+						. ($p['required_roles'] ? ' (' . $h(join(', ', $p['required_roles'])) . ')' : '') . '; ' . self::plural((int)$p['parts'], 'disc', 'discs') . ' held.</span>';
+				}
+				if ($p['installs'] > 0) {
+					$html .= '<span class="marla-inspector-note">On ' . self::plural((int)$p['installs'], 'station', 'stations') . '.</span>';
 				}
 				$html .= '</div>';
-			} else {
-				$html .= '<div class="marla-inspector-status alert">';
-				$html .= '<i class="fa fa-ban"></i> <strong>ALERT:</strong> Installed on flashcart without physical justification!';
-				$html .= '</div>';
 			}
+			$html .= '</div>';
 		}
 
-		$html .= '<div class="marla-inspector-section">';
-		$html .= '<span>Physical Media Atoms</span>';
-		$html .= '<span class="marla-inspector-count">' . count($holdings) . '</span>';
-		$html .= '</div>';
-
-		if (count($holdings) === 0) {
-			$html .= '<div class="marla-inspector-empty">No physical media linked</div>';
+		// Arcade stations
+		$html .= '<div class="marla-inspector-section">On arcade stations</div>';
+		if (!$installs) {
+			$html .= '<p class="marla-inspector-empty">Not installed on any station.</p>'
+				. '<p class="marla-inspector-help">To record an install, open the station (flash cart, kiosk or headset) and add the game under <em>Games installed on this station</em>.</p>';
 		} else {
-			$html .= '<div class="marla-inspector-list">';
-			foreach ($holdings as $atom) {
-				$obj_url = $req ? caNavUrl($req, 'editor/objects', 'ObjectEditor', 'Edit', ['object_id' => $atom['object_id']]) : '#';
-				$html .= '<div class="marla-inspector-item">';
-				$html .= '<div class="marla-inspector-item-top">';
-				$html .= '<a href="' . htmlspecialchars($obj_url) . '" class="marla-inspector-link">' . htmlspecialchars($atom['idno']) . '</a>';
-				if (!empty($atom['condition'])) {
-					$html .= '<span class="marla-inspector-note">' . htmlspecialchars($atom['condition']) . '</span>';
-				}
-				$html .= '</div>';
-				$html .= '<div class="marla-inspector-row">' . htmlspecialchars($atom['name']) . '</div>';
-				$html .= '<div class="marla-inspector-note"><i class="fa fa-map-marker"></i> ' . htmlspecialchars($atom['location']) . '</div>';
-				if (!empty($atom['dumped_crc32'])) {
-					$html .= '<div class="marla-inspector-mono">CRC: ' . htmlspecialchars($atom['dumped_crc32']) . '</div>';
-				}
+			$html .= '<div role="list" class="marla-inspector-list">';
+			foreach ($installs as $i) {
+				$html .= '<div role="listitem" class="marla-inspector-li"><div class="marla-inspector-line"><a class="marla-inspector-link" href="' . $h($this->editUrl('ca_objects', (int)$i['station_id'])) . '">' . $h($i['station_name']) . '</a>'
+					. '<span class="marla-tag ' . ($i['backed'] ? 'ok' : 'alert') . '">' . ($i['backed'] ? 'Backed' : 'Not backed') . '</span></div>'
+					. '<span class="marla-inspector-note">' . $h($i['platform'] !== '' ? $i['platform'] : 'Platform unknown')
+					. ($i['backed'] ? ' · ' . ($i['matches_dump'] ? 'file matches the lab\'s own dump' : 'matched by title') : '') . '</span>';
+				if ($i['path'] !== '') { $html .= '<span class="marla-inspector-mono">' . $h($i['path']) . '</span>'; }
 				$html .= '</div>';
 			}
 			$html .= '</div>';
 		}
 
-		if (count($surplus) > 0 || count($warnings) > 0) {
-			$html .= '<div class="marla-inspector-diag">';
-			$html .= '<div class="marla-inspector-diag-head"><i class="fa fa-exclamation-circle"></i> Diagnostics:</div>';
-			$html .= '<ul>';
-			foreach ($surplus as $s) {
-				$html .= '<li>' . htmlspecialchars($s) . '</li>';
+		// The parts that were counted
+		$holdings = $a['physical_holdings'] ?? [];
+		$html .= '<div class="marla-inspector-section">Discs and cartridges counted (' . count($holdings) . ')</div>';
+		if (!$holdings) {
+			$html .= '<p class="marla-inspector-empty">None. Boxes, manuals and hardware don\'t count.</p>';
+		} else {
+			$html .= '<div role="list" class="marla-inspector-list' . (count($holdings) > 5 ? ' scroll' : '') . '">';
+			foreach ($holdings as $at) {
+				$html .= '<div role="listitem" class="marla-inspector-li"><div class="marla-inspector-line"><a class="marla-inspector-link" href="' . $h($this->editUrl('ca_objects', (int)$at['object_id'])) . '">' . $h($at['idno']) . '</a>'
+					. '<span class="marla-inspector-note">' . $h($at['platform']) . '</span></div>'
+					. '<span class="marla-inspector-note">' . $h($at['name']) . ' · ' . $h($at['location']) . '</span>';
+				if ($at['dumped_crc32'] !== '') { $html .= '<span class="marla-inspector-mono">Dumped, CRC32 ' . $h($at['dumped_crc32']) . '</span>'; }
+				$html .= '</div>';
 			}
-			foreach ($warnings as $w) {
-				$html .= '<li>' . htmlspecialchars($w) . '</li>';
-			}
-			$html .= '</ul>';
 			$html .= '</div>';
 		}
 
-		$html .= '</div>';
-		return $html;
+		if ($problems) {
+			$html .= '<div class="marla-inspector-section">Problems</div><div role="list" class="marla-inspector-problems">';
+			foreach ($problems as $p) { $html .= '<div role="listitem" class="marla-inspector-li">' . $h($p) . '</div>'; }
+			$html .= '</div>';
+		}
+		return $html . '</section>';
 	}
 
 	/**
-	 * Render IP and component breakdown widget for Objects in Providence inspector
+	 * Artifact: its parts or its parent, the Works it carries, and (for stations) what is installed on it.
 	 */
 	protected function renderObjectInspectorWidget(ca_objects $t_obj) : string {
-		$req = $this->getRequest();
+		$h = [self::class, 'h'];
 		$oid = (int)$t_obj->getPrimaryKey();
 		$parent_id = (int)$t_obj->get('ca_objects.parent_id');
-		$part_code = MarlaIpJustification::resolvePartCodeIdno($t_obj);
-		$obj_type = $t_obj->getTypeCode();
-		$db = $t_obj->getDb();
+		$type = $t_obj->getTypeCode();
+		$is_station = in_array($type, ['lab_equipment', 'hardware_console', 'hardware_peripheral'], true);
+		$html = '';
 
-		$scope_ids = array_filter([$oid, $parent_id]);
-		$in_clause = join(',', array_map('intval', $scope_ids));
-		$qr = $db->query("SELECT DISTINCT occurrence_id FROM ca_objects_x_occurrences WHERE object_id IN ({$in_clause})");
-		$works = [];
-		while ($qr->nextRow()) {
-			$wid = (int)$qr->get('occurrence_id');
-			$t_w = new ca_occurrences($wid);
-			if ($t_w->getPrimaryKey()) {
-				$works[] = [
-					'id' => $wid,
-					'idno' => $t_w->get('ca_occurrences.idno'),
-					'title' => $t_w->get('ca_occurrences.preferred_labels.name'),
-					'audit' => MarlaIpJustification::auditWork($t_w)
-				];
-			}
-		}
-
-		$html = '<div class="marla-inspector-box">';
-		$html .= '<div class="marla-inspector-header">';
-		$html .= '<span class="marla-inspector-title"><i class="fa fa-sitemap"></i> IP &amp; Component Audit</span>';
-		$html .= '<span class="marla-inspector-badge">MARLA</span>';
-		$html .= '</div>';
-
-		if ($parent_id > 0) {
-			$t_parent = new ca_objects($parent_id);
-			$parent_url = $req ? caNavUrl($req, 'editor/objects', 'ObjectEditor', 'Edit', ['object_id' => $parent_id]) : '#';
-			$html .= '<div class="marla-inspector-card">';
-			$html .= '<div class="marla-inspector-note">Parent Container:</div>';
-			$html .= '<a href="' . htmlspecialchars($parent_url) . '" class="marla-inspector-link">' . htmlspecialchars($t_parent->get('ca_objects.idno')) . '</a>';
-			$html .= '<div class="marla-inspector-row">' . htmlspecialchars($t_parent->get('ca_objects.preferred_labels.name')) . '</div>';
-			$html .= '</div>';
-
-			if ($part_code === 'A' || $obj_type === 'part_a_content') {
-				$html .= '<div class="marla-inspector-status ok">';
-				$html .= '<div class="marla-inspector-status-head"><i class="fa fa-play-circle"></i> Part A: Data-Bearing Media Atom</div>';
-				$html .= '<div class="marla-inspector-status-sub">Contributes directly to Work IP Justification</div>';
-				$html .= '</div>';
-			} else {
-				$part_names = ['B' => 'Part B: Container / Box', 'C' => 'Part C: Manual / Paper', 'D' => 'Part D: Peripheral / Controller', 'E' => 'Part E: Cable / Adapter', 'F' => 'Part F: Non-Printed Bonus / Map'];
-				$lbl = $part_names[$part_code] ?? "Part {$part_code}";
-				$html .= '<div class="marla-inspector-card">';
-				$html .= '<strong>' . htmlspecialchars($lbl) . '</strong>';
-				$html .= '<div class="marla-inspector-note">Physical preservation component (non-executing)</div>';
-				$html .= '</div>';
-			}
-		} else {
-			$children = $t_obj->getHierarchyChildren();
-			$child_cnt = is_array($children) ? count($children) : 0;
-			$html .= '<div class="marla-inspector-card">';
-			$html .= '<div class="marla-inspector-row"><strong>Component Parts (' . $child_cnt . '):</strong></div>';
-			if ($child_cnt === 0) {
-				$html .= '<div class="marla-inspector-empty">Standalone loose item (no child breakdown)</div>';
-			} else {
-				$html .= '<div class="marla-inspector-chips">';
-				foreach ($children as $c) {
-					$c_url = $req ? caNavUrl($req, 'editor/objects', 'ObjectEditor', 'Edit', ['object_id' => $c['object_id']]) : '#';
-					$html .= '<a href="' . htmlspecialchars($c_url) . '" class="marla-inspector-chip">' . htmlspecialchars($c['idno']) . '</a> ';
+		if ($is_station) {
+			$rows = MarlaIpJustification::auditStation($t_obj);
+			$bad = count(array_filter($rows, function ($r) { return !$r['backed']; }));
+			if ($rows || $type === 'lab_equipment') {
+				$html .= '<section class="marla-inspector-box" aria-labelledby="marla-station-title">';
+				$html .= '<h3 class="marla-inspector-title" id="marla-station-title"><i class="fa fa-gamepad" aria-hidden="true"></i>Games on this station</h3>';
+				if (!$rows) {
+					$html .= '<p class="marla-inspector-empty">None recorded.</p><p class="marla-inspector-help">If this is a flash cart, kiosk or headset, add each game under <em>Games installed on this station</em>.</p>';
+				} else {
+					$html .= $bad
+						? '<div class="marla-inspector-status alert"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><div><strong>' . self::plural($bad, 'game isn\'t', 'games aren\'t') . ' backed</strong><span>The lab holds no spare complete copy for ' . ($bad === 1 ? 'it' : 'them') . '.</span></div></div>'
+						: '<div class="marla-inspector-status ok"><i class="fa fa-check-circle" aria-hidden="true"></i><div><strong>All ' . self::plural(count($rows), 'game', 'games') . ' backed</strong><span>Each has its own original copy in the collection.</span></div></div>';
+					$html .= '<div role="list" class="marla-inspector-list' . (count($rows) > 6 ? ' scroll' : '') . '">';
+					foreach ($rows as $r) {
+						$html .= '<div role="listitem" class="marla-inspector-li"><div class="marla-inspector-line"><a class="marla-inspector-link" href="' . $h($this->editUrl('ca_occurrences', $r['work_id'])) . '">' . $h($r['title']) . '</a>'
+							. '<span class="marla-tag ' . ($r['backed'] ? 'ok' : 'alert') . '">' . ($r['backed'] ? 'Backed' : 'Not backed') . '</span></div>'
+							. '<span class="marla-inspector-note">' . $h($r['platform'] ?: 'Platform unknown') . ($r['backed'] && $r['matches_dump'] ? ' · matches the lab\'s dump' : '') . '</span>';
+						if ($r['path'] !== '') { $html .= '<span class="marla-inspector-mono">' . $h($r['path']) . '</span>'; }
+						$html .= '</div>';
+					}
+					$html .= '</div>';
 				}
-				$html .= '</div>';
+				$html .= '</section>';
+			}
+		}
+
+		// Works this artifact (or its parent) carries
+		$db = $t_obj->getDb();
+		$qr = $db->query("SELECT DISTINCT x.occurrence_id FROM ca_objects_x_occurrences x JOIN ca_occurrences o ON o.occurrence_id = x.occurrence_id AND o.deleted = 0 WHERE x.object_id IN (?)", [array_values(array_filter([$oid, $parent_id]))]);
+		$works = [];
+		while ($qr->nextRow()) { $works[] = (int)$qr->get('occurrence_id'); }
+
+		$counts = MarlaIpJustification::isMediaObject($t_obj, !$parent_id);
+		$children = $parent_id ? [] : ($t_obj->getHierarchyChildren() ?: []);
+		if (!$works && !$children && !$parent_id) { return $html; }
+
+		$html .= '<section class="marla-inspector-box" aria-labelledby="marla-artifact-title">';
+		$html .= '<h3 class="marla-inspector-title" id="marla-artifact-title"><i class="fa fa-sitemap" aria-hidden="true"></i>This artifact</h3>';
+		if ($parent_id) {
+			$t_parent = new ca_objects($parent_id);
+			$html .= '<p class="marla-inspector-note">Part of <a class="marla-inspector-link" href="' . $h($this->editUrl('ca_objects', $parent_id)) . '">' . $h($t_parent->get('ca_objects.idno')) . '</a> ' . $h($t_parent->get('ca_objects.preferred_labels.name')) . '</p>';
+		} elseif ($children) {
+			$html .= '<div class="marla-inspector-note">' . self::plural(count($children), 'part', 'parts') . ':</div><div class="marla-inspector-chips">';
+			foreach ($children as $c) {
+				$html .= '<a class="marla-inspector-chip" href="' . $h($this->editUrl('ca_objects', (int)$c['object_id'])) . '">' . $h($c['idno']) . '</a>';
 			}
 			$html .= '</div>';
 		}
-
-		if (count($works) > 0) {
-			$html .= '<div class="marla-inspector-section"><span>Linked Playable Work' . (count($works) > 1 ? 's' : '') . '</span></div>';
-			foreach ($works as $w) {
-				$work_url = $req ? caNavUrl($req, 'editor/occurrences', 'OccurrenceEditor', 'Edit', ['occurrence_id' => $w['id']]) : '#';
-				$html .= '<div class="marla-inspector-subcard">';
-				$html .= '<a href="' . htmlspecialchars($work_url) . '" class="marla-inspector-link">' . htmlspecialchars($w['title']) . '</a>';
-				$html .= '<div class="marla-inspector-note">Work Rights: <strong>' . (int)$w['audit']['total_playable_copies'] . ' Playable ' . ((int)$w['audit']['total_playable_copies'] === 1 ? 'Copy' : 'Copies') . '</strong></div>';
-				$html .= '</div>';
+		if ($works) {
+			$html .= '<p class="marla-inspector-help" style="margin-top:6px">' . ($children
+				? 'Its disc and cartridge parts are what count as copies.'
+				: ($counts ? 'Carries the game, so it counts as a copy towards IP Justification.' : 'Doesn\'t carry the game (box, manual or hardware), so it isn\'t counted as a copy.')) . '</p>';
+			$html .= '<div role="list" class="marla-inspector-list">';
+			foreach (array_slice($works, 0, 8) as $wid) {
+				$a = MarlaIpJustification::auditWork($wid);
+				$n = (int)($a['total_playable_copies'] ?? 0);
+				$html .= '<div role="listitem" class="marla-inspector-li"><div class="marla-inspector-line"><a class="marla-inspector-link" href="' . $h($this->editUrl('ca_occurrences', $wid)) . '">' . $h($a['work_title'] ?? '') . '</a>'
+					. '<span class="marla-tag ' . ($n > 0 ? 'ok' : 'plain') . '">' . self::plural($n, 'copy', 'copies') . '</span></div></div>';
 			}
+			$html .= '</div>';
+			if (count($works) > 8) { $html .= '<p class="marla-inspector-note">and ' . (count($works) - 8) . ' more.</p>'; }
 		} else {
-			$html .= '<div class="marla-inspector-diag"><i class="fa fa-info-circle"></i> No Playable Work linked yet</div>';
+			$html .= '<p class="marla-inspector-empty" style="margin-top:6px">Not linked to a Work yet.</p>';
 		}
-
-		$html .= '</div>';
-		return $html;
+		return $html . '</section>';
 	}
 
 	public static function newWorkIdno() : string {

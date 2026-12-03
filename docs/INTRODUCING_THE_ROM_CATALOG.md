@@ -45,27 +45,33 @@ shelf. The principle the lab works to is simple: **every game the arcade plays s
 backed by an original copy the lab physically owns.** The IP Justification engine is how
 the catalog keeps that principle checkable, rather than something staff have to remember.
 
-For every game, it works out how many complete, playable original copies the lab holds:
+For every game, it works out how many complete, playable original copies the lab holds,
+platform by platform:
 
 - **Only the parts that carry the game count.** A cartridge or disc counts; a box, manual
   or registration card doesn't. An item and its parts are never counted twice.
-- **Multi-disc games must be complete.** A two-disc game held as three copies of disc 1
-  and two of disc 2 is two playable copies, and the box flags the spare disc. Named discs
-  (such as *Resident Evil 2*'s "Leon" and "Claire" discs) are matched by name.
+- **Copies count for their own platform.** A Switch cartridge backs the Switch version, not
+  the PC one.
+- **Multi-disc games must be complete.** A four-disc PC game is one copy, not four. Discs
+  pool across donations: three copies of disc 1 and two of disc 2 make two playable copies,
+  and the panel flags the spare disc. Named discs (such as *Resident Evil 2*'s "Leon" and
+  "Claire" discs) are matched by name.
 - **Compilations count.** A game held only inside a compilation or bundle is credited to
   that game.
-- **Two strengths of evidence.** When the lab has dumped its own cartridge (the lab uses
-  a Sanni OSCR cartridge reader), the dump's checksum can be matched exactly against the
-  game's known release, which proves *this* copy is *that* ROM. Without a dump, the copy
-  still counts, at title level.
-- **Flash carts and kiosks are reconciled.** Each copy records whether the game is
-  installed on a lab flash cart, and where. A game installed with no original behind it is
-  flagged in red in the staff catalog, so it can be backed by a purchase or donation, or
-  taken off.
+- **Every station keeps a list of what's on it.** Each flash cart, kiosk, console or
+  headset in the arcade is catalogued, and its record lists the games installed on it and
+  where. Each install needs its own complete copy on that platform. One that doesn't have
+  one is flagged in red, on the game and on the station, so it can be backed by a purchase
+  or donation, or taken off.
+- **Two strengths of evidence.** When the lab dumps its own cartridge (the lab uses a Sanni
+  OSCR cartridge reader), the dump's checksum is recorded. If the file on the station has
+  the same checksum, it is an exact match: *this* cartridge is *that* file. Otherwise the
+  install is matched by title.
 
-Staff see this as a small panel next to each record in the staff catalog: playable copies,
-exact versus title-level matches, the parts it counted, and any warnings. It is deliberately
-staff-only. Checksums and flash-cart paths never appear on the public site.
+Staff see this as a small panel next to each record in the staff catalog: copies by
+platform, the stations the game is on, the parts it counted, and any problems. A station's
+record shows the same from the other side: everything installed on it, each backed or not.
+It is deliberately staff-only. Checksums and file paths never appear on the public site.
 
 The point is not legal paperwork for its own sake. It lets MARLA say with confidence, and
 show anyone who asks, that the arcade is a playable extension of a real collection on its
@@ -129,9 +135,9 @@ are staff-only. The staff site sits behind a second sign-in in front of the logi
   sign-on, so staff log in with the IU username they already have, nobody manages separate
   passwords, access ends automatically when someone leaves the lab, and the change history
   shows who catalogued what.
-- **Fill in the arcade's records.** Record which games are on each flash cart and kiosk,
-  and add checksums as cartridges are dumped, so the IP Justification check covers
-  everything the arcade plays and more matches are exact rather than title-level.
+- **Catalogue the arcade's stations.** Add each flash cart and kiosk and list the games on
+  it, and record checksums as cartridges are dumped, so the IP Justification check covers
+  everything the arcade plays and more matches are exact rather than by title.
 - **Labels on the shelf.** Print a QR code for each item that opens its catalog page, so a
   visitor can scan a cartridge and see what it is.
 - **Photos of the lab's own copies,** alongside the publisher cover art.
@@ -148,5 +154,6 @@ are staff-only. The staff site sits behind a second sign-in in front of the logi
 5. **Oculus Quest:** one artifact with its seven parts (headset, controllers, manuals, box),
    each with its own accession number.
 6. **Staff side:** accession a new item through the intake screen with an IGDB lookup.
-7. **The IP Justification panel** on Secret of Mana's staff record: one playable copy,
-   backed by the cartridge on the shelf, matched at title level until it is dumped.
+7. **The IP Justification panel** on a game's staff record: copies by platform, and which
+   arcade stations it is installed on. Black & White 2 shows one complete copy of a
+   four-disc set, not four.
