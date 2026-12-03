@@ -74,8 +74,53 @@
 		});
 	}
 
+	/* Tooltips for platform icons ([data-tip]). Shown at once on hover, and on tap for
+	   touch screens. WCAG 1.4.13: it stays while the pointer moves onto it, and Esc
+	   dismisses it. The icons stay out of the tab order (one tab stop per card);
+	   screen readers get the same text from each icon's alt. */
+	function setUpTips() {
+		var tip = document.createElement('div');
+		tip.className = 'marla-tip';
+		tip.setAttribute('role', 'tooltip');
+		tip.hidden = true;
+		document.body.appendChild(tip);
+		var current = null, hideTimer = null;
+
+		function show(el) {
+			clearTimeout(hideTimer);
+			if (current === el && !tip.hidden) { return; }
+			current = el;
+			tip.textContent = el.getAttribute('data-tip');
+			tip.hidden = false;
+			var r = el.getBoundingClientRect(), t = tip.getBoundingClientRect(), gap = 8;
+			var left = Math.max(4, Math.min(window.innerWidth - t.width - 4, r.left + r.width / 2 - t.width / 2));
+			var top = r.top - t.height - gap;
+			tip.classList.toggle('marla-tip--below', top < 4);
+			if (top < 4) { top = r.bottom + gap; }
+			tip.style.setProperty('--arrow-x', (r.left + r.width / 2 - left) + 'px');
+			tip.style.left = left + 'px';
+			tip.style.top = top + 'px';
+		}
+		function hide() { clearTimeout(hideTimer); tip.hidden = true; current = null; }
+		function hideSoon() { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 150); }
+
+		document.addEventListener('mouseover', function (e) {
+			var el = e.target.closest && e.target.closest('[data-tip]');
+			if (el) { show(el); }
+			else if (e.target === tip) { clearTimeout(hideTimer); }
+			else if (current) { hideSoon(); }
+		});
+		document.addEventListener('click', function (e) {
+			var el = e.target.closest && e.target.closest('[data-tip]');
+			if (el) { show(el); } else if (e.target !== tip) { hide(); }
+		});
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current) { hide(); } });
+		window.addEventListener('scroll', function () { if (current) { hide(); } }, { passive: true });
+	}
+
 	document.addEventListener('DOMContentLoaded', function () {
 		setUpFilterPanel();
+		setUpTips();
 		splitFacetCounts(document.getElementById('bRefine'));
 		var more = document.getElementById('bMorePanel');
 		if (more && window.MutationObserver) {

@@ -144,7 +144,7 @@ function marlaGetPlatformIconsHtml($ps_platform_string, $ps_theme_url = "", $pb_
 		$vs_icon_url = $ps_theme_url . "/assets/pawtucket/graphics/platform-icons/" . $va_plat["icon"] . ".svg";
 		$vs_label_escaped = htmlspecialchars($va_plat["label"], ENT_QUOTES, "UTF-8");
 		$vs_alt = $pb_decorative ? "" : $vs_label_escaped;
-		$vs_html .= "<span class='platform-icon-wrapper' title='{$vs_label_escaped}'>";
+		$vs_html .= $pb_decorative ? "<span class='platform-icon-wrapper'>" : "<span class='platform-icon-wrapper' data-tip='{$vs_label_escaped}'>";
 		$vs_html .= "<img class='platform-icon' src='{$vs_icon_url}' alt='{$vs_alt}' />";
 		$vs_html .= "</span>";
 	}
@@ -201,10 +201,10 @@ function marlaGetWorkPlatformsHtml($qr_res, string $ps_theme_url) : string {
 		$vs_src = $ps_theme_url . '/assets/pawtucket/graphics/platform-icons/' . $va_plat['icon'] . '.svg';
 		if (isset($va_owned[$va_plat['icon']])) {
 			$vs_tip = $fn_h('In the lab: ' . join(', ', array_unique($va_owned[$va_plat['icon']])) . ($vs_owned_note !== 'platform not recorded' ? $vs_owned_note : ''));
-			$vs_html .= "<span class='platform-icon-wrapper is-owned' title='{$vs_tip}'><img class='platform-icon' src='{$vs_src}' alt='{$vs_tip}' /><span class='platform-icon-check' aria-hidden='true'><i class='fa fa-check'></i></span></span>";
+			$vs_html .= "<span class='platform-icon-wrapper is-owned' data-tip='{$vs_tip}'><img class='platform-icon' src='{$vs_src}' alt='{$vs_tip}' /><span class='platform-icon-check' aria-hidden='true'><i class='fa fa-check'></i></span></span>";
 		} else {
 			$vs_tip = $fn_h('Released on ' . $va_plat['label']);
-			$vs_html .= "<span class='platform-icon-wrapper' title='{$vs_tip}'><img class='platform-icon' src='{$vs_src}' alt='{$vs_tip}' /></span>";
+			$vs_html .= "<span class='platform-icon-wrapper' data-tip='{$vs_tip}'><img class='platform-icon' src='{$vs_src}' alt='{$vs_tip}' /></span>";
 		}
 	}
 	if ($vs_owned_note === 'platform not recorded') {

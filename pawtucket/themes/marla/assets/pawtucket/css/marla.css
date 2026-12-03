@@ -103,6 +103,32 @@
 	text-align: center;
 }
 .platform-icon-check .fa { font-size: 8px; line-height: 13px; vertical-align: top; }
+/* Tooltip for platform icons (marla.js setUpTips). */
+.marla-tip {
+	position: fixed;
+	z-index: 2000;
+	max-width: 240px;
+	padding: 5px 9px;
+	border-radius: 5px;
+	background: #1e293b;
+	color: #ffffff;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1.35;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.marla-tip[hidden] { display: none; }
+.marla-tip::after {
+	content: "";
+	position: absolute;
+	left: var(--arrow-x, 50%);
+	top: 100%;
+	margin-left: -6px;
+	border: 6px solid transparent;
+	border-top-color: #1e293b;
+}
+.marla-tip--below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: #1e293b; }
+[data-tip] { cursor: help !important; }
 .marla-plat-note { font-size: 0.75rem; font-weight: 600; color: var(--marla-floor, #1b6b2e); }
 .marla-legend { margin: 0.5rem 0 0; font-size: 0.8125rem; color: var(--marla-muted, #475569); }
 .marla-legend .platform-icon-wrapper { display: inline-flex !important; vertical-align: middle; margin: 0 6px 0 0; }
