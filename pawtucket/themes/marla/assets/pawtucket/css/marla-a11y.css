@@ -40,6 +40,25 @@
 }
 .rvt-footer a:focus-visible { outline-color: #fff !important; box-shadow: 0 0 0 5px var(--marla-crimson) !important; }
 
+/* Search bars are one rounded group (icon, input, button) with overflow hidden, so a ring
+   on the input or button alone is clipped to a sliver. Ring the whole group instead;
+   the button shows its own focus by darkening. */
+#main-content .marla-search-form .rvt-input-group input:focus-visible,
+#main-content .marla-search-form .rvt-input-group button:focus-visible {
+	outline: none !important;
+	box-shadow: none !important;
+}
+.marla-search-form .rvt-input-group:focus-within {
+	outline: 3px solid var(--marla-focus);
+	outline-offset: 2px;
+}
+.marla-hero .marla-search-form .rvt-input-group:focus-within { outline-color: #fff; }
+#main-content .marla-search-form .rvt-input-group button:focus-visible {
+	background-color: #6d0000 !important;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
 /* Links inside running text must not rely on colour alone (WCAG 1.4.1). */
 .marla-prose a,
 .marla-facts dd a,
