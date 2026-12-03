@@ -34,6 +34,42 @@ Wikidata and MobyGames.
 details fill themselves in; then record the copy's platform, lot, shelf and condition. A
 box of donations can also go in as one spreadsheet (CSV) batch. Every physical item gets an
 accession number (year.lot.item), and its parts (box, manual, disc 2) are linked to it.
+Beside every record sits an **IP Justification** check (below), so staff can see at a
+glance whether the lab holds the originals behind what the arcade plays.
+
+## Keeping the arcade grounded in the collection
+
+Much of what visitors play in the arcade runs from preservation copies: ROMs on flash
+cartridges and kiosk machines, so that fragile original cartridges and discs can stay on the
+shelf. The principle the lab works to is simple: **every game the arcade plays should be
+backed by an original copy the lab physically owns.** The IP Justification engine is how
+the catalog keeps that principle checkable, rather than something staff have to remember.
+
+For every game, it works out how many complete, playable original copies the lab holds:
+
+- **Only the parts that carry the game count.** A cartridge or disc counts; a box, manual
+  or registration card doesn't. An item and its parts are never counted twice.
+- **Multi-disc games must be complete.** A two-disc game held as three copies of disc 1
+  and two of disc 2 is two playable copies, and the box flags the spare disc. Named discs
+  (such as *Resident Evil 2*'s "Leon" and "Claire" discs) are matched by name.
+- **Compilations count.** A game held only inside a compilation or bundle is credited to
+  that game.
+- **Two strengths of evidence.** When the lab has dumped its own cartridge (the lab uses
+  a Sanni OSCR cartridge reader), the dump's checksum can be matched exactly against the
+  game's known release, which proves *this* copy is *that* ROM. Without a dump, the copy
+  still counts, at title level.
+- **Flash carts and kiosks are reconciled.** Each copy records whether the game is
+  installed on a lab flash cart, and where. A game installed with no original behind it is
+  flagged in red in the staff catalog, so it can be backed by a purchase or donation, or
+  taken off.
+
+Staff see this as a small panel next to each record in the staff catalog: playable copies,
+exact versus title-level matches, the parts it counted, and any warnings. It is deliberately
+staff-only. Checksums and flash-cart paths never appear on the public site.
+
+The point is not legal paperwork for its own sake. It lets MARLA say with confidence, and
+show anyone who asks, that the arcade is a playable extension of a real collection on its
+shelves.
 
 ## The collection in numbers
 
@@ -89,8 +125,13 @@ are staff-only. The staff site sits behind a second sign-in in front of the logi
 - **Shelves.** 185 of the 1,315 artifacts have a shelf recorded. A shelf-by-shelf pass
   would make "which shelf is it on?" answerable for the whole collection, and the
   catalog can already list everything assigned to a given shelf to check against.
-- **Staff accounts.** Give each staff member their own login, so the change history shows
-  who catalogued what.
+- **Sign in with IU accounts.** The aim is to connect the staff side to IU's single
+  sign-on, so staff log in with the IU username they already have, nobody manages separate
+  passwords, access ends automatically when someone leaves the lab, and the change history
+  shows who catalogued what.
+- **Fill in the arcade's records.** Record which games are on each flash cart and kiosk,
+  and add checksums as cartridges are dumped, so the IP Justification check covers
+  everything the arcade plays and more matches are exact rather than title-level.
 - **Labels on the shelf.** Print a QR code for each item that opens its catalog page, so a
   visitor can scan a cartridge and see what it is.
 - **Photos of the lab's own copies,** alongside the publisher cover art.
@@ -107,3 +148,5 @@ are staff-only. The staff site sits behind a second sign-in in front of the logi
 5. **Oculus Quest:** one artifact with its seven parts (headset, controllers, manuals, box),
    each with its own accession number.
 6. **Staff side:** accession a new item through the intake screen with an IGDB lookup.
+7. **The IP Justification panel** on Secret of Mana's staff record: one playable copy,
+   backed by the cartridge on the shelf, matched at title level until it is dumped.
