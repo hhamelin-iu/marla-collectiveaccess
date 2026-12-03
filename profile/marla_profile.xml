@@ -2057,13 +2057,13 @@
         <item idno="PC" enabled="1" default="0" access="1" value="PC" rank="1">
           <labels>
             <label locale="en_US" preferred="1">
-              <name_singular>PC</name_singular>
-              <name_plural>PC</name_plural>
+              <name_singular>Windows</name_singular>
+              <name_plural>Windows</name_plural>
               <description/>
             </label>
           </labels>
         </item>
-        <item idno="Windows" enabled="1" default="0" access="1" value="Windows" rank="2">
+        <item idno="Windows" enabled="0" default="0" access="1" value="Windows" rank="2">
           <labels>
             <label locale="en_US" preferred="1">
               <name_singular>Windows</name_singular>
@@ -3583,10 +3583,6 @@
         <restriction>
           <table>ca_objects</table>
         </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_ip</type>
-        </restriction>
       </typeRestrictions>
     </metadataElement>
     <metadataElement code="rom_sha1" datatype="Text">
@@ -3601,36 +3597,6 @@
       <typeRestrictions>
         <restriction>
           <table>ca_objects</table>
-        </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_ip</type>
-        </restriction>
-      </typeRestrictions>
-    </metadataElement>
-    <metadataElement code="rom_installed_flag" datatype="List" list="marla_yes_no">
-      <labels>
-        <label locale="en_US">
-          <name>Installed on Lab Kiosk / Flashcart</name>
-        </label>
-      </labels>
-      <settings>
-        <setting name="listWidth">45</setting>
-        <setting name="nullOptionText"/>
-        <setting name="useDefaultWhenNull">1</setting>
-        <setting name="render">yes_no_checkboxes</setting>
-        <setting name="maxColumns">1</setting>
-        <setting name="displayDelimiter">, </setting>
-      </settings>
-      <typeRestrictions>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_ip</type>
-          <settings>
-            <setting name="minAttributesPerRow">1</setting>
-            <setting name="maxAttributesPerRow">1</setting>
-            <setting name="minimumAttributeBundlesToDisplay">1</setting>
-          </settings>
         </restriction>
       </typeRestrictions>
     </metadataElement>
@@ -3817,53 +3783,6 @@
           <table>ca_objects</table>
           <includeSubtypes>1</includeSubtypes>
         </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_ip</type>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_build</type>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_package</type>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
-      </typeRestrictions>
-    </metadataElement>
-    <metadataElement code="flashcart_path" datatype="Text">
-      <labels>
-        <label locale="en_US">
-          <name>Flashcart / Kiosk File Path</name>
-        </label>
-      </labels>
-      <typeRestrictions>
-        <restriction>
-          <table>ca_occurrences</table>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_ip</type>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_build</type>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_package</type>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
       </typeRestrictions>
     </metadataElement>
     <metadataElement code="media_part_count" datatype="Text">
@@ -3878,25 +3797,6 @@
         <setting name="fieldWidth">4</setting>
       </settings>
       <typeRestrictions>
-        <restriction>
-          <table>ca_occurrences</table>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_ip</type>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_build</type>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_package</type>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
         <restriction>
           <table>ca_objects</table>
           <type>game_release</type>
@@ -3917,25 +3817,6 @@
         <setting name="fieldWidth">45</setting>
       </settings>
       <typeRestrictions>
-        <restriction>
-          <table>ca_occurrences</table>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_ip</type>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_build</type>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
-        <restriction>
-          <table>ca_occurrences</table>
-          <type>software_package</type>
-          <includeSubtypes>1</includeSubtypes>
-        </restriction>
         <restriction>
           <table>ca_objects</table>
           <type>game_release</type>

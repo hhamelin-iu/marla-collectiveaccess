@@ -276,6 +276,18 @@ class MarlaIpJustification {
 		return $out;
 	}
 
+	/** Has any station recorded an install yet? (The panel stays quiet about stations until then.) */
+	public static function stationsRecorded() : bool {
+		static $yes = null;
+		if ($yes === null) {
+			$db = new Db();
+			$e = self::elementIds($db);
+			$yes = !empty($e['arcade_installs'])
+				&& (bool)$db->query("SELECT 1 FROM ca_attributes a JOIN ca_objects o ON o.object_id = a.row_id AND o.deleted = 0 WHERE a.table_num = 57 AND a.element_id = ? LIMIT 1", [$e['arcade_installs']])->nextRow();
+		}
+		return $yes;
+	}
+
 	// ------------------------------------------------------------------------------------------
 
 	protected static function elementIds($db) : array {

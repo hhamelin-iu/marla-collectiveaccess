@@ -1,0 +1,100 @@
+/* MARLA side panels in the editor inspector (IP Justification, a station's games, an artifact's
+   parts). Printed inline with the panel by marlaIntakePlugin.php, so it is always current: the
+   staff CMS links local.css without a version and browsers kept old copies for a month.
+   Classes are mip-* so stale copies of the old .marla-inspector-* rules can't reach them. */
+
+/* Stock Providence fixes the sidebar at the viewport's height from 30px down, under the footer,
+   and sizes the screen links (#leftNavSidebar) to whatever the record summary above them
+   (#widgets) leaves. With this panel in the summary, the links got 0px and the panel ran off
+   the bottom of the window where nothing could scroll to it. Fit the sidebar between the header
+   and footer, keep the screen links pinned at its foot, and let the summary scroll. */
+#leftNav {
+	top: 30px !important;
+	bottom: 21px !important;
+	height: auto !important;
+	display: flex !important;
+	flex-direction: column;
+	overflow: hidden !important;
+}
+#leftNav > #widgets {
+	position: relative;	/* so the cover image arrows scroll with the summary */
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	padding-bottom: 10px;
+}
+#leftNav > #leftNavSidebar {
+	flex: none;
+	height: auto !important;
+	max-height: 45%;
+	overflow-y: auto;
+	box-shadow: 0 -4px 6px -4px rgba(15, 23, 42, 0.18);
+}
+
+.mip-box {
+	margin-top: 14px;
+	padding: 10px 10px 8px;
+	background: #fff;
+	border: 1px solid #cbd5e1;
+	border-top: 3px solid #990000;
+	border-radius: 6px;
+	font: 12px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+	color: #1e293b;
+	text-transform: none;
+	letter-spacing: normal;
+	text-align: left;
+}
+.mip-box, .mip-box * { box-sizing: border-box !important; }
+#leftNav .mip-box h3.mip-title {
+	margin: 0 0 8px;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: #1e293b;
+	text-transform: none;
+	letter-spacing: normal;
+}
+.mip-title .fa { color: #990000; margin-right: 5px; }
+
+.mip-status { display: flex; gap: 7px; align-items: flex-start; padding: 7px 8px; margin-bottom: 8px; border: 1px solid; border-radius: 4px; }
+.mip-status .fa { font-size: 15px; line-height: 1.2; }
+.mip-status b { display: block; font-size: 13px; }
+.mip-status span { display: block; font-size: 11.5px; }
+.mip-status.ok { background: #ecfdf5; border-color: #86efac; color: #14532d; }
+.mip-status.ok .fa { color: #15803d; }
+.mip-status.alert { background: #fff1f2; border-color: #fca5a5; color: #881337; }
+.mip-status.alert .fa { color: #be123c; }
+.mip-status.neutral { background: #f8fafc; border-color: #e2e8f0; color: #334155; }
+.mip-status.neutral .fa { color: #475569; }
+
+.mip-section { margin: 8px 0 3px; padding-top: 7px; border-top: 1px solid #e2e8f0; font-weight: 700; color: #334155; }
+.mip-quiet { margin: 2px 0 4px; color: #475569; font-size: 11.5px; }
+.mip-quiet em { font-style: normal; font-weight: 600; }
+
+.mip-list { margin: 0; padding: 0; }
+.mip-li { padding: 4px 0; border-bottom: 1px solid #f1f5f9; }
+.mip-li:last-child { border-bottom: 0; }
+.mip-line { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+.mip-note { display: block; color: #475569; font-size: 11.5px; }
+.mip-mono { display: block; margin-top: 1px; font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #334155; word-break: break-all; }
+#leftNav a.mip-link, a.mip-link { font-weight: 600; color: #990000; text-decoration: none; }
+#leftNav a.mip-link:hover, #leftNav a.mip-link:focus { text-decoration: underline; }
+
+/* Status tags: the words carry the meaning, colour only supports it */
+.mip-tag { flex: none; white-space: nowrap; padding: 0 6px; border: 1px solid; border-radius: 9px; font-size: 11px; font-weight: 600; }
+.mip-tag.ok { background: #f0fdf4; border-color: #86efac; color: #14532d; }
+.mip-tag.alert { background: #fff1f2; border-color: #fca5a5; color: #881337; }
+.mip-tag.plain { background: #f8fafc; border-color: #e2e8f0; color: #334155; }
+
+.mip-problems { margin: 2px 0 0; color: #881337; }
+.mip-problems .mip-li { border: 0; padding: 0 0 3px 11px; position: relative; }
+.mip-problems .mip-li::before { content: "•"; position: absolute; left: 1px; }
+
+.mip-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+#leftNav a.mip-chip { padding: 1px 6px; border: 1px solid #cbd5e1; border-radius: 3px; background: #f8fafc; font-size: 11px; color: #990000; text-decoration: none; }
+#leftNav a.mip-chip:hover, #leftNav a.mip-chip:focus { background: #fdf2f2; }

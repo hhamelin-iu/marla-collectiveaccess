@@ -57,7 +57,8 @@ platform by platform:
   and the panel flags the spare disc. Named discs (such as *Resident Evil 2*'s "Leon" and
   "Claire" discs) are matched by name.
 - **Compilations count.** A game held only inside a compilation or bundle is credited to
-  that game.
+  that game. So are games built into a console: the Super NES Classic's System part carries
+  its 21 games the same way a compilation disc does, so each counts as a Super Nintendo copy.
 - **Every station keeps a list of what's on it.** Each flash cart, kiosk, console or
   headset in the arcade is catalogued, and its record lists the games installed on it and
   where. Each install needs its own complete copy on that platform. One that doesn't have
@@ -85,7 +86,7 @@ As of 3 December 2026:
 | --- | --- |
 | Works (games, compilations, publications) | 1,048 |
 | Physical artifacts | 1,315 |
-| Component parts linked to them (boxes, manuals, discs...) | 178, across 54 artifacts |
+| Component parts linked to them (boxes, manuals, discs...) | 179, across 55 artifacts |
 | Works the lab holds at least one copy of | 1,019 |
 | Works with cover art | 831 |
 | Works linked to IGDB / Wikidata | 822 / 675 |

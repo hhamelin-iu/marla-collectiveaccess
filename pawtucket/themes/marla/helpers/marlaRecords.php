@@ -347,10 +347,21 @@ function marlaArtifactRecord(ca_objects $t_object, $po_request) : array {
 		return array_values($va_out);
 	};
 
+	// Works on this item. A set also shows the Works its parts carry (e.g. the games built into
+	// a mini console's system part), so the whole item lists what it plays.
 	$va_works = [];
-	foreach (($t_object->getRelatedItems('ca_occurrences', ['checkAccess' => $va_access]) ?: []) as $va_r) {
-		$va_works[] = ['id' => (int)$va_r['occurrence_id'], 'name' => (string)$va_r['label'], 'url' => caDetailUrl($po_request, 'ca_occurrences', (int)$va_r['occurrence_id'])];
+	$va_work_sources = [$t_object];
+	if (!$va_parent) {
+		foreach (array_column($va_parts, 'id') as $vn_part_id) { $va_work_sources[] = new ca_objects($vn_part_id); }
 	}
+	foreach ($va_work_sources as $t_src) {
+		foreach (($t_src->getRelatedItems('ca_occurrences', ['checkAccess' => $va_access]) ?: []) as $va_r) {
+			$vn_occ = (int)$va_r['occurrence_id'];
+			if (isset($va_works[$vn_occ])) { continue; }
+			$va_works[$vn_occ] = ['id' => $vn_occ, 'name' => (string)$va_r['label'], 'url' => caDetailUrl($po_request, 'ca_occurrences', $vn_occ)];
+		}
+	}
+	$va_works = array_values($va_works);
 	$va_places = [];
 	foreach (($t_object->getRelatedItems('ca_places', ['checkAccess' => $va_access]) ?: []) as $va_r) {
 		$va_places[] = (string)$va_r['label'];

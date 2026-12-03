@@ -5,7 +5,8 @@
  *
  * Runs inside marla-ca-web:   php setup_arcade_stations.php            (dry run)
  *                             php setup_arcade_stations.php --apply
- * Idempotent: safe to run again. Adds elements and settings; never deletes values.
+ * Idempotent: safe to run again. Adds elements and settings. Section 4 removes the retired Work-level
+ * fields and their values; pipe an --apply run through tools/log_changes.py to log what it removed.
  *
  * Why: "installed", the file path, checksums and the disc count used to sit on the Work. A Work covers
  * every platform a game came out on, so none of those could say which version was meant, and one
@@ -20,7 +21,8 @@
  *  - Checksum fields only accept checksums (CRC32: 8 hex digits, MD5: 32, SHA-1: 40).
  *
  * The Work-level fields (rom_installed_flag, flashcart_path, media_part_count, media_roles, rom_*) are
- * left defined so no value is lost, but are no longer placed in the Work editor or read by the check.
+ * retired: taken off Works, with rom_installed_flag and flashcart_path (which only Works had) deleted.
+ * On 2026-12-03 that removed 1,042 default "No" values and a few test values on deleted Works.
  */
 define('__CA_APP_MODE__', 'CLI');
 require_once(file_exists(__DIR__ . '/setup.php') ? __DIR__ . '/setup.php' : '/var/www/html/setup.php');
@@ -137,6 +139,71 @@ foreach (['rom_crc32' => 8, 'rom_md5' => 32, 'rom_sha1' => 40] as $code => $len)
 	if ((string)$t->getSetting('regex') !== $want) {
 		say("{$code}: accept only {$len} hex digits");
 		if ($apply) { $t->setMode(ACCESS_WRITE); $t->setSetting('regex', $want); $t->update(); }
+	}
+}
+
+// ---- 4. Retire the Work-level arcade fields -----------------------------------------------------
+// A Work covers every platform, so a Work-level "installed" flag, path, checksum or disc count could
+// not say which version was meant. Their replacements (above) are on the station and the release.
+// Values left on Works are removed (each logged), the fields are taken off Works, and the two that
+// only ever existed on Works are deleted. Log lines are JSON, for tools/log_changes.py.
+const T_WORKS = 67;
+$o_db = new Db();
+$retire = ['rom_installed_flag', 'flashcart_path', 'media_part_count', 'media_roles', 'rom_crc32', 'rom_md5', 'rom_sha1'];
+$work_only = ['rom_installed_flag', 'flashcart_path'];
+$why = 'Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)';
+$logline = function ($table, $row, $field, $source, $before, $after) use ($why) {
+	echo json_encode(['change_id' => 'ARC-RETIRE', 'table' => $table, 'row_id' => $row, 'field' => $field, 'value_source' => $source, 'before' => $before, 'after' => $after, 'reason' => $why]) . "\n";
+};
+foreach ($retire as $code) {
+	$t = new ca_metadata_elements();
+	if (!$t->load(['element_code' => $code, 'deleted' => 0])) { continue; }
+	$eid = (int)$t->getPrimaryKey();
+
+	// Values on Works: a default "No" is noise, logged as one row; anything else is logged per value.
+	$qr = $o_db->query("
+		SELECT a.attribute_id, a.row_id, a.value_source, o.deleted, v.item_id, v.value_longtext1, li.idno AS item_idno
+		FROM ca_attributes a JOIN ca_attribute_values v ON v.attribute_id = a.attribute_id
+		LEFT JOIN ca_occurrences o ON o.occurrence_id = a.row_id
+		LEFT JOIN ca_list_items li ON li.item_id = v.item_id
+		WHERE a.element_id = ? AND a.table_num = ?", [$eid, T_WORKS]);
+	$attr_ids = []; $defaults = 0;
+	while ($qr->nextRow()) {
+		$attr_ids[] = (int)$qr->get('attribute_id');
+		if ($qr->get('item_idno') === '2_no') { $defaults++; continue; }
+		$val = $qr->get('item_idno') ?: (string)$qr->get('value_longtext1');
+		$logline('ca_occurrences', (int)$qr->get('row_id') . ($qr->get('deleted') ? ' (deleted)' : ''), $code, (string)$qr->get('value_source'), $val, '(removed)');
+	}
+	if ($defaults) { $logline('ca_occurrences', "{$defaults} Works", $code, 'internal', 'No (the default)', '(removed)'); }
+	if ($attr_ids) {
+		say("{$code}: remove " . count($attr_ids) . " value(s) from Works");
+		if ($apply) {
+			$o_db->query("DELETE FROM ca_attribute_values WHERE attribute_id IN (?)", [$attr_ids]);
+			$o_db->query("DELETE FROM ca_attributes WHERE attribute_id IN (?)", [$attr_ids]);
+		}
+	}
+
+	// Take the field off Works
+	$qr = $o_db->query("SELECT restriction_id FROM ca_metadata_type_restrictions WHERE element_id = ? AND table_num = ?", [$eid, T_WORKS]);
+	while ($qr->nextRow()) {
+		$rid = (int)$qr->get('restriction_id');
+		say("{$code}: take off Works (restriction {$rid})");
+		$logline('ca_metadata_type_restrictions', $rid, $code, 'schema', 'on Works', '(removed)');
+		if ($apply) { $o_db->query("DELETE FROM ca_metadata_type_restrictions WHERE restriction_id = ?", [$rid]); }
+	}
+
+	// Delete the fields that were only ever on Works, once nothing holds a value
+	if (in_array($code, $work_only, true)) {
+		$left = $o_db->query("SELECT COUNT(*) AS n FROM ca_attributes WHERE element_id = ?", [$eid]);
+		$left->nextRow();
+		if ($apply && (int)$left->get('n') > 0) { say("{$code}: still has values elsewhere, kept"); continue; }
+		say("{$code}: delete the field");
+		$logline('ca_metadata_elements', $eid, $code, 'schema', 'defined', '(deleted)');
+		if ($apply) {
+			$t->setMode(ACCESS_WRITE);
+			$t->delete(true);
+			if ($t->numErrors()) { fwrite(STDERR, "ERROR deleting {$code}: " . join('; ', $t->getErrors()) . "\n"); exit(1); }
+		}
 	}
 }
 

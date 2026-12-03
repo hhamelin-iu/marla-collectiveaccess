@@ -35,6 +35,8 @@ RUN rm -rf /var/www/html \
     && COMPOSER_ALLOW_SUPERUSER=1 composer install --working-dir=/var/www/html --no-dev --optimize-autoloader --no-interaction
 
 COPY docker/apache-ca.conf /etc/apache2/sites-available/000-default.conf
+COPY docker/marla-performance.conf /etc/apache2/conf-available/marla-performance.conf
+RUN a2enconf marla-performance
 COPY docker/99-marla-collectiveaccess.ini /usr/local/etc/php/conf.d/99-marla-collectiveaccess.ini
 COPY docker/patch_setup.php /tmp/patch_setup.php
 

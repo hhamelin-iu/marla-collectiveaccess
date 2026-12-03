@@ -212,3 +212,512 @@ timestamp,change_id,table,row_id,field,value_source,before,after,reason
 2026-12-03T13:53:20,UI-12,ca_list_item_labels,114,occurrence_types.software_ip label,internal,Software / Game Intellectual Property (ROMIndex),Work,Plain type names in the staff editor (setup_marla_editor_uis.php)
 2026-12-03T13:53:20,UI-12,ca_list_item_labels,286,occurrence_types.software_build label,internal,Software Build / ROM Expression,Build or version,Plain type names in the staff editor (setup_marla_editor_uis.php)
 2026-12-03T13:53:20,UI-12,ca_list_item_labels,287,occurrence_types.software_package label,internal,Published Package / Compilation / Bundle,Compilation or bundle,Plain type names in the staff editor (setup_marla_editor_uis.php)
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,735,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,736,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,738,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,739,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,741,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,742,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,744,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,745,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,746,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,749,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,751,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,753,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,762,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,763,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,764,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,765,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,766,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,776,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,779,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,781,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,782,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,783,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,785,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,786,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,788,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,789,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,790,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,792,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,793,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,796,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,798,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,800,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,804,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,805,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,806,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,807,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,808,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,809,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,810,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,811,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,812,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,815,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,816,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,817,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,818,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,819,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,820,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,821,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,822,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,823,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,824,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,825,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,826,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,827,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,830,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,833,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,835,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,836,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,839,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,840,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,841,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,842,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,843,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,844,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,845,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,846,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,848,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,849,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,852,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,854,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,856,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,857,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,858,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,859,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,860,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,861,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,862,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,863,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,866,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,867,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,868,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,869,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,871,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,872,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,873,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,874,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,875,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,876,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,877,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,880,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,881,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,882,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,883,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,884,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,885,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,886,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,887,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,888,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,889,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,890,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,894,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,895,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,978,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1439,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1440,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1441,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1442,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1443,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1444,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1445,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1446,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1447,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1448,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1449,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1450,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1451,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1452,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1453,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1454,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1455,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1456,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1457,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1458,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1459,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1460,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1461,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1462,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1463,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1464,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1465,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1466,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1467,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1468,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1469,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1470,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1471,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1472,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1473,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1474,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1475,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1476,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1477,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1478,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1479,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1480,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_objects,1481,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,46,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,60,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,91,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,97,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,280,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,284,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,322,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,530,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,631,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,632,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,634,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,635,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,637,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,639,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,640,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,641,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,644,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,646,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,648,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,656,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,657,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,658,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,659,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,660,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,666,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,667,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,668,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,669,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,670,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,671,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,673,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,674,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,676,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,677,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,678,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,679,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,680,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,681,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,683,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,684,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,687,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,689,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,694,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,695,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,696,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,697,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,698,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,699,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,700,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,701,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,702,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,704,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,705,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,706,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,707,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,708,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,709,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,710,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,711,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,712,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,715,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,718,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,719,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,720,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,722,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,723,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,724,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,725,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,726,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,727,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,728,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,730,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,733,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,735,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,737,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,738,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,739,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,740,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,741,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,742,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,743,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,744,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,747,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,748,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,749,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,751,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,752,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,753,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,754,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,755,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,758,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,759,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,760,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,761,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,762,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,763,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,764,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,765,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,766,platform,internal,Windows,PC,Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,769,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,770,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_occurrences,838,platform,internal,Windows,(removed; already PC),Merged duplicate platform term Windows into PC
+2026-12-03T14:44:07,PLAT-MERGE,ca_list_items,230,is_enabled,internal,1,0,Merged duplicate platform term Windows into PC
+2026-12-03T14:49:36,PLAT-MERGE,ca_list_item_labels,229,name_singular,internal,PC,Windows,Platform term PC relabelled Windows
+2026-12-03T14:51:33,PLAT-MERGE,ca_attribute_values,item 229 (650 values),value_sortable,derived,pc,windows,Sort key follows the relabelled term
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,1,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,1,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,5,platform,internal,Windows,(removed),IGDB lists no Windows release; PC had stood for DOS
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,8,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,8,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,12,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,18,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,20,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,21,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,24,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,26,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,30,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,34,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,60,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,60,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,63,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,73,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,73,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,86,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,87,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,88,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,91,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,91,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,92,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,92,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,97,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,104,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,119,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,120,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,130,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,130,platform,internal,Windows,(removed),IGDB lists no Windows release; PC had stood for Mac
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,134,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,137,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,137,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,157,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,157,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,169,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,239,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,239,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,240,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,240,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,248,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,249,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,255,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,258,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,258,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,265,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,284,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,285,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,285,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,286,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,287,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,288,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,289,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,294,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,310,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,316,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,316,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,318,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,318,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,319,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,320,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,321,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,322,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,323,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,324,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,325,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,326,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,327,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,328,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,331,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,334,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,336,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,344,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,344,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,345,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,345,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,347,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,348,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,355,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,356,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,357,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,358,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,359,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,362,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,362,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,395,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,396,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,406,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,410,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,476,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,501,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,501,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,519,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,530,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,531,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,532,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,532,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,533,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,534,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,537,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,538,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,538,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,570,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,595,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,595,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,597,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,597,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,603,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,603,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,614,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,631,platform,internal,Windows,(removed),IGDB lists no Windows release; PC had stood for DOS
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,632,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,637,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,649,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,650,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,660,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,675,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,675,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,676,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,680,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,682,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,684,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,694,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,699,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,706,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,707,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,711,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,712,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,716,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,717,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,720,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,726,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,726,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,727,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,733,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,733,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,736,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,739,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,740,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,747,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,748,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:46,PLAT-SPLIT,ca_occurrences,749,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,751,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,752,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,753,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,753,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,754,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,755,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,755,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,759,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,760,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,761,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,762,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,763,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,764,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,765,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,765,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,769,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,769,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,770,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,782,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,791,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,847,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,853,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,853,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,871,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,873,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,884,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,884,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,886,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,888,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,894,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,896,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,897,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,899,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,964,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,981,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,988,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,989,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,1023,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,1023,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,1029,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,1029,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,1030,platform,igdb,,Linux,IGDB lists a Linux release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,1030,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,1045,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_occurrences,1055,platform,igdb,,Mac,IGDB lists a Mac release; it had been folded into PC
+2026-12-03T14:52:47,PLAT-SPLIT,ca_objects,19,platform,internal,Windows,(removed),Its game never came out on Windows (IGDB: DOS only)
+2026-12-03T14:52:47,PLAT-SPLIT,ca_objects,19,platform,internal,,DOS,Its game never came out on Windows (IGDB: DOS only)
+2026-12-03T14:52:47,PLAT-SPLIT,ca_objects,163,platform,internal,Windows,(removed),Its game never came out on Windows (IGDB: Mac only)
+2026-12-03T14:52:47,PLAT-SPLIT,ca_objects,163,platform,internal,,Mac,Its game never came out on Windows (IGDB: Mac only)
+2026-12-03T14:52:47,PLAT-SPLIT,ca_objects,735,platform,internal,Windows,(removed),Its game never came out on Windows (IGDB: DOS only)
+2026-12-03T14:52:47,PLAT-SPLIT,ca_objects,735,platform,internal,,DOS,Its game never came out on Windows (IGDB: DOS only)
+2026-12-03T14:52:47,PLAT-SPLIT,ca_objects,26,workflow status,internal,0,5 (Needs Reviewed),Its game came out on both DOS and Windows: check the box for which this copy is
+2026-12-03T14:52:47,PLAT-SPLIT,ca_objects,91,workflow status,internal,0,5 (Needs Reviewed),Its game came out on both DOS and Windows: check the box for which this copy is
+2026-12-03T14:52:47,PLAT-SPLIT,ca_objects,187,workflow status,internal,0,5 (Needs Reviewed),Its game came out on both DOS and Windows: check the box for which this copy is
+2026-12-03T14:52:47,PLAT-SPLIT,ca_objects,357,workflow status,internal,0,5 (Needs Reviewed),Its game came out on both DOS and Windows: check the box for which this copy is
+2026-12-03T14:52:47,PLAT-SPLIT,ca_objects,826,workflow status,internal,0,5 (Needs Reviewed),Its game came out on both DOS and Windows: check the box for which this copy is
+2026-12-03T14:52:47,PLAT-SPLIT,ca_objects,657,workflow status,internal,0,5 (Needs Reviewed),Platform recorded as PC (now Windows) needs checking
+2026-12-03T14:52:47,PLAT-SPLIT,ca_objects,1070,workflow status,internal,0,5 (Needs Reviewed),Platform recorded as PC (now Windows) needs checking
+2026-12-03T14:58:53,SYS-PART,ca_objects,1857,created,internal,,part_a_content 2024.22.1A1 '[Super NES Classic Edition] System' under 2024.22.1,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,942,object_id,internal,object 1007 -> work 421,object 1857 -> work 421,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,943,object_id,internal,object 1007 -> work 367,object 1857 -> work 367,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,944,object_id,internal,object 1007 -> work 509,object 1857 -> work 509,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,945,object_id,internal,object 1007 -> work 369,object 1857 -> work 369,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,946,object_id,internal,object 1007 -> work 370,object 1857 -> work 370,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,947,object_id,internal,object 1007 -> work 439,object 1857 -> work 439,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,948,object_id,internal,object 1007 -> work 372,object 1857 -> work 372,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,949,object_id,internal,object 1007 -> work 373,object 1857 -> work 373,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,950,object_id,internal,object 1007 -> work 374,object 1857 -> work 374,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,951,object_id,internal,object 1007 -> work 256,object 1857 -> work 256,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,952,object_id,internal,object 1007 -> work 376,object 1857 -> work 376,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,953,object_id,internal,object 1007 -> work 377,object 1857 -> work 377,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,954,object_id,internal,object 1007 -> work 378,object 1857 -> work 378,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,955,object_id,internal,object 1007 -> work 379,object 1857 -> work 379,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,956,object_id,internal,object 1007 -> work 380,object 1857 -> work 380,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,957,object_id,internal,object 1007 -> work 381,object 1857 -> work 381,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,958,object_id,internal,object 1007 -> work 382,object 1857 -> work 382,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,959,object_id,internal,object 1007 -> work 292,object 1857 -> work 292,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,960,object_id,internal,object 1007 -> work 384,object 1857 -> work 384,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,961,object_id,internal,object 1007 -> work 293,object 1857 -> work 293,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:58:53,SYS-PART,ca_objects_x_occurrences,962,object_id,internal,object 1007 -> work 386,object 1857 -> work 386,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T14:59:44,SYS-PART,ca_objects,1857,tagged_flag,internal,,No (as its parent 2024.22.1),Completing the new system part: label status copied from its parent
+2026-12-03T14:59:44,SYS-PART,ca_attributes,object 1857 (10 values),value_source,internal,(empty),internal,Completing the new system part: its values are staff-entered (copied from the parent)
+2026-12-03T15:01:24,ARC-RETIRE,ca_occurrences,1042 Works,rom_installed_flag,internal,No (the default),(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:24,ARC-RETIRE,ca_metadata_type_restrictions,67,rom_installed_flag,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:24,ARC-RETIRE,ca_metadata_elements,56,rom_installed_flag,schema,defined,(deleted),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_occurrences,1076 (deleted),flashcart_path,,Switch_SD/GAMES/Civ6_v100.nsp,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,90,flashcart_path,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,97,flashcart_path,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,98,flashcart_path,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,99,flashcart_path,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_elements,67,flashcart_path,schema,defined,(deleted),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_occurrences,1080 (deleted),media_part_count,,2,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_occurrences,1089 (deleted),media_part_count,,2,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_occurrences,1094 (deleted),media_part_count,,2,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_occurrences,1126 (deleted),media_part_count,,2,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_occurrences,1132 (deleted),media_part_count,,2,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_occurrences,1141 (deleted),media_part_count,,2,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_occurrences,1146 (deleted),media_part_count,,2,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_occurrences,1153 (deleted),media_part_count,,2,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_occurrences,1158 (deleted),media_part_count,,2,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,91,media_part_count,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,100,media_part_count,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,101,media_part_count,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,102,media_part_count,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,92,media_roles,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,103,media_roles,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,104,media_roles,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,105,media_roles,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_occurrences,1076 (deleted),rom_crc32,,B4C12D9E,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,89,rom_crc32,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,94,rom_crc32,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,95,rom_crc32,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,96,rom_crc32,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,64,rom_md5,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,66,rom_sha1,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"

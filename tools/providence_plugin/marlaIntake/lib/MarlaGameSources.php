@@ -329,7 +329,8 @@ class MarlaGameSources {
 			'/\b(?:Sega\s+Dreamcast|Dreamcast)\b/i' => 'Dreamcast',
 			'/\b(?:Sega\s+Saturn|Saturn)\b/i' => 'SEGA Saturn',
 			'/\b(?:Sega\s+Genesis|Genesis|Mega\s+Drive)\b/i' => 'Genesis',
-			'/\b(?:PC|Windows)\b/i' => 'PC',
+			'/\b(?:MS-?DOS)\b/i' => 'DOS',
+			'/\b(?:PC|Windows)\b/i' => 'Windows',
 		];
 		foreach ($patterns as $pattern => $platform) {
 			if (preg_match($pattern, $text)) {

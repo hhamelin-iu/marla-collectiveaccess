@@ -85,7 +85,7 @@ function marlaGetPlatformList($ps_platform_string) {
 			$vs_label = "Xbox";
 		} elseif (strpos($vs_lower, "windows") !== false || $vs_lower === "pc") {
 			$vs_icon = "windows";
-			$vs_label = "PC / Windows";
+			$vs_label = "Windows";
 		} elseif (strpos($vs_lower, "dos") !== false) {
 			$vs_icon = "windows";
 			$vs_label = "DOS";
