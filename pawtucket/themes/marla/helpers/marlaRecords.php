@@ -172,6 +172,13 @@ function marlaLoadCopies(array $pa_object_ids, array $pa_access, $po_request) : 
  * @return array{status:string, owned:array<string,int>}  status: floor|storage|unknown|none
  */
 function marlaAvailability(array $pa_copies) : array {
+	// Only copies that play decide where it's playable: a guide or poster in the arcade room
+	// doesn't make the game playable there. (A console counts only when it carries the game,
+	// as the Super NES Classic does through its System part.)
+	$va_playable = array_filter($pa_copies, function ($c) {
+		return !in_array($c['type_code'] ?? '', ['publication_text', 'promotional_merch', 'hardware_peripheral', 'lab_equipment'], true);
+	});
+	if ($va_playable) { $pa_copies = $va_playable; }
 	$va_owned = [];
 	$va_status = [];
 	foreach ($pa_copies as $va_copy) {

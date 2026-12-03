@@ -721,3 +721,88 @@ timestamp,change_id,table,row_id,field,value_source,before,after,reason
 2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,96,rom_crc32,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
 2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,64,rom_md5,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
 2026-12-03T15:01:25,ARC-RETIRE,ca_metadata_type_restrictions,66,rom_sha1,schema,on Works,(removed),"Retired Work-level arcade field: a Work covers every platform, so it could not say which version was meant (now on the station or the release)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,832,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Acer AH101)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1048,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Assassin's Creed - Assassin Hidden Blade Gauntlet)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1049,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Assassin's Creed - The Poster Collection)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,912,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Atari 2600 Joystick)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1042,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Atari 2600 Paddles)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,842,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Atari 2600, ""Woody"")"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,910,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (C64 Paddle Controllers)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,841,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Coleco Telstar)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,843,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Coleco Telstar Alpha)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,907,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Commodore VIC-20)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1041,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Crocheted Bacon Plushie)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,905,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Disney Infinity Base)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,906,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Disney Infinity Container)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,945,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Dream Gear Game Station 300)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1017,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (DS Cartridge Case, 9 Slots Clear)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,432,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Game Boy Candy Tin)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1039,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Game Manual, World of WarCraft)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,626,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Google Stadia Controller, White)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1037,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Halo Reach Map)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,830,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (HTC Vive HMD)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,947,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Klondike Solitaire)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,911,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Kraft Systems KC3)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1047,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Legend of Zelda: Twilight Princess - Link Figure)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,775,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (LittleBigPlanet2 PlayStation 3 Faceplate)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,994,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Magnavox Odyssey 300)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,993,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Magnavox Odyssey 500)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,833,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Meta 2)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,837,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Meta Quest Left Controller, Black)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,836,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Meta Quest Right Controller, Black)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,589,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Microsoft Xbox 360 HD DVD Player)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,587,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Microsoft Xbox 360 S Controller, Black)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,627,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Microsoft Xbox One S Controller, MineCraft Creeper)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,625,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Nausicaä of the Valley of the Wind)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1016,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (NES Cartridge Case, OEM)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1018,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (NES Cartridge Dust Covers (12pcs), OEM Black Unlabeled)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1019,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (NES Cartridge Dust Covers (7pcs), OEM Black with Nintendo Wordmark)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,588,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (NES Orange Zapper)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,948,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Nintendo DS Lite, White)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,974,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Nintendo GameCube Controller, Platinum)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,975,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Nintendo GameCube Controller, Spice Orange)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,771,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Nintendo GameCube Wavebird Controller)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,972,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Nintendo GameCube, Platinum)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,951,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Nintendo GameCube, Silver)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1033,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Nintendo Mario Kart 8 Deluxe Promotional Poster)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,435,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Nintendo Switch)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,934,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Nintendo Virtual Boy)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,772,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Nintendo Wii Mario Wiimote)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,978,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Nintendo Wii Nunchuck)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,976,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Nintendo Wii Speak)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,977,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Nintendo Wii Wiimote)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,973,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Nintendo Wii, White)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,436,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Oculus Quest)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,835,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Oculus Quest 2,White)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,437,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Oculus Quest Carrying Case)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,831,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Oculus Rift S)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,933,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Pacman Fever by Buckner & Garcia, Vinyl Record)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,992,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Pingotronic)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,776,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (PlayStation 3 Controller)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,777,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (PlayStation 3 Controller, Blue)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,781,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (PlayStation 3 Eye Camera)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,780,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (PlayStation 3 Navigation Controller)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,778,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (PlayStation Camera)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,779,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Playstation Move Controller)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,434,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Question Mark Block Candy Tin)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,829,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Samsung Odyssey HMD)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1038,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Skyrim Map)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,433,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (SNES Candy Tin)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1040,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Sony PlayStation 2, Launch)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,937,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Sony PlayStation 4 Controller, Black)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,938,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Sony PlayStation 4 Controller, Blue)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1051,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Sony PlayStation 4 DualShock Controller, Glacier White)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,1050,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Sony PlayStation 4 DualShock Controller, Jet Black)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,936,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Sony PlayStation 4 Slim, Jet Black)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,774,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Steam Link)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,913,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Suncom Slik Stik)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,430,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Super Mario Odyssey - Traveler's Guide)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,431,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (The Legend of Zelda: Breath of the Wild - Explorer's Guide)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,590,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (The Super Mario Bros. Super Show!)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,946,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Tiger Electronic Football)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,909,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (VIC-20 Cassette Player)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,908,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (VIC-20 Keyboard, Brown Keycaps)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,834,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (VR One 7RD)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,979,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Wii Motion Plus)
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,980,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Wii Motion Plus, Black)"
+2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,773,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Wii uDraw Tablet)

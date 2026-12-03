@@ -180,7 +180,20 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 			$t->set('idno', self::newWorkIdno());
 			$t->update();
 		}
+		self::applyWorkVisibility();
 		return $params;
+	}
+
+	/** Deleting an artifact can leave a Work held only on things that aren't releases. */
+	public function hookDeleteItem($params) {
+		if (isset(self::TABLES[$params['table_name'] ?? ''])) { self::applyWorkVisibility(); }
+		return $params;
+	}
+
+	/** Public Playable Works are only those held on a release (see lib/MarlaWorkVisibility.php). */
+	public static function applyWorkVisibility() : void {
+		require_once __DIR__ . '/lib/MarlaWorkVisibility.php';
+		try { MarlaWorkVisibility::hideNonPlayable(); } catch (Exception $e) { caLogEvent('ERR', 'MARLA work visibility: ' . $e->getMessage(), 'marlaIntake'); }
 	}
 
 	protected function syncLotDonorsFromEditor(ca_object_lots $t_lot, array $params) : void {
@@ -308,16 +321,27 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 	 * Work: how many complete copies back this game, per platform, and what is installed where.
 	 */
 	protected function renderOccurrenceAuditInspector(ca_occurrences $t_work) : string {
+		require_once __DIR__ . '/lib/MarlaWorkVisibility.php';
+		$wid = (int)$t_work->getPrimaryKey();
+		if (MarlaWorkVisibility::isNonPlayable($wid)) {
+			return '<section class="mip-box" aria-labelledby="marla-ipj-title">'
+				. '<h3 class="mip-title" id="marla-ipj-title"><i class="fa fa-balance-scale" aria-hidden="true"></i>Not a playable work</h3>'
+				. '<div class="mip-status neutral"><i class="fa fa-eye-slash" aria-hidden="true"></i><div><b>Not listed on the public site</b>'
+				. '<span>The lab holds it only on things that aren\'t releases (hardware, accessories, merchandise or print). Its artifacts are still public. If a Game Release is linked later, set Access to public to list it.</span></div></div></section>';
+		}
 		$a = MarlaIpJustification::auditWork($t_work);
 		if (!$a || empty($a['ok'])) { return ''; }
 		$h = [self::class, 'h'];
+		$hidden_note = MarlaWorkVisibility::hiddenButPlayable($wid)
+			? '<p class="mip-quiet"><em>Not on the public site.</em> The lab now holds it on a release; set Access to public on its first screen to list it.</p>'
+			: '';
 		$copies = (int)$a['total_playable_copies'];
 		$installs = $a['installs'] ?? [];
 		$unbacked = count(array_filter($installs, function ($i) { return empty($i['backed']); }));
 		$problems = array_merge($a['warnings'] ?? [], $a['issues'] ?? []);
 
 		$html = '<section class="mip-box" aria-labelledby="marla-ipj-title">';
-		$html .= '<h3 class="mip-title" id="marla-ipj-title"><i class="fa fa-balance-scale" aria-hidden="true"></i>IP Justification</h3>';
+		$html .= '<h3 class="mip-title" id="marla-ipj-title"><i class="fa fa-balance-scale" aria-hidden="true"></i>IP Justification</h3>' . $hidden_note;
 
 		if ($copies > 0 && $unbacked === 0) {
 			$html .= '<div class="mip-status ok"><i class="fa fa-check-circle" aria-hidden="true"></i><div>'

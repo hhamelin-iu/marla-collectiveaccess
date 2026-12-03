@@ -1188,6 +1188,7 @@ class IntakeController extends ActionController {
 			}
 
 			$trans->commit();
+			marlaIntakePlugin::applyWorkVisibility();	// a Work held only on a non-release item isn't a public Playable Work
 		} catch (Exception $e) {
 			$trans->rollback();
 			if ($cover_path) { @unlink($cover_path); }

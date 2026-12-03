@@ -89,6 +89,38 @@ def objects_without_work(conn):
           AND NOT EXISTS (SELECT 1 FROM ca_objects_x_occurrences x WHERE x.object_id = o.object_id)""", GAME_TYPES)
 
 
+# Public Playable Works are only Works held on a release (plugin lib/MarlaWorkVisibility.php).
+RELEASE_HELD = """
+    SELECT x.occurrence_id FROM ca_objects_x_occurrences x
+    JOIN ca_objects o ON o.object_id = x.object_id AND o.deleted = 0
+    JOIN ca_list_items t ON t.item_id = o.type_id AND t.idno IN ('game_release', 'tabletop_game', 'part_a_content')
+    UNION
+    SELECT pk.occurrence_right_id FROM ca_occurrences_x_occurrences pk
+    JOIN ca_relationship_types rt ON rt.type_id = pk.type_id AND rt.type_code = 'package_contains_work'
+    JOIN ca_objects_x_occurrences x ON x.occurrence_id = pk.occurrence_left_id
+    JOIN ca_objects o ON o.object_id = x.object_id AND o.deleted = 0
+    JOIN ca_list_items t ON t.item_id = o.type_id AND t.idno IN ('game_release', 'tabletop_game', 'part_a_content')"""
+
+
+@check("WRK-01", "ERROR", "Public Works held only on items that aren't releases (not Playable Works; the plugin hides these on save)")
+def public_non_playable(conn):
+    return rows(conn, f"""
+        SELECT w.occurrence_id, w.idno, l.name FROM ca_occurrences w
+        LEFT JOIN ca_occurrence_labels l ON l.occurrence_id = w.occurrence_id AND l.is_preferred = 1
+        WHERE w.deleted = 0 AND w.access <> 0
+          AND EXISTS (SELECT 1 FROM ca_objects_x_occurrences x JOIN ca_objects o ON o.object_id = x.object_id AND o.deleted = 0
+                      WHERE x.occurrence_id = w.occurrence_id)
+          AND w.occurrence_id NOT IN ({RELEASE_HELD})""")
+
+
+@check("WRK-02", "WARN", "Works held on a release but not on the public site (set Access to public if they should be listed)")
+def hidden_playable(conn):
+    return rows(conn, f"""
+        SELECT w.occurrence_id, w.idno, l.name FROM ca_occurrences w
+        LEFT JOIN ca_occurrence_labels l ON l.occurrence_id = w.occurrence_id AND l.is_preferred = 1
+        WHERE w.deleted = 0 AND w.access = 0 AND w.occurrence_id IN ({RELEASE_HELD})""")
+
+
 @check("REL-06", "WARN", "Ghost Works: no physical artifact linked (directly or via compilation)")
 def ghost_works(conn):
     return rows(conn, """
