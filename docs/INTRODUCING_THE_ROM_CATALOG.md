@@ -47,7 +47,7 @@ As of 3 December 2026:
 | Works the lab holds at least one copy of | 1,019 |
 | Works with cover art | 831 |
 | Works linked to IGDB / Wikidata | 822 / 675 |
-| Platforms the lab holds items for | 48, from the Magnavox Odyssey to the Nintendo Switch |
+| Platforms the lab holds items for | 48, from the Magnavox Odyssey 300 to the Nintendo Switch |
 | Games released | 1976 (Sea Wolf) to 2025 |
 | Artifacts recorded on the arcade floor (IT 420) | 150 |
 
