@@ -177,10 +177,14 @@ def links_to_deleted(conn):
 
 @check("REL-08", "WARN", "Works sharing an identical preferred title (duplicate import, or different games needing a disambiguated title)")
 def duplicate_work_titles(conn):
-    return rows(conn, """
+    # A model and the game it plays may share a name (a handheld "Klondike Solitaire" and its game),
+    # so content and product Works are compared only among themselves.
+    ph = ",".join(["%s"] * len(PRODUCT_KINDS))
+    return rows(conn, f"""
         SELECT l.name, count(*) AS n, group_concat(w.occurrence_id ORDER BY w.occurrence_id) AS occurrence_ids
         FROM ca_occurrence_labels l JOIN ca_occurrences w ON w.occurrence_id = l.occurrence_id AND w.deleted = 0
-        WHERE l.is_preferred = 1 GROUP BY l.name HAVING count(*) > 1""")
+        JOIN ca_list_items k ON k.item_id = w.type_id
+        WHERE l.is_preferred = 1 GROUP BY l.name, (k.idno IN ({ph})) HAVING count(*) > 1""", PRODUCT_KINDS)
 
 
 # --- Titles & taxonomy ----------------------------------------------------

@@ -1187,3 +1187,31 @@ timestamp,change_id,table,row_id,field,value_source,before,after,reason
 2026-12-03T23:16:48,WORK-MODEL,ca_objects_x_occurrences,835,link,internal,object 898 -> work 977,object 898 -> work 772,"lab confirmed the Mario remote (2024.12.113) is a Wii Remote Plus, a separate model"
 2026-12-03T23:16:48,WORK-MODEL,ca_occurrence_labels,977,nonpreferred_label,internal,Nintendo Wii Mario Wiimote,(removed),"lab confirmed the Mario remote (2024.12.113) is a Wii Remote Plus, a separate model"
 2026-12-03T23:16:48,WORK-MODEL,ca_objects,898,workflow status,internal,5 (Needs Reviewed),0,"review answered: lab confirmed the Mario remote (2024.12.113) is a Wii Remote Plus, a separate model"
+2026-12-03T23:20:52,WORK-MODEL,ca_objects,1264,type,internal,Tabletop Game (tabletop_game),Merchandise (promotional_merch),"lab decision: D20 stress balls are merchandise, not a tabletop game"
+2026-12-03T23:20:52,WORK-MODEL,ca_objects,1264,workflow status,internal,5 (Needs Reviewed),0,"review answered: lab decision: D20 stress balls are merchandise, not a tabletop game"
+2026-12-03T23:20:52,WORK-MODEL,ca_objects,1265,type,internal,Tabletop Game (tabletop_game),Merchandise (promotional_merch),"lab decision: D20 stress balls are merchandise, not a tabletop game"
+2026-12-03T23:20:52,WORK-MODEL,ca_objects,1265,workflow status,internal,5 (Needs Reviewed),0,"review answered: lab decision: D20 stress balls are merchandise, not a tabletop game"
+2026-12-03T23:20:52,WORK-MODEL,ca_objects,1266,type,internal,Tabletop Game (tabletop_game),Merchandise (promotional_merch),"lab decision: D20 stress balls are merchandise, not a tabletop game"
+2026-12-03T23:20:52,WORK-MODEL,ca_objects,1266,workflow status,internal,5 (Needs Reviewed),0,"review answered: lab decision: D20 stress balls are merchandise, not a tabletop game"
+2026-12-03T23:22:47,SYS-PART,ca_objects,1901,created,internal,,part_a_content 2024.19.1A1 '[Coleco Telstar] System' under 2024.19.1,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T23:22:48,SYS-PART,ca_objects,1902,created,internal,,part_a_content 2024.19.3A1 '[Coleco Telstar Alpha] System' under 2024.19.3,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T23:22:49,SYS-PART,ca_objects,1903,created,internal,,part_a_content 2024.38.2A1 '[Tiger Electronic Football] System' under 2024.38.2,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T23:22:50,SYS-PART,ca_objects,1904,created,internal,,part_a_content 2024.38.3A1 '[Klondike Solitaire] System' under 2024.38.3,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T23:22:52,SYS-PART,ca_objects,1905,created,internal,,part_a_content 2025.1.1A1 '[Pingotronic] System' under 2025.1.1,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T23:22:53,SYS-PART,ca_objects,1906,created,internal,,part_a_content 2025.1.2A1 '[Magnavox Odyssey 500] System' under 2025.1.2,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T23:22:54,SYS-PART,ca_objects,1907,created,internal,,part_a_content 2025.1.3A1 '[Magnavox Odyssey 300] System' under 2025.1.3,"Built-in games belong to the system part, as on a compilation disc, so IP Justification counts them"
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_occurrences,1192,created,internal,,Telstar (Video game),built-in game of a dedicated console (artifact 982); MobyGames 86552
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_objects,1901,Work link,internal,,contains work 1192 (Telstar),built-in game of a dedicated console (artifact 982); MobyGames 86552
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_occurrences,1193,created,internal,,Telstar Alpha (Video game),built-in game of a dedicated console (artifact 984); MobyGames 86574
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_objects,1902,Work link,internal,,contains work 1193 (Telstar Alpha),built-in game of a dedicated console (artifact 984); MobyGames 86574
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_occurrences,1194,created,internal,,Odyssey 300 (Video game),built-in game of a dedicated console (artifact 1213); MobyGames 86660
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_objects,1907,Work link,internal,,contains work 1194 (Odyssey 300),built-in game of a dedicated console (artifact 1213); MobyGames 86660
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_occurrences,1195,created,internal,,Odyssey 500 (Video game),built-in game of a dedicated console (artifact 1212); MobyGames 86670
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_objects,1906,Work link,internal,,contains work 1195 (Odyssey 500),built-in game of a dedicated console (artifact 1212); MobyGames 86670
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_occurrences,1196,created,internal,,Electronic Football (Video game),built-in game of a dedicated console (artifact 1109)
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_objects,1903,Work link,internal,,contains work 1196 (Electronic Football),built-in game of a dedicated console (artifact 1109)
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_objects,1109,workflow status,internal,0,5 (Needs Reviewed),"Dedicated game: record the model number and year from the label so the game Work can be matched (MobyGames lists a 1987 Tiger ""Electronic Football"", 205747; Tiger made several football handhelds)."
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_occurrences,1197,created,internal,,Klondike Solitaire (Video game),built-in game of a dedicated console (artifact 1110)
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_objects,1904,Work link,internal,,contains work 1197 (Klondike Solitaire),built-in game of a dedicated console (artifact 1110)
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_objects,1110,workflow status,internal,0,5 (Needs Reviewed),"Dedicated game: record the maker, model number and year from the device so its game Work can be completed."
+2026-12-03T23:23:03,DEDICATED-GAMES,ca_objects,1211,workflow status,internal,0,5 (Needs Reviewed),"Zanussi Ping-O-Tronic: record the model number (e.g. PP-5) from the label. The models have different built-in games, so the game Work waits for it."
