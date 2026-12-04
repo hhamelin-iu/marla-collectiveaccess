@@ -26,7 +26,7 @@ questions at the top: *Is it playable here? Which shelf is it on? Which platform
 lab's copy?* Browse cards mark the platforms the lab holds a copy on, so "what MARLA has"
 and "what the game came out on" are never confused.
 
-**For students and researchers.** Browse 945 video games by platform, developer,
+**For students and researchers.** Browse 951 video games, plus books, tabletop games, film and audio, by platform, developer,
 publisher, decade or region, with cover art, release dates and credits, linked out to IGDB,
 Wikidata and MobyGames.
 
@@ -59,6 +59,8 @@ platform by platform:
 - **Compilations count.** A game held only inside a compilation or bundle is credited to
   that game. So are games built into a console: the Super NES Classic's System part carries
   its 21 games the same way a compilation disc does, so each counts as a Super Nintendo copy.
+  Early dedicated consoles such as the Coleco Telstar and Magnavox Odyssey 300 carry their
+  built-in game the same way.
 - **Every station keeps a list of what's on it.** Each flash cart, kiosk, console or
   headset in the arcade is catalogued, and its record lists the games installed on it and
   where. Each install needs its own complete copy on that platform. One that doesn't have
@@ -84,10 +86,10 @@ As of 3 December 2026:
 
 | | |
 | --- | --- |
-| Playable Works (video games, compilations, tabletop games, books, film and audio) | 966 |
+| Playable Works (video games, compilations, tabletop games, books, film and audio) | 972 |
 | Hardware & Merchandise models (consoles, accessories, merchandise) | 78 |
 | Physical artifacts | 1,315 |
-| Component parts linked to them (boxes, manuals, discs...) | 179, across 55 artifacts |
+| Component parts linked to them (boxes, manuals, discs...) | 186, across 62 artifacts |
 | Playable Works with cover art | 825 |
 | Playable Works linked to IGDB / Wikidata | 792 / 663 |
 | Platforms the lab holds items for | 48, from the Magnavox Odyssey 300 to the Nintendo Switch |
@@ -109,6 +111,15 @@ data.
 it was released on, its credits and cover art. An *Artifact* is one physical thing on the
 lab's shelf: its own regional title, platform, accession number, shelf and condition.
 One Work, many Artifacts. That single distinction is what the spreadsheets were missing.
+
+The same idea covers more than games. A book, a film or a soundtrack is a Work too, and so
+is a product model: "Nintendo GameCube Controller" is one Work, and the lab's Platinum and
+Spice Orange controllers are two Artifacts of it. So the catalog can answer "how many of
+this model do we have?" as easily as "how many copies of this game?". Content is listed as
+*Playable Works*; consoles, accessories and merchandise have their own *Hardware &
+Merchandise* section. The approach follows established standards: the FRBR / IFLA LRM model
+used by libraries (and by the University of Washington's video game metadata schema) for
+content, and the CIDOC CRM museum standard's product types for manufactured models.
 
 **Staff knowledge comes first.** Details pulled from IGDB, Wikidata and MobyGames fill gaps,
 but anything a staff member entered by hand is never overwritten by an automatic update.

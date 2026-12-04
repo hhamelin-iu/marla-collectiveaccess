@@ -28,13 +28,26 @@ a normal CollectiveAccess install with the same data.
 
 ```
 Work  (ca_occurrences)                 Artifact  (ca_objects)
-the game or publication       1 ── n   one physical item the lab holds
+the game, book, film, or product model 1 ── n  one physical item the lab holds
 canonical English title                its own regional title
 every platform it came out on          the one platform of this copy
-cover art, credits, IGDB/Wikidata IDs  accession no., shelf, condition, tag status
-                                       └─ parts (box, manual, disc 2) as child objects
+cover art, credits, IGDB/Wikidata IDs  accession no., shelf, condition, tag status,
+                                       edition / variant (colour, special edition)
+                                       └─ parts (box, manual, disc 2, System) as child objects
 Compilations: a Work "package_contains_work" other Works.
 ```
+
+A Work's type is its kind:
+
+- **Content**, listed publicly as *Playable Works*: Video game, Compilation or bundle,
+  Tabletop game, Book or publication, Film or video, Audio (the Work of IFLA LRM / FRBR).
+  A copy "contains" it.
+- **Product models**, listed publicly as *Hardware & Merchandise*: Hardware or system,
+  Accessory, Merchandise (CIDOC CRM's E99 Product Type). One Work per model, such as
+  "Nintendo GameCube Controller"; colour and special editions go on each copy. A copy
+  "is an example of" it.
+- A console with games built in (Super NES Classic, Odyssey 300) has a System part that
+  contains them, so it is both a copy of its model and a copy of its games.
 
 Rules that must hold:
 
