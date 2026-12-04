@@ -207,6 +207,49 @@ a:focus {
 /* The inspector side panels (IP Justification, station, artifact) style themselves: see
    tools/providence_plugin/marlaIntake/assets/inspector.css. */
 
+/* Intake screen sidebar: the "Intake Summary" box (views/partials/_sidebar.php in the intake
+   plugin, mounted into #widgets by intake_core.js). */
+.marla-inspector-box {
+	margin: 14px 10px 0;
+	padding: 10px 10px 8px;
+	background: var(--marla-surface);
+	border: 1px solid var(--marla-border);
+	border-top: 3px solid var(--marla-crimson);
+	border-radius: var(--marla-radius);
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--marla-ink);
+	text-align: left;
+}
+.marla-inspector-box, .marla-inspector-box * { box-sizing: border-box !important; }
+.marla-inspector-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 8px;
+}
+.marla-inspector-title {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--marla-ink);
+	text-transform: none !important;
+	letter-spacing: normal !important;
+}
+.marla-inspector-title .fa { color: var(--marla-crimson); margin-right: 5px; }
+.marla-inspector-badge {
+	padding: 0 6px;
+	border: 1px solid var(--marla-border);
+	border-radius: 9px;
+	background: var(--marla-surface-soft);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: var(--marla-slate);
+}
+.marla-inspector-row { margin-bottom: 7px; }
+.marla-inspector-row strong { color: var(--marla-slate); }
+
 /* --- Control boxes, buttons, and editor bundles --- */
 div.control-box {
 	background-color: var(--marla-surface-soft);
