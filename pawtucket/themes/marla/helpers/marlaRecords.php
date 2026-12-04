@@ -20,6 +20,20 @@ function marlaAccessValues($po_request) : array {
 }
 
 /**
+ * Work kinds (occurrence types). Content kinds are what the public site calls Playable Works:
+ * things people play, read, watch or listen to. Product kinds are manufactured models (a console,
+ * a controller, a candy tin); they have their own browse section. Keep in step with
+ * tools/setup_work_kinds.php and the restrictToTypes lists in conf/browse.conf and search.conf.
+ */
+define('MARLA_CONTENT_KINDS', ['software_ip', 'software_package', 'tabletop_work', 'publication_work', 'film_work', 'audio_work']);
+define('MARLA_PRODUCT_KINDS', ['hardware_product', 'accessory_product', 'merch_product']);
+
+/** type_ids for a list of Work kind codes (unknown codes are skipped). */
+function marlaKindTypeIds(array $pa_codes) : array {
+	return array_values(array_filter(array_map(function ($c) { return (int)caGetListItemID('occurrence_types', $c); }, $pa_codes)));
+}
+
+/**
  * Split a platform display string ("PC, Windows; DOS") into clean names.
  * Drops placeholder values left over from the spreadsheet era.
  */
@@ -246,10 +260,11 @@ function marlaWorkRecord(ca_occurrences $t_item, $po_request) : array {
 		}
 	}
 
-	// A Work whose only holdings are books/merch is not "playable".
+	// The kicker names the Work's kind (its type): Video game, Book or publication, Accessory...
 	$vs_type_code = $t_item->getTypeCode();
-	$vb_print_only = $va_copies && !array_filter($va_copies, function ($c) { return !in_array($c['type_code'], ['publication_text', 'promotional_merch'], true); });
-	$vs_kind = ($vs_type_code === 'software_package') ? 'Compilation' : ($vb_print_only ? 'Work' : 'Game');
+	$vs_kind = ($vs_type_code === 'software_ip') ? 'Game' : (string)$t_item->getTypeName();
+	$vb_product = in_array($vs_type_code, MARLA_PRODUCT_KINDS, true);
+	$vs_kind_class = ($vs_type_code === 'software_ip') ? 'game' : (($vs_type_code === 'software_package') ? 'compilation' : ($vb_product ? 'product' : 'work'));
 
 	$vs_description = (string)$t_item->get('ca_occurrences.description', ['convertLineBreaks' => false]);
 	$vs_description = trim(preg_replace("/\n{3,}/", "\n\n", strip_tags(preg_replace(['/<br\s*\/?>/i', '/<\/?p\s*\/?>/i'], ["\n", "\n\n"], $vs_description))));
@@ -272,6 +287,8 @@ function marlaWorkRecord(ca_occurrences $t_item, $po_request) : array {
 		'idno' => (string)$t_item->get('ca_occurrences.idno'),
 		'title' => (string)$t_item->get('ca_occurrences.preferred_labels.name'),
 		'kind' => $vs_kind,
+		'kind_class' => $vs_kind_class,
+		'is_product' => $vb_product,
 		'platforms' => marlaPlatformNames($t_item->get('ca_occurrences.platform', ['convertCodesToDisplayText' => true, 'delimiter' => ';'])),
 		'release_date' => $vs_release_date,
 		'year' => marlaYear($vs_release_date),

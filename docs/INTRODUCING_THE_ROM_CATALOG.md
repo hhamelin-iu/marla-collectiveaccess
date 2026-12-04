@@ -26,7 +26,7 @@ questions at the top: *Is it playable here? Which shelf is it on? Which platform
 lab's copy?* Browse cards mark the platforms the lab holds a copy on, so "what MARLA has"
 and "what the game came out on" are never confused.
 
-**For students and researchers.** Browse 963 games by platform, developer,
+**For students and researchers.** Browse 945 video games by platform, developer,
 publisher, decade or region, with cover art, release dates and credits, linked out to IGDB,
 Wikidata and MobyGames.
 
@@ -84,10 +84,11 @@ As of 3 December 2026:
 
 | | |
 | --- | --- |
-| Playable Works (games, tabletop games, compilations) | 963 |
+| Playable Works (video games, compilations, tabletop games, books, film and audio) | 966 |
+| Hardware & Merchandise models (consoles, accessories, merchandise) | 82 |
 | Physical artifacts | 1,315 |
 | Component parts linked to them (boxes, manuals, discs...) | 179, across 55 artifacts |
-| Playable Works with cover art | 822 |
+| Playable Works with cover art | 825 |
 | Playable Works linked to IGDB / Wikidata | 792 / 663 |
 | Platforms the lab holds items for | 48, from the Magnavox Odyssey 300 to the Nintendo Switch |
 | Games released | 1976 (Sea Wolf) to 2025 |

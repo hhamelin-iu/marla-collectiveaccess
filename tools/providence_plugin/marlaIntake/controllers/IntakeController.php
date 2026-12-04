@@ -24,6 +24,7 @@ require_once(__CA_APP_DIR__ . '/plugins/marlaIntake/marlaIntakePlugin.php');
 class IntakeController extends ActionController {
 	const WORK_TYPE = 'software_ip';
 	const GAME_TYPES = ['game_release', 'tabletop_game'];	// must link a Work
+	const PRODUCT_KINDS = ['hardware_product', 'accessory_product', 'merch_product'];	// Work kinds that are models
 
 	/**
 	 * Record type from the ticked classifications (the student is never asked for it).
@@ -98,6 +99,34 @@ class IntakeController extends ActionController {
 			foreach ($idnos as $i) { if (isset($have[$i])) { return $type; } }
 		}
 		return null;
+	}
+
+	/**
+	 * The kind of Work a new Work gets, from the artifact it is created for (same rules as
+	 * tools/assign_work_kinds.py). Product models are linked with "is an example of".
+	 */
+	private function workKindFor(string $type_idno, array $class_item_ids) : string {
+		$have = [];
+		foreach ($this->terms('marla_classifications') as $t) {
+			if (in_array((int)$t['item_id'], $class_item_ids, true)) { $have[$t['idno']] = true; }
+		}
+		switch ($type_idno) {
+			case 'tabletop_game': return 'tabletop_work';
+			case 'publication_text': return 'publication_work';
+			case 'hardware_console': return 'hardware_product';
+			case 'hardware_peripheral': return 'accessory_product';
+			case 'promotional_merch':
+				if (isset($have['Film'])) { return 'film_work'; }
+				if (isset($have['Music'])) { return 'audio_work'; }
+				return 'merch_product';
+		}
+		return self::WORK_TYPE;
+	}
+
+	/** Relationship from an artifact to a Work: a copy "contains" content, or "is an example of" a model. */
+	public static function workLinkType(int $work_id) : string {
+		$t = new ca_occurrences($work_id);
+		return in_array($t->getTypeCode(), self::PRODUCT_KINDS, true) ? 'example_of' : 'contains_ip';
 	}
 
 	private function itemIds(string $list_code) : array {
@@ -917,7 +946,7 @@ class IntakeController extends ActionController {
 			if ($w) {
 				$t_work = new ca_occurrences();
 				$t_work->setTransaction($trans);
-				$t_work->set(['type_id' => self::WORK_TYPE, 'idno' => marlaIntakePlugin::newWorkIdno(), 'access' => 1, 'status' => 0]);
+				$t_work->set(['type_id' => $this->workKindFor((string)$type_idno, $class_ids), 'idno' => marlaIntakePlugin::newWorkIdno(), 'access' => 1, 'status' => 0]);
 				$t_work->insert();
 				if ($fail($t_work, _t('Work'))) { throw new Exception(); }
 				$t_work->addLabel(['name' => $w['title']], $locale_id, null, true);
@@ -1056,7 +1085,7 @@ class IntakeController extends ActionController {
 			$t->update();
 			if ($fail($t, $idno)) { throw new Exception(); }
 			if ($location_id) { $t->addRelationship('ca_storage_locations', $location_id, 'stored_at'); }
-			if ($work_id) { $t->addRelationship('ca_occurrences', $work_id, 'contains_ip'); }
+			if ($work_id) { $t->addRelationship('ca_occurrences', $work_id, self::workLinkType((int)$work_id)); }
 
 			$is_book_item = ($type_idno === 'publication_text' || $archetype === 'book');
 			$copy_authors = $this->request->getParameter('copy_authors', pArray) ?: [];
@@ -1171,7 +1200,7 @@ class IntakeController extends ActionController {
 				if ($code === 'A') {
 					$c_work_id = !empty($comp['work_id']) ? (int)$comp['work_id'] : $work_id;
 					if ($c_work_id) {
-						$t_child->addRelationship('ca_occurrences', $c_work_id, 'contains_ip');
+						$t_child->addRelationship('ca_occurrences', $c_work_id, self::workLinkType($c_work_id));
 					}
 				}
 
@@ -1188,7 +1217,6 @@ class IntakeController extends ActionController {
 			}
 
 			$trans->commit();
-			marlaIntakePlugin::applyWorkVisibility();	// a Work held only on a non-release item isn't a public Playable Work
 		} catch (Exception $e) {
 			$trans->rollback();
 			if ($cover_path) { @unlink($cover_path); }

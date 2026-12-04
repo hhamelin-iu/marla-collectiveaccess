@@ -237,6 +237,8 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 			$va_crumbs[] = ['label' => 'ROM Collection', 'url' => $vs_front_url];
 			if ($vs_action === 'occurrences') {
 				$va_crumbs[] = ['label' => 'Browse Works', 'url' => null];
+			} elseif ($vs_action === 'products') {
+				$va_crumbs[] = ['label' => 'Browse Hardware & Merchandise', 'url' => null];
 			} elseif ($vs_action === 'objects') {
 				$va_crumbs[] = ['label' => 'Browse Artifacts', 'url' => null];
 			} else {
@@ -245,8 +247,11 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 		} elseif ($vs_controller === 'Detail') {
 			$va_crumbs[] = ['label' => 'ROM Collection', 'url' => $vs_front_url];
 			if ($vs_action === 'occurrences') {
-				$va_crumbs[] = ['label' => 'Browse Works', 'url' => $vs_works_browse_url];
 				$t_occ = ($vn_item_id > 0) ? new ca_occurrences($vn_item_id) : null;
+				$vb_product = $t_occ && $t_occ->getPrimaryKey() && in_array($t_occ->getTypeCode(), MARLA_PRODUCT_KINDS, true);
+				$va_crumbs[] = $vb_product
+					? ['label' => 'Browse Hardware & Merchandise', 'url' => caNavUrl($this->request, '', 'Browse', 'products')]
+					: ['label' => 'Browse Works', 'url' => $vs_works_browse_url];
 				$vs_title = ($t_occ && $t_occ->getPrimaryKey()) ? $t_occ->getLabelForDisplay() : 'Work Detail';
 				$va_crumbs[] = ['label' => $vs_title, 'url' => null];
 			} elseif ($vs_action === 'objects') {

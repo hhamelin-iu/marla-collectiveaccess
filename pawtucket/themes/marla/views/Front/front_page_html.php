@@ -15,15 +15,16 @@ $vs_artifacts_url = caNavUrl($this->request, '', 'Browse', 'objects');
 $vs_search_url = caNavUrl($this->request, '', 'MultiSearch', 'Index');
 $vs_vg_url = caNavUrl($this->request, '', 'Browse', 'occurrences');
 $vn_ttrpg_type_id = (int)caGetListItemID('object_types', 'tabletop_game');
-$vn_hardware_type_id = (int)caGetListItemID('object_types', 'hardware_console');
 $vs_ttrpg_url = $vn_ttrpg_type_id ? caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => $vn_ttrpg_type_id]) : $vs_artifacts_url;
-$vs_hardware_url = $vn_hardware_type_id ? caNavUrl($this->request, '', 'Browse', 'objects', ['facet' => 'type_facet', 'id' => $vn_hardware_type_id]) : $vs_artifacts_url;
+$vs_hardware_url = caNavUrl($this->request, '', 'Browse', 'products');
+// Playable Works are the content kinds; hardware and merchandise models are counted apart.
+$vs_content_kind_ids = join(',', marlaKindTypeIds(MARLA_CONTENT_KINDS) ?: [0]);
 
 // Live published counts for accurate hero and category copy
 $o_front_db = new Db();
 $vn_works_total = 0;
 $vn_artifacts_total = 0;
-$qr_wc = $o_front_db->query("SELECT COUNT(*) c FROM ca_occurrences WHERE deleted = 0 AND access = 1");
+$qr_wc = $o_front_db->query("SELECT COUNT(*) c FROM ca_occurrences WHERE deleted = 0 AND access = 1 AND type_id IN ({$vs_content_kind_ids})");
 if ($qr_wc && $qr_wc->nextRow()) { $vn_works_total = (int)$qr_wc->get('c'); }
 $qr_ac = $o_front_db->query("SELECT COUNT(*) c FROM ca_objects WHERE deleted = 0 AND access = 1 AND parent_id IS NULL");
 if ($qr_ac && $qr_ac->nextRow()) { $vn_artifacts_total = (int)$qr_ac->get('c'); }
@@ -48,7 +49,7 @@ if (!$vb_has_curated_set) {
 		JOIN ca_object_representations r ON r.representation_id = oxr.representation_id AND r.deleted = 0 AND r.access = 1
 		JOIN ca_objects_x_occurrences oxo ON oxo.occurrence_id = o.occurrence_id
 		JOIN ca_objects obj ON obj.object_id = oxo.object_id AND obj.deleted = 0 AND obj.access = 1
-		WHERE o.deleted = 0 AND o.access = 1
+		WHERE o.deleted = 0 AND o.access = 1 AND o.type_id IN ({$vs_content_kind_ids})
 		GROUP BY o.occurrence_id, l.name
 		ORDER BY CRC32(CONCAT(o.occurrence_id, '-', ?))
 		LIMIT 8
@@ -248,9 +249,9 @@ if (!$vb_has_curated_set) {
 				</div>
 				<h3 class="marla-info-card__title">Consoles &amp; Hardware</h3>
 				<p class="marla-info-card__text">
-					Explore dedicated arcade stations, original home systems, handhelds, CRT monitors, and peripherals set up for authentic play and hardware research.
+					Explore the consoles, handhelds, controllers, accessories, and merchandise the lab holds, each listed once by model with every copy beneath it.
 				</p>
-				<a class="rvt-button rvt-button--secondary rvt-m-top-sm" href="<?= $vs_hardware_url; ?>" target="_self">Browse Hardware</a>
+				<a class="rvt-button rvt-button--secondary rvt-m-top-sm" href="<?= $vs_hardware_url; ?>" target="_self">Browse Hardware &amp; Merchandise</a>
 			</div>
 
 			<div class="marla-info-card">

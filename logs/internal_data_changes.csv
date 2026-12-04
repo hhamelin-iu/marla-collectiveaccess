@@ -806,3 +806,280 @@ timestamp,change_id,table,row_id,field,value_source,before,after,reason
 2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,979,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Wii Motion Plus)
 2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,980,access,internal,1 (public),0 (not public),"Not a playable work: held only on items that aren't releases (Wii Motion Plus, Black)"
 2026-12-03T18:00:24,WORK-PUBLIC,ca_occurrences,773,access,internal,1 (public),0 (not public),Not a playable work: held only on items that aren't releases (Wii uDraw Tablet)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,430,type,internal,Video game (software_ip),Book or publication (publication_work),held only on publication_text (Super Mario Odyssey - Traveler's Guide)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,431,type,internal,Video game (software_ip),Book or publication (publication_work),held only on publication_text (The Legend of Zelda: Breath of the Wild - Explorer's Guide)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,432,type,internal,Video game (software_ip),Merchandise (merch_product),held only on promotional_merch (Game Boy Candy Tin)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,450,relationship type,internal,contains intellectual property,is an example of,artifact #454 is a copy of the model Game Boy Candy Tin
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,433,type,internal,Video game (software_ip),Merchandise (merch_product),held only on promotional_merch (SNES Candy Tin)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,451,relationship type,internal,contains intellectual property,is an example of,artifact #455 is a copy of the model SNES Candy Tin
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,434,type,internal,Video game (software_ip),Merchandise (merch_product),held only on promotional_merch (Question Mark Block Candy Tin)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,452,relationship type,internal,contains intellectual property,is an example of,artifact #456 is a copy of the model Question Mark Block Candy Tin
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,435,type,internal,Video game (software_ip),Hardware or system (hardware_product),held only on hardware_console (Nintendo Switch)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,453,relationship type,internal,contains intellectual property,is an example of,artifact #457 is a copy of the model Nintendo Switch
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,436,type,internal,Video game (software_ip),Hardware or system (hardware_product),"held only on hardware_console, hardware_peripheral (Oculus Quest)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,454,relationship type,internal,contains intellectual property,is an example of,artifact #463 is a copy of the model Oculus Quest
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,904,relationship type,internal,contains intellectual property,is an example of,artifact #968 is a copy of the model Oculus Quest
+2026-12-03T22:23:20,WORK-KIND,ca_objects,463,workflow status,internal,0,5 (Needs Reviewed),"Work kind unclear for Oculus Quest: held on both a console and a peripheral: one model, or two?"
+2026-12-03T22:23:20,WORK-KIND,ca_objects,968,workflow status,internal,0,5 (Needs Reviewed),"Work kind unclear for Oculus Quest: held on both a console and a peripheral: one model, or two?"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,437,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Oculus Quest Carrying Case)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,455,relationship type,internal,contains intellectual property,is an example of,artifact #471 is a copy of the model Oculus Quest Carrying Case
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,587,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (Microsoft Xbox 360 S Controller, Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,617,relationship type,internal,contains intellectual property,is an example of,"artifact #670 is a copy of the model Microsoft Xbox 360 S Controller, Black"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,664,relationship type,internal,contains intellectual property,is an example of,"artifact #729 is a copy of the model Microsoft Xbox 360 S Controller, Black"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,588,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (NES Orange Zapper)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,618,relationship type,internal,contains intellectual property,is an example of,artifact #671 is a copy of the model NES Orange Zapper
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,619,relationship type,internal,contains intellectual property,is an example of,artifact #672 is a copy of the model NES Orange Zapper
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,589,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Microsoft Xbox 360 HD DVD Player)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,620,relationship type,internal,contains intellectual property,is an example of,artifact #673 is a copy of the model Microsoft Xbox 360 HD DVD Player
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,590,type,internal,Video game (software_ip),Film or video (film_work),held only on promotional_merch (The Super Mario Bros. Super Show!)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,625,type,internal,Video game (software_ip),Film or video (film_work),held only on promotional_merch (Nausicaä of the Valley of the Wind)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,626,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (Google Stadia Controller, White)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,663,relationship type,internal,contains intellectual property,is an example of,"artifact #727 is a copy of the model Google Stadia Controller, White"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,627,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (Microsoft Xbox One S Controller, MineCraft Creeper)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,665,relationship type,internal,contains intellectual property,is an example of,"artifact #730 is a copy of the model Microsoft Xbox One S Controller, MineCraft Creeper"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,771,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Nintendo GameCube Wavebird Controller)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,833,relationship type,internal,contains intellectual property,is an example of,artifact #896 is a copy of the model Nintendo GameCube Wavebird Controller
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,834,relationship type,internal,contains intellectual property,is an example of,artifact #897 is a copy of the model Nintendo GameCube Wavebird Controller
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,772,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Nintendo Wii Mario Wiimote)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,835,relationship type,internal,contains intellectual property,is an example of,artifact #898 is a copy of the model Nintendo Wii Mario Wiimote
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,773,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Wii uDraw Tablet)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,836,relationship type,internal,contains intellectual property,is an example of,artifact #899 is a copy of the model Wii uDraw Tablet
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,774,type,internal,Video game (software_ip),Hardware or system (hardware_product),held only on hardware_console (Steam Link)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,837,relationship type,internal,contains intellectual property,is an example of,artifact #900 is a copy of the model Steam Link
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,775,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (LittleBigPlanet2 PlayStation 3 Faceplate)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,838,relationship type,internal,contains intellectual property,is an example of,artifact #902 is a copy of the model LittleBigPlanet2 PlayStation 3 Faceplate
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,776,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (PlayStation 3 Controller)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,839,relationship type,internal,contains intellectual property,is an example of,artifact #903 is a copy of the model PlayStation 3 Controller
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,840,relationship type,internal,contains intellectual property,is an example of,artifact #904 is a copy of the model PlayStation 3 Controller
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,841,relationship type,internal,contains intellectual property,is an example of,artifact #905 is a copy of the model PlayStation 3 Controller
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,842,relationship type,internal,contains intellectual property,is an example of,artifact #906 is a copy of the model PlayStation 3 Controller
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,777,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (PlayStation 3 Controller, Blue)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,843,relationship type,internal,contains intellectual property,is an example of,"artifact #907 is a copy of the model PlayStation 3 Controller, Blue"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,778,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (PlayStation Camera)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,844,relationship type,internal,contains intellectual property,is an example of,artifact #908 is a copy of the model PlayStation Camera
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,779,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Playstation Move Controller)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,845,relationship type,internal,contains intellectual property,is an example of,artifact #909 is a copy of the model Playstation Move Controller
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,780,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (PlayStation 3 Navigation Controller)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,846,relationship type,internal,contains intellectual property,is an example of,artifact #910 is a copy of the model PlayStation 3 Navigation Controller
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,781,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (PlayStation 3 Eye Camera)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,847,relationship type,internal,contains intellectual property,is an example of,artifact #911 is a copy of the model PlayStation 3 Eye Camera
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,829,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Samsung Odyssey HMD)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,902,relationship type,internal,contains intellectual property,is an example of,artifact #966 is a copy of the model Samsung Odyssey HMD
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,830,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (HTC Vive HMD)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,903,relationship type,internal,contains intellectual property,is an example of,artifact #967 is a copy of the model HTC Vive HMD
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,831,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Oculus Rift S)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,905,relationship type,internal,contains intellectual property,is an example of,artifact #969 is a copy of the model Oculus Rift S
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,832,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Acer AH101)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,906,relationship type,internal,contains intellectual property,is an example of,artifact #970 is a copy of the model Acer AH101
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,833,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Meta 2)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,907,relationship type,internal,contains intellectual property,is an example of,artifact #971 is a copy of the model Meta 2
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,834,type,internal,Video game (software_ip),Hardware or system (hardware_product),held only on hardware_console (VR One 7RD)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,908,relationship type,internal,contains intellectual property,is an example of,artifact #972 is a copy of the model VR One 7RD
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,835,type,internal,Video game (software_ip),Hardware or system (hardware_product),"held only on hardware_console (Oculus Quest 2,White)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,909,relationship type,internal,contains intellectual property,is an example of,"artifact #973 is a copy of the model Oculus Quest 2,White"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,836,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (Meta Quest Right Controller, Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,910,relationship type,internal,contains intellectual property,is an example of,"artifact #974 is a copy of the model Meta Quest Right Controller, Black"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,913,relationship type,internal,contains intellectual property,is an example of,"artifact #977 is a copy of the model Meta Quest Right Controller, Black"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,837,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (Meta Quest Left Controller, Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,911,relationship type,internal,contains intellectual property,is an example of,"artifact #975 is a copy of the model Meta Quest Left Controller, Black"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,912,relationship type,internal,contains intellectual property,is an example of,"artifact #976 is a copy of the model Meta Quest Left Controller, Black"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,841,type,internal,Video game (software_ip),Hardware or system (hardware_product),held only on hardware_console (Coleco Telstar)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,917,relationship type,internal,contains intellectual property,is an example of,artifact #982 is a copy of the model Coleco Telstar
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,842,type,internal,Video game (software_ip),Hardware or system (hardware_product),"held only on hardware_console (Atari 2600, ""Woody"")"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,918,relationship type,internal,contains intellectual property,is an example of,"artifact #983 is a copy of the model Atari 2600, ""Woody"""
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,843,type,internal,Video game (software_ip),Hardware or system (hardware_product),held only on hardware_console (Coleco Telstar Alpha)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,919,relationship type,internal,contains intellectual property,is an example of,artifact #984 is a copy of the model Coleco Telstar Alpha
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,905,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Disney Infinity Base)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1010,relationship type,internal,contains intellectual property,is an example of,artifact #1064 is a copy of the model Disney Infinity Base
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,906,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Disney Infinity Container)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1011,relationship type,internal,contains intellectual property,is an example of,artifact #1065 is a copy of the model Disney Infinity Container
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,907,type,internal,Video game (software_ip),Hardware or system (hardware_product),held only on hardware_console (Commodore VIC-20)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1012,relationship type,internal,contains intellectual property,is an example of,artifact #1066 is a copy of the model Commodore VIC-20
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,908,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (VIC-20 Keyboard, Brown Keycaps)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1013,relationship type,internal,contains intellectual property,is an example of,"artifact #1067 is a copy of the model VIC-20 Keyboard, Brown Keycaps"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,909,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (VIC-20 Cassette Player)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1014,relationship type,internal,contains intellectual property,is an example of,artifact #1068 is a copy of the model VIC-20 Cassette Player
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,910,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (C64 Paddle Controllers)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1015,relationship type,internal,contains intellectual property,is an example of,artifact #1069 is a copy of the model C64 Paddle Controllers
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,911,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Kraft Systems KC3)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1016,relationship type,internal,contains intellectual property,is an example of,artifact #1070 is a copy of the model Kraft Systems KC3
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,912,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Atari 2600 Joystick)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1017,relationship type,internal,contains intellectual property,is an example of,artifact #1071 is a copy of the model Atari 2600 Joystick
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,913,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Suncom Slik Stik)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1018,relationship type,internal,contains intellectual property,is an example of,artifact #1072 is a copy of the model Suncom Slik Stik
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,933,type,internal,Video game (software_ip),Audio (audio_work),"held only on promotional_merch (Pacman Fever by Buckner & Garcia, Vinyl Record)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,934,type,internal,Video game (software_ip),Hardware or system (hardware_product),held only on hardware_console (Nintendo Virtual Boy)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1040,relationship type,internal,contains intellectual property,is an example of,artifact #1094 is a copy of the model Nintendo Virtual Boy
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,936,type,internal,Video game (software_ip),Hardware or system (hardware_product),"held only on hardware_console (Sony PlayStation 4 Slim, Jet Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1043,relationship type,internal,contains intellectual property,is an example of,"artifact #1097 is a copy of the model Sony PlayStation 4 Slim, Jet Black"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1179,relationship type,internal,contains intellectual property,is an example of,"artifact #1316 is a copy of the model Sony PlayStation 4 Slim, Jet Black"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,937,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (Sony PlayStation 4 Controller, Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1044,relationship type,internal,contains intellectual property,is an example of,"artifact #1098 is a copy of the model Sony PlayStation 4 Controller, Black"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,938,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (Sony PlayStation 4 Controller, Blue)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1045,relationship type,internal,contains intellectual property,is an example of,"artifact #1099 is a copy of the model Sony PlayStation 4 Controller, Blue"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,945,type,internal,Video game (software_ip),Hardware or system (hardware_product),held only on hardware_console (Dream Gear Game Station 300)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1054,relationship type,internal,contains intellectual property,is an example of,artifact #1108 is a copy of the model Dream Gear Game Station 300
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,946,type,internal,Video game (software_ip),Hardware or system (hardware_product),held only on hardware_console (Tiger Electronic Football)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1055,relationship type,internal,contains intellectual property,is an example of,artifact #1109 is a copy of the model Tiger Electronic Football
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,947,type,internal,Video game (software_ip),Hardware or system (hardware_product),held only on hardware_console (Klondike Solitaire)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1056,relationship type,internal,contains intellectual property,is an example of,artifact #1110 is a copy of the model Klondike Solitaire
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,948,type,internal,Video game (software_ip),Hardware or system (hardware_product),"held only on hardware_console (Nintendo DS Lite, White)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1057,relationship type,internal,contains intellectual property,is an example of,"artifact #1111 is a copy of the model Nintendo DS Lite, White"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,951,type,internal,Video game (software_ip),Hardware or system (hardware_product),"held only on hardware_console (Nintendo GameCube, Silver)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1060,relationship type,internal,contains intellectual property,is an example of,"artifact #1114 is a copy of the model Nintendo GameCube, Silver"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,972,type,internal,Video game (software_ip),Hardware or system (hardware_product),"held only on hardware_console (Nintendo GameCube, Platinum)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1089,relationship type,internal,contains intellectual property,is an example of,"artifact #1144 is a copy of the model Nintendo GameCube, Platinum"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,973,type,internal,Video game (software_ip),Hardware or system (hardware_product),"held only on hardware_console (Nintendo Wii, White)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1090,relationship type,internal,contains intellectual property,is an example of,"artifact #1145 is a copy of the model Nintendo Wii, White"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1167,relationship type,internal,contains intellectual property,is an example of,"artifact #1296 is a copy of the model Nintendo Wii, White"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,974,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (Nintendo GameCube Controller, Platinum)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1091,relationship type,internal,contains intellectual property,is an example of,"artifact #1146 is a copy of the model Nintendo GameCube Controller, Platinum"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,975,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (Nintendo GameCube Controller, Spice Orange)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1092,relationship type,internal,contains intellectual property,is an example of,"artifact #1147 is a copy of the model Nintendo GameCube Controller, Spice Orange"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,976,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Nintendo Wii Speak)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1093,relationship type,internal,contains intellectual property,is an example of,artifact #1148 is a copy of the model Nintendo Wii Speak
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,977,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Nintendo Wii Wiimote)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1094,relationship type,internal,contains intellectual property,is an example of,artifact #1149 is a copy of the model Nintendo Wii Wiimote
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1095,relationship type,internal,contains intellectual property,is an example of,artifact #1150 is a copy of the model Nintendo Wii Wiimote
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,978,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Nintendo Wii Nunchuck)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1096,relationship type,internal,contains intellectual property,is an example of,artifact #1151 is a copy of the model Nintendo Wii Nunchuck
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,979,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Wii Motion Plus)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1097,relationship type,internal,contains intellectual property,is an example of,artifact #1152 is a copy of the model Wii Motion Plus
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,980,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (Wii Motion Plus, Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1098,relationship type,internal,contains intellectual property,is an example of,"artifact #1153 is a copy of the model Wii Motion Plus, Black"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,992,type,internal,Video game (software_ip),Hardware or system (hardware_product),held only on hardware_console (Pingotronic)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1113,relationship type,internal,contains intellectual property,is an example of,artifact #1211 is a copy of the model Pingotronic
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,993,type,internal,Video game (software_ip),Hardware or system (hardware_product),held only on hardware_console (Magnavox Odyssey 500)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1114,relationship type,internal,contains intellectual property,is an example of,artifact #1212 is a copy of the model Magnavox Odyssey 500
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,994,type,internal,Video game (software_ip),Hardware or system (hardware_product),held only on hardware_console (Magnavox Odyssey 300)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1115,relationship type,internal,contains intellectual property,is an example of,artifact #1213 is a copy of the model Magnavox Odyssey 300
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1016,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (NES Cartridge Case, OEM)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1142,relationship type,internal,contains intellectual property,is an example of,"artifact #1245 is a copy of the model NES Cartridge Case, OEM"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1017,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (DS Cartridge Case, 9 Slots Clear)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1143,relationship type,internal,contains intellectual property,is an example of,"artifact #1246 is a copy of the model DS Cartridge Case, 9 Slots Clear"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1018,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (NES Cartridge Dust Covers (12pcs), OEM Black Unlabeled)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1144,relationship type,internal,contains intellectual property,is an example of,"artifact #1247 is a copy of the model NES Cartridge Dust Covers (12pcs), OEM Black Unlabeled"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1019,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (NES Cartridge Dust Covers (7pcs), OEM Black with Nintendo Wordmark)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1145,relationship type,internal,contains intellectual property,is an example of,"artifact #1248 is a copy of the model NES Cartridge Dust Covers (7pcs), OEM Black with Nintendo Wordmark"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1032,type,internal,Video game (software_ip),Tabletop game (tabletop_work),held only on tabletop_game (The Communist Sharing Card Game)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1033,type,internal,Video game (software_ip),Merchandise (merch_product),held only on promotional_merch (Nintendo Mario Kart 8 Deluxe Promotional Poster)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1159,relationship type,internal,contains intellectual property,is an example of,artifact #1262 is a copy of the model Nintendo Mario Kart 8 Deluxe Promotional Poster
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1034,type,internal,Video game (software_ip),Merchandise (merch_product),"held only on tabletop_game (D20 Stress Ball, Blue)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1160,relationship type,internal,contains intellectual property,is an example of,"artifact #1264 is a copy of the model D20 Stress Ball, Blue"
+2026-12-03T22:23:20,WORK-KIND,ca_objects,1264,workflow status,internal,0,5 (Needs Reviewed),"Work kind unclear for D20 Stress Ball, Blue: tabletop-typed but tagged Merchandise, not a published game"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1035,type,internal,Video game (software_ip),Merchandise (merch_product),"held only on tabletop_game (D20 Stress Ball, Green)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1161,relationship type,internal,contains intellectual property,is an example of,"artifact #1265 is a copy of the model D20 Stress Ball, Green"
+2026-12-03T22:23:20,WORK-KIND,ca_objects,1265,workflow status,internal,0,5 (Needs Reviewed),"Work kind unclear for D20 Stress Ball, Green: tabletop-typed but tagged Merchandise, not a published game"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1036,type,internal,Video game (software_ip),Merchandise (merch_product),"held only on tabletop_game (D20 Stress Ball, Purple)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1162,relationship type,internal,contains intellectual property,is an example of,"artifact #1266 is a copy of the model D20 Stress Ball, Purple"
+2026-12-03T22:23:20,WORK-KIND,ca_objects,1266,workflow status,internal,0,5 (Needs Reviewed),"Work kind unclear for D20 Stress Ball, Purple: tabletop-typed but tagged Merchandise, not a published game"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1037,type,internal,Video game (software_ip),Merchandise (merch_product),held only on promotional_merch (Halo Reach Map)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1163,relationship type,internal,contains intellectual property,is an example of,artifact #1292 is a copy of the model Halo Reach Map
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1038,type,internal,Video game (software_ip),Merchandise (merch_product),held only on promotional_merch (Skyrim Map)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1164,relationship type,internal,contains intellectual property,is an example of,artifact #1293 is a copy of the model Skyrim Map
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1039,type,internal,Video game (software_ip),Book or publication (publication_work),"held only on publication_text (Game Manual, World of WarCraft)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1040,type,internal,Video game (software_ip),Hardware or system (hardware_product),"held only on hardware_console (Sony PlayStation 2, Launch)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1166,relationship type,internal,contains intellectual property,is an example of,"artifact #1295 is a copy of the model Sony PlayStation 2, Launch"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1041,type,internal,Video game (software_ip),Merchandise (merch_product),held only on promotional_merch (Crocheted Bacon Plushie)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1168,relationship type,internal,contains intellectual property,is an example of,artifact #1297 is a copy of the model Crocheted Bacon Plushie
+2026-12-03T22:23:20,WORK-KIND,ca_objects,1297,workflow status,internal,0,5 (Needs Reviewed),Work kind unclear for Crocheted Bacon Plushie: a one-off student work: does it need a Work at all?
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1042,type,internal,Video game (software_ip),Accessory (accessory_product),held only on hardware_peripheral (Atari 2600 Paddles)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1169,relationship type,internal,contains intellectual property,is an example of,artifact #1298 is a copy of the model Atari 2600 Paddles
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1043,type,internal,Video game (software_ip),Tabletop game (tabletop_work),held only on tabletop_game (Vampire: The Masquerade – Blood Feud)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1044,type,internal,Video game (software_ip),Tabletop game (tabletop_work),held only on tabletop_game (Bloodletting)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1046,type,internal,Video game (software_ip),Tabletop game (tabletop_work),held only on tabletop_game (Daggerheart Core Set)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1047,type,internal,Video game (software_ip),Merchandise (merch_product),held only on promotional_merch (Legend of Zelda: Twilight Princess - Link Figure)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1176,relationship type,internal,contains intellectual property,is an example of,artifact #1309 is a copy of the model Legend of Zelda: Twilight Princess - Link Figure
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1048,type,internal,Video game (software_ip),Merchandise (merch_product),held only on promotional_merch (Assassin's Creed - Assassin Hidden Blade Gauntlet)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1177,relationship type,internal,contains intellectual property,is an example of,artifact #1312 is a copy of the model Assassin's Creed - Assassin Hidden Blade Gauntlet
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1049,type,internal,Video game (software_ip),Merchandise (merch_product),held only on promotional_merch (Assassin's Creed - The Poster Collection)
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1178,relationship type,internal,contains intellectual property,is an example of,artifact #1315 is a copy of the model Assassin's Creed - The Poster Collection
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1050,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (Sony PlayStation 4 DualShock Controller, Jet Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1180,relationship type,internal,contains intellectual property,is an example of,"artifact #1320 is a copy of the model Sony PlayStation 4 DualShock Controller, Jet Black"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1051,type,internal,Video game (software_ip),Accessory (accessory_product),"held only on hardware_peripheral (Sony PlayStation 4 DualShock Controller, Glacier White)"
+2026-12-03T22:23:20,WORK-KIND,ca_objects_x_occurrences,1181,relationship type,internal,contains intellectual property,is an example of,"artifact #1321 is a copy of the model Sony PlayStation 4 DualShock Controller, Glacier White"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,430,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Super Mario Odyssey - Traveler's Guide)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,431,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (The Legend of Zelda: Breath of the Wild - Explorer's Guide)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,432,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Game Boy Candy Tin)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,433,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (SNES Candy Tin)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,434,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Question Mark Block Candy Tin)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,435,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo Switch)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,436,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Oculus Quest)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,437,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Oculus Quest Carrying Case)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,587,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Microsoft Xbox 360 S Controller, Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,588,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (NES Orange Zapper)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,589,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Microsoft Xbox 360 HD DVD Player)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,590,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (The Super Mario Bros. Super Show!)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,625,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nausicaä of the Valley of the Wind)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,626,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Google Stadia Controller, White)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,627,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Microsoft Xbox One S Controller, MineCraft Creeper)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,771,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo GameCube Wavebird Controller)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,772,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo Wii Mario Wiimote)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,773,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Wii uDraw Tablet)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,774,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Steam Link)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,775,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (LittleBigPlanet2 PlayStation 3 Faceplate)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,776,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (PlayStation 3 Controller)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,777,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (PlayStation 3 Controller, Blue)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,778,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (PlayStation Camera)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,779,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Playstation Move Controller)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,780,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (PlayStation 3 Navigation Controller)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,781,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (PlayStation 3 Eye Camera)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,829,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Samsung Odyssey HMD)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,830,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (HTC Vive HMD)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,831,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Oculus Rift S)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,832,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Acer AH101)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,833,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Meta 2)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,834,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (VR One 7RD)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,835,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Oculus Quest 2,White)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,836,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Meta Quest Right Controller, Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,837,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Meta Quest Left Controller, Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,841,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Coleco Telstar)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,842,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Atari 2600, ""Woody"")"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,843,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Coleco Telstar Alpha)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,905,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Disney Infinity Base)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,906,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Disney Infinity Container)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,907,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Commodore VIC-20)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,908,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (VIC-20 Keyboard, Brown Keycaps)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,909,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (VIC-20 Cassette Player)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,910,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (C64 Paddle Controllers)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,911,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Kraft Systems KC3)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,912,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Atari 2600 Joystick)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,913,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Suncom Slik Stik)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,933,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Pacman Fever by Buckner & Garcia, Vinyl Record)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,934,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo Virtual Boy)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,936,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Sony PlayStation 4 Slim, Jet Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,937,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Sony PlayStation 4 Controller, Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,938,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Sony PlayStation 4 Controller, Blue)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,945,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Dream Gear Game Station 300)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,946,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Tiger Electronic Football)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,947,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Klondike Solitaire)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,948,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo DS Lite, White)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,951,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo GameCube, Silver)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,972,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo GameCube, Platinum)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,973,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo Wii, White)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,974,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo GameCube Controller, Platinum)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,975,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo GameCube Controller, Spice Orange)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,976,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo Wii Speak)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,977,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo Wii Wiimote)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,978,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo Wii Nunchuck)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,979,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Wii Motion Plus)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,980,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Wii Motion Plus, Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,992,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Pingotronic)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,993,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Magnavox Odyssey 500)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,994,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Magnavox Odyssey 300)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1016,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (NES Cartridge Case, OEM)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1017,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (DS Cartridge Case, 9 Slots Clear)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1018,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (NES Cartridge Dust Covers (12pcs), OEM Black Unlabeled)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1019,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (NES Cartridge Dust Covers (7pcs), OEM Black with Nintendo Wordmark)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1033,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Nintendo Mario Kart 8 Deluxe Promotional Poster)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1037,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Halo Reach Map)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1038,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Skyrim Map)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1039,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Game Manual, World of WarCraft)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1040,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Sony PlayStation 2, Launch)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1041,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Crocheted Bacon Plushie)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1042,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Atari 2600 Paddles)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1047,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Legend of Zelda: Twilight Princess - Link Figure)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1048,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Assassin's Creed - Assassin Hidden Blade Gauntlet)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1049,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Assassin's Creed - The Poster Collection)
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1050,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Sony PlayStation 4 DualShock Controller, Jet Black)"
+2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1051,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Sony PlayStation 4 DualShock Controller, Glacier White)"

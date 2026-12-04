@@ -89,36 +89,60 @@ def objects_without_work(conn):
           AND NOT EXISTS (SELECT 1 FROM ca_objects_x_occurrences x WHERE x.object_id = o.object_id)""", GAME_TYPES)
 
 
-# Public Playable Works are only Works held on a release (plugin lib/MarlaWorkVisibility.php).
-RELEASE_HELD = """
-    SELECT x.occurrence_id FROM ca_objects_x_occurrences x
-    JOIN ca_objects o ON o.object_id = x.object_id AND o.deleted = 0
-    JOIN ca_list_items t ON t.item_id = o.type_id AND t.idno IN ('game_release', 'tabletop_game', 'part_a_content')
-    UNION
-    SELECT pk.occurrence_right_id FROM ca_occurrences_x_occurrences pk
-    JOIN ca_relationship_types rt ON rt.type_id = pk.type_id AND rt.type_code = 'package_contains_work'
-    JOIN ca_objects_x_occurrences x ON x.occurrence_id = pk.occurrence_left_id
-    JOIN ca_objects o ON o.object_id = x.object_id AND o.deleted = 0
-    JOIN ca_list_items t ON t.item_id = o.type_id AND t.idno IN ('game_release', 'tabletop_game', 'part_a_content')"""
+# Work kinds (tools/setup_work_kinds.php). Which kinds fit a copy of each artifact type:
+# content is "contained" by its copies; product models (CIDOC CRM E99) have copies that are
+# "an example of" them.
+PRODUCT_KINDS = ("hardware_product", "accessory_product", "merch_product")
+KINDS_FOR_ARTIFACT = {
+    "game_release": {"software_ip", "software_package"},
+    "part_a_content": {"software_ip", "software_package"},
+    "tabletop_game": {"tabletop_work"},
+    "publication_text": {"publication_work"},
+    "hardware_console": {"hardware_product"},
+    "hardware_peripheral": {"accessory_product", "hardware_product"},
+    "promotional_merch": {"merch_product", "film_work", "audio_work", "publication_work"},
+    "lab_equipment": {"hardware_product", "accessory_product"},
+}
 
 
-@check("WRK-01", "ERROR", "Public Works held only on items that aren't releases (not Playable Works; the plugin hides these on save)")
-def public_non_playable(conn):
+@check("WRK-01", "ERROR", "Artifact-Work links of the wrong type (a model's copy should be 'is an example of'; content's copy 'contains')")
+def wrong_link_type(conn):
+    ph = ",".join(["%s"] * len(PRODUCT_KINDS))
     return rows(conn, f"""
-        SELECT w.occurrence_id, w.idno, l.name FROM ca_occurrences w
-        LEFT JOIN ca_occurrence_labels l ON l.occurrence_id = w.occurrence_id AND l.is_preferred = 1
-        WHERE w.deleted = 0 AND w.access <> 0
-          AND EXISTS (SELECT 1 FROM ca_objects_x_occurrences x JOIN ca_objects o ON o.object_id = x.object_id AND o.deleted = 0
-                      WHERE x.occurrence_id = w.occurrence_id)
-          AND w.occurrence_id NOT IN ({RELEASE_HELD})""")
+        SELECT x.relation_id, o.idno, w.occurrence_id, k.idno AS kind, rt.type_code FROM ca_objects_x_occurrences x
+        JOIN ca_objects o ON o.object_id = x.object_id AND o.deleted = 0
+        JOIN ca_occurrences w ON w.occurrence_id = x.occurrence_id AND w.deleted = 0
+        JOIN ca_list_items k ON k.item_id = w.type_id
+        JOIN ca_relationship_types rt ON rt.type_id = x.type_id
+        WHERE (k.idno IN ({ph}) AND rt.type_code <> 'example_of')
+           OR (k.idno NOT IN ({ph}) AND rt.type_code = 'example_of')""", PRODUCT_KINDS + PRODUCT_KINDS)
 
 
-@check("WRK-02", "WARN", "Works held on a release but not on the public site (set Access to public if they should be listed)")
-def hidden_playable(conn):
-    return rows(conn, f"""
-        SELECT w.occurrence_id, w.idno, l.name FROM ca_occurrences w
+@check("WRK-02", "WARN", "Works whose kind fits none of their copies (e.g. a Video game held only on a controller)")
+def kind_mismatch(conn):
+    data = rows(conn, """
+        SELECT w.occurrence_id, l.name, k.idno AS kind, GROUP_CONCAT(DISTINCT t.idno) AS artifact_types
+        FROM ca_occurrences w
+        JOIN ca_list_items k ON k.item_id = w.type_id
         LEFT JOIN ca_occurrence_labels l ON l.occurrence_id = w.occurrence_id AND l.is_preferred = 1
-        WHERE w.deleted = 0 AND w.access = 0 AND w.occurrence_id IN ({RELEASE_HELD})""")
+        JOIN ca_objects_x_occurrences x ON x.occurrence_id = w.occurrence_id
+        JOIN ca_objects o ON o.object_id = x.object_id AND o.deleted = 0
+        JOIN ca_list_items t ON t.item_id = o.type_id
+        WHERE w.deleted = 0 GROUP BY w.occurrence_id, l.name, k.idno""")
+    return [r for r in data
+            if not any(r["kind"] in KINDS_FOR_ARTIFACT.get(t, {r["kind"]}) for t in r["artifact_types"].split(","))]
+
+
+@check("WRK-03", "WARN", "Consoles, accessories and merchandise with no model Work (how many of this model do we hold?)")
+def products_without_model(conn):
+    return rows(conn, """
+        SELECT o.object_id, o.idno, l.name, t.idno AS type FROM ca_objects o
+        JOIN ca_list_items t ON t.item_id = o.type_id
+        LEFT JOIN ca_object_labels l ON l.object_id = o.object_id AND l.is_preferred = 1
+        WHERE o.deleted = 0 AND o.parent_id IS NULL
+          AND t.idno IN ('hardware_console', 'hardware_peripheral', 'promotional_merch')
+          AND NOT EXISTS (SELECT 1 FROM ca_objects_x_occurrences x JOIN ca_occurrences w ON w.occurrence_id = x.occurrence_id AND w.deleted = 0
+                          WHERE x.object_id = o.object_id)""")
 
 
 @check("REL-06", "WARN", "Ghost Works: no physical artifact linked (directly or via compilation)")

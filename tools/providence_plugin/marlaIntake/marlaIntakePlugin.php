@@ -180,20 +180,7 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 			$t->set('idno', self::newWorkIdno());
 			$t->update();
 		}
-		self::applyWorkVisibility();
 		return $params;
-	}
-
-	/** Deleting an artifact can leave a Work held only on things that aren't releases. */
-	public function hookDeleteItem($params) {
-		if (isset(self::TABLES[$params['table_name'] ?? ''])) { self::applyWorkVisibility(); }
-		return $params;
-	}
-
-	/** Public Playable Works are only those held on a release (see lib/MarlaWorkVisibility.php). */
-	public static function applyWorkVisibility() : void {
-		require_once __DIR__ . '/lib/MarlaWorkVisibility.php';
-		try { MarlaWorkVisibility::hideNonPlayable(); } catch (Exception $e) { caLogEvent('ERR', 'MARLA work visibility: ' . $e->getMessage(), 'marlaIntake'); }
 	}
 
 	protected function syncLotDonorsFromEditor(ca_object_lots $t_lot, array $params) : void {
@@ -289,6 +276,8 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 			$type = $t_item->getTypeCode();
 			if (in_array($type, ['software_ip', 'software_build', 'software_package'])) {
 				$buf .= $this->renderOccurrenceAuditInspector($t_item);
+			} elseif ($type !== 'exhibition') {
+				$buf .= $this->renderCopiesInspector($t_item);
 			}
 		} elseif ($table_name === 'ca_objects') {
 			$buf .= $this->renderObjectInspectorWidget($t_item);
@@ -318,30 +307,53 @@ class marlaIntakePlugin extends BaseApplicationPlugin {
 	protected static function plural(int $n, string $one, string $many) : string { return $n . ' ' . ($n === 1 ? $one : $many); }
 
 	/**
+	 * Work of any other kind (a book, a film, a console or accessory model, merchandise): how many
+	 * copies the lab holds and where. IP Justification is about games, so it isn't shown here.
+	 */
+	protected function renderCopiesInspector(ca_occurrences $t_work) : string {
+		$h = [self::class, 'h'];
+		$qr = (new Db())->query("
+			SELECT o.object_id, o.idno, l.name, sl.name location
+			FROM ca_objects_x_occurrences x
+			JOIN ca_objects o ON o.object_id = x.object_id AND o.deleted = 0
+			LEFT JOIN ca_object_labels l ON l.object_id = o.object_id AND l.is_preferred = 1
+			LEFT JOIN ca_objects_x_storage_locations xs ON xs.object_id = o.object_id
+			LEFT JOIN ca_storage_location_labels sl ON sl.location_id = xs.location_id AND sl.is_preferred = 1
+			WHERE x.occurrence_id = ?
+			GROUP BY o.object_id ORDER BY o.idno", [(int)$t_work->getPrimaryKey()]);
+		$rows = [];
+		while ($qr->nextRow()) { $rows[] = $qr->getRow(); }
+		$kind = (string)$t_work->getTypeName();
+		$html = '<section class="mip-box" aria-labelledby="marla-copies-title">';
+		$html .= '<h3 class="mip-title" id="marla-copies-title"><i class="fa fa-archive" aria-hidden="true"></i>Copies in the lab</h3>';
+		$html .= '<div class="mip-status ' . ($rows ? 'ok' : 'neutral') . '"><i class="fa ' . ($rows ? 'fa-check-circle' : 'fa-info-circle') . '" aria-hidden="true"></i><div>'
+			. '<b>' . ($rows ? self::plural(count($rows), 'copy', 'copies') : 'No copies linked yet') . '</b>'
+			. '<span>' . $h($kind) . ($rows ? '' : '. Link an artifact to this Work to count it.') . '</span></div></div>';
+		if ($rows) {
+			$html .= '<div role="list" class="mip-list">';
+			foreach ($rows as $r) {
+				$html .= '<div role="listitem" class="mip-li"><div class="mip-line"><a class="mip-link" href="' . $h($this->editUrl('ca_objects', (int)$r['object_id'])) . '">' . $h($r['idno']) . '</a></div>'
+					. '<span class="mip-note">' . $h($r['name']) . ($r['location'] ? ' · ' . $h($r['location']) : '') . '</span></div>';
+			}
+			$html .= '</div>';
+		}
+		return $html . '</section>';
+	}
+
+	/**
 	 * Work: how many complete copies back this game, per platform, and what is installed where.
 	 */
 	protected function renderOccurrenceAuditInspector(ca_occurrences $t_work) : string {
-		require_once __DIR__ . '/lib/MarlaWorkVisibility.php';
-		$wid = (int)$t_work->getPrimaryKey();
-		if (MarlaWorkVisibility::isNonPlayable($wid)) {
-			return '<section class="mip-box" aria-labelledby="marla-ipj-title">'
-				. '<h3 class="mip-title" id="marla-ipj-title"><i class="fa fa-balance-scale" aria-hidden="true"></i>Not a playable work</h3>'
-				. '<div class="mip-status neutral"><i class="fa fa-eye-slash" aria-hidden="true"></i><div><b>Not listed on the public site</b>'
-				. '<span>The lab holds it only on things that aren\'t releases (hardware, accessories, merchandise or print). Its artifacts are still public. If a Game Release is linked later, set Access to public to list it.</span></div></div></section>';
-		}
 		$a = MarlaIpJustification::auditWork($t_work);
 		if (!$a || empty($a['ok'])) { return ''; }
 		$h = [self::class, 'h'];
-		$hidden_note = MarlaWorkVisibility::hiddenButPlayable($wid)
-			? '<p class="mip-quiet"><em>Not on the public site.</em> The lab now holds it on a release; set Access to public on its first screen to list it.</p>'
-			: '';
 		$copies = (int)$a['total_playable_copies'];
 		$installs = $a['installs'] ?? [];
 		$unbacked = count(array_filter($installs, function ($i) { return empty($i['backed']); }));
 		$problems = array_merge($a['warnings'] ?? [], $a['issues'] ?? []);
 
 		$html = '<section class="mip-box" aria-labelledby="marla-ipj-title">';
-		$html .= '<h3 class="mip-title" id="marla-ipj-title"><i class="fa fa-balance-scale" aria-hidden="true"></i>IP Justification</h3>' . $hidden_note;
+		$html .= '<h3 class="mip-title" id="marla-ipj-title"><i class="fa fa-balance-scale" aria-hidden="true"></i>IP Justification</h3>';
 
 		if ($copies > 0 && $unbacked === 0) {
 			$html .= '<div class="mip-status ok"><i class="fa fa-check-circle" aria-hidden="true"></i><div>'

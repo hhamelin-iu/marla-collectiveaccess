@@ -21,6 +21,7 @@
 .marla-kind--compilation { background: #5b21b6; }
 .marla-kind--work { background: var(--marla-muted); }
 .marla-kind--part { background: var(--marla-link); }
+.marla-kind--product { background: #475569; }
 .marla-detail__title { font-size: 2rem; font-weight: 800; line-height: 1.2; margin: 0 0 0.25rem; color: #111; }
 .marla-detail__byline { font-size: 1rem; color: var(--marla-muted); margin: 0.25rem 0 0; }
 

@@ -1072,11 +1072,11 @@
         </label>
       </labels>
       <items>
-        <item idno="software_ip" enabled="1" default="1" access="0" value="software_ip" rank="114">
+        <item idno="software_ip" enabled="1" default="1" access="0" value="software_ip" rank="10">
           <labels>
             <label locale="en_US" preferred="1">
-              <name_singular>Work</name_singular>
-              <name_plural>Works</name_plural>
+              <name_singular>Video game</name_singular>
+              <name_plural>Video games</name_plural>
               <description/>
             </label>
           </labels>
@@ -1099,11 +1099,74 @@
             </label>
           </labels>
         </item>
-        <item idno="software_package" enabled="1" default="0" access="0" rank="287">
+        <item idno="software_package" enabled="1" default="0" access="0" rank="20">
           <labels>
             <label locale="en_US" preferred="1">
               <name_singular>Compilation or bundle</name_singular>
-              <name_plural>Compilations or bundles</name_plural>
+              <name_plural>Compilations and bundles</name_plural>
+              <description/>
+            </label>
+          </labels>
+        </item>
+        <item idno="tabletop_work" enabled="1" default="0" access="1" value="tabletop_work" rank="30">
+          <labels>
+            <label locale="en_US" preferred="1">
+              <name_singular>Tabletop game</name_singular>
+              <name_plural>Tabletop games</name_plural>
+              <description/>
+            </label>
+          </labels>
+        </item>
+        <item idno="publication_work" enabled="1" default="0" access="1" value="publication_work" rank="40">
+          <labels>
+            <label locale="en_US" preferred="1">
+              <name_singular>Book or publication</name_singular>
+              <name_plural>Books and publications</name_plural>
+              <description/>
+            </label>
+          </labels>
+        </item>
+        <item idno="film_work" enabled="1" default="0" access="1" value="film_work" rank="50">
+          <labels>
+            <label locale="en_US" preferred="1">
+              <name_singular>Film or video</name_singular>
+              <name_plural>Films and video</name_plural>
+              <description/>
+            </label>
+          </labels>
+        </item>
+        <item idno="audio_work" enabled="1" default="0" access="1" value="audio_work" rank="60">
+          <labels>
+            <label locale="en_US" preferred="1">
+              <name_singular>Audio</name_singular>
+              <name_plural>Audio</name_plural>
+              <description/>
+            </label>
+          </labels>
+        </item>
+        <item idno="hardware_product" enabled="1" default="0" access="1" value="hardware_product" rank="70">
+          <labels>
+            <label locale="en_US" preferred="1">
+              <name_singular>Hardware or system</name_singular>
+              <name_plural>Hardware and systems</name_plural>
+              <description/>
+            </label>
+          </labels>
+        </item>
+        <item idno="accessory_product" enabled="1" default="0" access="1" value="accessory_product" rank="80">
+          <labels>
+            <label locale="en_US" preferred="1">
+              <name_singular>Accessory</name_singular>
+              <name_plural>Accessories</name_plural>
+              <description/>
+            </label>
+          </labels>
+        </item>
+        <item idno="merch_product" enabled="1" default="0" access="1" value="merch_product" rank="90">
+          <labels>
+            <label locale="en_US" preferred="1">
+              <name_singular>Merchandise</name_singular>
+              <name_plural>Merchandise</name_plural>
               <description/>
             </label>
           </labels>
@@ -3134,6 +3197,78 @@
             <setting name="minimumAttributeBundlesToDisplay">1</setting>
           </settings>
         </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">0</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">0</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">0</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">0</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">0</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">0</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">0</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">0</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
       </typeRestrictions>
     </metadataElement>
     <metadataElement code="marla_classification" datatype="List" list="marla_classifications">
@@ -3272,6 +3407,38 @@
           <table>ca_occurrences</table>
           <type>software_ip</type>
         </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
+        </restriction>
       </typeRestrictions>
     </metadataElement>
     <metadataElement code="dimensions_cm" datatype="Text">
@@ -3302,6 +3469,38 @@
         <restriction>
           <table>ca_occurrences</table>
           <type>software_ip</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
         </restriction>
       </typeRestrictions>
     </metadataElement>
@@ -3346,6 +3545,38 @@
           <table>ca_occurrences</table>
           <type>software_ip</type>
         </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
+        </restriction>
       </typeRestrictions>
     </metadataElement>
     <metadataElement code="region_code" datatype="List" list="marla_regions">
@@ -3374,6 +3605,78 @@
         <restriction>
           <table>ca_occurrences</table>
           <type>software_ip</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">1</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">1</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">1</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">1</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">1</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">1</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">1</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+          <settings>
+            <setting name="minAttributesPerRow">0</setting>
+            <setting name="maxAttributesPerRow">1</setting>
+            <setting name="minimumAttributeBundlesToDisplay">1</setting>
+          </settings>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
           <settings>
             <setting name="minAttributesPerRow">0</setting>
             <setting name="maxAttributesPerRow">1</setting>
@@ -3483,6 +3786,38 @@
           <table>ca_occurrences</table>
           <type>software_ip</type>
         </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
+        </restriction>
       </typeRestrictions>
     </metadataElement>
     <metadataElement code="bgg_id" datatype="Text">
@@ -3498,6 +3833,38 @@
         <restriction>
           <table>ca_occurrences</table>
           <type>software_ip</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
         </restriction>
       </typeRestrictions>
     </metadataElement>
@@ -3515,6 +3882,38 @@
           <table>ca_occurrences</table>
           <type>software_ip</type>
         </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
+        </restriction>
       </typeRestrictions>
     </metadataElement>
     <metadataElement code="musicbrainz_id" datatype="Text">
@@ -3530,6 +3929,38 @@
         <restriction>
           <table>ca_occurrences</table>
           <type>software_ip</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
         </restriction>
       </typeRestrictions>
     </metadataElement>
@@ -3567,6 +3998,38 @@
         <restriction>
           <table>ca_occurrences</table>
           <type>software_ip</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
         </restriction>
       </typeRestrictions>
     </metadataElement>
@@ -3613,6 +4076,38 @@
         <restriction>
           <table>ca_occurrences</table>
           <type>software_ip</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
         </restriction>
       </typeRestrictions>
     </metadataElement>
@@ -3672,6 +4167,38 @@
           <table>ca_occurrences</table>
           <type>software_ip</type>
         </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
+        </restriction>
       </typeRestrictions>
     </metadataElement>
     <metadataElement code="description" datatype="Text">
@@ -3709,6 +4236,38 @@
           <table>ca_occurrences</table>
           <type>software_ip</type>
         </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
+        </restriction>
       </typeRestrictions>
     </metadataElement>
     <metadataElement code="publisher" datatype="Text">
@@ -3724,6 +4283,38 @@
         <restriction>
           <table>ca_occurrences</table>
           <type>software_ip</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
         </restriction>
       </typeRestrictions>
     </metadataElement>
@@ -3741,6 +4332,38 @@
         <restriction>
           <table>ca_occurrences</table>
           <type>software_ip</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>software_package</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>tabletop_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>publication_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>film_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>audio_work</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>hardware_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>accessory_product</type>
+        </restriction>
+        <restriction>
+          <table>ca_occurrences</table>
+          <type>merch_product</type>
         </restriction>
       </typeRestrictions>
     </metadataElement>
@@ -9736,6 +10359,14 @@
             <label locale="en_US">
               <typename>exhibited in</typename>
               <typename_reverse>features artifact</typename_reverse>
+            </label>
+          </labels>
+        </type>
+        <type code="example_of" default="0">
+          <labels>
+            <label locale="en_US">
+              <typename>is an example of</typename>
+              <typename_reverse>has example in the collection</typename_reverse>
             </label>
           </labels>
         </type>

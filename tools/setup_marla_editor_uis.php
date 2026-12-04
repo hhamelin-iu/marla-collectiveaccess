@@ -182,9 +182,17 @@ $normalized_list_labels = [
     ],
     // Work types: plain names in the New menu and the editor header (were "Software / Game Intellectual Property (ROMIndex)" etc.)
     'occurrence_types' => [
-        'software_ip'      => ['Work', 'Works'],
-        'software_build'   => ['Build or version', 'Builds or versions'],
-        'software_package' => ['Compilation or bundle', 'Compilations or bundles'],
+        // Work kinds: see setup_work_kinds.php (content kinds are Playable Works; product kinds are models)
+        'software_ip'       => ['Video game', 'Video games'],
+        'software_build'    => ['Build or version', 'Builds or versions'],
+        'software_package'  => ['Compilation or bundle', 'Compilations and bundles'],
+        'tabletop_work'     => ['Tabletop game', 'Tabletop games'],
+        'publication_work'  => ['Book or publication', 'Books and publications'],
+        'film_work'         => ['Film or video', 'Films and video'],
+        'audio_work'        => ['Audio', 'Audio'],
+        'hardware_product'  => ['Hardware or system', 'Hardware and systems'],
+        'accessory_product' => ['Accessory', 'Accessories'],
+        'merch_product'     => ['Merchandise', 'Merchandise'],
     ],
     'collection_label_types'       => ['alt' => ['Alternate', 'Alternate'], 'uf' => ['Use For', 'Use For']],
     'entity_label_types'           => ['alt' => ['Alternate', 'Alternate'], 'uf' => ['Use For', 'Use For']],

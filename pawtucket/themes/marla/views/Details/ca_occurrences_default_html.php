@@ -1,6 +1,7 @@
 <?php
 /* ----------------------------------------------------------------------
- * MARLA Work detail (ca_occurrences): one game, compilation or other work,
+ * MARLA Work detail (ca_occurrences): one game, compilation, book, film, recording, or product
+ * model (console, accessory, merchandise),
  * with every public copy the lab holds.
  *
  * Data comes from marlaWorkRecord() in helpers/marlaRecords.php (access-checked).
@@ -16,7 +17,7 @@ $nav = marlaDetailNav($this, 'ca_occurrences');
 MetaTagManager::setWindowTitle($w['title'] . ' | MARLA ROM Collection');
 
 $avail_text = [
-	'floor' => 'Playable here in the arcade (IT 420)',
+	'floor' => in_array($t_item->getTypeCode(), ['software_ip', 'software_package', 'tabletop_work'], true) ? 'Playable here in the arcade (IT 420)' : 'Here in the arcade (IT 420)',
 	'storage' => 'In archive storage: ask lab staff to bring it out',
 	'unknown' => 'In the MARLA collection',
 	'none' => 'The lab does not hold a copy yet',
@@ -79,7 +80,7 @@ $related_card = function (array $r, string $kind) use ($e, $theme) { ?>
 
 	<article class="col-xs-12 col-sm-10 marla-detail" aria-labelledby="marla-title">
 		<header class="marla-detail__header">
-			<p class="marla-kind marla-kind--<?= strtolower($w['kind']); ?>"><?= $e($w['kind']); ?></p>
+			<p class="marla-kind marla-kind--<?= $w['kind_class']; ?>"><?= $e($w['kind']); ?></p>
 			<h1 id="marla-title" class="marla-detail__title"><?= $e($w['title']); ?></h1>
 			<?php if ($w['year'] || $w['developers']) { ?>
 				<p class="marla-detail__byline">
