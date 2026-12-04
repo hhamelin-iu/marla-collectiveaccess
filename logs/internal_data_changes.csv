@@ -1083,3 +1083,107 @@ timestamp,change_id,table,row_id,field,value_source,before,after,reason
 2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1049,access,internal,0 (not public),1 (public),undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Assassin's Creed - The Poster Collection)
 2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1050,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Sony PlayStation 4 DualShock Controller, Jet Black)"
 2026-12-03T22:23:20,WORK-KIND,ca_occurrences,1051,access,internal,0 (not public),1 (public),"undo WORK-PUBLIC: Works of every kind are listed; the public site filters by kind (Sony PlayStation 4 DualShock Controller, Glacier White)"
+2026-12-03T23:15:49,WORK-MODEL,ca_occurrences,974,preferred title,internal,"Nintendo GameCube Controller, Platinum",Nintendo GameCube Controller,model-level Work: Nintendo GameCube Controller (old title kept as an alternate)
+2026-12-03T23:15:50,WORK-MODEL,ca_objects_x_occurrences,1092,link,internal,object 1147 -> work 975,object 1147 -> work 974,"model-level Work: Nintendo GameCube Controller; merged from 'Nintendo GameCube Controller, Spice Orange'"
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrence_labels,974,nonpreferred_label,internal,work 975,"Nintendo GameCube Controller, Spice Orange",model-level Work: Nintendo GameCube Controller; merged Work's title kept as an alternate
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,975,deleted,internal,"0 ('Nintendo GameCube Controller, Spice Orange')","1 (soft delete, merged)",model-level Work: Nintendo GameCube Controller; merged into Work 974
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1146,edition_variant,internal,,Platinum,model-level Work: Nintendo GameCube Controller; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1147,edition_variant,internal,,Spice Orange,model-level Work: Nintendo GameCube Controller; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,937,preferred title,internal,"Sony PlayStation 4 Controller, Black",Sony DualShock 4 Controller,model-level Work: Sony DualShock 4 Controller (old title kept as an alternate)
+2026-12-03T23:15:50,WORK-MODEL,ca_objects_x_occurrences,1045,link,internal,object 1099 -> work 938,object 1099 -> work 937,"model-level Work: Sony DualShock 4 Controller; merged from 'Sony PlayStation 4 Controller, Blue'"
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrence_labels,937,nonpreferred_label,internal,work 938,"Sony PlayStation 4 Controller, Blue",model-level Work: Sony DualShock 4 Controller; merged Work's title kept as an alternate
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,938,deleted,internal,"0 ('Sony PlayStation 4 Controller, Blue')","1 (soft delete, merged)",model-level Work: Sony DualShock 4 Controller; merged into Work 937
+2026-12-03T23:15:50,WORK-MODEL,ca_objects_x_occurrences,1180,link,internal,object 1320 -> work 1050,object 1320 -> work 937,"model-level Work: Sony DualShock 4 Controller; merged from 'Sony PlayStation 4 DualShock Controller, Jet Black'"
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrence_labels,937,nonpreferred_label,internal,work 1050,"Sony PlayStation 4 DualShock Controller, Jet Black",model-level Work: Sony DualShock 4 Controller; merged Work's title kept as an alternate
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,1050,deleted,internal,"0 ('Sony PlayStation 4 DualShock Controller, Jet Black')","1 (soft delete, merged)",model-level Work: Sony DualShock 4 Controller; merged into Work 937
+2026-12-03T23:15:50,WORK-MODEL,ca_objects_x_occurrences,1181,link,internal,object 1321 -> work 1051,object 1321 -> work 937,"model-level Work: Sony DualShock 4 Controller; merged from 'Sony PlayStation 4 DualShock Controller, Glacier White'"
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrence_labels,937,nonpreferred_label,internal,work 1051,"Sony PlayStation 4 DualShock Controller, Glacier White",model-level Work: Sony DualShock 4 Controller; merged Work's title kept as an alternate
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,1051,deleted,internal,"0 ('Sony PlayStation 4 DualShock Controller, Glacier White')","1 (soft delete, merged)",model-level Work: Sony DualShock 4 Controller; merged into Work 937
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1098,edition_variant,internal,,Black,model-level Work: Sony DualShock 4 Controller; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1099,edition_variant,internal,,Blue,model-level Work: Sony DualShock 4 Controller; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1320,edition_variant,internal,,Jet Black,model-level Work: Sony DualShock 4 Controller; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1321,edition_variant,internal,,Glacier White,model-level Work: Sony DualShock 4 Controller; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,776,preferred title,internal,PlayStation 3 Controller,Sony PlayStation 3 Controller,model-level Work: Sony PlayStation 3 Controller (old title kept as an alternate)
+2026-12-03T23:15:50,WORK-MODEL,ca_objects_x_occurrences,843,link,internal,object 907 -> work 777,object 907 -> work 776,"model-level Work: Sony PlayStation 3 Controller; merged from 'PlayStation 3 Controller, Blue'"
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrence_labels,776,nonpreferred_label,internal,work 777,"PlayStation 3 Controller, Blue",model-level Work: Sony PlayStation 3 Controller; merged Work's title kept as an alternate
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,777,deleted,internal,"0 ('PlayStation 3 Controller, Blue')","1 (soft delete, merged)",model-level Work: Sony PlayStation 3 Controller; merged into Work 776
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,907,edition_variant,internal,,Blue,model-level Work: Sony PlayStation 3 Controller; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,979,preferred title,internal,Wii Motion Plus,Nintendo Wii MotionPlus,model-level Work: Nintendo Wii MotionPlus (old title kept as an alternate)
+2026-12-03T23:15:50,WORK-MODEL,ca_objects_x_occurrences,1098,link,internal,object 1153 -> work 980,object 1153 -> work 979,"model-level Work: Nintendo Wii MotionPlus; merged from 'Wii Motion Plus, Black'"
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrence_labels,979,nonpreferred_label,internal,work 980,"Wii Motion Plus, Black",model-level Work: Nintendo Wii MotionPlus; merged Work's title kept as an alternate
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,980,deleted,internal,"0 ('Wii Motion Plus, Black')","1 (soft delete, merged)",model-level Work: Nintendo Wii MotionPlus; merged into Work 979
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1153,edition_variant,internal,,Black,model-level Work: Nintendo Wii MotionPlus; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,977,preferred title,internal,Nintendo Wii Wiimote,Nintendo Wii Remote,model-level Work: Nintendo Wii Remote (old title kept as an alternate)
+2026-12-03T23:15:50,WORK-MODEL,ca_objects_x_occurrences,835,link,internal,object 898 -> work 772,object 898 -> work 977,model-level Work: Nintendo Wii Remote; merged from 'Nintendo Wii Mario Wiimote'
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrence_labels,977,nonpreferred_label,internal,work 772,Nintendo Wii Mario Wiimote,model-level Work: Nintendo Wii Remote; merged Work's title kept as an alternate
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,772,deleted,internal,0 ('Nintendo Wii Mario Wiimote'),"1 (soft delete, merged)",model-level Work: Nintendo Wii Remote; merged into Work 977
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,898,edition_variant,internal,,Mario,model-level Work: Nintendo Wii Remote; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,951,preferred title,internal,"Nintendo GameCube, Silver",Nintendo GameCube,model-level Work: Nintendo GameCube (old title kept as an alternate)
+2026-12-03T23:15:50,WORK-MODEL,ca_objects_x_occurrences,1089,link,internal,object 1144 -> work 972,object 1144 -> work 951,"model-level Work: Nintendo GameCube; merged from 'Nintendo GameCube, Platinum'"
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrence_labels,951,nonpreferred_label,internal,work 972,"Nintendo GameCube, Platinum",model-level Work: Nintendo GameCube; merged Work's title kept as an alternate
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,972,deleted,internal,"0 ('Nintendo GameCube, Platinum')","1 (soft delete, merged)",model-level Work: Nintendo GameCube; merged into Work 951
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1114,edition_variant,internal,,Silver,model-level Work: Nintendo GameCube; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1144,edition_variant,internal,,Platinum,model-level Work: Nintendo GameCube; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,1034,preferred title,internal,"D20 Stress Ball, Blue",D20 Stress Ball,model-level Work: D20 Stress Ball (old title kept as an alternate)
+2026-12-03T23:15:50,WORK-MODEL,ca_objects_x_occurrences,1161,link,internal,object 1265 -> work 1035,object 1265 -> work 1034,"model-level Work: D20 Stress Ball; merged from 'D20 Stress Ball, Green'"
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrence_labels,1034,nonpreferred_label,internal,work 1035,"D20 Stress Ball, Green",model-level Work: D20 Stress Ball; merged Work's title kept as an alternate
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,1035,deleted,internal,"0 ('D20 Stress Ball, Green')","1 (soft delete, merged)",model-level Work: D20 Stress Ball; merged into Work 1034
+2026-12-03T23:15:50,WORK-MODEL,ca_objects_x_occurrences,1162,link,internal,object 1266 -> work 1036,object 1266 -> work 1034,"model-level Work: D20 Stress Ball; merged from 'D20 Stress Ball, Purple'"
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrence_labels,1034,nonpreferred_label,internal,work 1036,"D20 Stress Ball, Purple",model-level Work: D20 Stress Ball; merged Work's title kept as an alternate
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,1036,deleted,internal,"0 ('D20 Stress Ball, Purple')","1 (soft delete, merged)",model-level Work: D20 Stress Ball; merged into Work 1034
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1264,edition_variant,internal,,Blue,model-level Work: D20 Stress Ball; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1265,edition_variant,internal,,Green,model-level Work: D20 Stress Ball; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1266,edition_variant,internal,,Purple,model-level Work: D20 Stress Ball; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,948,preferred title,internal,"Nintendo DS Lite, White",Nintendo DS Lite,model-level Work: Nintendo DS Lite (old title kept as an alternate)
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1111,edition_variant,internal,,White,model-level Work: Nintendo DS Lite; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,973,preferred title,internal,"Nintendo Wii, White",Nintendo Wii,model-level Work: Nintendo Wii (old title kept as an alternate)
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1145,edition_variant,internal,,White,model-level Work: Nintendo Wii; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1296,edition_variant,internal,,White,model-level Work: Nintendo Wii; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,936,preferred title,internal,"Sony PlayStation 4 Slim, Jet Black",Sony PlayStation 4 Slim,model-level Work: Sony PlayStation 4 Slim (old title kept as an alternate)
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1097,edition_variant,internal,,Jet Black,model-level Work: Sony PlayStation 4 Slim; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,1316,edition_variant,internal,,Jet Black,model-level Work: Sony PlayStation 4 Slim; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,835,preferred title,internal,"Oculus Quest 2,White",Oculus Quest 2,model-level Work: Oculus Quest 2 (old title kept as an alternate)
+2026-12-03T23:15:50,WORK-MODEL,ca_objects,973,edition_variant,internal,,White,model-level Work: Oculus Quest 2; the variant goes on the copy
+2026-12-03T23:15:50,WORK-MODEL,ca_occurrences,626,preferred title,internal,"Google Stadia Controller, White",Google Stadia Controller,model-level Work: Google Stadia Controller (old title kept as an alternate)
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,727,edition_variant,internal,,White,model-level Work: Google Stadia Controller; the variant goes on the copy
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,842,preferred title,internal,"Atari 2600, ""Woody""",Atari 2600,model-level Work: Atari 2600 (old title kept as an alternate)
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,983,edition_variant,internal,,Woody,model-level Work: Atari 2600; the variant goes on the copy
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,1040,preferred title,internal,"Sony PlayStation 2, Launch",Sony PlayStation 2,model-level Work: Sony PlayStation 2 (old title kept as an alternate)
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,1295,edition_variant,internal,,Launch,model-level Work: Sony PlayStation 2; the variant goes on the copy
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,587,preferred title,internal,"Microsoft Xbox 360 S Controller, Black",Microsoft Xbox 360 Controller,model-level Work: Microsoft Xbox 360 Controller (old title kept as an alternate)
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,670,edition_variant,internal,,Black,model-level Work: Microsoft Xbox 360 Controller; the variant goes on the copy
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,729,edition_variant,internal,,Black,model-level Work: Microsoft Xbox 360 Controller; the variant goes on the copy
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,627,preferred title,internal,"Microsoft Xbox One S Controller, MineCraft Creeper",Microsoft Xbox One Controller,model-level Work: Microsoft Xbox One Controller (old title kept as an alternate)
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,730,edition_variant,internal,,Minecraft Creeper,model-level Work: Microsoft Xbox One Controller; the variant goes on the copy
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,836,preferred title,internal,"Meta Quest Right Controller, Black",Meta Quest Right Controller,model-level Work: Meta Quest Right Controller (old title kept as an alternate)
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,974,edition_variant,internal,,Black,model-level Work: Meta Quest Right Controller; the variant goes on the copy
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,977,edition_variant,internal,,Black,model-level Work: Meta Quest Right Controller; the variant goes on the copy
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,837,preferred title,internal,"Meta Quest Left Controller, Black",Meta Quest Left Controller,model-level Work: Meta Quest Left Controller (old title kept as an alternate)
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,975,edition_variant,internal,,Black,model-level Work: Meta Quest Left Controller; the variant goes on the copy
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,976,edition_variant,internal,,Black,model-level Work: Meta Quest Left Controller; the variant goes on the copy
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,781,preferred title,internal,PlayStation 3 Eye Camera,Sony PlayStation Eye,model-level Work: Sony PlayStation Eye (old title kept as an alternate)
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,1414,Work link,internal,,is an example of work 951,copy of the model Nintendo GameCube
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,1414,edition_variant,internal,,Indigo,copy of the model Nintendo GameCube; the variant goes on the copy
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,1419,Work link,internal,,is an example of work 781,copy of the model Sony PlayStation Eye
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,1186,created,internal,,Nintendo Super NES Classic Edition (hardware_product),model Work for a product that had none
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,1007,Work link,internal,,is an example of work 1186,copy of the model Nintendo Super NES Classic Edition
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,1187,created,internal,,Microsoft Xbox (hardware_product),model Work for a product that had none
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,1423,Work link,internal,,is an example of work 1187,copy of the model Microsoft Xbox
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,1423,edition_variant,internal,,1st Edition,copy of the model Microsoft Xbox; the variant goes on the copy
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,1188,created,internal,,Microsoft Xbox Controller (accessory_product),model Work for a product that had none
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,1427,Work link,internal,,is an example of work 1188,copy of the model Microsoft Xbox Controller
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,1189,created,internal,,Commodore 1541 Floppy Disk Drive (accessory_product),model Work for a product that had none
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,1415,Work link,internal,,is an example of work 1189,copy of the model Commodore 1541 Floppy Disk Drive
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,1190,created,internal,,Nintendo DK Bongos (accessory_product),model Work for a product that had none
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,1422,Work link,internal,,is an example of work 1190,copy of the model Nintendo DK Bongos
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,1191,created,internal,,Homido V2 VR Headset (accessory_product),model Work for a product that had none
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,1406,Work link,internal,,is an example of work 1191,copy of the model Homido V2 VR Headset
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,898,workflow status,internal,0,5 (Needs Reviewed),"Mario Wii Remote: a Wii Remote, or the Wii Remote Plus (a separate model)? Check the label on the back."
+2026-12-03T23:15:51,WORK-MODEL,ca_objects_x_occurrences,1168,link,internal,object 1297 -> work 1041,removed,"one-off student work: a unique artifact, no Work (lab decision)"
+2026-12-03T23:15:51,WORK-MODEL,ca_occurrences,1041,deleted,internal,0 ('Crocheted Bacon Plushie'),1 (soft delete),"one-off student work: a unique artifact, no Work (lab decision)"
+2026-12-03T23:15:51,WORK-MODEL,ca_objects,1297,workflow status,internal,5 (Needs Reviewed),0,"review answered: one-off student work: a unique artifact, no Work (lab decision)"
+2026-12-03T23:16:48,WORK-MODEL,ca_occurrences,772,deleted,internal,"1 (soft delete, merged)",0 (restored),"lab confirmed the Mario remote (2024.12.113) is a Wii Remote Plus, a separate model"
+2026-12-03T23:16:48,WORK-MODEL,ca_occurrences,772,preferred title,internal,Nintendo Wii Mario Wiimote,Nintendo Wii Remote Plus,"lab confirmed the Mario remote (2024.12.113) is a Wii Remote Plus, a separate model (old title kept as an alternate)"
+2026-12-03T23:16:48,WORK-MODEL,ca_objects_x_occurrences,835,link,internal,object 898 -> work 977,object 898 -> work 772,"lab confirmed the Mario remote (2024.12.113) is a Wii Remote Plus, a separate model"
+2026-12-03T23:16:48,WORK-MODEL,ca_occurrence_labels,977,nonpreferred_label,internal,Nintendo Wii Mario Wiimote,(removed),"lab confirmed the Mario remote (2024.12.113) is a Wii Remote Plus, a separate model"
+2026-12-03T23:16:48,WORK-MODEL,ca_objects,898,workflow status,internal,5 (Needs Reviewed),0,"review answered: lab confirmed the Mario remote (2024.12.113) is a Wii Remote Plus, a separate model"

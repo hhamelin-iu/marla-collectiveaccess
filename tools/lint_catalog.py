@@ -141,6 +141,10 @@ def products_without_model(conn):
         LEFT JOIN ca_object_labels l ON l.object_id = o.object_id AND l.is_preferred = 1
         WHERE o.deleted = 0 AND o.parent_id IS NULL
           AND t.idno IN ('hardware_console', 'hardware_peripheral', 'promotional_merch')
+          -- one-off student work is a unique artifact, not a manufactured model
+          AND NOT EXISTS (SELECT 1 FROM ca_attributes ca JOIN ca_attribute_values cv ON cv.attribute_id = ca.attribute_id
+                          JOIN ca_list_items ci ON ci.item_id = cv.item_id AND ci.idno = 'Student Work'
+                          WHERE ca.table_num = 57 AND ca.row_id = o.object_id AND ca.element_id = 28)
           AND NOT EXISTS (SELECT 1 FROM ca_objects_x_occurrences x JOIN ca_occurrences w ON w.occurrence_id = x.occurrence_id AND w.deleted = 0
                           WHERE x.object_id = o.object_id)""")
 

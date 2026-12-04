@@ -85,7 +85,7 @@ As of 3 December 2026:
 | | |
 | --- | --- |
 | Playable Works (video games, compilations, tabletop games, books, film and audio) | 966 |
-| Hardware & Merchandise models (consoles, accessories, merchandise) | 82 |
+| Hardware & Merchandise models (consoles, accessories, merchandise) | 78 |
 | Physical artifacts | 1,315 |
 | Component parts linked to them (boxes, manuals, discs...) | 179, across 55 artifacts |
 | Playable Works with cover art | 825 |
