@@ -29,6 +29,8 @@
 		<div style="clear:both; height:1px;"><!-- empty --></div>
 		</div><!-- end pageArea --></div><!-- end main --></div><!-- end rvt-container -->
 	</main>
+<?php $vb_official = function_exists('marlaOfficialBranding') && marlaOfficialBranding($this->request); ?>
+<?php if ($vb_official) { ?>
 		<footer class="rvt-footer rvt-theme-crimson" role="contentinfo">
 			<div class="rvt-container">
 				<div class="rvt-footer-resources">
@@ -70,6 +72,19 @@
 				</div>
 			</div>
 		</footer><!-- end footer -->
+<?php } else { ?>
+		<!-- Proof of concept footer (IU branding switch off: conf/app.conf marla_official_iu_branding) -->
+		<footer class="marla-poc-footer" role="contentinfo">
+			<div class="rvt-container">
+				<p class="marla-poc-footer__title">MARLA ROM Collection &middot; proof of concept</p>
+				<p>A prototype catalog of the Media Arts Research and Learning Arcade's holdings, built to show how the collection could be catalogued and shared. It has not been reviewed or approved by Indiana University, is not an official IU website, and does not speak for the university. Indiana University names and marks belong to The Trustees of Indiana University.</p>
+				<ul class="marla-poc-footer__links">
+					<li><a href="<?= function_exists('marlaGetMarketingUrl') ? marlaGetMarketingUrl($this->request) : 'https://marla.iu.edu'; ?>/">Official MARLA site</a></li>
+					<li><a href="https://collectiveaccess.org/">Built with CollectiveAccess</a></li>
+				</ul>
+			</div>
+		</footer><!-- end footer -->
+<?php } ?>
 		<?= TooltipManager::getLoadHTML(); ?>
 		<div id="caMediaPanel" role="complementary"> 
 			<div id="caMediaPanelContentArea">

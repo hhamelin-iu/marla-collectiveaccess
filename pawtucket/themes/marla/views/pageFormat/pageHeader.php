@@ -48,18 +48,49 @@ if($this->request->isLoggedIn()){
 }
 $has_user_links = (sizeof($user_links) > 0);
 $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingUrl($this->request) : 'https://marla.iu.edu';
+// IU branding switch: conf/app.conf marla_official_iu_branding (0 = proof of concept, 1 = official).
+$vb_official = function_exists('marlaOfficialBranding') && marlaOfficialBranding($this->request);
+$vs_catalog_home_url = caNavUrl($this->request, '', 'Front', 'Index');
+$vs_nav_ctl = $this->request->getController();
+$vs_nav_act = $this->request->getAction();
+if ($vb_official) {
+	// Matches marla.iu.edu's five-item nav, with Digital Catalog active.
+	$va_site_nav = [
+		['About', $vs_marketing_url . '/about/', false],
+		['Explore Collections', $vs_marketing_url . '/collections/', false],
+		['Digital Catalog', $vs_catalog_home_url, true],
+		['Blog', $vs_marketing_url . '/blog/', false],
+		['Contact', $vs_marketing_url . '/contact/', false],
+	];
+} else {
+	// Proof of concept: the catalog's own sections, and a clearly labelled link out to the official site.
+	$va_site_nav = [
+		['Catalog', $vs_catalog_home_url, in_array($vs_nav_ctl, ['Front', 'Index'], true)],
+		['Playable Works', caNavUrl($this->request, '', 'Browse', 'occurrences'), $vs_nav_ctl === 'Browse' && $vs_nav_act === 'occurrences'],
+		['Hardware & Merchandise', caNavUrl($this->request, '', 'Browse', 'products'), $vs_nav_ctl === 'Browse' && $vs_nav_act === 'products'],
+		['Artifacts', caNavUrl($this->request, '', 'Browse', 'objects'), $vs_nav_ctl === 'Browse' && $vs_nav_act === 'objects'],
+		['Official MARLA site', $vs_marketing_url . '/', false],
+	];
+}
+$vs_favicon_dir = $this->request->getThemeUrlPath() . '/assets/pawtucket/graphics/' . ($vb_official ? 'favicons' : 'favicons-poc');
+$vs_favicon_v = $vb_official ? 'iu' : 'poc';
 
 ?><!DOCTYPE html>
 <html lang="en">
 	<head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0"/>
-	<!-- Indiana University Official Favicons (local assets only; external assets.iu.edu can stall load) -->
-	<link rel="icon" type="image/x-icon" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/graphics/favicons/favicon.ico?v=iu"/>
-	<link rel="shortcut icon" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/graphics/favicons/favicon.ico?v=iu"/>
-	<link rel="icon" type="image/png" sizes="32x32" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/graphics/favicons/favicon-32x32.png?v=iu"/>
-	<link rel="icon" type="image/png" sizes="16x16" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/graphics/favicons/favicon-16x16.png?v=iu"/>
-	<link rel="apple-touch-icon" sizes="180x180" href="<?= $this->request->getThemeUrlPath(); ?>/assets/pawtucket/graphics/favicons/apple-touch-icon.png?v=iu"/>
+	<!-- Favicons (local assets only; external assets.iu.edu can stall load). IU trident when
+	     official, a neutral placeholder while the catalog is a proof of concept. -->
+	<link rel="icon" type="image/x-icon" href="<?= $vs_favicon_dir; ?>/favicon.ico?v=<?= $vs_favicon_v; ?>"/>
+	<link rel="shortcut icon" href="<?= $vs_favicon_dir; ?>/favicon.ico?v=<?= $vs_favicon_v; ?>"/>
+	<link rel="icon" type="image/png" sizes="32x32" href="<?= $vs_favicon_dir; ?>/favicon-32x32.png?v=<?= $vs_favicon_v; ?>"/>
+	<link rel="icon" type="image/png" sizes="16x16" href="<?= $vs_favicon_dir; ?>/favicon-16x16.png?v=<?= $vs_favicon_v; ?>"/>
+	<link rel="apple-touch-icon" sizes="180x180" href="<?= $vs_favicon_dir; ?>/apple-touch-icon.png?v=<?= $vs_favicon_v; ?>"/>
+<?php if (!$vb_official) { ?>
+	<!-- Proof of concept: keep it out of search results, where it could pass for an IU site. -->
+	<meta name="robots" content="noindex, nofollow"/>
+<?php } ?>
 	<?= MetaTagManager::getHTML(); ?>
 	<?php
 		// Stock Pawtucket's Detail controller always queues the Google Maps bundle, even with no
@@ -92,12 +123,13 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
     	});
 	</script>
 </head>
-<body class="rvt-page">
+<body class="rvt-page<?= $vb_official ? '' : ' marla-poc'; ?>">
 	<a class="rvt-skip-link" href="#main-content">Skip to main content</a>
 
-	<!-- Indiana University Rivet Header matching marla.iu.edu -->
+	<!-- Rivet header (matches marla.iu.edu when official) -->
 	<header class="rvt-header" data-site-header="">
 		<div class="rvt-header__inner">
+<?php if ($vb_official) { ?>
 			<!-- IU Lockup & Trident -->
 			<a class="rvt-lockup" href="<?= $vs_marketing_url; ?>/" target="_self">
 				<div class="rvt-lockup__tab">
@@ -108,27 +140,28 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 					<div class="rvt-lockup__subtitle">Indiana University Indianapolis</div>
 				</div>
 			</a>
+<?php } else { ?>
+			<!-- Proof of concept: placeholder mark, no IU trident or name -->
+			<a class="rvt-lockup marla-poc-lockup" href="<?= $vs_catalog_home_url; ?>" target="_self">
+				<div class="marla-poc-mark" aria-hidden="true">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" focusable="false"><rect x="4.5" y="10.5" width="23" height="12" rx="6" fill="#fff"/><path fill="#334155" d="M9.3 15.4h1.7v-1.7h1.2v1.7h1.7v1.2h-1.7v1.7h-1.2v-1.7H9.3z"/><circle cx="20.5" cy="15" r="1.45" fill="#334155"/><circle cx="23" cy="17.9" r="1.45" fill="#334155"/></svg>
+				</div>
+				<div class="rvt-lockup__body">
+					<div class="rvt-lockup__title">MARLA ROM Collection</div>
+					<div class="rvt-lockup__subtitle">Proof of concept &middot; not an official Indiana University site</div>
+				</div>
+			</a>
+<?php } ?>
 
-			<!-- Global Site Navigation (matches marla.iu.edu 5-item nav with active Digital Catalog link) -->
-			<?php $vs_catalog_home_url = caNavUrl($this->request, '', 'Front', 'Index'); ?>
+			<!-- Site navigation ($va_site_nav, above: marla.iu.edu's when official, the catalog's own otherwise) -->
 			<div class="rvt-header__controls">
 				<nav class="rvt-header-menu" data-rvt-priority-nav="" aria-label="Main Site Navigation">
 					<ul class="rvt-header-menu__list" data-rvt-priority-nav-links="">
-						<li class="rvt-header-menu__item">
-							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/about/" target="_self">About</a>
+<?php foreach ($va_site_nav as [$vs_nav_label, $vs_nav_url, $vb_nav_active]) { ?>
+						<li class="rvt-header-menu__item<?= $vb_nav_active ? ' rvt-header-menu__item--active' : ''; ?>">
+							<a class="rvt-header-menu__link" href="<?= htmlspecialchars($vs_nav_url); ?>"<?= $vb_nav_active ? ' aria-current="page"' : ''; ?> target="_self"><?= htmlspecialchars($vs_nav_label); ?></a>
 						</li>
-						<li class="rvt-header-menu__item">
-							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/collections/" target="_self">Explore Collections</a>
-						</li>
-						<li class="rvt-header-menu__item rvt-header-menu__item--active">
-							<a class="rvt-header-menu__link" href="<?= $vs_catalog_home_url; ?>" aria-current="page" target="_self">Digital Catalog</a>
-						</li>
-						<li class="rvt-header-menu__item">
-							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/blog/" target="_self">Blog</a>
-						</li>
-						<li class="rvt-header-menu__item">
-							<a class="rvt-header-menu__link" href="<?= $vs_marketing_url; ?>/contact/" target="_self">Contact</a>
-						</li>
+<?php } ?>
 					</ul>
 				</nav>
 			</div>
@@ -149,21 +182,11 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 			<nav aria-label="Global" class="rvt-sidenav" data-rvt-sidenav="">
 				<span class="rvt-sidenav__label [ rvt-p-left-sm ]">Site navigation</span>
 				<ul class="rvt-sidenav__list [ rvt-p-top-xs ]">
+<?php foreach ($va_site_nav as [$vs_nav_label, $vs_nav_url, $vb_nav_active]) { ?>
 					<li class="rvt-sidenav__item">
-						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/about/" target="_self">About</a>
+						<a class="rvt-sidenav__link" href="<?= htmlspecialchars($vs_nav_url); ?>"<?= $vb_nav_active ? ' aria-current="page"' : ''; ?> target="_self"><?= htmlspecialchars($vs_nav_label); ?></a>
 					</li>
-					<li class="rvt-sidenav__item">
-						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/collections/" target="_self">Explore Collections</a>
-					</li>
-					<li class="rvt-sidenav__item">
-						<a class="rvt-sidenav__link" href="<?= $vs_catalog_home_url; ?>" aria-current="page" target="_self">Digital Catalog</a>
-					</li>
-					<li class="rvt-sidenav__item">
-						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/blog/" target="_self">Blog</a>
-					</li>
-					<li class="rvt-sidenav__item">
-						<a class="rvt-sidenav__link" href="<?= $vs_marketing_url; ?>/contact/" target="_self">Contact</a>
-					</li>
+<?php } ?>
 				</ul>
 			</nav>
 			<button aria-label="Toggle menu" class="rvt-header__button rvt-header__button--mobile-menu-close" data-rvt-dialog-close="mobile-menu" role="button">
@@ -196,6 +219,14 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 			</div>
 		</div>
 	</header>
+<?php if (!$vb_official) { ?>
+	<!-- Proof of concept notice (IU branding switch off: conf/app.conf marla_official_iu_branding) -->
+	<div class="marla-poc-notice" role="note" aria-label="About this site">
+		<div class="rvt-container">
+			<p><strong>Proof of concept.</strong> This catalog is a working prototype built for MARLA. It has not been reviewed or approved by Indiana University and is not an official IU website. For the official MARLA site, visit <a href="<?= $vs_marketing_url; ?>/">marla.iu.edu</a>.</p>
+		</div>
+	</div>
+<?php } ?>
 
 	<main id="main-content">
 		<!-- Hairline Divider Matching MARLA Layout -->
@@ -222,12 +253,13 @@ $vs_marketing_url = function_exists('marlaGetMarketingUrl') ? marlaGetMarketingU
 			}
 		}
 
-		$va_crumbs = [
+		// Official: the trail starts on marla.iu.edu. Proof of concept: it starts at the catalog.
+		$va_crumbs = $vb_official ? [
 			['label' => 'Home', 'url' => $vs_marketing_url . '/'],
 			['label' => 'Explore Collections', 'url' => $vs_marketing_url . '/collections/'],
-		];
+		] : [];
 
-		$vs_front_url = caNavUrl($this->request, '', 'Front', 'Index');
+		$vs_front_url = $vs_catalog_home_url;
 		$vs_works_browse_url = caNavUrl($this->request, '', 'Browse', 'occurrences');
 		$vs_artifacts_browse_url = caNavUrl($this->request, '', 'Browse', 'objects');
 

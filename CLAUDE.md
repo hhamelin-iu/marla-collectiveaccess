@@ -159,3 +159,7 @@ The public catalog shows titles, dates, credits, platforms, accession numbers an
 ### Access model
 
 Two roles: `admin`, and `user` for everyone who works in the catalog (full access to all records and donor details; no changes to system setup). No role means no access. `tools/simplify_roles.php` defines both (dry run by default); the install profiles match it.
+
+## IU branding switch (2026-12-06)
+
+The public catalog is a proof of concept without official IU approval. `marla_official_iu_branding` in `pawtucket/themes/marla/conf/app.conf` is the single switch (0 = proof of concept, the default if missing; 1 = official IU branding), read only through `marlaOfficialBranding()`. Any new IU-identifying element (trident, "Indiana University" wording, IU footer links, IU favicons) must sit behind that function, with a neutral alternative for proof-of-concept mode. Proof-of-concept styles are the `.marla-poc-*` rules at the end of `marla.css`; placeholder favicons are in `graphics/favicons-poc/`.

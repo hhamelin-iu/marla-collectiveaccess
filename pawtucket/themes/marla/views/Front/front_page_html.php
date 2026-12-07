@@ -91,7 +91,7 @@ if (!$vb_has_curated_set) {
 <div class="marla-front-container">
 	<!-- Hero: what this is, how big it is, and a search box -->
 	<section class="marla-hero" aria-labelledby="marla-hero-title">
-		<p class="marla-hero__eyebrow">Media Arts Research and Learning Arcade &middot; IU Indianapolis</p>
+		<p class="marla-hero__eyebrow">Media Arts Research and Learning Arcade &middot; <?= (function_exists('marlaOfficialBranding') && marlaOfficialBranding($this->request)) ? 'IU Indianapolis' : 'Proof of concept'; ?></p>
 		<h1 id="marla-hero-title" class="marla-hero__title">Replayable Object Menagerie (ROM) Collection</h1>
 		<p class="marla-hero__lead">
 			Every game, console, tabletop game and piece of play hardware the arcade keeps, catalogued for research, teaching and play. Look up a title to see which platform the lab has it on and which shelf it is on.

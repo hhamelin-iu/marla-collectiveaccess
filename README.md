@@ -24,6 +24,22 @@ a normal CollectiveAccess install with the same data.
 | Module 3: CMS styling | IU colours and a few layout fixes for Providence | `providence/themes/default/css/local.css`, `providence/app/widgets/recentlyCreated/` |
 | Maintenance tools | Linter, batch intake, backups, deploy checks | `tools/` (finished one-off scripts in `tools/archive/`) |
 
+### IU branding switch
+
+Until Indiana University approves it, the public catalog runs as a **proof of concept**:
+a placeholder mark instead of the IU trident, no IU name, footer or favicon, a notice on
+every page that it is not an official IU site, and `noindex` for search engines. One line
+turns the full IU / Rivet branding back on:
+
+```
+# pawtucket/themes/marla/conf/app.conf
+marla_official_iu_branding = 1     # 0 = proof of concept, 1 = official IU branding
+```
+
+then `bash tools/deploy_pawtucket_theme.sh`. Everything else follows from that value
+(`marlaOfficialBranding()` in `helpers/marlaHelpers.php`); the official header, footer and
+favicons are kept untouched behind it. The staff CMS is not affected.
+
 ### Data model
 
 ```

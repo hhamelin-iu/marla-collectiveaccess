@@ -2417,3 +2417,51 @@ label,
 .detail label {
 	font-family: inherit !important;
 }
+
+/* ==========================================================================
+   Proof of concept branding (IU branding switch off: conf/app.conf
+   marla_official_iu_branding = 0). Used only by the .marla-poc-* markup in
+   pageHeader.php / pageFooter.php, so official mode is untouched.
+   ========================================================================== */
+.marla-poc-mark {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 9px;
+	background: #334155;
+}
+.marla-poc-mark svg { width: 40px; height: 40px; }
+.marla-poc-lockup .rvt-lockup__subtitle {
+	white-space: normal !important;	/* the disclaimer must be readable in full, not cut off */
+	text-transform: none !important;
+	font-stretch: normal !important;
+	font-weight: 500 !important;
+	color: #475569 !important;
+}
+
+.marla-poc-notice {
+	background: #fef3c7;
+	border-bottom: 1px solid #f59e0b;
+	color: #422006;
+	font-size: 0.9rem;
+	line-height: 1.45;
+}
+.marla-poc-notice p { margin: 0; padding: 0.6rem 0; }
+.marla-poc-notice a { color: #7c2d12 !important; text-decoration: underline !important; font-weight: 600; }
+
+.marla-poc-footer {
+	margin-top: 2rem;
+	padding: 2rem 0 2.25rem;
+	background: #1e293b;
+	color: #e2e8f0;
+	font-size: 0.9rem;
+	line-height: 1.55;
+}
+.marla-poc-footer p { margin: 0 0 0.75rem; max-width: 60rem; }
+.marla-poc-footer__title { font-weight: 700; color: #fff; font-size: 1rem; }
+.marla-poc-footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.marla-poc-footer a { color: #fff !important; text-decoration: underline !important; }
+.marla-poc-footer a:hover, .marla-poc-footer a:focus { color: #fde68a !important; }

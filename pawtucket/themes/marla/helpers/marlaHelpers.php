@@ -481,6 +481,16 @@ function marlaGetMarketingUrl($po_request = null) {
 }
 
 /**
+ * The IU branding switch (conf/app.conf: marla_official_iu_branding). True only once IU has
+ * approved the catalog; until then the site runs as a proof of concept with neutral branding.
+ * Missing or anything but 1 means proof of concept, so the safe state is the default.
+ */
+function marlaOfficialBranding($po_request = null) : bool {
+	$o_config = ($po_request && is_object($po_request->config)) ? $po_request->config : Configuration::load();
+	return (string)$o_config->get('marla_official_iu_branding') === '1';
+}
+
+/**
  * Previous / next result links for detail pages.
  * Returns HTML for the small mobile row and the two desktop side buttons.
  *
